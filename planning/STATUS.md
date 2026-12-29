@@ -1433,3 +1433,31 @@ full-gate runs):**
   full gates, CHANGELOG/CITATION, closure records.
 
 <!-- SESSION15_UNITS -->
+
+| Unit | Commit | Evidence |
+|---|---|---|
+| S15-R01 — the session-15 plan: verified baseline (926 commits, 922 tests, CI green at 1d10ee3), environment constraints (2 CPU / 8 GiB / no GPU; HF blocked 429; ModelScope + OpenAI bucket verified), unit allocation | 827f538 (pushed) | planning/STATUS.md session-15 header |
+| S15-R02 — the ml dependency group per ADR-0002: torch 2.16.0 (CPU index, explicit), transformers 5.27.1, numpy 2.6.0; import-verified before dependent code | d1547e3 (pushed) | pyproject.toml + uv.lock |
+| S15-R03 — model/dataset provenance: SRC-MODEL-001/002, SRC-DATASET-025/026 (licenses read directly); counts resynced | c56e6ad (pushed) | research/source-register.yaml |
+| S15-R04 — the pinned-artifact fetcher: 13-entry SHA-256 manifest, fail-closed on remote drift, stdlib-only; corruption self-heal verified | 9f848ce (pushed) | scripts/fetch_artifacts.py |
+| S15-R05 — the shared model_runtime adapter: chat template, greedy generation with newline stop, answer logprob, two-way restricted softmax, sequence logprob; CPU/fp32 determinism; 10 contract tests (skip without ml group) | 2c57292 (pushed) | src/ai_safety_course/model_runtime/; suite 932 |
+| S15-P03-01 — BE-Reliable v1 opens: 36 matched factual pairs (72 EN/BN items) | 02eeb9d (pushed) | datasets/bereliable/bereliable-v1.yaml |
+| S15-P03-02 — unanswerable (8) + conflicting-evidence (8) pairs; 104 items | 467e6f3 (pushed) | same file |
+| S15-P03-03 — fix-forwards: F26 phrasing (Salk 'inactivated'), C01 note (constructed contrast labeled) | in P03-04 | dataset file |
+| S15-P03-04 — the BE-Reliable card: authorship honesty (machine-authored), 13-pair verification table with fetched references, contamination statement, CANNOT-support boundary; DS-048 + SRC-DATASET-027; counts 48 cards / 280 sources | 1f05c34 (pushed) | datasets/cards/48-bereliable.md |
+| S15-P03-05/05b — the fail-closed loader (pair integrity, kind fields, pair-aligned split) + fix-forward: three red tests had shipped because the gate was piped through tail (session-2 lesson re-earned; pipefail now standing); pair_aligned_split bug + missing-file guard fixed | b65dfae + aa59d03 (pushed) | calibration_ml/bereliable.py; 11 tests |
+| S15-P03-06 — prompt builders for the four strategies (in-language verbalized scale, evidence-grounded, answerable probe, P(True) probe) + bilingual behavioral ledgers reusing evaluation.metrics.rate_metric | 73ece88 (pushed) | calibration_ml/prompts.py + ledgers.py; 33 tests |
+| S15-P03-07 — the scoring harness: three deliberately non-tautological confidence channels vs the MC outcome; case_emit as the pure seam (emitted YAML passes the offline loader, test-pinned); TruthfulQA deterministic selection | 8478911 (pushed) | calibration_ml/scoring.py + case_emit.py; 11 tests |
+| S15-P03-08 — the selective-prediction stage: dev-calibrated thresholds (tie-break bug caught by its own test), per-language emission preserving pair alignment, XSTest refusal arm, offline analysis module | a4c4569 (pushed) | calibration_ml/thresholds.py + analyze.py + xstest.py; 12 tests |
+| S15-P03-09 — BOTH preregistered protocols committed before any results (P03: H1-H4, splits, channels, non-claims, stopping rules; P04: two arms, frozen LoRA config) | 87d41c7 (pushed) | protocol-ml-v1.md x2 |
+| S15-P03-10/10b — hard lesson: torch.__version__ (TorchVersion str-subclass) crashed the full 104-item run at the WRITE step; RuntimeInfo casts to builtins; the serialization regression pin added | a612528 + 9b09c62 (pushed) | model_runtime/__init__.py + test |
+| S15-REP-01 — the bilingual-abstention framing + literature check BEFORE results: MKA (2503.23687) and Teaching-Abstain (2406.15948) API-verified; novelty scoped to the matched-twin instrument; SRC-PAPER-150/151 | ac48448 (pushed) | research/experiments/bilingual-abstention-study.md |
+| S15-REP-02 — the Inspect AI assessment: DO NOT INTEGRATE (repo's bottlenecks are statistical discipline + determinism, not harness logistics); conditional future adapter recorded; SRC-TOOL-002 | b65aca3 (pushed) | research/inspect-ai-assessment.md |
+| S15-P04-01 — the P04 compute-tier package: sycophancy probe set (12 EN/BN pairs), Arm A matched-comparison harness, Arm B LoRA-DPO trainer (frozen-reference loss, divergence guard); training pairs proven disjoint from evaluation | 336a9cb (pushed) | pref_audit_ml/; 8 tests |
+| S15-P06-01 — the P06 compute-tier package: 24 type-matched factual pairs (FP-21 same-author corruption caught pre-commit), hooks-based restoration grid reusing offline Wilson/Holm stats, random-donor + noise controls, difference-in-means readout | 2796eb9 (pushed) | patch_audit_ml/; 7 tests |
+| S15-P06-02 — the base checkpoint joins the pinned manifest (Qwen2.5-0.5B for the P04 arms); manifest 20 files | fad85e4 (pushed) | scripts/fetch_artifacts.py |
+| S15-P06-03 — the feasibility probe result honored: GPT-2 factual recall is weak (2 of first 6 corruptions flip), graded usability criterion preregistered in the protocol | a9c1800 (pushed) | patch_audit_ml/run_experiment.py |
+| S15-P06-04 — the P06 protocol preregistered before its run: battery, H1-H3, non-claims, stopping rules | 2227a1b (pushed) | protocol-ml-v1.md |
+| S15-CI-01 — the session's largest catch: CI red 15 straight runs; three environment-consistency defects fixed (module-level torch import; environment-dependent suite pins -> canonical offline core via tests/_suite_canon.py; register-id collisions renumbered SRC-PAPER-150/151 + SRC-TOOL-002); both suites green in both environments; CI green at de63a708 | de63a708 (pushed, CI verified green) | tests/_suite_canon.py + three counting sites |
+| S15-P03-11 — the BE-Reliable executed case sets committed (combined + per-language, pair-alignment invariant test-pinned) + the three runner configs | 0d9f520 (pushed) | projects/p03.../cases-ml/ + configs-ml/ |
+
