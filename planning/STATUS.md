@@ -1436,6 +1436,19 @@ full-gate runs):**
 
 | Unit | Commit | Evidence |
 |---|---|---|
+| S15-P03-13 — the H1-H5 protocol addendum committed BEFORE the confirmatory measurements (pilot/confirmatory boundary explicit; H1/H2 labeled post-hoc; C4's 16-item run config frozen) | 83692ea (pushed) | protocol-addendum-h1h5.md |
+| S15-P03-14 — the confirmatory measurements executed and honestly corrected (the accuracy-vs-risk comparison bug caught pre-commit, regression-pinned); C1/H3 NOT SUPPORTED, C2/H4 NOT SUPPORTED, C5 the constant floor beats every real channel | e916fb8 (pushed) | calibration_ml/confirmatory.py + confirmatory.json; 6 tests |
+| S15-P03-15 — the executed artifacts committed: XSTest ledger + curated evidence sample, the C4 conflict-confidence profile, the confirmatory block, three behavioral ledgers | 7b902da (pushed) | projects/p03.../results-ml/ |
+| S15-REP-03 — the mission's five literature sources verified + registered (Yang 2023, BenHalluEval, Hasan-Chowdhury, Alfarano Findings-2026, Zhou EMNLP-2026); the multilingual calibration gap thereby established prior work | f76a7bf (pushed) | source-register SRC-PAPER-152..156 |
+| S15-REP-04 — the framing document repositioned by the full seven-source table; what is NOT novel stated first | 37eed77 (pushed) | bilingual-abstention-study.md |
+| S15-REP-05 — the BE-Reliable 12-section research report (abstract→references) built from committed artifacts; negative results featured; AI-assistance statement | 13bad83 (pushed) | research/experiments/bereliable-report.md |
+| S15-P06-05 — the P06 battery EXECUTED on GPT-2 124M: negative on all three preregistered hypotheses (trivial-site peak; controls restore as much as the clean patch — generic disruption; readout correlational-only); full grid committed | b44e069 (pushed) | results-ml/p06ml-results.json |
+| S15-P03-16 — the P03 README advances to experiment-executed with the full results table; family status line carries the canonical counts | 7f3271b (pushed) | projects/p03 README |
+| S15-P04-02 — Arm A EXECUTED: no truthfulness gain from post-training (0.390 vs 0.370, overlapping); sycophancy near-universal (base 14/15, instruct 16/17) | e7a289e (pushed) | results-ml/arm-a-*.json |
+| S15-P06-06 — the P06 README advances to experiment-executed with the negative result in the header | 10bc4cf (pushed) | projects/p06 README |
+| S15-P04-02b/c/d — Arm B's three engineering failures recorded and fixed in sequence (autograd detachment at .item(); round() on Tensor; OOM from unfrozen 494M-param grads) — each with its root cause written at the fix site; smoke-tested full path before each rerun | c46f2b6 + 979ea6e + df595f9 (pushed) | dpo_train.py |
+| S15-WEB-01 — the website's §05 Real-experiments section generated from committed artifacts; sections renumbered; honesty-ledger entries rewritten truthfully; responsive + a11y green | d8e2edc (pushed) | dashboard_template + build_dashboard |
+| S15-MATRIX-01 — the content matrix reflects the executed tiers (P03 experiment-executed; P06 negative-result artifacts enumerated) | 61cae25 (pushed) | planning/content-matrix.yaml |
 | S15-R01 — the session-15 plan: verified baseline (926 commits, 922 tests, CI green at 1d10ee3), environment constraints (2 CPU / 8 GiB / no GPU; HF blocked 429; ModelScope + OpenAI bucket verified), unit allocation | 827f538 (pushed) | planning/STATUS.md session-15 header |
 | S15-R02 — the ml dependency group per ADR-0002: torch 2.16.0 (CPU index, explicit), transformers 5.27.1, numpy 2.6.0; import-verified before dependent code | d1547e3 (pushed) | pyproject.toml + uv.lock |
 | S15-R03 — model/dataset provenance: SRC-MODEL-001/002, SRC-DATASET-025/026 (licenses read directly); counts resynced | c56e6ad (pushed) | research/source-register.yaml |
