@@ -71,3 +71,25 @@ def test_matrix_project_paths_exist() -> None:
         assert (
             REPO / str(p.get("path", "")).rstrip("/")
         ).exists(), f"{p.get('id')}: {p.get('path')}"
+
+
+def test_matrix_academy_lists_match_disk() -> None:
+    """The matrix's `academy:` block is rewritten from disk before every Academy
+    unit commits; a day or lab may not be claimed unless its files exist."""
+    matrix = yaml.safe_load((REPO / "planning/content-matrix.yaml").read_bytes())
+    ac = matrix["academy"]
+    assert (REPO / ac["path"] / "index.html").is_file()
+    assert (REPO / ac["adr"]).is_file()
+    data = REPO / "academy" / "data"
+    lessons = sorted(p.stem for p in (data / "lessons").glob("day-*.js"))
+    labs = sorted(p.stem for p in (data / "labs").glob("*.js"))
+    assert ac["days_authored"] == lessons, (ac["days_authored"], lessons)
+    assert ac["labs_ported"] == labs, (ac["labs_ported"], labs)
+    for d in ac["days_authored"]:
+        assert (data / "banks" / f"{d}.js").is_file(), f"{d} has a lesson but no bank"
+    path = (data / "path.js").read_text(encoding="utf-8")
+    all_days = re.findall(r'"id": "(day-\d\d)"', path)
+    assert ac["days_unbuilt"] == [d for d in all_days if d not in lessons]
+    assert set(ac["days_authored"]) | set(ac["days_unbuilt"]) == set(all_days)
+    views = sorted(p.stem for p in (REPO / "academy" / "js" / "views").glob("*.js"))
+    assert sorted(ac["views"]) + ["question"] == views, "the matrix's view list must match js/views"
