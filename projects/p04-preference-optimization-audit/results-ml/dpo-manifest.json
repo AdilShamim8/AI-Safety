@@ -1,0 +1,7 @@
+{
+  "adapter": "runs/p04ml/dpo-adapter.pt",
+  "final_loss_mean": 0.525385,
+  "first_loss_mean": 0.675255,
+  "pairs": 60,
+  "steps": 180
+}

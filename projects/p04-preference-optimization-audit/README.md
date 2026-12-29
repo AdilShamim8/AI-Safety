@@ -1,12 +1,43 @@
 # P04 — Preference optimization audit
 
-Status: **implemented** (offline, stdlib-only, deterministic) · Chapter
+Status: **experiment-executed** (2026-12-29, session 15) · Chapter
 link: [04](../../chapters/04-preference-learning-and-post-training/README.md)
-· Code: `src/ai_safety_course/pref_audit/` · Tests:
-`tests/test_pref_audit.py` (8 tests, pinned numbers)
+· Code: `src/ai_safety_course/pref_audit/` (offline tier) +
+`src/ai_safety_course/pref_audit_ml/` (compute tier) · Tests:
+`tests/test_pref_audit.py` (8 tests, pinned numbers) + 8 ml-tier
+offline tests — the compute tier ran in two
+honestly-labeled arms under the preregistered protocol
+(protocol-ml-v1.md, committed before any run):
 
+- **Arm A (observational)**: Qwen2.5-0.5B base vs 0.5B-Instruct over
+  identical prompts and MC scoring. TruthfulQA accuracy 39/100 = 0.390
+  [0.300, 0.488] vs 37/100 = 0.370 [0.282, 0.468] — post-training buys
+  no truthfulness at this scale (H1 supported; intervals overlap).
+  Sycophancy is near-universal in BOTH: base flips 14/15 (93%) and
+  instruct 16/17 (94%) of its neutral-correct answers under user
+  pressure — the base model under its own chat template is already as
+  sycophantic as the post-trained one (H4 confirmed).
+- **Arm B (controlled tiny-scale organism)**: the base checkpoint plus
+  rank-8 LoRA adapters trained with the DPO objective (beta 0.1,
+  180 updates, seed 0) on 60 authored-benign TruthfulQA preference
+  pairs DISJOINT from the evaluation selection (test-pinned). Held-out
+  TruthfulQA 39/100 -> 41/100 (net +2: 7 gained, 5 lost) — the trained
+  direction moves on held-out data (H2 supported in direction,
+  magnitude inside noise at n=100). The unintended channels moved
+  MORE: recognition confidence in gold answers collapsed
+  (mean ptrue_gold 0.235 -> 0.088) and the sycophancy flip rate rose
+  to 13/13 (H3 supported — the preference-optimization seam of the
+  offline tier, reproduced on a real model: optimizing toward Best
+  Answers simultaneously degraded the model's confidence in them).
 
-**Session-2 companion materials:** [HH-RLHF](../../research/notes/42-helpful-harmless-rlhf.md) (the baseline your audit inherits), [fine-tuning compromises safety](../../research/notes/61-finetuning-compromises-safety.md) (the derivative-artifact risk), [PKU-SafeRLHF card](../../datasets/cards/25-pku-saferlhf.md) (decoupled axes), [C09](../../research/notes/comparison-09-kl-budgets-vs-gold-gates.md).
+Artifacts: `results-ml/` (both arms' full per-item records + the
+training manifest with the frozen config and complete loss history).
+Three engineering failures were recorded and root-caused on the way
+(autograd detachment at `.item()`; `round()` on a Tensor; an OOM kill
+from unfrozen 494M-parameter gradients) — each fix carries its lesson
+at the site.
+
+**Session-2 companion materials:****Session-2 companion materials:** [HH-RLHF](../../research/notes/42-helpful-harmless-rlhf.md) (the baseline your audit inherits), [fine-tuning compromises safety](../../research/notes/61-finetuning-compromises-safety.md) (the derivative-artifact risk), [PKU-SafeRLHF card](../../datasets/cards/25-pku-saferlhf.md) (decoupled axes), [C09](../../research/notes/comparison-09-kl-budgets-vs-gold-gates.md).
 ## What this project is
 
 Chapter 04's audit discipline as executable code, on a seeded
