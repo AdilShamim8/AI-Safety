@@ -494,6 +494,14 @@ h3.eh{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit}
   font-weight:600;padding:9px 12px;border-bottom:2px solid var(--rule-2);white-space:nowrap;
   position:sticky;top:47px;background:var(--paper);z-index:5;
 }
+.adays{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));margin:14px 0 4px}
+.aday{border:1px solid var(--rule);border-radius:10px;padding:10px 12px;background:var(--card);min-width:0}
+.aday .n{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.aday .t{font-weight:600;margin:2px 0 4px}
+.aday .m{font-size:.85rem;color:var(--ink-3)}
+.aday .s{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:999px;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;background:var(--wash);color:var(--ink-2)}
+.aday .s.ok{background:#e4f1e8;color:#2e7d4f}
+.aday a{color:var(--accent)}
 .dtab td{padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink-2)}
 .dtab tr:hover td{background:var(--paper-2);color:var(--ink)}
 .dtab td .tt{color:var(--ink);font-weight:500}
@@ -908,10 +916,11 @@ details.fq .fa{padding:0 0 16px;font-family:var(--sans);font-size:13.5px;color:v
     <a href="#glossary"><span class="n">§11</span>Glossary</a>
     <a href="#careers"><span class="n">§12</span>Careers</a>
     <a href="#progress"><span class="n">§13</span>Progress</a>
-    <a href="#quickstart"><span class="n">§14</span>Getting started</a>
-    <a href="#faq"><span class="n">§15</span>FAQ</a>
-    <a href="#awesome"><span class="n">§16</span>Resource map</a>
-    <a href="#colophon"><span class="n">§17</span>Colophon</a>
+    <a href="#academy"><span class="n">§14</span>The Academy</a>
+    <a href="#quickstart"><span class="n">§15</span>Getting started</a>
+    <a href="#faq"><span class="n">§16</span>FAQ</a>
+    <a href="#awesome"><span class="n">§17</span>Resource map</a>
+    <a href="#colophon"><span class="n">§18</span>Colophon</a>
     <div class="toc-foot">
       Single file · works offline · regenerate:
       <span class="mono">uv run python scripts/build_dashboard.py</span>
@@ -1334,10 +1343,28 @@ details.fq .fa{padding:0 0 16px;font-family:var(--sans);font-size:13.5px;color:v
     </p>
     <div id="progressList"></div>
   </section>
-  <!-- ================= §13 QUICKSTART ================= -->
+  <!-- ================= §14 ACADEMY ================= -->
+  <section id="academy" class="rv">
+    <div class="sechead">
+      <span class="no">§ 14 · Learn, practice, research</span>
+      <h2>The AI Safety Academy</h2>
+      <span class="tag">a 30-day structured learning layer over this repository · free, offline, no account · <a href="academy/index.html">open the Academy</a></span>
+    </div>
+    <p class="lede">
+      The Academy turns the chapters and the projects into a 30-day path — Day 01 to Day 30, never calendar
+      dates — with retrieve-before-explain lessons, adaptive practice, spaced review, cumulative checkpoints,
+      rubric self-assessment, and practical labs re-implemented in the browser and held by the test suite to
+      the Python packages' own values. Progress stays in the learner's browser. Under construction, and
+      honest about it: this list is generated from the Academy's own registry and manifest, so a day shows
+      as available only when its lesson and item bank exist on disk. <span id="academyStats"></span>
+    </p>
+    <div class="adays" id="academyDays"></div>
+  </section>
+
+  <!-- ================= §15 QUICKSTART ================= -->
   <section id="quickstart" class="rv">
     <div class="sechead">
-      <span class="no">§ 14 · Guidance</span>
+      <span class="no">§ 15 · Guidance</span>
       <h2>Getting started</h2>
       <span class="tag">from zero to a study plan in an afternoon — the 60-second tour first</span>
     </div>
@@ -1361,10 +1388,10 @@ details.fq .fa{padding:0 0 16px;font-family:var(--sans);font-size:13.5px;color:v
     <div class="sched" id="schedTable"></div>
   </section>
 
-  <!-- ================= §14 FAQ ================= -->
+  <!-- ================= §16 FAQ ================= -->
   <section id="faq" class="rv">
     <div class="sechead">
-      <span class="no">§ 15 · The questions</span>
+      <span class="no">§ 16 · The questions</span>
       <h2>What beginners actually ask</h2>
       <span class="tag">answered with links into the repository, not generic advice</span>
     </div>
@@ -1375,10 +1402,10 @@ details.fq .fa{padding:0 0 16px;font-family:var(--sans);font-size:13.5px;color:v
     </p>
   </section>
 
-  <!-- ================= §15 AWESOME ================= -->
+  <!-- ================= §17 AWESOME ================= -->
   <section id="awesome" class="rv">
     <div class="sechead">
-      <span class="no">§ 16 · The map</span>
+      <span class="no">§ 17 · The map</span>
       <h2>The annotated resource index</h2>
       <span class="tag">a map, not a link dump — every entry registered, dated, and access-leveled</span>
     </div>
@@ -1393,10 +1420,10 @@ details.fq .fa{padding:0 0 16px;font-family:var(--sans);font-size:13.5px;color:v
     <div id="awesomeList"></div>
   </section>
 
-  <!-- ================= §16 COLOPHON ================= -->
+  <!-- ================= §18 COLOPHON ================= -->
   <section id="colophon" class="rv">
     <div class="sechead">
-      <span class="no">§ 17 · The fine print</span>
+      <span class="no">§ 18 · The fine print</span>
       <h2>Colophon</h2>
       <span class="tag">how this page is made · what you may do with it · who to tell</span>
     </div>
@@ -2129,7 +2156,28 @@ function lbl(td, label){ td.setAttribute("data-label", label); return td; }
   });
 })();
 
-/* ---------- §12 progress ---------- */
+/* ---------- §14 academy ---------- */
+(function(){
+  var A = D.academy || {days: [], lessons: 0, labs: 0, concepts: 0, diagnostic: false};
+  var stats = document.getElementById("academyStats");
+  if (stats) stats.textContent = "Landed today: " + A.lessons + " lesson(s) with " + A.concepts + " concept(s), " + A.labs + " lab(s)" + (A.diagnostic ? ", the prerequisite diagnostic" : "") + "; the rest of the path is landing day by day.";
+  var host = document.getElementById("academyDays");
+  if (!host) return;
+  A.days.forEach(function(d){
+    var card = el("div","aday");
+    card.appendChild(el("div","n","Day " + String(d.number).padStart(2,"0") + " · " + d.kind));
+    card.appendChild(el("div","t",d.title));
+    var m = el("div","m", d.chapters.length ? "chapter " + d.chapters.join(", ") : (d.projects.length ? "" : "the day's own material"));
+    if (d.projects.length) m.appendChild(document.createTextNode((d.chapters.length ? " · " : "") + "project " + d.projects.join(", ")));
+    card.appendChild(m);
+    var s = el("span","s" + (d.available ? " ok" : ""), d.available ? "lesson available" : "not landed yet");
+    if (d.available) { var a = document.createElement("a"); a.href = "academy/index.html#/lesson/day-" + String(d.number).padStart(2,"0"); a.textContent = " · open"; s.appendChild(a); }
+    card.appendChild(s);
+    host.appendChild(card);
+  });
+})();
+
+/* ---------- §13 progress ---------- */
 (function(){
   var P = $("#progressList");
   D.progress.forEach(function(t){
@@ -2193,7 +2241,7 @@ function lbl(td, label){ td.setAttribute("data-label", label); return td; }
   });
 })();
 
-/* ---------- §14 faq ---------- */
+/* ---------- §16 faq ---------- */
 (function(){
   var F = $("#faqList");
   D.faq.forEach(function(sec){
@@ -2220,7 +2268,7 @@ function lbl(td, label){ td.setAttribute("data-label", label); return td; }
   });
 })();
 
-/* ---------- §15 awesome ---------- */
+/* ---------- §17 awesome ---------- */
 (function(){
   var A = $("#awesomeList");
   D.awesome.forEach(function(sec){
@@ -2252,7 +2300,7 @@ function lbl(td, label){ td.setAttribute("data-label", label); return td; }
   });
 })();
 
-/* ---------- §16 colophon footer ---------- */
+/* ---------- §18 colophon footer ---------- */
 (function(){
   var g = $("#genFoot");
   var r = D.repo;

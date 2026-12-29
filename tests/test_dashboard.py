@@ -76,6 +76,7 @@ def test_render_contains_all_sections() -> None:
         "claims",
         "careers",
         "progress",
+        "academy",
         "quickstart",
     ):
         assert f'id="{section}"' in html, section
@@ -182,3 +183,24 @@ def test_datacamp_course_counts_reach_the_page() -> None:
 
     src = inspect.getsource(build_dashboard)
     assert "six courses" in src, "primer-pass widget not resynced to six courses"
+
+
+def test_academy_section_tracks_the_academy_data() -> None:
+    """The dashboard's Academy section is generated from the Academy's own
+    registry and manifest; the embedded payload must equal a fresh build, and
+    a day may be marked available only when its lesson AND bank exist."""
+    data = build_dashboard.build_data()
+    html = build_dashboard.render(data)
+    assert 'id="academyDays"' in html and 'id="academyStats"' in html
+    m = re.search(r"window\.DASHBOARD_DATA = (.*?);\n", html, re.S)
+    assert m, "payload not found"
+    embedded = json.loads(m.group(1))
+    assert embedded["academy"] == data["academy"]
+    days = data["academy"]["days"]
+    assert [d["number"] for d in days] == list(range(1, 31))
+    lessons_dir = REPO_ROOT / "academy" / "data" / "lessons"
+    banks_dir = REPO_ROOT / "academy" / "data" / "banks"
+    for d in days:
+        day = f"day-{d['number']:02d}"
+        on_disk = (lessons_dir / f"{day}.js").exists() and (banks_dir / f"{day}.js").exists()
+        assert d["available"] == on_disk, day

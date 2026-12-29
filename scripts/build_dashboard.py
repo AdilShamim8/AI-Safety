@@ -1097,6 +1097,47 @@ def _experiments() -> list[dict]:
     return out
 
 
+_ACADEMY_WRAPPER = re.compile(r'^ACADEMY_DEFINE\("[^"]+",\s*(.*)\);\s*$', re.S)
+
+
+def _academy_data(key: str) -> dict:
+    """One generated Academy data file (strict JSON inside its wrapper)."""
+    text = (REPO / "academy" / "data" / f"{key}.js").read_text(encoding="utf-8")
+    m = _ACADEMY_WRAPPER.match(text)
+    if not m:
+        raise SystemExit(f"academy/data/{key}.js is not an ACADEMY_DEFINE wrapper")
+    return json.loads(m.group(1))
+
+
+def _academy() -> dict:
+    """The Academy's 30-day path with the availability the generated manifest
+    records — never hand-copied, so the dashboard cannot claim a day that has
+    no lesson."""
+    path = _academy_data("path")
+    manifest = _academy_data("manifest")
+    available = set(manifest.get("available", []))
+    days = [
+        {
+            "number": d["number"],
+            "title": d["title"],
+            "kind": d.get("kind", "lesson"),
+            "chapters": d.get("chapters", []),
+            "projects": d.get("projects", []),
+            "available": d["id"] in available,
+        }
+        for d in path["days"]
+    ]
+    return {
+        "days": days,
+        "lessons": len(manifest.get("lessons", [])),
+        "banks": len(manifest.get("banks", [])) - (1 if manifest.get("diagnostic") else 0),
+        "labs": len(manifest.get("labs", [])),
+        "concepts": len(manifest.get("concepts", {})),
+        "features": manifest.get("features", []),
+        "diagnostic": bool(manifest.get("diagnostic")),
+    }
+
+
 def build_data() -> dict:
     sources_raw = _load(REPO / "research/source-register.yaml")["sources"]
     claims_raw = _load(REPO / "research/claims-register.yaml")["claims"]
@@ -1255,6 +1296,7 @@ def build_data() -> dict:
         "careers": CAREERS,
         "routes": ROUTES,
         "progress": _progress_trackers(),
+        "academy": _academy(),
         "note_coverage": _note_coverage(),
         "quickstart": QUICKSTART,
         "notes_index": notes_index,
