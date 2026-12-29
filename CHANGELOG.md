@@ -58,7 +58,10 @@ Unreleased until a tagged release exists.
   Academy paragraph, the syllabus heading and the line above — and the
   checkpoint intro read as if "not sure" let a learner abstain, where the
   question component requires an answer and treats "not sure" as a flag
-  on it. A test now ties the build-state wording to the manifest.
+  on it. A test now ties the build-state wording to the manifest. The
+  checkpoint report's Sections table lost an unnamed marker column that
+  broke mid-word on a phone (FIX-09); the chart-label size on narrow
+  phones is recorded as a known limitation (`academy/README.md`).
 
 ### Session 15 — the compute tier executed: real-model experiments for P03, P04, P06 (2026-12-29)
 

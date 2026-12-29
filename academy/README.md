@@ -30,10 +30,12 @@ learner's progress stays in their own browser.
 > mastery estimate is a transparent heuristic, not a calibrated score; the
 > labs port the deterministic tiers of the projects, not their torch tiers;
 > the accessibility checks are instrument audits (names, heading order,
-> focus, overflow at four widths), not a WCAG certification; and the
-> chapters carry inconsistencies the authoring runs recorded for their
-> owners (the ledger lists them by chapter). This paragraph is rewritten at
-> each milestone.
+> focus, overflow at four widths), not a WCAG certification; charts are drawn
+> in a fixed 640-unit box and scale down on narrow phones, so the labels
+> inside a chart are small there (every chart has a table view with the same
+> values); and the chapters carry inconsistencies the authoring runs recorded
+> for their owners (the ledger lists them by chapter). This paragraph is
+> rewritten at each milestone.
 
 ## What it is for
 

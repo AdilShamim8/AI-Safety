@@ -1895,3 +1895,27 @@ the step in the worktree and asserts its effect; the ratchet lists all
 30 day files (26 lesson days and the four thin checkpoint-day files).
 This is the 84th unit of the session by git; the 150-commit target
 remains NOT reached, and nothing was manufactured toward it.
+
+**Ledger continued (6) — 2026-12-30, the screenshots of the deployed
+close:** read at full size, the production screenshots showed two
+legibility findings on a 390 px phone. (1) The checkpoint report's
+Sections table carried a fourth, unnamed marker column; squeezed, it broke
+"weak" mid-word. FIX-09 folds the marker into the section cell (as the text
+report already marks it) and
+`tests/test_academy_a11y.py` refuses an unnamed table header in any view.
+(2) Not fixed, and recorded for the owner: the charts are drawn in a
+fixed 640-unit box and scale down on narrow phones, so the labels inside a
+chart are about 6 px there (the interval chart's five section labels at
+390 px). Every chart carries a table view with the same values, which is
+legible, and `academy/README.md` now says so under what completion does
+not mean. A real fix is a design change, not a closing fix: either render
+each chart at its container's width (a re-layout of the six chart kinds,
+with the label columns rethought for 360 px) or default to the table view
+below about 480 px and leave the chart one tap away. That choice is the
+owner's; it is listed in the handoff. Verified after FIX-08 on production:
+all 62 routes and every lab run again, Import/Export live, and the Day 07
+checkpoint taken end to end (35 answers; a competency report with its
+verdict, interval, chart, tables and the saved artifact; Path, Mastery,
+Practice, Review and Portfolio re-rendered with that state). FIX-09 is the
+85th unit of the session by git; the 150-commit target remains NOT reached,
+and nothing was manufactured toward it.

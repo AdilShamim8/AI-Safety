@@ -119,7 +119,9 @@
       var host = U.el('div', { class: 'viz-host' });
       holder.appendChild(host);
       if (A.viz) A.viz.render('chart-interval', host, { points: rep.sections.map(function (s) { return { label: s.title, value: s.of ? s.clean / s.of : 0, lo: s.interval.lo, hi: s.interval.hi }; }) }, { caption: 'Clean fraction per section with Wilson 95% intervals.' });
-      holder.appendChild(A.labsUI.table(['section', 'clean / of', 'interval', ''], rep.sections.map(function (s) { return [s.title, s.clean + ' / ' + s.of, '[' + pct(s.interval.lo) + ', ' + pct(s.interval.hi) + ']', rep.failedSections.indexOf(s.id) >= 0 ? 'weak' : '']; }), 'Sections.'));
+      // a weak section is marked in its own cell, as the text report marks it: a
+      // fourth, unnamed marker column was squeezed on a phone and broke mid-word
+      holder.appendChild(A.labsUI.table(['section', 'clean / of', 'interval'], rep.sections.map(function (s) { return [s.title + (rep.failedSections.indexOf(s.id) >= 0 ? ' — weak' : ''), s.clean + ' / ' + s.of, '[' + pct(s.interval.lo) + ', ' + pct(s.interval.hi) + ']']; }), 'Sections. "weak" = a clean fraction below the pass fraction.'));
       var rows = rep.concepts.map(function (c) {
         var d = c.day;
         var cell = U.el('td');

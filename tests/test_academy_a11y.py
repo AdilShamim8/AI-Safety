@@ -111,6 +111,24 @@ def test_phone_layout_rules_exist() -> None:
     assert "label.opt-inline select { max-width: 100%;" in CSS
 
 
+def test_every_table_header_in_the_views_is_named() -> None:
+    """The checkpoint report's Sections table carried a fourth, unnamed marker
+    column; at 390 px it was squeezed and broke 'weak' mid-word. The marker
+    now rides in the section cell (as the text report marks it) and no view
+    builds a table with an unnamed header."""
+    unnamed: list[str] = []
+    for rel, src in _sources().items():
+        if not rel.startswith("views/"):
+            continue
+        for heads in re.findall(r"labsUI\.table\((\[[^\]]*\])", src):
+            if "''" in heads or '""' in heads:
+                unnamed.append(f"{rel}: {heads}")
+    assert not unnamed, unnamed
+    assert "' — weak'" in _read(
+        "js/views/lesson.js"
+    ), "the weak marker is no longer in the section cell"
+
+
 def test_form_controls_carry_a_name_source() -> None:
     """A created select or textarea either names itself with aria-label or is
     built right after the label that wraps it; never neither."""
