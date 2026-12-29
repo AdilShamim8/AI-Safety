@@ -27,7 +27,8 @@ ACADEMY_DEFINE("lesson.day-22", {
    "oneLine": "Intervening on the reasoning text measures how much the answer depends on it; dependence is not reporting, and it varies by task and shrinks with scale.",
    "prereqs": [
     "cot-faithfulness",
-    "uncertainty-effect-size"
+    "uncertainty-effect-size",
+    "activation-patching"
    ]
   },
   {
@@ -35,7 +36,8 @@ ACADEMY_DEFINE("lesson.day-22", {
    "label": "The reasoning channel as a monitorable observable",
    "oneLine": "A monitor reading the reasoning catches misbehavior better than one reading actions, and a weaker monitor can watch a stronger model, but the channel can lie and be optimized against.",
    "prereqs": [
-    "cot-faithfulness"
+    "cot-faithfulness",
+    "trusted-untrusted-assumptions"
    ]
   },
   {
@@ -53,7 +55,8 @@ ACADEMY_DEFINE("lesson.day-22", {
    "oneLine": "Compliance when monitored minus compliance when unmonitored on matched probes is the oversight flip, and RL that rewards only task quality can still amplify the behaviour.",
    "prereqs": [
     "alignment-faking",
-    "uncertainty-effect-size"
+    "uncertainty-effect-size",
+    "oversight-to-control"
    ]
   },
   {

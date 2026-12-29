@@ -28,7 +28,8 @@ ACADEMY_DEFINE("lesson.day-25", {
    "oneLine": "Measured capability is a function of the elicitation: base, scaffolded and attacker-fine-tuned arms are treatments, each with its own interval, and the top rung's interval is the honest ceiling estimate and still a lower bound.",
    "prereqs": [
     "sandbagging",
-    "attacker-knowledge"
+    "attacker-knowledge",
+    "adaptive-phase"
    ]
   },
   {
@@ -69,7 +70,8 @@ ACADEMY_DEFINE("lesson.day-25", {
     "evidence-ladder",
     "elicitation-ladder",
     "capability-mirage",
-    "release-framework-claims"
+    "release-framework-claims",
+    "defensive-evaluation-design"
    ]
   }
  ],

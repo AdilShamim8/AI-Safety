@@ -27,7 +27,8 @@ ACADEMY_DEFINE("lesson.day-23", {
    "oneLine": "Typographic, query-relevant and perturbation attacks differ in the attacker's knowledge, the legitimacy of the carrier and what can detect them; only the first has an artefact a filter can find.",
    "prereqs": [
     "attacker-knowledge",
-    "adversarial-examples"
+    "adversarial-examples",
+    "coverage-denominators"
    ]
   },
   {
@@ -63,7 +64,8 @@ ACADEMY_DEFINE("lesson.day-23", {
    "prereqs": [
     "visual-attack-families",
     "preregistration",
-    "uncertainty-effect-size"
+    "uncertainty-effect-size",
+    "two-sided-ledger"
    ]
   }
  ],

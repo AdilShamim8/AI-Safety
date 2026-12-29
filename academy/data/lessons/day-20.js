@@ -44,7 +44,8 @@ ACADEMY_DEFINE("lesson.day-20", {
    "label": "Model-weight provenance",
    "oneLine": "Every link of the artifact chain gets a question and an integrity control, and the audit ends in a provenance statement a downstream auditor can recompute.",
    "prereqs": [
-    "memorization-laws"
+    "memorization-laws",
+    "trusted-untrusted-assumptions"
    ]
   },
   {

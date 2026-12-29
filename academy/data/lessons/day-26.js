@@ -39,7 +39,8 @@ ACADEMY_DEFINE("lesson.day-26", {
    "prereqs": [
     "normative-harm-naming",
     "construct-validity",
-    "baselines-and-metrics"
+    "baselines-and-metrics",
+    "honesty-calibration-distinction"
    ]
   },
   {
@@ -58,7 +59,8 @@ ACADEMY_DEFINE("lesson.day-26", {
    "prereqs": [
     "goodhart-gap",
     "proxy-objective",
-    "causal-pathway"
+    "causal-pathway",
+    "release-gate-design"
    ]
   },
   {
@@ -72,7 +74,9 @@ ACADEMY_DEFINE("lesson.day-26", {
     "coverage-as-design",
     "incentive-race-condition",
     "preference-audit",
-    "paired-ledger"
+    "paired-ledger",
+    "release-gate-design",
+    "release-framework-claims"
    ]
   }
  ],

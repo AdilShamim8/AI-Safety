@@ -68,7 +68,8 @@ ACADEMY_DEFINE("lesson.day-28", {
     "version-discipline",
     "obligation-vs-guidance",
     "citation-forensics",
-    "sociotechnical-case-audit"
+    "sociotechnical-case-audit",
+    "defensive-evaluation-design"
    ]
   }
  ],
