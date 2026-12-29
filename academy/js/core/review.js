@@ -72,6 +72,44 @@
     return A.mastery.weakest(summary, n || 5).map(function (c) { return { concept: c.concept, level: 'recall' }; });
   };
 
+  // The five paired-concept families of PEDAGOGY.md row 6 — mixed sets once
+  // the foundations are in, so the learner must discriminate between
+  // neighbours and not only recall each one. A set ALTERNATES the two sides
+  // (a, b, a, b…) and, per concept, takes the items the learner has seen
+  // least. The evidence for interleaving is from mathematics problem
+  // solving and is not transferred as an effect size to this material.
+  RV.FAMILIES = [
+    { id: 'calibration-shift', label: 'Calibration × distribution shift',
+      a: ['calibration-metrics', 'selective-prediction'], b: ['shift-taxonomy', 'shift-calibration-abstention'] },
+    { id: 'threat-evaluation', label: 'Threat modeling × evaluation design',
+      a: ['threat-hypothesis', 'causal-pathway'], b: ['construct-validity', 'preregistration'] },
+    { id: 'hacking-oversight', label: 'Reward hacking × oversight',
+      a: ['proxy-objective', 'goodhart-gap'], b: ['oversight-gap', 'committee-correlated-error'] },
+    { id: 'interp-causal', label: 'Interpretability × causal reasoning',
+      a: ['features-linear-representation', 'mediation-framing'], b: ['faithfulness-measurement', 'cot-faithfulness'] },
+    { id: 'security-assurance', label: 'Security controls × assurance',
+      a: ['owasp-llm-top10', 'prompt-injection'], b: ['safety-case-form', 'standards-map'] },
+  ];
+  RV.family = function (id) { for (var i = 0; i < RV.FAMILIES.length; i++) if (RV.FAMILIES[i].id === id) return RV.FAMILIES[i]; return null; };
+  // A mixed set for one family: at most n items, alternating its two sides.
+  RV.familyQueue = function (index, family, n, states, rng) {
+    var f = typeof family === 'string' ? RV.family(family) : family;
+    if (!f) return [];
+    n = n === undefined || n === null ? 10 : n; // n = 0 is a request for nothing, not unset
+    if (n <= 0) return [];
+    var half = Math.max(1, Math.ceil(n / 2));
+    function side(concepts) {
+      var per = Math.max(1, Math.ceil(half / Math.max(1, concepts.length)));
+      return A.select.practiceQueue(index, concepts.map(function (c) { return { concept: c, level: 'recall' }; }), { states: states, perTarget: per, rng: rng, anyLevel: true });
+    }
+    var qa = side(f.a), qb = side(f.b), out = [], i;
+    for (i = 0; i < Math.max(qa.length, qb.length); i++) {
+      if (qa[i]) out.push(qa[i]);
+      if (qb[i]) out.push(qb[i]);
+    }
+    return out.slice(0, n);
+  };
+
   // Changing the intervals re-validates them; invalid input is refused, never applied.
   RV.setIntervals = function (list) {
     if (!A.scheduler.validateIntervals(list)) return false;

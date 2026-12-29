@@ -47,6 +47,10 @@
       var grp = U.el('optgroup', { label: 'One concept' });
       Object.keys(lab).sort().forEach(function (c) { grp.appendChild(U.el('option', { value: c, text: lab[c].label + ' — Day ' + String(lab[c].day.slice(4)) })); });
       sel.appendChild(grp);
+      // the five paired-concept families: a mixed set that alternates the two sides
+      var famGrp = U.el('optgroup', { label: 'Paired-concept families (mixed sets)' });
+      (A.review.FAMILIES || []).forEach(function (f) { famGrp.appendChild(U.el('option', { value: 'family:' + f.id, text: f.label })); });
+      sel.appendChild(famGrp);
       form.appendChild(U.el('label', { class: 'opt' }, [U.el('span', { class: 'lab-param-label', text: 'What to practise' }), sel]));
       var num = U.el('select', { 'aria-label': 'Items in the session' });
       [5, 10, 15].forEach(function (n, i) { var o = U.el('option', { value: String(n), text: n + ' items' }); if (i === 1) o.setAttribute('selected', ''); num.appendChild(o); });
@@ -58,6 +62,9 @@
         if (sel.value === 'remediation') {
           var ids = []; open.forEach(function (r) { ids = ids.concat(r.assigned || []); });
           queue = ids.map(function (id) { return { item: A.activity.item(id), state: s.items[id] || null }; }).filter(function (x) { return x.item; });
+        } else if (sel.value.indexOf('family:') === 0) {
+          var fam = A.review.family(sel.value.slice(7));
+          queue = A.review.familyQueue(A.activity.index(), fam, n, s.items).map(function (it) { return { item: it, state: s.items[it.id] || null }; });
         } else {
           var targets = sel.value === 'weakest' ? weakest : [{ concept: sel.value, level: 'recall' }];
           queue = A.review.practice(A.activity.index(), targets, n).map(function (it) { return { item: it, state: s.items[it.id] || null }; });

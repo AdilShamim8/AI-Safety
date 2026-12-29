@@ -192,7 +192,9 @@
     var out = [];
     targets.forEach(function (t) {
       var pool = (index.byConcept[t.concept] || []).filter(function (it) { return it.level === t.level; });
-      if (!pool.length) pool = (index.byConcept[t.concept] || []);
+      // anyLevel: take the least-seen items whatever their level (a mixed
+      // set is about discrimination, and a two-item recall pool is soon spent)
+      if (!pool.length || opts.anyLevel) pool = (index.byConcept[t.concept] || []);
       pool = pool.slice().sort(function (a, b) { return seenCount(states, a.id) - seenCount(states, b.id) || (a.id < b.id ? -1 : 1); });
       out = out.concat(pool.slice(0, perTarget));
     });

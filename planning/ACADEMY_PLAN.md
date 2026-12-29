@@ -287,7 +287,7 @@ schedules, the capstone variants) are listed for learners who need longer.
 - [ ] Day 24 checkpoint
 - [ ] Day 25 … Day 29 (phase 4 lessons + capstone) — 25, 26 and 28 landed; lab day 27 (lab landed, lesson in flight) and the capstone day 29 (in flight) open
 - [ ] Day 30 final checkpoint
-- [ ] Interleaved review sets for the five paired-concept families — every landed lesson carries an interleave block over its day's pairings; the cross-day set over all five families is not yet separately authored
+- [x] Interleaved review sets for the five paired-concept families — every lesson carries an interleave block over its day's pairings, and the Practice Arena offers each of the five families (PEDAGOGY.md row 6) as a mixed set that alternates its two sides and takes the least-seen items (`A.review.familyQueue`, Node-tested against the committed banks)
 
 ### Integration and honesty
 - [x] Dashboard `#academy` section generated from `academy/data/path.js` and the manifest; `index.html` regenerated; freshness test extended
