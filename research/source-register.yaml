@@ -5829,3 +5829,22 @@ sources:
     marked). No claim about the paper's results beyond its title's scope
     (training-time multilingual-feedback abstention).
   license: unknown (arXiv preprint)
+- id: SRC-TOOL-001
+  title: 'Inspect AI (evaluation framework)'
+  authors_or_organization: UK AI Safety Institute / Meridian Labs
+  url: https://inspect.aisi.org.uk
+  source_type: tool
+  publication_date: null
+  version: null
+  accessed_on: 2026-12-29
+  access_level: page-inspected
+  evidence_class: tooling assessment
+  peer_review_status: not applicable (software documentation)
+  supports:
+  - research/inspect-ai-assessment.md (the integration decision record)
+  limitations: Documentation site and GitHub repository page-inspected (architecture,
+    scorers, tutorial, provider list, sandboxing features); the framework was NOT
+    installed or executed in this environment, so no claim is made about its runtime
+    behavior, performance, or current API stability. License named on the repository
+    page but the specific license text was not read.
+  license: open source (specific license not read; see limitations)
