@@ -96,7 +96,8 @@ ACADEMY_DEFINE("manifest", {
   "oversight-analogue",
   "preference-objective",
   "reward-spec",
-  "shift-audit"
+  "shift-audit",
+  "steering-clamp"
  ],
  "viz": [
   "charts"

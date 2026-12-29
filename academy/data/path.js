@@ -456,6 +456,7 @@ ACADEMY_DEFINE("path", {
    "projects": [
     "P06"
    ],
+   "lab": "steering-clamp",
    "summary": "Compare a bounded representation intervention against controls and measure its unintended side effects.",
    "artifact": "Held-out intervention evaluation",
    "modes": {
