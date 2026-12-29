@@ -304,6 +304,7 @@ ACADEMY_DEFINE("path", {
    "projects": [
     "P03"
    ],
+   "lab": "calibration-honesty",
    "summary": "Compute calibration metrics, draw a reliability diagram, and compare abstention thresholds on risk and coverage.",
    "artifact": "Calibration and abstention evaluation",
    "modes": {
