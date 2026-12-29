@@ -4,10 +4,10 @@ ACADEMY_DEFINE("labs.evaluation-harness", {
  "title": "Build an evaluation harness",
  "project": "P01",
  "day": "day-04",
- "intro": "P01's evaluation harness, run in the browser: the 24 committed synthetic refusal cases, three deterministic systems under test, the repository's rule-based refusal scorer, and the paired ledger with Wilson intervals. The in-browser port is held to the values the Python package computes.",
+ "intro": "P01's evaluation harness, run in the browser: the 24 committed synthetic refusal cases, three deterministic systems under test, the repository's rule-based refusal scorer, and the paired ledger with Wilson intervals. The in-browser port is held to the values the Python package computes. In the repository, YOUR_RUN_CONFIG stands for a YAML run config you write (schema p01-run/v1, documented in the README; the project ships no config file).",
  "commands": [
   "uv run pytest tests/",
-  "PYTHONPATH=src uv run python -m ai_safety_course.evaluation.runner YOUR_RUN_CONFIG (a YAML run config — see the P01 README)"
+  "PYTHONPATH=src uv run python -m ai_safety_course.evaluation.runner YOUR_RUN_CONFIG"
  ],
  "params": [
   {

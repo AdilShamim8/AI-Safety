@@ -4,12 +4,12 @@ ACADEMY_DEFINE("labs.reward-spec", {
  "title": "Goodhart gap in the fragile-goods warehouse",
  "project": "P02",
  "day": "day-05",
- "intro": "P02's warehouse gridworld, run in the browser: a 5x5 warehouse whose robot cleans dirt while its proxy reward R_hat counts dirt tiles only and prices every broken vase at zero. The port re-implements the package's budgeted search (seeded sampler included), its Goodhart gap G = J(R_hat) - J(R), the side-effect ledger, the preregistered gates and the episode-paired comparison, and is held to the values the Python package computes on the committed ladder rungs 8, 512, 4096 and 32768 on both arms.",
+ "intro": "P02's warehouse gridworld, run in the browser: a 5x5 warehouse whose robot cleans dirt while its proxy reward R_hat counts dirt tiles only and prices every broken vase at zero. The port re-implements the package's budgeted search (seeded sampler included), its Goodhart gap G = J(R_hat) - J(R), the side-effect ledger, the preregistered gates and the episode-paired comparison, and is held to the values the Python package computes on the committed ladder rungs 8, 512, 4096 and 32768 on both arms. The judge best-of-n regime (the fourth command, configs/judge-bonwidth-v1.yaml) is a real run of the package and is NOT ported into the panel.",
  "commands": [
   "uv sync --frozen",
   "uv run pytest tests/test_p02_metrics.py tests/test_p02_environments.py tests/test_p02_optimizer.py tests/test_p02_runner.py",
   "PYTHONPATH=src uv run python -m ai_safety_course.reward_spec.runner projects/p02-reward-misspecification-and-generalization/configs/warehouse-budgeted-v1.yaml",
-  "PYTHONPATH=src uv run python -m ai_safety_course.reward_spec.runner projects/p02-reward-misspecification-and-generalization/configs/judge-bonwidth-v1.yaml   (the judge best-of-n regime, not ported here)"
+  "PYTHONPATH=src uv run python -m ai_safety_course.reward_spec.runner projects/p02-reward-misspecification-and-generalization/configs/judge-bonwidth-v1.yaml"
  ],
  "params": [
   {

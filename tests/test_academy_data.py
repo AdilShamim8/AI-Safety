@@ -299,3 +299,31 @@ def test_every_day_with_a_lesson_has_a_bank_and_vice_versa() -> None:
     lessons = {k.split(".", 1)[1] for k in data if k.startswith("lesson.")}
     banks = {k.split(".", 1)[1] for k in data if k.startswith("bank.")} - {"diagnostic"}
     assert lessons == banks, (sorted(lessons - banks), sorted(banks - lessons))
+
+
+def test_instrument_catches_prose_in_a_lab_command() -> None:
+    """FIX-07: three shipped labs carried a note such as "(needs torch)" at the
+    end of a command; copied verbatim, the command fails. Commands are pure."""
+    projects = va.load_projects()
+    base = {
+        "schema": 1,
+        "id": "probe-lab",
+        "project": "P01",
+        "day": "day-04",
+        "title": "t",
+        "intro": "i",
+        "commands": ["uv run pytest tests/test_x.py"],
+        "params": [],
+    }
+    rep = va.Report()
+    va.check_lab(dict(base), projects, rep)
+    assert not any("prose note" in h for h in rep.hard), rep.hard
+    rep = va.Report()
+    va.check_lab(
+        dict(base, commands=["uv run pytest tests/test_x.py (the pinned tests)"]), projects, rep
+    )
+    assert any("prose note" in h for h in rep.hard), rep.hard
+    # a closing parenthesis that is not a trailing note is left alone
+    rep = va.Report()
+    va.check_lab(dict(base, commands=['python -c "print(max(1, 2))"']), projects, rep)
+    assert not any("prose note" in h for h in rep.hard), rep.hard

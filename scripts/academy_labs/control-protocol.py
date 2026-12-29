@@ -188,7 +188,9 @@ def build() -> dict[str, Any]:
     n_pinned = _pinned_tests()
     commands = [
         RUN_IT,
-        f"uv run pytest tests/{TEST_FILE.name} " f"(the {n_pinned} pinned tests the README names)",
+        # pure commands only: prose appended to a command line makes it
+        # unrunnable when copied verbatim (FIX-07); the count is in the intro
+        f"uv run pytest tests/{TEST_FILE.name}",
     ]
     return {
         "schema": 1,
@@ -204,7 +206,9 @@ def build() -> dict[str, Any]:
             "the trial set and the flags are the package's. Change the monitor's two rates "
             "or the seed and read what recall does to the safety ceiling, and what the "
             "false-flag rate does to usefulness and to the trusted-execution bill. The "
-            "in-browser port is held to the values the Python package computes."
+            "in-browser port is held to the values the Python package computes; the "
+            f"repository's pinned offline tests are the {n_pinned} in tests/"
+            f"{TEST_FILE.name}."
         ),
         "commands": commands,
         "params": [

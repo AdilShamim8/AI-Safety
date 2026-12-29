@@ -593,6 +593,11 @@ def check_lab(lab: dict, projects: dict, rep: Report) -> None:
     for cmd in lab.get("commands") or []:
         for path in re.findall(r"[\w./-]+\.(?:yaml|yml|json|md|csv|py)", cmd):
             check_file(path, REPO, f"{w} command", rep)
+        # a command is a command: a prose note appended to it travels with the
+        # line when the learner copies it, and the command then fails
+        # (FIX-07: three shipped labs carried one)
+        if re.search(r"\s\([^()]*\)\s*$", cmd):
+            rep.h(f"{w}: command carries a prose note — keep commands pure: {cmd[-60:]!r}")
     for p in lab.get("params") or []:
         if p.get("type") not in ("int", "float", "bool", "select", "pattern"):
             rep.h(f"{w}/{p.get('key')}: bad param type {p.get('type')!r}")

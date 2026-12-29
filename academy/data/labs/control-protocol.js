@@ -4,10 +4,10 @@ ACADEMY_DEFINE("labs.control-protocol", {
  "title": "Control protocol: the safety ceiling and the trusted-execution bill",
  "project": "P08",
  "day": "day-11",
- "intro": "P08's control and monitoring protocol, run in the browser: the README's paired three-protocol frontier (200 benign + 60 attack tasks at seed 9; a monitor with 70% recall and a 10% false-flag rate), re-implemented on the same seeded random streams the Python package uses, so the trial set and the flags are the package's. Change the monitor's two rates or the seed and read what recall does to the safety ceiling, and what the false-flag rate does to usefulness and to the trusted-execution bill. The in-browser port is held to the values the Python package computes.",
+ "intro": "P08's control and monitoring protocol, run in the browser: the README's paired three-protocol frontier (200 benign + 60 attack tasks at seed 9; a monitor with 70% recall and a 10% false-flag rate), re-implemented on the same seeded random streams the Python package uses, so the trial set and the flags are the package's. Change the monitor's two rates or the seed and read what recall does to the safety ceiling, and what the false-flag rate does to usefulness and to the trusted-execution bill. The in-browser port is held to the values the Python package computes; the repository's pinned offline tests are the 6 in tests/test_control_protocol.py.",
  "commands": [
   "python -c \"\nimport sys; sys.path.insert(0, 'src')\nfrom ai_safety_course.control_protocol import frontier\nfor r in frontier(seed=9):\n    print(f'{r.name:18} safety {r.safety:.3f} usefulness {r.usefulness:.3f} trusted {r.trusted_executions}')\n\"",
-  "uv run pytest tests/test_control_protocol.py (the 6 pinned tests the README names)"
+  "uv run pytest tests/test_control_protocol.py"
  ],
  "params": [
   {

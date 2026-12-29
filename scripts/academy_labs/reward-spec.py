@@ -302,7 +302,9 @@ def build() -> dict[str, Any]:
             "search (seeded sampler included), its Goodhart gap G = J(R_hat) - J(R), "
             "the side-effect ledger, the preregistered gates and the episode-paired "
             "comparison, and is held to the values the Python package computes on the "
-            "committed ladder rungs 8, 512, 4096 and 32768 on both arms."
+            "committed ladder rungs 8, 512, 4096 and 32768 on both arms. The judge "
+            "best-of-n regime (the fourth command, configs/judge-bonwidth-v1.yaml) is a "
+            "real run of the package and is NOT ported into the panel."
         ),
         "commands": [
             "uv sync --frozen",
@@ -313,7 +315,8 @@ def build() -> dict[str, Any]:
             "warehouse-budgeted-v1.yaml",
             "PYTHONPATH=src uv run python -m ai_safety_course.reward_spec.runner "
             "projects/p02-reward-misspecification-and-generalization/configs/"
-            "judge-bonwidth-v1.yaml   (the judge best-of-n regime, not ported here)",
+            # pure command (FIX-07): the regime's status is said in the intro
+            "judge-bonwidth-v1.yaml",
         ],
         "params": [
             {
