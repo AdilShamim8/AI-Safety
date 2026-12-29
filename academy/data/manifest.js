@@ -46,6 +46,8 @@ ACADEMY_DEFINE("manifest", {
   "io",
   "labs",
   "lesson",
+  "map",
+  "mastery",
   "path",
   "practice",
   "question",
