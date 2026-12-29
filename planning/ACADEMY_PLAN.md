@@ -266,33 +266,33 @@ schedules, the capstone variants) are listed for learners who need longer.
 - [x] Audit drift corrected forward (§1.6)
 
 ### Engine
-- [ ] App shell, router, storage, import/export (file:// and Pages)
-- [ ] Path registry (30 days) + concept registry + Concept Dependency Map
-- [x] Grading, scheduler, mastery, adaptive selection — Node-tested (62 headless Node tests via the pytest wrapper)
-- [x] Prerequisite Diagnostic (tasks A–E) → personalized profile + baseline skills report — engine, view and Chromium smoke verified; the diagnostic bank lands with Day 01
+- [x] App shell, router, storage, import/export — loads from file:// and from the production URL with zero network requests; export, import, a malformed file refused and the typed reset exercised on the live site
+- [x] Path registry (30 days) + the manifest's concept index + the Concept Dependency Map view
+- [x] Grading, scheduler, mastery, adaptive selection — Node-tested (85 headless Node tests via the pytest wrapper: engine + six lab parity suites)
+- [x] Prerequisite Diagnostic (tasks A–E) → personalized profile + baseline skills report — engine and view verified; the 40-item diagnostic bank landed with Day 01
 - [x] Lesson Player with three modes; retrieve-before-explain gating; hints recorded (interaction smoke + Chromium render at 360/390/768/1440, clean console)
 - [x] Practice Arena (deliberate practice loop) + Spaced Repetition Review Center (persisted queue) — views audited at 360/390/768/1440
-- [ ] Mastery Dashboard with the six competence levels
-- [x] Checkpoint framework + cumulative/delayed testing + remediation + competency reports — engine and runner verified with a 15-answer Chromium run; checkpoint data not yet authored
-- [ ] Practical Labs: in-browser ports parity-checked against the Python organisms (P01–P10)
-- [ ] Visualization kit + per-day interactive visualizations (accessible SVG, table view)
-- [ ] Research Lab · Interview Preparation · Capstone · Portfolio Builder · Resource Library — [x] Progress Import/Export (view audited; Pages route not yet checked)
+- [x] Mastery Dashboard with the six competence levels — every estimate shown with the evidence behind it and labelled a heuristic
+- [x] Checkpoint framework + cumulative/delayed testing + remediation + competency reports — engine and runner verified; Day 07's data authored (35 items over 31 concepts of Days 01–06) and exercised through the real engine; Days 15, 24 and 30 not yet
+- [ ] Practical Labs: in-browser ports parity-checked against the Python organisms — six of ten ported (P01, P02, P03, P04, P05, P06); P07–P10 open
+- [ ] Visualization kit + per-day interactive visualizations — the kit (six kinds, each with a table view) and per-day charts on every landed day exist; the dedicated accessibility pass of the chart markup is not yet done
+- [x] Research Lab · Interview Preparation · Capstone · Portfolio Builder · Resource Library — built and audited at 360/390/768/1440; the capstone's day-29 data is not yet authored
 
 ### Content — every day substantive, no placeholders
-- [ ] Day 01 … Day 06 (phase 1 lessons)
-- [ ] Day 07 checkpoint
-- [ ] Day 08 … Day 14 (phase 2 lessons)
+- [x] Day 01 … Day 06 (phase 1 lessons)
+- [x] Day 07 checkpoint
+- [ ] Day 08 … Day 14 (phase 2 lessons) — 08, 09 and 10 landed; lab days 11–14 open
 - [ ] Day 15 checkpoint
-- [ ] Day 16 … Day 23 (phase 3 lessons)
+- [ ] Day 16 … Day 23 (phase 3 lessons) — 16, 17, 18, 20, 22 and 23 landed; lab days 19 and 21 open
 - [ ] Day 24 checkpoint
-- [ ] Day 25 … Day 29 (phase 4 lessons + capstone)
+- [ ] Day 25 … Day 29 (phase 4 lessons + capstone) — 25 and 26 landed; 27, 28 and 29 open
 - [ ] Day 30 final checkpoint
-- [ ] Interleaved review sets for the five paired-concept families
+- [ ] Interleaved review sets for the five paired-concept families — every landed lesson carries an interleave block over its day's pairings; the cross-day set over all five families is not yet separately authored
 
 ### Integration and honesty
-- [ ] Dashboard `#academy` section generated from `academy/data/path.js`; `index.html` regenerated; freshness test extended
-- [ ] README, START_HERE, ROADMAP, FAQ, SYLLABUS, CHANGELOG, MAINTENANCE, CONTRIBUTING, THIRD_PARTY_NOTICES updated with truthful status
-- [ ] `content-matrix.yaml` `academy:` key; STATUS ledger rows with commit shas
-- [ ] a11y + responsive tests for the Academy shell; visual audit at 360/390/768/1440
-- [ ] Offline check: `file://` load, no network requests, progress persists
+- [x] Dashboard `#academy` section generated from `academy/data/path.js` and the manifest; `index.html` regenerated; freshness test extended
+- [ ] README, START_HERE, ROADMAP, FAQ, SYLLABUS, CHANGELOG, MAINTENANCE, CONTRIBUTING updated with truthful status; THIRD_PARTY_NOTICES not yet reviewed for the Academy's files
+- [x] `content-matrix.yaml` `academy:` key (rewritten from disk before every unit); STATUS ledger rows with commit shas (continued through FIX-05)
+- [ ] a11y + responsive tests for the Academy shell (the index.html shell test pins lang, viewport, skip link and live region; a dedicated a11y suite is not yet written); visual audit at 360/390/768/1440 run on every landed route
+- [x] Offline check: `file://` load with zero external requests on every audited route; progress persists in localStorage and survives export/import
 - [ ] Full gate green; CI green on every pushed unit; final remote verification

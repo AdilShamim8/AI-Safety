@@ -366,3 +366,41 @@ dashboard rendering for the two new layers, integrity tests for them,
 the beginner README rewrite, and selections cross-links from
 START_HERE. Recorded in download/session-14-delivery-record.md with
 entry points; nothing was padded to reach a number.
+
+## The Academy (session 16, 2026-12-29) — generated data, validator and gate
+
+The Academy (`academy/`) is a static app over data files. Three kinds of
+file, three rules:
+
+| You changed | You must also |
+|---|---|
+| a hand-authored registry or lesson (`academy/data/path.js`, `lessons/`, `banks/`, `checkpoints/`, `diagnostic.js`) | run `uv run python scripts/validate_academy.py` (hard findings fail CI) and the two Academy test files; a new day is added to the `AUTHORED_LESSONS` ratchet in `tests/test_academy_data.py` in the same commit |
+| anything a lab derives from (`projects/`, `src/ai_safety_course/`, `scripts/academy_labs/<id>.py`) or the registry file `academy/js/labs/registry.js` | `uv run python scripts/build_academy_data.py` — every lab's `data.expected` is recomputed by its project's own package, and a lab generator ABORTS the build when the package no longer reproduces its committed anchor (its audit, its example report) |
+| anything the dashboard shows (the days and labs above) | regenerate (5) and commit `index.html` in the same commit — the Academy section of the dashboard is generated from the manifest |
+
+Never hand-edit the generated files: `academy/data/manifest.js`,
+`interviews.js`, `chapters.js`, `projects.js` and `labs/*.js` —
+`tests/test_academy_data.py::test_generated_data_is_fresh` rebuilds them
+and compares byte for byte.
+
+The gate, and why each piece exists:
+
+- `uv run python scripts/validate_academy.py` — the data contract: block
+  minimums, item keys, prerequisites that exist, lab days with lab blocks,
+  checkpoints with five sections, no calendar dates, no Liquid tokens.
+- `uv run pytest tests/test_academy_engine.py` — the Node suite (the engine
+  and every lab's parity test) through the pytest wrapper; Node 18 or newer
+  on `PATH`, skipped cleanly where absent. Its floor is a count: raise it
+  when a lab adds tests, never to make a red suite pass.
+- `uv run python scripts/validate_repo.py .` — includes the rule that no
+  publishable file may sit under an underscore- or dot-leading path (GitHub
+  Pages never publishes one), and the Liquid rule.
+- **Gate the unit, not the directory.** Authoring agents drop half-finished
+  days into a working tree; a working-tree gate passes on content that does
+  not ship. Gate and commit in a clean worktree of HEAD plus exactly the
+  unit's paths, regenerate the generated data there, and run every test file
+  the unit touches in the unit's own gate.
+
+Reading the production URL is a separate duty: a file:// audit cannot see
+what the publisher drops, so after a push that adds a served asset, load
+the route on the live site once.

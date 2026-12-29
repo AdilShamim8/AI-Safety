@@ -81,6 +81,32 @@ P09 shift/subgroup reliability (Ch.17) · P10 capstone assurance dossier
 (Ch.22+24). Full specifications land with each project's directory;
 requirements are tracked in `planning/content-matrix.yaml`.
 
+## The Academy's day map (under construction)
+
+The [AI Safety Academy](academy/index.html) sequences the same chapters and
+projects as a path of 30 days — units of study, never calendar dates —
+with a prerequisite diagnostic on Day 01 and cumulative checkpoints on
+Days 07, 15, 24 and 30. The planned mapping:
+
+- **Phase 1 (Days 01–07):** Day 01 diagnostic + Ch.01 · Day 02 Ch.01 ·
+  Day 03 Ch.02 · Day 04 Ch.02 + P01 · Day 05 Ch.03 + P02 · Day 06 Ch.04 +
+  P04 · Day 07 checkpoint over Days 01–06.
+- **Phase 2 (Days 08–15):** Day 08 Ch.05 + P05 · Day 09 Ch.06 + P03 ·
+  Day 10 Ch.07 · Day 11 Ch.08 + P08 · Day 12 Ch.09 + P06 · Day 13 Ch.10 +
+  P06 · Day 14 Ch.11 + P06 · Day 15 checkpoint over Days 01–11.
+- **Phase 3 (Days 16–24):** Day 16 Ch.12 · Day 17 Ch.13 · Day 18 Ch.14 ·
+  Day 19 Ch.15 + P07 · Day 20 Ch.16 · Day 21 Ch.17 + P09 · Day 22 Ch.18 ·
+  Day 23 Ch.19 · Day 24 checkpoint over Days 12–19.
+- **Phase 4 (Days 25–30):** Day 25 Ch.20 · Day 26 Ch.21 · Day 27 Ch.22 +
+  P10 · Day 28 Ch.23 · Day 29 Ch.24 + the P10 capstone · Day 30 the final
+  checkpoint, dossier and portfolio.
+
+A day is available in the Academy only when both its lesson and its bank
+exist on disk; everything else says it is landing. Which days and labs
+have landed is never stated from memory here — read the `academy:` block
+of `planning/content-matrix.yaml` or the Academy section of the
+[dashboard](index.html#academy), both generated from disk.
+
 ## Scope boundaries (course-level)
 
 The course covers present-day demonstrated harms and uncertain frontier

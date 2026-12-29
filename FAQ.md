@@ -211,3 +211,52 @@ marking, the one lesson listed with duration 0 is carried as
 announced-not-published in its note, and nothing behind the paywall
 is reproduced anywhere. See [the honesty ledger](courses/honesty-ledger.md)
 for the full record.
+
+## The AI Safety Academy
+
+**What is the Academy, and does it replace the course?**
+No. It is the guided route *over* the same course:
+[academy/index.html](academy/index.html) sequences the chapters and
+projects as a path of 30 days — units of study, never calendar dates —
+with a Lesson Player in three modes, cumulative checkpoints, a
+spaced-repetition review queue, a mastery dashboard, in-browser labs and
+a capstone. The week-based routes in [ROADMAP.md](ROADMAP.md) remain
+the plan for people who have longer than a day at a time.
+
+**Is it finished?**
+No — it is under construction, and it says so on every surface. A day
+is shown as available only when both its lesson and its question bank
+exist on disk; every other day says it is landing rather than showing a
+placeholder. The live state is the Academy section of the
+[dashboard](index.html#academy) and the `academy:` block of
+[planning/content-matrix.yaml](planning/content-matrix.yaml); the plan
+and the acceptance list are in
+[planning/ACADEMY_PLAN.md](planning/ACADEMY_PLAN.md).
+
+**Does it need an account, the internet, or a paid API?**
+No. It is a set of classic scripts and data files with no
+dependencies; progress is stored in your browser (localStorage) and
+nothing leaves the page. Export your progress to a file from the
+Import/Export view before you change browser or device — a different
+browser starts empty.
+
+**How do the reviews get scheduled?**
+Relative to when you actually study: every answer updates a per-item
+state, and the next review is scheduled on configurable intervals (the
+default 1/3/7/14/30 days is a starting default, not an optimum); a
+wrong or hinted answer brings the item back sooner, and the queue is
+persisted. The schedule is a plan, not a measurement of your memory.
+
+**What does the diagnostic or a mastery level certify?**
+Nothing. The Day-01 diagnostic measures five prerequisite skills and
+gives mode *advice* — it never switches your mode. The six-level ladder
+(recognition → recall → application → analysis → independent transfer
+→ research competence) is a transparent heuristic with its evidence
+shown next to every estimate; a checkpoint pass is a gate on that
+day's material, not a certificate. No certification, no expertise
+guarantee and no career promise, as everywhere in this repository.
+
+**Can I use it on a phone, offline, or from a plain file?**
+Yes: the Academy is audited at 360, 390, 768 and 1440 px and runs from
+`file://` as well as from GitHub Pages. Open `academy/index.html` in
+any modern browser; no server is needed.

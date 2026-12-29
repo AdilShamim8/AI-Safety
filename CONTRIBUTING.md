@@ -118,3 +118,48 @@ its own shape:
    it lands. Counters on pinned surfaces (README, CITATION,
    AWESOME's intro) are recomputed by the sync instrument — run the
    drift tests before pushing.
+
+## Contributing to the Academy (a day, a bank, a lab)
+
+The Academy's content is data, and its contract is written down:
+[academy/SCHEMA.md](academy/SCHEMA.md) (the data contract) and
+[academy/PEDAGOGY.md](academy/PEDAGOGY.md) (the method). Read both before
+writing a line.
+
+**A day.** Two files, `academy/data/lessons/day-NN.js` and
+`academy/data/banks/day-NN.js`, each exactly `ACADEMY_DEFINE("<key>", <strict
+JSON>);`. The lesson teaches the chapter in its own words at learner level
+and links to the chapter for depth; it never duplicates the chapter's prose.
+The retrieve block comes first (the learner answers before anything is
+explained); the worked example runs full → partial → guided → independent →
+transfer; every `viz` carries an item that asks the learner to read the
+chart; `nonClaims` names what the day does not establish.
+
+**The question bank.** Every key is recomputed in Python against the
+chapter and its solutions before it is written — a wrong key is worse than
+no item. `feedback` explains why the right answer is right and names the
+tempting wrong idea. Sources carry the chapter id, a section anchor, and
+only register ids that chapter's readings list. Concept ids are stable:
+later days reference them, so use the ids assigned for the day and point
+prerequisites only at concepts already on disk.
+
+**A lab.** A lab is data plus a port held to the project's own Python
+package: `scripts/academy_labs/<id>.py` derives the inputs from the
+project's committed files and computes `expected` by running the package;
+`academy/js/labs/<id>.js` re-implements the organism in dependency-free
+classic JavaScript; `academy/tests/<id>.test.mjs` holds the port to the
+expected values (JSON equality). A lab generator aborts the build when the
+package stops reproducing its anchor, and a lab that claims more than it
+computes is a defect — say in the panel what is a toy and what is not shown.
+
+**Standing rules.** No calendar dates ("Day 05", never "3 June"); never the
+Liquid token in any served file (it takes the whole site down — describe it
+in words); no file or directory whose name starts with an underscore or a
+dot (GitHub Pages never publishes it); nothing operational for misuse;
+no invented numbers, quotes or sources.
+
+**Before you open a pull request:** `uv run python scripts/validate_academy.py`,
+`uv run python scripts/build_academy_data.py`, `uv run python scripts/build_dashboard.py`
+(commit `index.html` with the same change), `uv run pytest tests/test_academy_data.py tests/test_academy_engine.py`,
+and every test file you touched. Then load the route you changed in a
+browser at 360 and 1440 px and read it.

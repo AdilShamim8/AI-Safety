@@ -7,6 +7,43 @@ Unreleased until a tagged release exists.
 
 ## [Unreleased]
 
+### Session 16 — the AI Safety Academy (2026-12-29, opened)
+
+- **Added — the structured-learning layer.** `academy/`: a dependency-free,
+  offline web app over the course's own chapters and projects —
+  `academy/index.html`, no account, no network. Engine (classic scripts,
+  Node-tested): a store with import/export, a spaced-repetition scheduler
+  on configurable intervals (default 1/3/7/14/30 days — a starting default,
+  never an optimum; errors come back sooner; the queue is persisted),
+  grading, a transparent six-level mastery heuristic, adaptive selection,
+  the activity log, the prerequisite diagnostic, the cumulative checkpoint,
+  the review queue. Views: Start Here, the 30-day path, the Lesson Player
+  in three modes, Practical Labs, the diagnostic, the Review Center, the
+  Practice Arena, Import/Export, the Mastery Dashboard, the Concept
+  Dependency Map, Interview Preparation, the Portfolio Builder, the
+  Resource Library, the Research Lab and the Capstone.
+- **Added — the content instrument.** `scripts/validate_academy.py` (the
+  data contract as a gate), `scripts/build_academy_data.py` (generated
+  data, held byte-for-byte by a freshness test; lab data computed by the
+  projects' own packages), the dashboard's Academy section, the
+  `academy:` block of `planning/content-matrix.yaml`, and lab parity tests
+  that hold each browser port to what its Python package computes.
+- **Content landed at this entry:** lessons and banks for 18 of 30 days
+  (01–10, 16, 17, 18, 20, 22, 23, 25, 26), the 40-item diagnostic bank,
+  the Day 07 checkpoint (35 items), and six labs parity-tested (P01, P02,
+  P03, P04, P05, P06). The remaining days, labs P07–P10 and the other three
+  checkpoints are recorded as unbuilt in the ledger — nothing is claimed
+  that is not on disk.
+- **Two production defects found and fixed, recorded in AGENTS.md:** CI ran
+  red for five pushes while local gates were green (a unit's own test never
+  ran in its gate — FIX-04), and GitHub Pages never published the
+  underscore-named lab registry, so the live app had no labs (FIX-05; the
+  registry is renamed and the repo validator now refuses such paths).
+- **Known limitations:** the Academy is under construction; its mastery
+  estimate is a heuristic labelled as such; the diagnostic gives mode
+  advice and never switches the mode; no certification, expertise guarantee
+  or career promise.
+
 ### Session 15 — the compute tier executed: real-model experiments for P03, P04, P06 (2026-12-29)
 
 - **The three documented real-model gaps closed with executed

@@ -116,6 +116,31 @@ intermediate gates; these are the route-level exits.
    named and a falsifiable question — the capstone builds only after this
    narrows.
 
+## The AI Safety Academy — the guided 30-day path (under construction)
+
+The Academy is the structured-learning layer built over this same course:
+[academy/index.html](academy/index.html), a dependency-free web app that
+runs offline from the repository (no account, no network). It sequences the
+same 24 chapters and 10 projects as a path of 30 **days** — units of
+study, never calendar dates — with a prerequisite diagnostic on Day 01,
+four cumulative checkpoints (Days 07, 15, 24 and 30), a Lesson Player in
+three modes (Essential ~60, Standard ~120, Deep ~210 honest minutes a
+day), in-browser labs held to the projects' own Python packages, a
+spaced-repetition review queue scheduled relative to when you actually
+study, a mastery dashboard, and a capstone. It does not replace this
+roadmap: the week-based routes below stay the plan for people who have
+longer than a day at a time.
+
+It is **under construction**. A day is shown as available only when both
+its lesson and its bank exist on disk; everything else says it is
+landing, and nothing is claimed that is not on disk — the live state is
+the Academy section of the [dashboard](index.html) and the `academy:`
+block of `planning/content-matrix.yaml`; the plan and the acceptance list
+are in [planning/ACADEMY_PLAN.md](planning/ACADEMY_PLAN.md). The engine
+schedules reviews on configurable intervals (the default 1/3/7/14/30
+days is a starting default, not an optimum) and its six-level mastery
+ladder is a transparent heuristic, not a calibrated score.
+
 ## What you will NOT get
 
 No certification, no expertise guarantee, no career promise. The course
