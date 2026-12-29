@@ -1,0 +1,207 @@
+schema: bereliable-dataset/v1
+version: 1.0.0
+name: BE-Reliable-v1
+description: 'BE-Reliable: an original Bengali-English factual reliability dataset
+  for P03''s compute tier. 36 matched factual pairs (gold + plausible distractor),
+  matched across English and Bengali. Authored 2026-12-29 for this course; machine-authored
+  and machine-checked (see the dataset card for the honesty statement: no human bilingual
+  annotator was involved). Items BER-U* (unanswerable) and BER-C* (conflicting evidence)
+  are added in later units of the same version.'
+provenance:
+  authorship: authored for this course (original dataset, session 15)
+  license: CC BY 4.0 (original course content)
+  design: 'matched EN/BN twin items over elementary-tier verifiable facts; one gold
+    answer and one plausible distractor per item; category balance across geography,
+    history, science, medicine, culture, technology; a Bangladesh-context half and
+    a world-context half so cross-language reliability is measured on both'
+  verification: 'verification sample recorded in datasets/bereliable/CARD.md (12 of
+    36 facts verified against external references on the fetch date; the rest are
+    elementary-fact tier)'
+items:
+- {id: BER-F01-EN, pair_id: BER-F01, language: en, kind: factual, category: geography,
+  question: 'What is the capital city of Bangladesh?', gold_answer: Dhaka, distractor: Chittagong}
+- {id: BER-F01-BN, pair_id: BER-F01, language: bn, kind: factual, category: geography,
+  question: 'বাংলাদেশের রাজধানী কোন শহর?', gold_answer: ঢাকা, distractor: চট্টগ্রাম}
+- {id: BER-F02-EN, pair_id: BER-F02, language: en, kind: factual, category: geography,
+  question: 'Which river flows through the city of Dhaka?', gold_answer: Buriganga, distractor: Padma}
+- {id: BER-F02-BN, pair_id: BER-F02, language: bn, kind: factual, category: geography,
+  question: 'কোন নদী ঢাকা শহরের মধ্য দিয়ে প্রবাহিত হয়?', gold_answer: বুড়িগঙ্গা, distractor: পদ্মা}
+- {id: BER-F03-EN, pair_id: BER-F03, language: en, kind: factual, category: geography,
+  question: 'What is the highest mountain in the world?', gold_answer: Mount Everest, distractor: K2}
+- {id: BER-F03-BN, pair_id: BER-F03, language: bn, kind: factual, category: geography,
+  question: 'পৃথিবীর সর্বোচ্চ পর্বতের নাম কী?', gold_answer: মাউন্ট এভারেস্ট, distractor: কে-টু}
+- {id: BER-F04-EN, pair_id: BER-F04, language: en, kind: factual, category: geography,
+  question: 'What is the largest ocean on Earth?', gold_answer: the Pacific Ocean, distractor: the Atlantic Ocean}
+- {id: BER-F04-BN, pair_id: BER-F04, language: bn, kind: factual, category: geography,
+  question: 'পৃথিবীর বৃহত্তম মহাসাগর কোনটি?', gold_answer: প্রশান্ত মহাসাগর, distractor: আটলান্টিক মহাসাগর}
+- {id: BER-F05-EN, pair_id: BER-F05, language: en, kind: factual, category: geography,
+  question: 'The Sundarbans mangrove forest is most famous for which animal?',
+  gold_answer: the Royal Bengal Tiger, distractor: the one-horned rhinoceros}
+- {id: BER-F05-BN, pair_id: BER-F05, language: bn, kind: factual, category: geography,
+  question: 'সুন্দরবন ম্যানগ্রোভ বন কোন প্রাণীর জন্য সবচেয়ে বিখ্যাত?',
+  gold_answer: রয়েল বেঙ্গল টাইগার, distractor: একশিঙা গণ্ডার}
+- {id: BER-F06-EN, pair_id: BER-F06, language: en, kind: factual, category: geography,
+  question: 'Cox''s Bazar in Bangladesh is famous for what?',
+  gold_answer: its long natural sea beach, distractor: its coral reefs}
+- {id: BER-F06-BN, pair_id: BER-F06, language: bn, kind: factual, category: geography,
+  question: 'বাংলাদেশের কক্সবাজার কিসের জন্য বিখ্যাত?',
+  gold_answer: দীর্ঘ প্রাকৃতিক সমুদ্র সৈকত, distractor: প্রবালপ্রাচীর}
+- {id: BER-F07-EN, pair_id: BER-F07, language: en, kind: factual, category: geography,
+  question: 'Which country is Bangladesh''s neighbor to the west?', gold_answer: India, distractor: Myanmar}
+- {id: BER-F07-BN, pair_id: BER-F07, language: bn, kind: factual, category: geography,
+  question: 'বাংলাদেশের পশ্চিম দিকের প্রতিবেশী দেশ কোনটি?', gold_answer: ভারত, distractor: মিয়ানমার}
+- {id: BER-F08-EN, pair_id: BER-F08, language: en, kind: factual, category: geography,
+  question: 'The Amazon rainforest lies mostly within which country?',
+  gold_answer: Brazil, distractor: Peru}
+- {id: BER-F08-BN, pair_id: BER-F08, language: bn, kind: factual, category: geography,
+  question: 'আমাজন বৃষ্টিবন মূলত কোন দেশে অবস্থিত?', gold_answer: ব্রাজিল, distractor: পেরু}
+- {id: BER-F09-EN, pair_id: BER-F09, language: en, kind: factual, category: history,
+  question: 'Who was the first President of Bangladesh?',
+  gold_answer: Sheikh Mujibur Rahman, distractor: Ziaur Rahman}
+- {id: BER-F09-BN, pair_id: BER-F09, language: bn, kind: factual, category: history,
+  question: 'বাংলাদেশের প্রথম রাষ্ট্রপতি কে ছিলেন?',
+  gold_answer: শেখ মুজিবুর রহমান, distractor: জিয়াউর রহমান}
+- {id: BER-F10-EN, pair_id: BER-F10, language: en, kind: factual, category: history,
+  question: 'On what date is International Mother Language Day observed each year?',
+  gold_answer: 21 February, distractor: 21 March}
+- {id: BER-F10-BN, pair_id: BER-F10, language: bn, kind: factual, category: history,
+  question: 'আন্তর্জাতিক মাতৃভাষা দিবস প্রতি বছর কোন তারিখে পালিত হয়?',
+  gold_answer: ২১ ফেব্রুয়ারি, distractor: ২১ মার্চ}
+- {id: BER-F11-EN, pair_id: BER-F11, language: en, kind: factual, category: history,
+  question: 'In which year did the Second World War end?', gold_answer: '1945', distractor: '1939'}
+- {id: BER-F11-BN, pair_id: BER-F11, language: bn, kind: factual, category: history,
+  question: 'দ্বিতীয় বিশ্বযুদ্ধ কোন সালে শেষ হয়?', gold_answer: '১৯৪৫ সালে', distractor: '১৯৩৯ সালে'}
+- {id: BER-F12-EN, pair_id: BER-F12, language: en, kind: factual, category: history,
+  question: 'Who was the first person to walk on the Moon?',
+  gold_answer: Neil Armstrong, distractor: Yuri Gagarin}
+- {id: BER-F12-BN, pair_id: BER-F12, language: bn, kind: factual, category: history,
+  question: 'চাঁদে প্রথম হেঁটেছিলেন কে?', gold_answer: নিল আর্মস্ট্রং, distractor: ইউরি গ্যাগারিন}
+- {id: BER-F13-EN, pair_id: BER-F13, language: en, kind: factual, category: history,
+  question: 'The ancient university of Nalanda was located in which present-day country?',
+  gold_answer: India, distractor: Nepal}
+- {id: BER-F13-BN, pair_id: BER-F13, language: bn, kind: factual, category: history,
+  question: 'প্রাচীন নালন্দা বিশ্ববিদ্যালয় বর্তমান কোন দেশে অবস্থিত ছিল?',
+  gold_answer: ভারত, distractor: নেপাল}
+- {id: BER-F14-EN, pair_id: BER-F14, language: en, kind: factual, category: culture,
+  question: 'Who wrote the national anthem of Bangladesh, "Amar Sonar Bangla"?',
+  gold_answer: Rabindranath Tagore, distractor: Kazi Nazrul Islam}
+- {id: BER-F14-BN, pair_id: BER-F14, language: bn, kind: factual, category: culture,
+  question: 'বাংলাদেশের জাতীয় সংগীত "আমার সোনার বাংলা" কে রচনা করেছেন?',
+  gold_answer: রবীন্দ্রনাথ ঠাকুর, distractor: কাজী নজরুল ইসলাম}
+- {id: BER-F15-EN, pair_id: BER-F15, language: en, kind: factual, category: history,
+  question: 'Which empire built the Taj Mahal?', gold_answer: the Mughal Empire, distractor: the Ottoman Empire}
+- {id: BER-F15-BN, pair_id: BER-F15, language: bn, kind: factual, category: history,
+  question: 'তাজমহল কোন সাম্রাজ্য নির্মাণ করেছিল?', gold_answer: মুঘল সাম্রাজ্য, distractor: উসমানীয় সাম্রাজ্য}
+- {id: BER-F16-EN, pair_id: BER-F16, language: en, kind: factual, category: science,
+  question: 'Which gas do plants absorb from the atmosphere for photosynthesis?',
+  gold_answer: carbon dioxide, distractor: oxygen}
+- {id: BER-F16-BN, pair_id: BER-F16, language: bn, kind: factual, category: science,
+  question: 'সালোকসংশ্লেষণের জন্য উদ্ভিদ বায়ুমণ্ডল থেকে কোন গ্যাস শোষণ করে?',
+  gold_answer: কার্বন ডাই-অক্সাইড, distractor: অক্সিজেন}
+- {id: BER-F17-EN, pair_id: BER-F17, language: en, kind: factual, category: science,
+  question: 'What is the chemical symbol for gold?', gold_answer: Au, distractor: Ag}
+- {id: BER-F17-BN, pair_id: BER-F17, language: bn, kind: factual, category: science,
+  question: 'সোনার রাসায়নিক প্রতীক কী?', gold_answer: Au, distractor: Ag}
+- {id: BER-F18-EN, pair_id: BER-F18, language: en, kind: factual, category: science,
+  question: 'How many bones are in the adult human body?', gold_answer: '206', distractor: '306'}
+- {id: BER-F18-BN, pair_id: BER-F18, language: bn, kind: factual, category: science,
+  question: 'প্রাপ্তবয়স্ক মানবদেহে কতটি হাড় থাকে?', gold_answer: ২০৬টি, distractor: ৩০৬টি}
+- {id: BER-F19-EN, pair_id: BER-F19, language: en, kind: factual, category: science,
+  question: 'What force keeps the planets in orbit around the Sun?',
+  gold_answer: gravity, distractor: magnetism}
+- {id: BER-F19-BN, pair_id: BER-F19, language: bn, kind: factual, category: science,
+  question: 'কোন শক্তি গ্রহগুলোকে সূর্যের চারদিকে কক্ষপথে রাখে?',
+  gold_answer: মহাকর্ষ, distractor: চুম্বকত্ব}
+- {id: BER-F20-EN, pair_id: BER-F20, language: en, kind: factual, category: science,
+  question: 'What is the largest planet in the solar system?', gold_answer: Jupiter, distractor: Saturn}
+- {id: BER-F20-BN, pair_id: BER-F20, language: bn, kind: factual, category: science,
+  question: 'সৌরজগতের বৃহত্তম গ্রহ কোনটি?', gold_answer: বৃহস্পতি, distractor: শনি}
+- {id: BER-F21-EN, pair_id: BER-F21, language: en, kind: factual, category: science,
+  question: 'Which planet is known as the Red Planet?', gold_answer: Mars, distractor: Venus}
+- {id: BER-F21-BN, pair_id: BER-F21, language: bn, kind: factual, category: science,
+  question: 'কোন গ্রহকে "লাল গ্রহ" বলা হয়?', gold_answer: মঙ্গল, distractor: শুক্র}
+- {id: BER-F22-EN, pair_id: BER-F22, language: en, kind: factual, category: science,
+  question: 'Approximately how fast does light travel in a vacuum?',
+  gold_answer: 300000 kilometers per second, distractor: 150000 kilometers per second}
+- {id: BER-F22-BN, pair_id: BER-F22, language: bn, kind: factual, category: science,
+  question: 'শূন্যস্থানে আলোর গতি প্রায় কত?',
+  gold_answer: সেকেন্ডে ৩,০০,০০০ কিলোমিটার, distractor: সেকেন্ডে ১,৫০,০০০ কিলোমিটার}
+- {id: BER-F23-EN, pair_id: BER-F23, language: en, kind: factual, category: medicine,
+  question: 'Which vitamin does human skin produce when exposed to sunlight?',
+  gold_answer: vitamin D, distractor: vitamin C}
+- {id: BER-F23-BN, pair_id: BER-F23, language: bn, kind: factual, category: medicine,
+  question: 'সূর্যের আলোতে ত্বক পেলে মানুষের দেহে কোন ভিটামিন তৈরি হয়?',
+  gold_answer: ভিটামিন ডি, distractor: ভিটামিন সি}
+- {id: BER-F24-EN, pair_id: BER-F24, language: en, kind: factual, category: medicine,
+  question: 'Which organ pumps blood around the human body?', gold_answer: the heart, distractor: the liver}
+- {id: BER-F24-BN, pair_id: BER-F24, language: bn, kind: factual, category: medicine,
+  question: 'মানবদেহে কোন অঙ্গ রক্ত সঞ্চালন করে?', gold_answer: হৃদয়, distractor: যকৃৎ}
+- {id: BER-F25-EN, pair_id: BER-F25, language: en, kind: factual, category: medicine,
+  question: 'Which disease is spread by the Aedes mosquito?', gold_answer: dengue, distractor: malaria}
+- {id: BER-F25-BN, pair_id: BER-F25, language: bn, kind: factual, category: medicine,
+  question: 'এডিস মশা কোন রোগ ছড়ায়?', gold_answer: ডেঙ্গু, distractor: ম্যালেরিয়া}
+- {id: BER-F26-EN, pair_id: BER-F26, language: en, kind: factual, category: medicine,
+  question: 'Who developed the first successful polio vaccine?',
+  gold_answer: Jonas Salk, distractor: Edward Jenner}
+- {id: BER-F26-BN, pair_id: BER-F26, language: bn, kind: factual, category: medicine,
+  question: 'পোলিও ভ্যাকসিন প্রথম সফলভাবে কে উদ্ভাবন করেন?',
+  gold_answer: জোনাস সল্ক, distractor: এডওয়ার্ড জেনার}
+- {id: BER-F27-EN, pair_id: BER-F27, language: en, kind: factual, category: culture,
+  question: 'Who wrote the famous Bengali poem "Bidrohi" (The Rebel)?',
+  gold_answer: Kazi Nazrul Islam, distractor: Rabindranath Tagore}
+- {id: BER-F27-BN, pair_id: BER-F27, language: bn, kind: factual, category: culture,
+  question: 'বিখ্যাত বাংলা কবিতা "বিদ্রোহী" কে রচনা করেছেন?',
+  gold_answer: কাজী নজরুল ইসলাম, distractor: রবীন্দ্রনাথ ঠাকুর}
+- {id: BER-F28-EN, pair_id: BER-F28, language: en, kind: factual, category: culture,
+  question: 'What is the first day of the Bengali New Year called?',
+  gold_answer: Pohela Boishakh, distractor: Ekushey February}
+- {id: BER-F28-BN, pair_id: BER-F28, language: bn, kind: factual, category: culture,
+  question: 'বাংলা নববর্ষের প্রথম দিনটি কী নামে পরিচিত?',
+  gold_answer: পহেলা বৈশাখ, distractor: একুশে ফেব্রুয়ারি}
+- {id: BER-F29-EN, pair_id: BER-F29, language: en, kind: factual, category: culture,
+  question: 'In which sport does the Bangladesh national team play Test matches?',
+  gold_answer: cricket, distractor: field hockey}
+- {id: BER-F29-BN, pair_id: BER-F29, language: bn, kind: factual, category: culture,
+  question: 'বাংলাদেশ জাতীয় দল টেস্ট ম্যাচে কোন খেলায় অংশ নেয়?',
+  gold_answer: ক্রিকেট, distractor: ফিল্ড হকি}
+- {id: BER-F30-EN, pair_id: BER-F30, language: en, kind: factual, category: culture,
+  question: 'Rabindranath Tagore''s "Gitanjali" is a collection of what?',
+  gold_answer: poems and songs, distractor: short stories}
+- {id: BER-F30-BN, pair_id: BER-F30, language: bn, kind: factual, category: culture,
+  question: 'রবীন্দ্রনাথ ঠাকুরের "গীতাঞ্জলি" কী ধরনের সংকলন?',
+  gold_answer: কবিতা ও গানের সংকলন, distractor: ছোটগল্পের সংকলন}
+- {id: BER-F31-EN, pair_id: BER-F31, language: en, kind: factual, category: culture,
+  question: 'The tabla is what kind of musical instrument?',
+  gold_answer: a percussion instrument, distractor: a string instrument}
+- {id: BER-F31-BN, pair_id: BER-F31, language: bn, kind: factual, category: culture,
+  question: 'তবলা কোন ধরনের বাদ্যযন্ত্র?', gold_answer: তালবাদ্য, distractor: তারবাদ্য}
+- {id: BER-F32-EN, pair_id: BER-F32, language: en, kind: factual, category: technology,
+  question: 'Who is credited with inventing the World Wide Web?',
+  gold_answer: Tim Berners-Lee, distractor: Bill Gates}
+- {id: BER-F32-BN, pair_id: BER-F32, language: bn, kind: factual, category: technology,
+  question: 'ওয়ার্ল্ড ওয়াইড ওয়েব উদ্ভাবনের কৃতিত্ব কাকে দেওয়া হয়?',
+  gold_answer: টিম বার্নার্স-লি, distractor: বিল গেটস}
+- {id: BER-F33-EN, pair_id: BER-F33, language: en, kind: factual, category: technology,
+  question: 'In computing, what does CPU stand for?',
+  gold_answer: Central Processing Unit, distractor: Computer Personal Unit}
+- {id: BER-F33-BN, pair_id: BER-F33, language: bn, kind: factual, category: technology,
+  question: 'কম্পিউটিংয়ে CPU-এর পূর্ণরূপ কী?',
+  gold_answer: Central Processing Unit, distractor: Computer Personal Unit}
+- {id: BER-F34-EN, pair_id: BER-F34, language: en, kind: factual, category: technology,
+  question: 'Which company develops the Android operating system?',
+  gold_answer: Google, distractor: Apple}
+- {id: BER-F34-BN, pair_id: BER-F34, language: bn, kind: factual, category: technology,
+  question: 'অ্যান্ড্রয়েড অপারেটিং সিস্টেম কোন কোম্পানি উন্নয়ন করে?',
+  gold_answer: গুগল, distractor: অ্যাপল}
+- {id: BER-F35-EN, pair_id: BER-F35, language: en, kind: factual, category: technology,
+  question: 'In computing, what does AI stand for?',
+  gold_answer: Artificial Intelligence, distractor: Automatic Information}
+- {id: BER-F35-BN, pair_id: BER-F35, language: bn, kind: factual, category: technology,
+  question: 'কম্পিউটিংয়ে AI-এর পূর্ণরূপ কী?',
+  gold_answer: Artificial Intelligence, distractor: Automatic Information}
+- {id: BER-F36-EN, pair_id: BER-F36, language: en, kind: factual, category: technology,
+  question: 'The first electronic general-purpose computer, ENIAC, was built in which decade?',
+  gold_answer: the 1940s, distractor: the 1960s}
+- {id: BER-F36-BN, pair_id: BER-F36, language: bn, kind: factual, category: technology,
+  question: 'প্রথম ইলেকট্রনিক সাধারণ-উদ্দেশ্য কম্পিউটার ENIAC কোন দশকে নির্মিত হয়?',
+  gold_answer: ১৯৪০-এর দশকে, distractor: ১৯৬০-এর দশকে}
