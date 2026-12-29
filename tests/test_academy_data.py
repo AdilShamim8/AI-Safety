@@ -178,7 +178,7 @@ def test_instrument_catches_broken_lessons() -> None:
     }
     rep = va.Report()
     va.check_lesson(
-        les, path_day, items, {"some-concept"}, srcs, chapters, set(), set(), rep, False
+        les, path_day, items, {"some-concept"}, srcs, chapters, set(), {}, set(), rep, False
     )
     msgs = "\n".join(rep.hard)
     # the minimal lesson above must be reported for every missing required block
@@ -189,13 +189,60 @@ def test_instrument_catches_broken_lessons() -> None:
     les2 = dict(les, blocks=[dict(retrieve, type="readings", items=[])])
     rep = va.Report()
     va.check_lesson(
-        les2, path_day, items, {"some-concept"}, srcs, chapters, set(), set(), rep, False
+        les2, path_day, items, {"some-concept"}, srcs, chapters, set(), {}, set(), rep, False
     )
     assert any("first block must be a retrieve" in m for m in rep.hard)
     # a broken reading href and a non-existent viz/lab id
     les3 = dict(les, readings=[{"href": "../NOPE.md", "why": "w", "modes": ["e"]}] * 2)
     rep = va.Report()
     va.check_lesson(
-        les3, path_day, items, {"some-concept"}, srcs, chapters, set(), set(), rep, False
+        les3, path_day, items, {"some-concept"}, srcs, chapters, set(), {}, set(), rep, False
     )
     assert any("broken file reference" in m for m in rep.hard)
+
+
+def test_registered_viz_kinds_and_their_required_keys_are_discovered_from_code() -> None:
+    ids, required = va.registered("viz")
+    assert {"chart-bar", "chart-line", "chart-interval", "chart-matrix"} <= ids
+    assert required["chart-bar"] == ["labels", "series"]
+    assert required["chart-flow"] == ["layers", "nodes", "edges"]
+
+
+def test_a_viz_block_without_its_required_data_is_caught() -> None:
+    srcs, chapters = va.load_sources(), va.load_chapters()
+    items = {"d99-i1": {"id": "d99-i1"}}
+    path_day = {"id": "day-99", "title": "T", "phase": 1, "lab": None}
+    viz_ids, viz_required = va.registered("viz")
+    les = {
+        "schema": 1,
+        "id": "day-99",
+        "title": "T",
+        "phase": 1,
+        "objectives": ["a"] * 4,
+        "concepts": [],
+        "nonClaims": ["n"] * 2,
+        "readings": [],
+        "blocks": [
+            {
+                "id": "b1",
+                "type": "viz",
+                "viz": "chart-bar",
+                "title": "t",
+                "caption": "c",
+                "questions": ["d99-i1"],
+                "modes": ["e"],
+                "minutes": {"e": 3},
+            }
+        ],
+    }
+    rep = va.Report()
+    va.check_lesson(
+        les, path_day, items, set(), srcs, chapters, viz_ids, viz_required, set(), rep, False
+    )
+    assert any("needs a data object" in m for m in rep.hard), rep.hard
+    les["blocks"][0]["data"] = {"labels": ["a"]}
+    rep = va.Report()
+    va.check_lesson(
+        les, path_day, items, set(), srcs, chapters, viz_ids, viz_required, set(), rep, False
+    )
+    assert any("needs data.'series'" in m for m in rep.hard), rep.hard

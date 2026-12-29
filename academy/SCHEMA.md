@@ -108,7 +108,7 @@ each mode the block is shown in.
 | `retrieve` | `title`, `prompt`, `items` (≥2 ids), `reveal` | comes first in every lesson; no answer shown before the attempt |
 | `concept` | `concept` (id), `activate`, `idea`, `example`, `apply` (item id); optional `notation`, `viz`, `implement` `{language, code, explain}` | `idea` ≥ 200 chars; one essential idea only |
 | `worked` | `title`, `stages[]` each `{stage, title, prompt, modes}` plus `solution` (for `full`) or `item` (others); optional `hint` | stages in the order `full → partial → guided → independent → transfer`; ≥3 stages; ≥1 `full` |
-| `viz` | `viz` (registered id), `title`, `caption`, `questions` (≥1 item ids) | the interactive visualization block |
+| `viz` | `viz` (registered id), `title`, `caption`, `questions` (≥1 item ids), and `data` when the kind declares required keys | the interactive visualization block; the generic kinds `chart-bar`, `chart-line`, `chart-interval`, `chart-matrix`, `chart-scatter`, `chart-flow`, `chart-table` declare their required `data` keys in `js/viz/charts.js` and the validator reads that declaration |
 | `lab` | `lab` (registered id), `title`, `intro`, `steps` (≥3), `commands` (≥1), `checkItem` | `commands` are the project's real README commands; any repo path they name must exist |
 | `elaborate` | `title`, `prompts[]` each `{q, model, essentials[] (≥2), misconceptions[]}` | self-assessed; `model` revealed only after an attempt |
 | `practice` | `title`, `items` (≥4), `settings` `{n, interleave}` | deliberate practice set |

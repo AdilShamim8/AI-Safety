@@ -112,16 +112,30 @@ def load_data_files(rep: Report) -> dict[str, object]:
     return out
 
 
-def registered_ids(subdir: str) -> set[str]:
-    """ids registered in browser code, e.g. Academy.viz.register("x", ...)"""
+REGISTER_RE = re.compile(r"\.register\(\s*['\"]([\w-]+)['\"],\s*\{(.*?)\}\);", re.S)
+REQUIRED_RE = re.compile(r"required:\s*\[([^\]]*)\]")
+
+
+def registered(subdir: str) -> tuple[set[str], dict[str, list[str]]]:
+    """ids registered in browser code (Academy.viz.register("x", {...})), and the
+    data keys each registration declares as required."""
     ids: set[str] = set()
+    required: dict[str, list[str]] = {}
     d = ACADEMY / "js" / subdir
     if not d.exists():
-        return ids
+        return ids, required
     for f in d.rglob("*.js"):
-        for m in re.finditer(r"\.register\(\s*\"([^\"]+)\"", f.read_text(encoding="utf-8")):
+        for m in REGISTER_RE.finditer(f.read_text(encoding="utf-8")):
             ids.add(m.group(1))
-    return ids
+            req = REQUIRED_RE.search(m.group(2) or "")
+            keys = re.findall(r"[\w-]+", req.group(1)) if req else []
+            if keys:
+                required[m.group(1)] = keys
+    return ids, required
+
+
+def registered_ids(subdir: str) -> set[str]:
+    return registered(subdir)[0]
 
 
 def resolve(href: str, base: Path) -> Path:
@@ -217,6 +231,7 @@ def check_lesson(
     srcs: set[str],
     chapters: dict,
     viz_ids: set[str],
+    viz_required: dict[str, list[str]],
     lab_ids: set[str],
     rep: Report,
     is_checkpoint: bool,
@@ -324,8 +339,12 @@ def check_lesson(
         elif bt == "viz":
             if b.get("viz") not in viz_ids:
                 rep.h(f"{w}/{bid}: viz {b.get('viz')!r} is not registered in js/viz")
-            if len(b.get("questions") or []) < 1:
-                rep.h(f"{w}/{bid}: viz needs ≥1 question")
+            need = viz_required.get(b.get("viz"))
+            if need and not isinstance(b.get("data"), dict):
+                rep.h(f"{w}/{bid}: viz {b.get('viz')!r} needs a data object")
+            for k in need or []:
+                if k not in (b.get("data") or {}):
+                    rep.h(f"{w}/{bid}: viz {b.get('viz')!r} needs data.{k!r}")
         elif bt == "lab":
             if b.get("lab") not in lab_ids:
                 rep.h(f"{w}/{bid}: lab {b.get('lab')!r} is not registered in js/labs")
@@ -632,7 +651,8 @@ def validate() -> Report:
     if covered != set(ids):
         rep.h("path: phases must partition the 30 days")
 
-    viz_ids, lab_ids = registered_ids("viz"), registered_ids("labs")
+    viz_ids, viz_required = registered("viz")
+    lab_ids, _lab_required = registered("labs")
     lessons = {k[len("lesson.") :]: v for k, v in data.items() if k.startswith("lesson.")}
     banks = {k[len("bank.") :]: v for k, v in data.items() if k.startswith("bank.")}
     checkpoints = {
