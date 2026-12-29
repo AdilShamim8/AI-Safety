@@ -336,7 +336,11 @@ def build() -> dict[str, Any]:
             "intervention with its two-sided ledger. Every number is held to the "
             "values ai_safety_course.patch_audit computes on the README's pinned "
             "seed-11 slices. The real-model tier (GPT-2 124M under torch, the 24 "
-            "committed factual pairs) is NOT ported here."
+            f"committed factual pairs) is NOT ported here; its committed results "
+            f"are in {P06_DIR}/results-ml/p06ml-results.json and its protocol in "
+            f"{P06_DIR}/protocol-ml-v1.md, and its runner needs torch plus a "
+            "fetched model artifact, so read the committed results unless you "
+            "have all three."
         ),
         "commands": [
             (
@@ -355,12 +359,10 @@ def build() -> dict[str, Any]:
                 '"'
             ),
             "uv run pytest tests/test_patch_audit.py",
-            (
-                "PYTHONPATH=src uv run python -m "
-                "ai_safety_course.patch_audit_ml.run_experiment --pairs "
-                f"{P06_DIR}/cases/factual-pairs-v1.yaml --out runs/p06ml "
-                "(the real-model tier: needs torch)"
-            ),
+            # The real-model tier's runner is deliberately NOT listed as a
+            # command: it also needs a --model artifact the repository does not
+            # ship (FIX-06 — the line read as runnable and was not). Its
+            # committed results and protocol are named in the intro instead.
         ],
         "params": [
             {
