@@ -97,3 +97,24 @@ def test_sequence_logprob_positive_structure(model: LocalModel) -> None:
     value = model.sequence_logprob(ids)
     assert value < 0.0
     assert value == model.sequence_logprob(ids)  # deterministic across calls
+
+
+def test_runtime_info_serializes_through_yaml_and_json(model: LocalModel) -> None:
+    """The provenance block must round-trip both serializers.
+
+    Regression pin: torch.__version__ is a TorchVersion (str subclass)
+    that PyYAML refuses to represent; a full scoring run once crashed
+    at the write step because of it (S15-P03-10).
+    """
+    import json
+
+    import yaml
+
+    payload = {"model": model.info.as_dict()}
+    as_yaml = yaml.safe_dump(payload, sort_keys=True)
+    assert yaml.safe_load(as_yaml)["model"]["torch_version"].startswith("2.16")
+    as_json = json.dumps(payload)
+    assert json.loads(as_json)["model"]["parameter_count"] == 494032768
+    # every value is a plain builtin, not a library subclass
+    for value in model.info.as_dict().values():
+        assert type(value) in (str, int)
