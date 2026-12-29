@@ -92,4 +92,7 @@ def test_matrix_academy_lists_match_disk() -> None:
     assert ac["days_unbuilt"] == [d for d in all_days if d not in lessons]
     assert set(ac["days_authored"]) | set(ac["days_unbuilt"]) == set(all_days)
     views = sorted(p.stem for p in (REPO / "academy" / "js" / "views").glob("*.js"))
-    assert sorted(ac["views"]) + ["question"] == views, "the matrix's view list must match js/views"
+    # question.js is the shared question component, not a route: the matrix
+    # lists the routed views; together they must be exactly the files in views/
+    assert sorted(ac["views"] + ["question"]) == views, "the matrix's view list must match js/views"
+    assert len(set(ac["views"])) == len(ac["views"]), "a view is listed twice"

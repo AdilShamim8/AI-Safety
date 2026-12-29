@@ -236,6 +236,13 @@ Six catches this session, each now an instrument or a written rule:
 6. **An instrument raised only in the working tree protects nothing.** The
    authored-lessons ratchet went six commits unstaged (FIX-03); a driver that
    edits an instrument must stage that instrument with the unit.
+7. **A unit that adds or edits a test must run that test in its own gate.**
+   E24 added a test to `tests/test_planning_matrix.py` and gated in the
+   `counts` mode, which never ran that file; the assertion was wrong by
+   construction and CI ran red for five pushes while every local gate was
+   green (FIX-04). Two standing rules: the unit's gate targets include every
+   test file the unit touches, and the full suite runs at least once per
+   wave. Read CI after every push, not after every batch.
 
 ## Session-5 lessons (2026-10-28)
 

@@ -1699,3 +1699,45 @@ the dashboard `#academy` section unbuilt. Project inconsistencies found by
 the lab ports and not keyed on are recorded in the E17 and E18 messages for
 the projects' next revision.
 
+**Ledger continued (2) — every sha on origin/main, 2026-12-29:** C08
+ee252de — Day 01 and the prerequisite diagnostic bank; E20 a22420f — the
+Mastery Dashboard and the Concept Dependency Map; E21 65c2bf4 — Interview
+Preparation, the Portfolio Builder and the Resource Library; E22 49dba06 —
+the Research Lab and the Capstone; C09 e3ee92a — Day 22 (81 items); C10
+6f75483 — Day 06 (52); C11 7ff8e33 — Day 05 (55); C12 867c844 — Day 04
+(48); E23 2a1812d — the dashboard's Academy section; D01 1d4f198 — README
+and START_HERE name the Academy as under construction; E24 02ca540 — the
+`academy:` block in content-matrix, rewritten from disk before every
+Academy unit; C13 9409784 — Day 23 (101 items); C14 a27ac8c — Day 08 (67);
+LAB06 b1d69c1 — P06 `causal-patching` (Day 12); LAB03 7278e54 — P03
+`calibration-honesty` (Day 09); FIX-04 (this commit) — the matrix test's
+view-list assertion, and the lesson below.
+
+**Fifth process lesson of the session (2026-12-29): CI ran red for five
+pushes while every local gate was green.** E24 added a test to
+`tests/test_planning_matrix.py` and gated in the `counts` mode, which does
+not run that file; the four units after it targeted only the Academy test
+files. The assertion — `sorted(views) + ["question"] == views` against an
+alphabetically sorted list — was wrong by construction and failed in the
+first run it ever had (CI's). Two rules, now standing: a unit that adds or
+edits a test file runs that file in its own gate; and the full suite runs
+at least once per wave. CI was read five pushes late; the Pages workflow
+was green throughout (the site deployed), which is why nothing looked
+wrong from the outside.
+
+**Standing at this ledger commit (honest):** 49 genuine units; 85 headless
+Node tests; labs P01, P02, P03, P04, P05 and P06 committed and
+parity-tested against their Python packages; lessons and banks for 14 of 30
+days (01–06, 08, 10, 16, 17, 18, 20, 22, 23: 908 items, 78 concepts) and
+the 40-item diagnostic bank; all fourteen views plus the question
+component; the dashboard's Academy section. Under authoring in the working
+tree, not committed: the Day 07 checkpoint and the lessons of Days 09, 25
+and 26. Unbuilt: Days 07, 09, 11–15, 19, 21, 24–30; labs P07–P10; a11y
+tests; the offline/Pages route check for import/export; the ROADMAP, FAQ,
+SYLLABUS, CHANGELOG, MAINTENANCE and CONTRIBUTING updates. The
+150-commit target is NOT reached and nothing was manufactured toward it.
+Project inconsistencies found by the P03 and P06 ports (P03's claimed
+threshold intervals that its code does not compute; P06's overstated
+core-channel agreement and its stale "not-executed" paragraph) are
+recorded in the LAB03 and LAB06 messages for the projects' next revision.
+
