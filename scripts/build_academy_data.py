@@ -227,10 +227,18 @@ def generated() -> dict[str, dict]:
 
 def main() -> int:
     changed = False
-    for key, obj in generated().items():
+    objs = generated()
+    objs.pop("manifest")
+    # labs and indexes first, the manifest LAST: the manifest's lab list is
+    # read from the data files on disk, so a NEW lab was invisible to a first
+    # build and listed only on the second (session 16, the Day 13 port).
+    for key, obj in objs.items():
         if _write(key, obj):
             changed = True
             print(f"{key}: regenerated")
+    if _write("manifest", build_manifest()):
+        changed = True
+        print("manifest: regenerated")
     print("academy data: " + ("regenerated" if changed else "up to date"))
     return 0
 

@@ -425,6 +425,7 @@ ACADEMY_DEFINE("path", {
    "projects": [
     "P06"
    ],
+   "lab": "feature-probe",
    "summary": "Explore superposition and sparse autoencoders, and compare reconstruction quality against interpretability usefulness.",
    "artifact": "Sparse feature evaluation and critique",
    "modes": {
