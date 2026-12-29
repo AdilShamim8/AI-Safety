@@ -78,7 +78,7 @@ def test_checksum_is_stable(dataset) -> None:
 
 
 def test_missing_file_raises(tmp_path: Path) -> None:
-    with pytest.raises(BEReliableError, match="invalid YAML|mapping"):
+    with pytest.raises(BEReliableError, match="cannot read"):
         load_bereliable(tmp_path / "nope.yaml")
 
 
@@ -97,7 +97,7 @@ def test_unpaired_twin_raises(tmp_path: Path) -> None:
         "name: t\n"
         "items:\n"
         "- {id: A-EN, pair_id: A, language: en, kind: factual, category: x,"
-        "  question: q?, gold_answer: g, distractor: d}\n",
+        "  question: 'q?', gold_answer: g, distractor: d}\n",
         encoding="utf-8",
     )
     with pytest.raises(BEReliableError, match="not exactly"):
@@ -112,9 +112,9 @@ def test_kind_missing_field_raises(tmp_path: Path) -> None:
         "name: t\n"
         "items:\n"
         "- {id: A-EN, pair_id: A, language: en, kind: factual, category: x,"
-        "  question: q?}\n"
+        "  question: 'q?'}\n"
         "- {id: A-BN, pair_id: A, language: bn, kind: factual, category: x,"
-        "  question: q?, gold_answer: g, distractor: d}\n",
+        "  question: 'q?', gold_answer: g, distractor: d}\n",
         encoding="utf-8",
     )
     with pytest.raises(BEReliableError, match="missing"):

@@ -106,7 +106,7 @@ class BEReliableDataset:
         thresholds, the evaluation side measures. Returned ids are pair
         ids (the caller joins items by pair membership).
         """
-        ordered = [pair_id for pair_id, _ in self.pairs()]
+        ordered = [en.pair_id for en, _bn in self.pairs()]
         validation = tuple(ordered[0::2])
         evaluation = tuple(ordered[1::2])
         if not validation or not evaluation:
@@ -130,6 +130,8 @@ def load_bereliable(path: Path) -> BEReliableDataset:
         raw = yaml.safe_load(path.read_text(encoding="utf-8"))
     except yaml.YAMLError as exc:
         raise BEReliableError(f"invalid YAML in {path}: {exc}") from exc
+    except OSError as exc:
+        raise BEReliableError(f"cannot read {path}: {exc}") from exc
     if not isinstance(raw, Mapping):
         raise BEReliableError(f"{path}: top level must be a mapping")
     if raw.get("schema") != BERELIABLE_SCHEMA:
