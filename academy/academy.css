@@ -145,6 +145,12 @@ table.dtable { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 .lab-form select, .lab-form input[type=text], .lab-form input[type=number] { font: inherit; padding: 6px 8px; border: 1px solid var(--rule-2); border-radius: var(--radius); background: #fff; color: var(--ink); max-width: 100%; }
 .lab-form input[type=text] { flex: 1 1 14rem; }
 .lab-form input[type=file] { max-width: 100%; }
+/* an inline option label wrapping a select whose option labels are long
+   (the P10 scenario picker) must not widen a phone page by its intrinsic
+   width: the control shrinks to its container and ellipsises */
+label.opt-inline { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; max-width: 100%; vertical-align: top; }
+label.opt-inline select { max-width: 100%; min-width: 0; text-overflow: ellipsis; }
+label.opt-inline input[type=text] { min-width: 0; }
 .lab-form select { width: 100%; max-width: 100%; text-overflow: ellipsis; }
 .io-json { max-width: 100%; overflow-x: auto; font-size: 0.8em; }
 .lab-param-label { font-size: 0.95rem; }

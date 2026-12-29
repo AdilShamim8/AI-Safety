@@ -822,6 +822,7 @@ ACADEMY_DEFINE("path", {
    "projects": [
     "P10"
    ],
+   "lab": "assurance-dossier",
    "summary": "Draft a safety case with claims, evidence, rebuttals and residual risk, and open the P10 dossier.",
    "artifact": "Safety-case draft (the P10 dossier opens)",
    "modes": {

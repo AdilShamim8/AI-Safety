@@ -77,6 +77,7 @@ ACADEMY_DEFINE("manifest", {
   "day-07"
  ],
  "labs": [
+  "assurance-dossier",
   "calibration-honesty",
   "causal-patching",
   "control-protocol",

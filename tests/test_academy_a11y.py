@@ -106,6 +106,9 @@ def test_phone_layout_rules_exist() -> None:
     # steps pushed 60px past 360px by a text run alone)
     assert "main p, main li" in CSS and "overflow-wrap: anywhere" in CSS
     assert "pre { overflow-wrap: normal; }" in CSS, "code keeps its own scroll"
+    # an inline option label's select shrinks to its container (the P10
+    # scenario picker was 414px wide inside a 360px page)
+    assert "label.opt-inline select { max-width: 100%;" in CSS
 
 
 def test_form_controls_carry_a_name_source() -> None:
