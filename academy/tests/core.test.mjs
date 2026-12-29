@@ -34,6 +34,8 @@ test('normalisation ignores case, diacritics, punctuation and whitespace only', 
   assert.strictEqual(n('Crème brûlée'), 'creme brulee');
   assert.notEqual(n('reward model'), n('reward models'), 'plural is a different string');
   assert.strictEqual(A.util.levenshtein('kitten', 'sitting'), 3);
+  assert.strictEqual(A.util.levenshtein('modle', 'model'), 1, 'a transposition is one edit (Damerau)');
+  assert.strictEqual(A.util.levenshtein('abcd', 'badc'), 2, 'OSA: two disjoint transpositions are two');
   assert.strictEqual(A.util.levenshtein('Reward-Hacking', 'reward hacking'), 0);
 });
 

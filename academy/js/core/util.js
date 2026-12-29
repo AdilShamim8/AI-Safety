@@ -101,22 +101,30 @@
       .trim()
       .replace(/\s+/g, ' ');
   };
+  // Damerau-Levenshtein (optimal string alignment): substitutions, insertions,
+  // deletions and TRANSPOSITIONS of two adjacent characters each cost one, so a
+  // common human typo ("modle") is one edit, not two.
   U.levenshtein = function (a, b) {
     a = U.normalize(a);
     b = U.normalize(b);
     if (a === b) return 0;
     if (!a.length) return b.length;
     if (!b.length) return a.length;
-    var prev = new Array(b.length + 1);
-    for (var j = 0; j <= b.length; j++) prev[j] = j;
-    for (var i = 1; i <= a.length; i++) {
-      var cur = [i];
-      for (var k = 1; k <= b.length; k++) {
-        cur[k] = Math.min(prev[k] + 1, cur[k - 1] + 1, prev[k - 1] + (a[i - 1] === b[k - 1] ? 0 : 1));
+    var n = a.length, m = b.length;
+    var d = [];
+    for (var i = 0; i <= n; i++) { d[i] = [i]; }
+    for (var k = 0; k <= m; k++) { d[0][k] = k; }
+    for (var ii = 1; ii <= n; ii++) {
+      for (var jj = 1; jj <= m; jj++) {
+        var cost = a[ii - 1] === b[jj - 1] ? 0 : 1;
+        var best = Math.min(d[ii - 1][jj] + 1, d[ii][jj - 1] + 1, d[ii - 1][jj - 1] + cost);
+        if (ii > 1 && jj > 1 && a[ii - 1] === b[jj - 2] && a[ii - 2] === b[jj - 1]) {
+          best = Math.min(best, d[ii - 2][jj - 2] + 1);
+        }
+        d[ii][jj] = best;
       }
-      prev = cur;
     }
-    return prev[b.length];
+    return d[n][m];
   };
 
   U.escape = function (s) {
