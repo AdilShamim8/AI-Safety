@@ -6,7 +6,8 @@ ACADEMY_DEFINE("manifest", {
   "day-10",
   "day-16",
   "day-17",
-  "day-18"
+  "day-18",
+  "day-20"
  ],
  "banks": [
   "day-02",
@@ -14,7 +15,8 @@ ACADEMY_DEFINE("manifest", {
   "day-10",
   "day-16",
   "day-17",
-  "day-18"
+  "day-18",
+  "day-20"
  ],
  "available": [
   "day-02",
@@ -22,7 +24,8 @@ ACADEMY_DEFINE("manifest", {
   "day-10",
   "day-16",
   "day-17",
-  "day-18"
+  "day-18",
+  "day-20"
  ],
  "checkpoints": [],
  "labs": [
@@ -73,7 +76,13 @@ ACADEMY_DEFINE("manifest", {
   "data-control-flow-separation": "day-18",
   "mcp-topology-trust": "day-18",
   "tool-poisoning": "day-18",
-  "memory-attack-window": "day-18"
+  "memory-attack-window": "day-18",
+  "memorization-laws": "day-20",
+  "membership-inference-privacy": "day-20",
+  "differential-privacy-accounting": "day-20",
+  "model-weight-provenance": "day-20",
+  "supply-chain-security": "day-20",
+  "license-lineage": "day-20"
  },
  "diagnostic": false
 });
