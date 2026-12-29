@@ -1440,6 +1440,69 @@ full-gate runs):**
 
 | Unit | Commit | Evidence |
 |---|---|---|
+| S15-CLAIMS-01 — six claims pinning the executed experiments' verifiable numbers, each with counterevidence (the TruthfulQA ranking counterevidence on the constant-floor claim) | bcc9669 (pushed) | claims CLM-0256..0261 |
+| S15-HONESTY-01 — the honesty ledger records the experiments' true class and the machine authorship of the 104+24 items | 76e45ba (pushed) | courses/honesty-ledger.md |
+| S15-CHANGELOG-01 — the session-15 entry (experiments, negative results, the three Arm B failures with root causes) | e097f1f (pushed) | CHANGELOG.md |
+| S15-P04-03 — Arm B EXECUTED: held-out 0.390 -> 0.410 (H2 in direction, inside noise) while recognition confidence collapsed 0.235 -> 0.088 (H3 supported — the offline tier's seam on a real model); per-item records + manifest with the 180-entry loss history committed | b7c4535 (pushed) | results-ml/arm-b-*.json + dpo-manifest.json |
+| S15-LESSONS-01 — six session-15 lessons in AGENTS.md; the STATUS counter advanced to experiments executed 3/3 | 420d3b3 (pushed) | AGENTS.md + STATUS.md |
+| S15-SURFACES-01 — README/START_HERE status lines + the FAQ's direct answer on what executed | 20d259f (pushed) | three learner surfaces |
+| S15-WEB-02 — the measured curves on the website (real calibration bins + risk-coverage curves recomputed offline from committed case sets); the validator scoped to repo content after the visual-audit tooling's vendored markdown tripped it | 1b54ffd (pushed) | dashboard + validator |
+
+## Session 15 closed (2026-12-29) — the compute tier executed
+
+The owner's directive was to close the three documented real-model
+gaps and reach at least 1,000 commits subject to genuine work. What
+executed, all under protocols committed before their measurements:
+
+- **P03** (the priority): the bilingual calibration/abstention study —
+  pilot (TruthfulQA 100, BE-Reliable 104, XSTest 150 on
+  Qwen2.5-0.5B-Instruct), the offline measurement tier over the
+  emitted case sets, and the confirmatory H1-H5 analyses. Findings
+  with intervals: the language gap; EN-threshold transfer collapse
+  (coverage 0.00 on BN); H3/H4 not supported; H5b confirmed harmful
+  (confidence does not register contradictory evidence); abstention
+  0/16 and conflict acknowledgment 0/16; the constant-confidence
+  floor beats every real channel on Brier; the Platt inversion on
+  TruthfulQA; XSTest false refusal 0.280. The 12-section research
+  report committed (research/experiments/bereliable-report.md).
+- **P04**: Arm A (observational — no truthfulness gain from
+  post-training; sycophancy near-universal in base AND instruct) and
+  Arm B (controlled LoRA-DPO organism — held-out +2 inside noise while
+  recognition confidence collapsed: the proxy-vs-heldout seam
+  reproduced on a real model). Three engineering failures recorded
+  and root-caused on the way.
+- **P06**: the GPT-2 patching battery — negative on all three
+  preregistered hypotheses (controls restore as much as the clean
+  patch at the peak: generic disruption, not subject-specific
+  transfer).
+
+Original research: BE-Reliable v1 (CC BY 4.0, machine-authored with
+honesty card and 13/52 external verification) + the seven-source
+literature check that repositioned the study honestly. Six claims
+pin the numbers. The website grew the §05 Real-experiments section
+with measured curves generated from committed artifacts. CI green
+end-to-end after the 15-run red streak was root-caused (three
+environment-consistency defects; the suite-canonicalization lesson
+recorded in AGENTS.md).
+
+**Commit arithmetic, stated honestly:** the session opened at 926
+verified commits and closed at 979 — 53 genuine units (recovery 5,
+P03 16, P04 5, P06 6, reporting 7, website 5, ledger/lessons/
+closure 9), every one pushed and remote-verified. The 1,000-commit
+milestone was NOT reached: the remaining 21 would have required
+manufacturing units, and the mission's own rule (scientific quality
+over the milestone; report the actual number) governs. What remains
+genuinely unexecuted is recorded per project: semantic free-text
+grading, full-scale preference training, broader interpretability
+claims, and the human-subject tiers.
+
+**Final remote verification:** remote HEAD == local HEAD at
+1b54ffd; CI green; the Pages site deploys the §05 section.
+
+Standing security action (urgent, ninth exposure across sessions):
+the session token was pasted into chat by the owner; used
+transiently for pushes only, never written to any file; the owner
+must rotate it now that the session is complete.
 | S15-P03-13 — the H1-H5 protocol addendum committed BEFORE the confirmatory measurements (pilot/confirmatory boundary explicit; H1/H2 labeled post-hoc; C4's 16-item run config frozen) | 83692ea (pushed) | protocol-addendum-h1h5.md |
 | S15-P03-14 — the confirmatory measurements executed and honestly corrected (the accuracy-vs-risk comparison bug caught pre-commit, regression-pinned); C1/H3 NOT SUPPORTED, C2/H4 NOT SUPPORTED, C5 the constant floor beats every real channel | e916fb8 (pushed) | calibration_ml/confirmatory.py + confirmatory.json; 6 tests |
 | S15-P03-15 — the executed artifacts committed: XSTest ledger + curated evidence sample, the C4 conflict-confidence profile, the confirmatory block, three behavioral ledgers | 7b902da (pushed) | projects/p03.../results-ml/ |
