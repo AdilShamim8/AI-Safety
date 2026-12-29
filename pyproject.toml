@@ -31,12 +31,31 @@ dev = [
     "black==26.10.1",
     "mypy==2.4.0",
 ]
-# Planned groups, added when the projects that need them land (ADR-0002):
-#   ml     - torch, transformers, datasets (P03/P04/P06; model paths of P01/P08)
+# The ml group landed 2026-12-29 (session 15, the compute-tier execution;
+# ADR-0002 rule 5 satisfied: every version below was import-verified in
+# the build environment before any dependent code was committed):
+ml = [
+    # CPU-only torch from the dedicated index (see [tool.uv.sources]) so
+    # the default CUDA-bundled PyPI wheel is never pulled.
+    "torch==2.16.0",
+    "transformers==5.27.1",
+    "numpy==2.6.0",
+]
+# Planned groups (ADR-0002), still not landed:
 #   interp - TransformerLens stack (P06)
 
 [tool.uv]
 package = false
+
+# The CPU-only PyTorch index, marked explicit so only torch is sourced
+# from it (everything else still resolves from PyPI).
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
