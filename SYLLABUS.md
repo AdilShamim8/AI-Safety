@@ -81,12 +81,12 @@ P09 shift/subgroup reliability (Ch.17) · P10 capstone assurance dossier
 (Ch.22+24). Full specifications land with each project's directory;
 requirements are tracked in `planning/content-matrix.yaml`.
 
-## The Academy's day map (under construction)
+## The Academy's day map
 
 The [AI Safety Academy](academy/index.html) sequences the same chapters and
 projects as a path of 30 days — units of study, never calendar dates —
 with a prerequisite diagnostic on Day 01 and cumulative checkpoints on
-Days 07, 15, 24 and 30. The planned mapping:
+Days 07, 15, 24 and 30. Every day of the path is built; the mapping:
 
 - **Phase 1 (Days 01–07):** Day 01 diagnostic + Ch.01 · Day 02 Ch.01 ·
   Day 03 Ch.02 · Day 04 Ch.02 + P01 · Day 05 Ch.03 + P02 · Day 06 Ch.04 +

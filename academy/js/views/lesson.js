@@ -89,7 +89,7 @@
         var secs = U.el('ul');
         cp.sections.forEach(function (s) { secs.appendChild(U.el('li', {}, [U.el('strong', { text: s.title + '. ' }), document.createTextNode(s.items.length + ' items')])); });
         holder.appendChild(secs);
-        holder.appendChild(U.el('p', { class: 'small muted', text: 'Unassisted: no hints, and a "not sure" does not count toward the pass. The pass needs ' + pct(cp.passFraction) + ' of answers clean. Five to fifteen items per section cannot resolve a rate finely — the report carries intervals, not just scores.' }));
+        holder.appendChild(U.el('p', { class: 'small muted', text: 'Unassisted: no hints, and there is no skip — answer every item. An answer marked "not sure" does not count toward the pass. The pass needs ' + pct(cp.passFraction) + ' of answers clean. Five to fifteen items per section cannot resolve a rate finely — the report carries intervals, not just scores.' }));
         var go = U.el('button', { type: 'button', class: 'btn', text: 'Begin the checkpoint' });
         go.addEventListener('click', function () { CP.begin(day); draw(); });
         holder.appendChild(U.el('div', { class: 'btn-row' }, [go]));

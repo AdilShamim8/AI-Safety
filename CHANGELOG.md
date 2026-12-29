@@ -47,10 +47,18 @@ Unreleased until a tagged release exists.
   ran in its gate — FIX-04), and GitHub Pages never published the
   underscore-named lab registry, so the live app had no labs (FIX-05; the
   registry is renamed and the repo validator now refuses such paths).
-- **Known limitations:** the Academy is under construction; its mastery
-  estimate is a heuristic labelled as such; the diagnostic gives mode
-  advice and never switches the mode; no certification, expertise guarantee
-  or career promise.
+- **Known limitations:** the Academy is complete as its acceptance list
+  specifies it and says what that does not mean (`academy/README.md`) — its
+  mastery estimate is a heuristic labelled as such, its item banks were
+  authored in one pass and not trialled on learners; the diagnostic gives
+  mode advice and never switches the mode; no certification, expertise
+  guarantee or career promise.
+- **Closing fixes (2026-12-30):** three learner-facing surfaces had kept
+  the "under construction" phrase after the close — the dashboard's
+  Academy paragraph, the syllabus heading and the line above — and the
+  checkpoint intro read as if "not sure" let a learner abstain, where the
+  question component requires an answer and treats "not sure" as a flag
+  on it. A test now ties the build-state wording to the manifest.
 
 ### Session 15 — the compute tier executed: real-model experiments for P03, P04, P06 (2026-12-29)
 

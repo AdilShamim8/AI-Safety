@@ -1868,3 +1868,30 @@ tiers only; instrument accessibility audits, not a WCAG certification; and
 the chapter and project inconsistencies recorded above for their owners.
 Process lessons of the close are in AGENTS.md (session-16 lessons 9–10:
 parity across runtimes, and a lab's commands are commands).
+
+**Ledger continued (5) — 2026-12-30, after the production audit of the
+close:** at 92d4156 GitHub Pages served seventeen checked files
+byte-identical to git's blobs; the live audit over 62 routes — the site
+dashboard, the Academy's 15 views, its 30 day pages and its 12 labs —
+passed with no console error, HTTP error, external request or horizontal
+overflow at 390 px (and at 360/768/1440 for the 20 widest-risk routes),
+every lab auto-run and re-run from its button, the four checkpoint days
+each showing "Begin the checkpoint". Two findings came out of that
+audit; FIX-08 (the unit that carries this paragraph) fixes both. (1) L04
+said every surface states what completion does and does not mean; three
+had kept "under construction" — the dashboard's Academy paragraph (in
+the template, so the regenerated page carried it too), the syllabus's
+day-map heading and the changelog's limitations line — and the checkpoint
+intro read as if "not sure" let a learner abstain, where the question
+component refuses an empty answer and treats "not sure" as a flag on an
+answer (the engine's contract was right; the sentence was not).
+`tests/test_academy_data.py` now pins the build-state wording to the
+manifest and the checkpoint intro to the component's rule. (2) The
+authored-lessons ratchet had never been raised past its first six
+entries: the workspace unit driver rewrote the main tree's test file
+instead of the clean worktree's, and its copy-back undid the rewrite —
+the step printed nothing and the gate stayed green. The driver now runs
+the step in the worktree and asserts its effect; the ratchet lists all
+30 day files (26 lesson days and the four thin checkpoint-day files).
+This is the 84th unit of the session by git; the 150-commit target
+remains NOT reached, and nothing was manufactured toward it.

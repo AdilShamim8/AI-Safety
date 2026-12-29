@@ -270,6 +270,23 @@ Six catches this session, each now an instrument or a written rule:
    artifact the repository does not ship is described in the intro, not
    listed as a command.
 
+11. **A claim about "every surface" is a search, not a summary.** The closing
+    unit said every surface states what completion does and does not mean;
+    three had kept "under construction" — the dashboard's Academy paragraph
+    (in the template, so the regenerated page carried it too), the syllabus
+    heading and the changelog's limitations line (FIX-08). When a unit changes
+    a state word, search the whole tree for the old phrase, templates as well
+    as generated pages, and pin the new state with a test that reads the data
+    it follows.
+12. **A driver step must check its own effect.** The workspace unit driver's
+    ratchet step rewrote the main tree's test file — it never changed into the
+    clean worktree it had just built — and the copy-back from the worktree
+    undid the rewrite in the same breath: the authored-lessons ratchet sat at
+    its first six entries for 26 lesson days while every unit printed "gate
+    green" (FIX-08). The step now runs in the worktree and asserts the list it
+    wrote; a step that cannot observe its own result is a print statement.
+
+
 ## Session-5 lessons (2026-10-28)
 
 - Responsive work opens with a measurement, not an opinion. The

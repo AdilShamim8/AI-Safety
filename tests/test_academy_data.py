@@ -28,12 +28,36 @@ DATA = REPO_ROOT / "academy" / "data"
 # Lessons that have landed. Raised in the same commit as each day's content;
 # the test fails if one of them disappears from disk.
 AUTHORED_LESSONS: tuple[str, ...] = (
+    "day-01",
     "day-02",
     "day-03",
+    "day-04",
+    "day-05",
+    "day-06",
+    "day-07",
+    "day-08",
+    "day-09",
     "day-10",
+    "day-11",
+    "day-12",
+    "day-13",
+    "day-14",
+    "day-15",
     "day-16",
     "day-17",
     "day-18",
+    "day-19",
+    "day-20",
+    "day-21",
+    "day-22",
+    "day-23",
+    "day-24",
+    "day-25",
+    "day-26",
+    "day-27",
+    "day-28",
+    "day-29",
+    "day-30",
 )
 
 # A calendar DAY is a month name next to a day number, in either order
@@ -327,3 +351,76 @@ def test_instrument_catches_prose_in_a_lab_command() -> None:
     rep = va.Report()
     va.check_lab(dict(base, commands=['python -c "print(max(1, 2))"']), projects, rep)
     assert not any("prose note" in h for h in rep.hard), rep.hard
+
+
+# The claim pattern: a surface that says the Academy IS under construction.
+# Naming the phrase in a narrative line ("kept the 'under construction' phrase")
+# is history, not a claim, and is left alone.
+_CLAIMS_CONSTRUCTION = re.compile(
+    r"\b(?:is|are|still|remains?|remained|named|open|stays)\s+(?:as\s+)?under construction\b", re.I
+)
+SURFACES = (
+    "README.md",
+    "START_HERE.md",
+    "ROADMAP.md",
+    "FAQ.md",
+    "SYLLABUS.md",
+    "planning/ACADEMY_PLAN.md",
+    "academy/README.md",
+    "scripts/dashboard_template.html",
+)
+
+
+def test_build_state_wording_follows_the_manifest() -> None:
+    """While every day of the path is on disk, no learner-facing surface says
+    the Academy is under construction: the wording follows the manifest, never
+    memory. FIX-08 found three surfaces that had kept the phrase after the
+    close — the dashboard's Academy paragraph (in the template, so the
+    regenerated page carried it), the syllabus heading and the changelog's
+    limitations line. The template is checked, not only the generated page."""
+    data = va.load_data_files(va.Report())
+    days = [d for phase in data["path"]["phases"] for d in phase["days"]]
+    on_disk = set(data["manifest"]["lessons"])
+    assert set(days) <= on_disk, sorted(set(days) - on_disk)
+
+    # whitespace is squashed: a phrase may wrap across lines in the source
+    def flat(rel: str) -> str:
+        return " ".join((REPO_ROOT / rel).read_text(encoding="utf-8").split())
+
+    stale = [rel for rel in SURFACES if _CLAIMS_CONSTRUCTION.search(flat(rel))]
+    assert not stale, f"these surfaces still say the Academy is under construction: {stale}"
+    # the dashboard that ships says what its template says
+    assert "Complete as its acceptance list specifies it" in flat("scripts/dashboard_template.html")
+    assert "Complete as its acceptance list specifies it" in flat("index.html")
+    assert not _CLAIMS_CONSTRUCTION.search(
+        flat("index.html")
+    ), "the generated dashboard claims construction"
+    # the changelog's session-16 entry: the history may be narrated, the claim may not return
+    log = (REPO_ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    start = log.index("### Session 16")
+    end = log.find("\n### ", start + 1)
+    entry = " ".join(log[start : end if end >= 0 else None].split())
+    assert not _CLAIMS_CONSTRUCTION.search(entry), "the session-16 entry claims construction"
+
+
+def test_checkpoint_intro_states_the_rule_the_component_enforces() -> None:
+    """The checkpoint has no skip: the question component refuses an empty
+    answer ("Choose or type an answer first.") and treats "not sure" as a flag
+    on an answer, never as an abstention. The intro on a checkpoint day says
+    exactly that (FIX-08: it read as if "not sure" let a learner pass on an
+    item). The two halves are pinned together so neither drifts from the other."""
+    views = REPO_ROOT / "academy" / "js" / "views"
+    lesson = (views / "lesson.js").read_text(encoding="utf-8")
+    question = (views / "question.js").read_text(encoding="utf-8")
+    grading = (REPO_ROOT / "academy" / "js" / "core" / "grading.js").read_text(encoding="utf-8")
+    at = lesson.index("there is no skip")
+    intro = lesson[at : at + 130]
+    assert (
+        "answer every item" in intro and 'An answer marked "not sure" does not count' in intro
+    ), intro
+    # the component enforces it: no answer, no submission — "not sure" alone is not an answer
+    guard = question[question.index("if (!A.grading.isAnswered(item, response))") :][:120]
+    assert "Choose or type an answer first." in guard, guard
+    assert "G.isAnswered = function (item, response)" in grading
+    # and the flag rides on the answer that was given
+    assert "uncertain: ub.checked" in question
