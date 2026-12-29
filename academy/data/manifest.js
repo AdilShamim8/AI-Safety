@@ -8,7 +8,8 @@ ACADEMY_DEFINE("manifest", {
   "day-16",
   "day-17",
   "day-18",
-  "day-20"
+  "day-20",
+  "day-22"
  ],
  "banks": [
   "day-01",
@@ -19,6 +20,7 @@ ACADEMY_DEFINE("manifest", {
   "day-17",
   "day-18",
   "day-20",
+  "day-22",
   "diagnostic"
  ],
  "available": [
@@ -29,7 +31,8 @@ ACADEMY_DEFINE("manifest", {
   "day-16",
   "day-17",
   "day-18",
-  "day-20"
+  "day-20",
+  "day-22"
  ],
  "checkpoints": [],
  "labs": [
@@ -102,7 +105,13 @@ ACADEMY_DEFINE("manifest", {
   "differential-privacy-accounting": "day-20",
   "model-weight-provenance": "day-20",
   "supply-chain-security": "day-20",
-  "license-lineage": "day-20"
+  "license-lineage": "day-20",
+  "cot-faithfulness": "day-22",
+  "faithfulness-measurement": "day-22",
+  "monitorability": "day-22",
+  "obfuscated-reasoning": "day-22",
+  "oversight-flip": "day-22",
+  "cot-steerability": "day-22"
  },
  "diagnostic": true
 });
