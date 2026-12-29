@@ -102,6 +102,10 @@ def test_phone_layout_rules_exist() -> None:
     assert "pre.commands { white-space: pre-wrap; word-break: break-word; }" in CSS
     assert ".io-json { max-width: 100%; overflow-x: auto;" in CSS
     assert ".lab-form select { width: 100%; max-width: 100%;" in CSS
+    # a long identifier in prose must not widen a phone page (Day 12's lab
+    # steps pushed 60px past 360px by a text run alone)
+    assert "main p, main li" in CSS and "overflow-wrap: anywhere" in CSS
+    assert "pre { overflow-wrap: normal; }" in CSS, "code keeps its own scroll"
 
 
 def test_form_controls_carry_a_name_source() -> None:

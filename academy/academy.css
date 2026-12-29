@@ -150,6 +150,12 @@ table.dtable { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 .lab-param-label { font-size: 0.95rem; }
 .lab-out { margin-top: 8px; }
 pre.commands { white-space: pre-wrap; word-break: break-word; }
+/* a long identifier in prose (a repository path, a snake_case name) has no
+   break opportunity and widens a phone page by its text run alone — Day 12's
+   lab steps pushed 60px past a 360px viewport with no element box out of
+   place. Prose may break anywhere when it must; pre keeps its own scroll. */
+main p, main li, main dd, main dt, main summary, main blockquote, main figcaption, main caption, main td, main th, main h1, main h2, main h3, main h4 { overflow-wrap: anywhere; }
+pre { overflow-wrap: normal; }
 .dtable.nowrap-first td:not(:last-child), .dtable.nowrap-first th:not(:last-child) { white-space: nowrap; }
 .dtable.wide-last td:last-child { min-width: 18rem; max-width: 32rem; }
 .lab-list { padding-left: 1.2em; }
