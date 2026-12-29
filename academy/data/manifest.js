@@ -16,7 +16,8 @@ ACADEMY_DEFINE("manifest", {
   "day-18",
   "day-20",
   "day-22",
-  "day-23"
+  "day-23",
+  "day-25"
  ],
  "banks": [
   "day-01",
@@ -35,6 +36,7 @@ ACADEMY_DEFINE("manifest", {
   "day-20",
   "day-22",
   "day-23",
+  "day-25",
   "diagnostic"
  ],
  "available": [
@@ -53,7 +55,8 @@ ACADEMY_DEFINE("manifest", {
   "day-18",
   "day-20",
   "day-22",
-  "day-23"
+  "day-23",
+  "day-25"
  ],
  "checkpoints": [
   "day-07"
@@ -171,7 +174,13 @@ ACADEMY_DEFINE("manifest", {
   "embodied-pipeline-stages": "day-23",
   "linguistic-physical-misalignment": "day-23",
   "sensor-shift-sim-to-real": "day-23",
-  "multimodal-case-audit": "day-23"
+  "multimodal-case-audit": "day-23",
+  "uplift-vs-ability": "day-25",
+  "elicitation-ladder": "day-25",
+  "capability-mirage": "day-25",
+  "release-framework-claims": "day-25",
+  "dual-use-ledger": "day-25",
+  "release-gate-design": "day-25"
  },
  "diagnostic": true
 });
