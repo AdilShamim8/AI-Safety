@@ -128,8 +128,12 @@ carry written protocols for whoever does.
 - Comparison notes: 6 (C01–C05 planned set + the C06 extension 2026-10-25: safety cases vs red-team reports)
 - Incident analyses: 14 (session 1: Air Canada, DPD, Chevy; session 2: AI Overviews, MyCity, Cursor, Slack exfil, Samsung, Bing prompt, Tay, Sydney, Galactica, EEOC-iTutorGroup, Amazon recruiting — page-inspect-gated, registers SRC-REPORT-017..041)
 - From-scratch researcher track: 7 / 7 modules complete (2026-10-22: notes + 6 stdlib code modules + 174 tests + 3 protocol templates; registers/claims/notices/glossary updated)
-- Real local-model experiments executed: 0 / 3 required (recorded honestly;
-  compute-tier projects mark their own execution status truthfully)
+- Real local-model experiments executed: **3 / 3** (2026-12-29, session 15:
+  P03 bilingual calibration/abstention on Qwen2.5-0.5B-Instruct; P04 both arms
+  — the observational checkpoint comparison AND the controlled LoRA-DPO
+  organism; P06 the GPT-2 patching battery with its negative result — every
+  one under a protocol committed before its measurements, artifacts committed
+  under projects/*/results-ml/)
 
 ## Blockers
 

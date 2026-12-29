@@ -161,6 +161,47 @@ for exactly this purpose:
    commits' content too. All session-3 generators after the fix use
    step dispatch.
 
+
+## Session-15 lessons (2026-12-29, the compute-tier execution)
+
+Six catches this session, each now an instrument or a written rule:
+
+1. **Piping a gate through `tail` re-earned the session-2 lesson**: three
+   red tests shipped inside a "green" commit because the pipe swallowed
+   pytest's exit code. The shell now runs `set -o pipefail` standing in
+   every gate invocation — and the fix-forward commit says so.
+2. **Library subclasses poison serialization at the worst moment**:
+   `torch.__version__` is a `TorchVersion` (a str SUBCLASS) that
+   PyYAML refuses to represent — a full 104-item scoring run crashed
+   at the WRITE step after ~50 minutes of compute. Provenance blocks
+   cast to plain builtins at the boundary, and a round-trip
+   regression pin tests the cast, not the assumption.
+3. **Suite-size pins must be environment-canonical**: the first
+   ml-gated test file collects 10 tests with the `ml` group and zero
+   in CI, so a raw collection count differs between environments and
+   a README number cannot satisfy both. `tests/_suite_canon.py`
+   declares the gated list once; every counting site excludes it. CI
+   had run red 15 straight pushes before this was found — the local
+   environment had the group installed, CI did not, and both were
+   "correct".
+4. **Register-id collisions are a real failure mode**: three new
+   register entries reused ids a later session had already occupied.
+   The uniqueness test caught it; the fix renumbered to the true next
+   free ids with cross-references updated in the same commit.
+5. **Compare like with like**: the first H3 verdict compared selective
+   ACCURACY against full-coverage RISK and reported "beats both
+   baselines" — arithmetically true, semantically false (the policy
+   did not beat answering everything). The corrected comparison
+   (accuracy vs accuracy) reversed the verdict to NOT SUPPORTED. The
+   regression pin asserts the comparison's arithmetic identity.
+6. **Real training code fails at the seams you don't smoke-test**: the
+   DPO organism crashed three times — autograd detached at `.item()`,
+   `round()` on a Tensor, and an OOM kill from ~2 GiB of gradients on
+   494M never-trained parameters that only the attention-projection
+   freeze had been applied to. Each fix was smoke-tested to the exact
+   failure point before the rerun; the three failure records stay in
+   the ledger.
+
 ## Session-5 lessons (2026-10-28)
 
 - Responsive work opens with a measurement, not an opinion. The
