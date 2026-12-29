@@ -654,6 +654,7 @@ ACADEMY_DEFINE("path", {
    "projects": [
     "P09"
    ],
+   "lab": "shift-audit",
    "summary": "Run a bounded shifted-data experiment and compare aggregate metrics with worst-group performance.",
    "artifact": "Shift taxonomy analysis with subgroup metrics",
    "modes": {

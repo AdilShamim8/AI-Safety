@@ -85,7 +85,8 @@ ACADEMY_DEFINE("manifest", {
   "injection-defense",
   "oversight-analogue",
   "preference-objective",
-  "reward-spec"
+  "reward-spec",
+  "shift-audit"
  ],
  "viz": [
   "charts"
