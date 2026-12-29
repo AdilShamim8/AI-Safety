@@ -1605,6 +1605,14 @@ was read by workflow rather than by the CI workflow alone. Fixed forward
 with three regression tests; the lesson is in AGENTS.md). The commit sha
 and the Pages run's result are in the unit ledger.
 
+**Second red gate, self-inflicted (fix-forward at the next commit):**
+7455df5 shipped with a black/ruff line-length violation in the engine test
+wrapper because the gate and the commit were chained in one shell line
+with `;` — the gate printed FAIL and the commit ran anyway. The defect
+was process, not code: nothing made the commit conditional on the gate.
+The session's unit runner now exits before touching git when any gate is
+red; ruff/black/pytest were green at the fix-forward commit.
+
 **Per-unit gate discipline for this session (stated so that no unit is
 reported greener than it is):** every unit runs `ruff`, `black --check`,
 `validate_repo`, `audit_missing`, the count-sync check, and the tests
