@@ -30,6 +30,7 @@ ACADEMY_DEFINE("manifest", {
  "checkpoints": [],
  "labs": [
   "evaluation-harness",
+  "oversight-analogue",
   "preference-objective",
   "reward-spec"
  ],

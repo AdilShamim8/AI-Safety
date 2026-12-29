@@ -273,6 +273,7 @@ ACADEMY_DEFINE("path", {
    "projects": [
     "P05"
    ],
+   "lab": "oversight-analogue",
    "summary": "Compare process and outcome supervision and run a bounded weak-to-strong analogue against checkable ground truth.",
    "artifact": "Oversight experiment report",
    "modes": {
