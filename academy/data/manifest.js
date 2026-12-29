@@ -7,6 +7,7 @@ ACADEMY_DEFINE("manifest", {
   "day-04",
   "day-05",
   "day-06",
+  "day-07",
   "day-08",
   "day-10",
   "day-16",
@@ -23,6 +24,7 @@ ACADEMY_DEFINE("manifest", {
   "day-04",
   "day-05",
   "day-06",
+  "day-07",
   "day-08",
   "day-10",
   "day-16",
@@ -40,6 +42,7 @@ ACADEMY_DEFINE("manifest", {
   "day-04",
   "day-05",
   "day-06",
+  "day-07",
   "day-08",
   "day-10",
   "day-16",
@@ -49,7 +52,9 @@ ACADEMY_DEFINE("manifest", {
   "day-22",
   "day-23"
  ],
- "checkpoints": [],
+ "checkpoints": [
+  "day-07"
+ ],
  "labs": [
   "calibration-honesty",
   "causal-patching",
