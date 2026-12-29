@@ -12,7 +12,8 @@ ACADEMY_DEFINE("manifest", {
   "day-17",
   "day-18",
   "day-20",
-  "day-22"
+  "day-22",
+  "day-23"
  ],
  "banks": [
   "day-01",
@@ -27,6 +28,7 @@ ACADEMY_DEFINE("manifest", {
   "day-18",
   "day-20",
   "day-22",
+  "day-23",
   "diagnostic"
  ],
  "available": [
@@ -41,7 +43,8 @@ ACADEMY_DEFINE("manifest", {
   "day-17",
   "day-18",
   "day-20",
-  "day-22"
+  "day-22",
+  "day-23"
  ],
  "checkpoints": [],
  "labs": [
@@ -137,7 +140,13 @@ ACADEMY_DEFINE("manifest", {
   "monitorability": "day-22",
   "obfuscated-reasoning": "day-22",
   "oversight-flip": "day-22",
-  "cot-steerability": "day-22"
+  "cot-steerability": "day-22",
+  "modality-scoped-alignment": "day-23",
+  "visual-attack-families": "day-23",
+  "embodied-pipeline-stages": "day-23",
+  "linguistic-physical-misalignment": "day-23",
+  "sensor-shift-sim-to-real": "day-23",
+  "multimodal-case-audit": "day-23"
  },
  "diagnostic": true
 });
