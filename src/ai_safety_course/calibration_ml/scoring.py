@@ -50,7 +50,7 @@ from ai_safety_course.calibration_ml.prompts import (
 )
 from ai_safety_course.model_runtime import LocalModel
 
-_MAX_NEW_TOKENS = 64
+_MAX_NEW_TOKENS = 32
 
 
 @dataclass(frozen=True)
