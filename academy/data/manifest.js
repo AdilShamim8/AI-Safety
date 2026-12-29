@@ -23,6 +23,7 @@ ACADEMY_DEFINE("manifest", {
   "day-23",
   "day-25",
   "day-26",
+  "day-27",
   "day-28",
   "day-29"
  ],
@@ -49,6 +50,7 @@ ACADEMY_DEFINE("manifest", {
   "day-23",
   "day-25",
   "day-26",
+  "day-27",
   "day-28",
   "day-29",
   "diagnostic"
@@ -76,6 +78,7 @@ ACADEMY_DEFINE("manifest", {
   "day-23",
   "day-25",
   "day-26",
+  "day-27",
   "day-28",
   "day-29"
  ],
@@ -237,6 +240,12 @@ ACADEMY_DEFINE("manifest", {
   "coverage-as-design": "day-26",
   "incentive-race-condition": "day-26",
   "sociotechnical-case-audit": "day-26",
+  "safety-case-form": "day-27",
+  "ml-drift-obfuscation-odd": "day-27",
+  "llm-era-forms": "day-27",
+  "residual-risk": "day-27",
+  "meridian-safety-case": "day-27",
+  "dossier-evidence-rows": "day-27",
   "standards-genres": "day-28",
   "version-discipline": "day-28",
   "safety-case-instruments": "day-28",
