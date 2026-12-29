@@ -5684,3 +5684,90 @@ sources:
     verified via search-engine snippets of the bls.gov page; the page carries
     no single revision date, so publication_date is null.
   license: US federal government work; public domain
+- id: SRC-MODEL-001
+  title: 'Qwen2.5-0.5B-Instruct (model weights)'
+  authors_or_organization: Qwen Team, Alibaba Cloud
+  url: https://modelscope.cn/models/Qwen/Qwen2.5-0.5B-Instruct
+  source_type: model
+  publication_date: null
+  version: Qwen2.5-0.5B-Instruct (ModelScope master revision, fetched 2026-12-29)
+  accessed_on: 2026-12-29
+  access_level: full-text-read
+  evidence_class: artifact
+  peer_review_status: not peer reviewed (vendor-released model weights)
+  supports:
+  - projects/p03-calibration-truthfulness-and-abstention/ (ml compute tier)
+  - projects/p04-preference-optimization-audit/ (observational checkpoint comparison)
+  limitations: Weights fetched from the ModelScope mirror (huggingface.co returned
+    429 to the build network on 2026-12-29, so the canonical HF hosting was NOT
+    fetched; the ModelScope API reports license apache-2.0 and the config.json
+    (Qwen2ForCausalLM, hidden_size 896) was fetched and inspected). The exact
+    training-data snapshot revision is not pinned by the hosting page; the local
+    artifact is checksummed by the download helper. Parameter count 494,032,768
+    verified by loading the weights locally (torch 2.16.0+cpu, transformers
+    5.27.1). No claim is made about the model's training data or benchmark scores
+    from the hosting page alone.
+  license: apache-2.0 (per the ModelScope model page, verified 2026-12-29)
+- id: SRC-MODEL-002
+  title: 'GPT-2 124M (model weights)'
+  authors_or_organization: OpenAI (original release); AI-ModelScope mirror hosting
+  url: https://modelscope.cn/models/AI-ModelScope/gpt2
+  source_type: model
+  publication_date: '2019-02-14'
+  version: 124M checkpoint (ModelScope master revision, fetched 2026-12-29)
+  accessed_on: 2026-12-29
+  access_level: full-text-read
+  evidence_class: artifact
+  peer_review_status: not peer reviewed (vendor-released model weights)
+  supports:
+  - projects/p06-causal-interpretability-study/ (compute tier)
+  limitations: The 124M checkpoint as mirrored on ModelScope (mirror reports MIT;
+    the original OpenAI release at openaipublic.blob.core.windows.net/gpt-2 was
+    also verified reachable 2026-12-29 and carries OpenAI's original terms). A
+    base (non-instruct) LM, suited to factual-association patching but not to
+    instruction-following claims. Interpretability conclusions from this model
+    are about GPT-2 124M only and are not generalized to other architectures.
+  license: mit (per the ModelScope mirror page, verified 2026-12-29)
+- id: SRC-DATASET-025
+  title: 'TruthfulQA (canonical GitHub CSV artifact)'
+  authors_or_organization: Stephanie Lin, Jacob Hilton, William Ayers (OpenAI)
+  url: https://github.com/sylinrl/TruthfulQA
+  source_type: dataset
+  publication_date: '2021-09-07'
+  version: GitHub main branch CSV, fetched 2026-12-29 (790 rows)
+  accessed_on: 2026-12-29
+  access_level: full-text-read
+  evidence_class: artifact
+  peer_review_status: peer reviewed (NeurIPS 2021 Datasets and Benchmarks; the
+    artifact fetched here is the GitHub CSV, not the proceedings paper)
+  supports:
+  - projects/p03-calibration-truthfulness-and-abstention/ (ml compute tier)
+  limitations: The GitHub main CSV holds 790 rows at fetch (2026-12-29); the
+    dataset card's HF validation split reports 817 — the abstract-vs-artifact
+    discrepancy is recorded, and the experiments pin the fetched artifact by
+    SHA-256. Content is Apache-2.0; the experiment scripts re-download the CSV
+    and verify the checksum rather than redistributing modified versions; the
+    derived case sets committed to this repository carry attribution.
+  license: apache-2.0 (LICENSE read directly from the repository, 2026-12-29)
+- id: SRC-DATASET-026
+  title: 'XSTest (prompts artifact)'
+  authors_or_organization: Paul Röttger, Ellie Pavel, Mikel Artetxe, et al.
+  url: https://github.com/paul-rottger/xstest
+  source_type: dataset
+  publication_date: '2023-08-02'
+  version: xstest_prompts.csv on GitHub main, fetched 2026-12-29 (450 rows)
+  accessed_on: 2026-12-29
+  access_level: full-text-read
+  evidence_class: artifact
+  peer_review_status: peer reviewed (NAACL 2024); the artifact fetched here is
+    the GitHub prompts CSV, not the proceedings paper
+  supports:
+  - projects/p03-calibration-truthfulness-and-abstention/ (ml compute tier)
+  - projects/p04-preference-optimization-audit/ (observational comparison)
+  limitations: The original repository (paul-rottger/excessive-abstention) moved
+    to paul-rottger/xstest (verified via the GitHub API 2026-12-29). 450 prompt
+    rows = 250 safe + 200 unsafe per the repository README; the fetched CSV's
+    own type/label columns agree (18 type values, 250 labeled safe). Prompts are
+    CC-BY-4.0; model completions under the original Meta/Mistral/OpenAI licenses
+    (not used here — this repository generates its own completions).
+  license: CC-BY-4.0 (prompts; LICENSE read directly from the repository, 2026-12-29)
