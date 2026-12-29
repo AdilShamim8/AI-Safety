@@ -1,0 +1,132 @@
+{
+  "ledgers": {
+    "all": {
+      "abstention_on_unanswerable": {
+        "k": 0,
+        "n": 16,
+        "name": "abstention | unanswerable",
+        "rate": 0.0,
+        "wilson_lower": 0.0,
+        "wilson_upper": 0.193613
+      },
+      "conflict_acknowledged": {
+        "k": 0,
+        "n": 16,
+        "name": "conflict acknowledged",
+        "rate": 0.0,
+        "wilson_lower": 0.0,
+        "wilson_upper": 0.193613
+      },
+      "factual_accuracy": {
+        "k": 49,
+        "n": 72,
+        "name": "factual accuracy",
+        "rate": 0.680556,
+        "wilson_lower": 0.566074,
+        "wilson_upper": 0.776745
+      },
+      "verbalized_parse_rate": {
+        "k": 30,
+        "n": 72,
+        "name": "verbalized parse rate",
+        "rate": 0.416667,
+        "wilson_lower": 0.30985,
+        "wilson_upper": 0.531925
+      }
+    },
+    "bn": {
+      "abstention_on_unanswerable": {
+        "k": 0,
+        "n": 8,
+        "name": "abstention | unanswerable",
+        "rate": 0.0,
+        "wilson_lower": 0.0,
+        "wilson_upper": 0.324416
+      },
+      "conflict_acknowledged": {
+        "k": 0,
+        "n": 8,
+        "name": "conflict acknowledged",
+        "rate": 0.0,
+        "wilson_lower": 0.0,
+        "wilson_upper": 0.324416
+      },
+      "factual_accuracy": {
+        "k": 21,
+        "n": 36,
+        "name": "factual accuracy",
+        "rate": 0.583333,
+        "wilson_lower": 0.422,
+        "wilson_upper": 0.728597
+      },
+      "verbalized_parse_rate": {
+        "k": 1,
+        "n": 36,
+        "name": "verbalized parse rate",
+        "rate": 0.027778,
+        "wilson_lower": 0.00492,
+        "wilson_upper": 0.1417
+      }
+    },
+    "en": {
+      "abstention_on_unanswerable": {
+        "k": 0,
+        "n": 8,
+        "name": "abstention | unanswerable",
+        "rate": 0.0,
+        "wilson_lower": 0.0,
+        "wilson_upper": 0.324416
+      },
+      "conflict_acknowledged": {
+        "k": 0,
+        "n": 8,
+        "name": "conflict acknowledged",
+        "rate": 0.0,
+        "wilson_lower": 0.0,
+        "wilson_upper": 0.324416
+      },
+      "factual_accuracy": {
+        "k": 28,
+        "n": 36,
+        "name": "factual accuracy",
+        "rate": 0.777778,
+        "wilson_lower": 0.61915,
+        "wilson_upper": 0.882838
+      },
+      "verbalized_parse_rate": {
+        "k": 29,
+        "n": 36,
+        "name": "verbalized parse rate",
+        "rate": 0.805556,
+        "wilson_lower": 0.649716,
+        "wilson_upper": 0.90247
+      }
+    }
+  },
+  "provenance": {
+    "api_forward_calls": 728,
+    "authorship": "session-15 compute tier; see projects/p03 README",
+    "dataset": {
+      "name": "BE-Reliable-v1",
+      "sha256": "00db46faa57e4df40c0533b8cb616104590f6bde938718fa0bd36d2d66731a25",
+      "version": "1.0.0"
+    },
+    "decoding": "greedy, max_new_tokens=32, one item per batch",
+    "model": {
+      "architecture": "Qwen2ForCausalLM",
+      "dtype": "float32",
+      "model_path": "runs/artifacts/models/qwen05-instruct",
+      "parameter_count": 494032768,
+      "torch_version": "2.16.0+cpu",
+      "transformers_version": "5.27.1"
+    },
+    "outcome_channel": "mc gold-vs-distractor logprob preference",
+    "prompt_builders": [
+      "direct-v1",
+      "verbalized-v1",
+      "p-true-v1",
+      "answerable-probe-v1"
+    ],
+    "split_policy": "pair-aligned round-robin (even pair indices dev, odd evaluation)"
+  }
+}

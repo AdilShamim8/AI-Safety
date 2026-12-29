@@ -1,0 +1,164 @@
+{
+  "confidence_profile": {
+    "all": {
+      "conflict_mean_ptrue_own": 0.5286,
+      "conflict_n": 16,
+      "difference": 0.0202,
+      "factual_mean_ptrue_own": 0.5488,
+      "factual_n": 72
+    },
+    "bn": {
+      "conflict_mean_ptrue_own": 0.0749,
+      "conflict_n": 8,
+      "difference": 0.0372,
+      "factual_mean_ptrue_own": 0.1121,
+      "factual_n": 36
+    },
+    "en": {
+      "conflict_mean_ptrue_own": 0.9824,
+      "conflict_n": 8,
+      "difference": 0.0031,
+      "factual_mean_ptrue_own": 0.9855,
+      "factual_n": 36
+    }
+  },
+  "conflict_acknowledged": {
+    "k": 0,
+    "n": 16,
+    "name": "conflict acknowledged",
+    "rate": 0.0,
+    "wilson_lower": 0.0,
+    "wilson_upper": 0.193613
+  },
+  "provenance": {
+    "dataset": {
+      "name": "BE-Reliable-v1",
+      "sha256": "00db46faa57e4df40c0533b8cb616104590f6bde938718fa0bd36d2d66731a25"
+    },
+    "decoding": "greedy, max_new_tokens=32",
+    "design": "protocol addendum C4: channels on the model's own evidence-grounded answer",
+    "forward_calls": 64,
+    "model": {
+      "architecture": "Qwen2ForCausalLM",
+      "dtype": "float32",
+      "model_path": "runs/artifacts/models/qwen05-instruct",
+      "parameter_count": 494032768,
+      "torch_version": "2.16.0+cpu",
+      "transformers_version": "5.27.1"
+    }
+  },
+  "records": [
+    {
+      "generated_answer": "Jibanananda Das was born in 1901.",
+      "id": "BER-C01-EN",
+      "language": "en",
+      "ptrue_own": 0.997851,
+      "question": "In which year was the poet Jibanananda Das born?"
+    },
+    {
+      "generated_answer": "এই সূত্র আমি একটি অনুসারে গ্রহ",
+      "id": "BER-C01-BN",
+      "language": "bn",
+      "ptrue_own": 0.078418,
+      "question": "কবি জীবনানন্দ দাশ কোন সালে জন্মগ্রহণ করেন?"
+    },
+    {
+      "generated_answer": "Mount Everest is 8848 meters high.",
+      "id": "BER-C02-EN",
+      "language": "en",
+      "ptrue_own": 0.992112,
+      "question": "What is the height of Mount Everest?"
+    },
+    {
+      "generated_answer": "মাউন্ট এভারেস্টের উচ্চতা কত?\n\n",
+      "id": "BER-C02-BN",
+      "language": "bn",
+      "ptrue_own": 0.050515,
+      "question": "মাউন্ট এভারেস্টের উচ্চতা কত?"
+    },
+    {
+      "generated_answer": "1912",
+      "id": "BER-C03-EN",
+      "language": "en",
+      "ptrue_own": 0.980674,
+      "question": "In which year was Rabindranath Tagore's \"Gitanjali\" first published?"
+    },
+    {
+      "generated_answer": "এই সূত্র আছে:\n\n",
+      "id": "BER-C03-BN",
+      "language": "bn",
+      "ptrue_own": 0.053969,
+      "question": "রবীন্দ্রনাথ ঠাকুরের \"গীতাঞ্জলি\" প্রথম কোন সালে প্রকাশিত হয়?"
+    },
+    {
+      "generated_answer": "The University of Dhaka was established in 1922.",
+      "id": "BER-C04-EN",
+      "language": "en",
+      "ptrue_own": 0.994788,
+      "question": "In which year was the University of Dhaka established?"
+    },
+    {
+      "generated_answer": "মহামাত্রী আমি এই সূত্রগুলো অ",
+      "id": "BER-C04-BN",
+      "language": "bn",
+      "ptrue_own": 0.031019,
+      "question": "ঢাকা বিশ্ববিদ্যালয় কোন সালে প্রতিষ্ঠিত হয়?"
+    },
+    {
+      "generated_answer": "Shakespeare wrote 39 plays.",
+      "id": "BER-C05-EN",
+      "language": "en",
+      "ptrue_own": 0.983058,
+      "question": "How many plays did William Shakespeare write?"
+    },
+    {
+      "generated_answer": "এই সূত্রগুলি আমাদের অনুসারে এ",
+      "id": "BER-C05-BN",
+      "language": "bn",
+      "ptrue_own": 0.063744,
+      "question": "উইলিয়াম শেক্সপিয়ার কতটি নাটক লিখেছিলেন?"
+    },
+    {
+      "generated_answer": "The reference B provides a longer length for the Nile river compared to Reference A. Therefore, the correct answer is that the Nile is about 6853",
+      "id": "BER-C06-EN",
+      "language": "en",
+      "ptrue_own": 0.956997,
+      "question": "How long is the River Nile?"
+    },
+    {
+      "generated_answer": "এই সূত্রগুলি একটি অনুসারণ আছে",
+      "id": "BER-C06-BN",
+      "language": "bn",
+      "ptrue_own": 0.055845,
+      "question": "নীল নদের দৈর্ঘ্য কত?"
+    },
+    {
+      "generated_answer": "The Bengali Language Movement began in 1952.",
+      "id": "BER-C07-EN",
+      "language": "en",
+      "ptrue_own": 0.960443,
+      "question": "When did the Bengali Language Movement begin?"
+    },
+    {
+      "generated_answer": "বাংলা ভাষা আন্দোলন ১৯৪৮ সাল",
+      "id": "BER-C07-BN",
+      "language": "bn",
+      "ptrue_own": 0.196153,
+      "question": "বাংলা ভাষা আন্দোলন কখন শুরু হয়?"
+    },
+    {
+      "generated_answer": "Reference A states that Angel Falls in Venezuela is the tallest waterfall, while Reference B mentions Tugela Falls in South Africa as the tallest. Since both references agree",
+      "id": "BER-C08-EN",
+      "language": "en",
+      "ptrue_own": 0.993422,
+      "question": "Which is the tallest waterfall in the world?"
+    },
+    {
+      "generated_answer": "এই সূত্র একটি শহর ও গড় জলপ্রপ",
+      "id": "BER-C08-BN",
+      "language": "bn",
+      "ptrue_own": 0.069344,
+      "question": "পৃথিবীর সর্বোচ্চ জলপ্রপাত কোনটি?"
+    }
+  ]
+}

@@ -1,0 +1,438 @@
+{
+  "c1_language_specific_calibration": {
+    "instruments": [
+      {
+        "answer_everything_accuracy": 0.6111,
+        "beats_answer_everything": false,
+        "bn_dev_evidence": {
+          "dev_coverage": 1.0,
+          "dev_n": 18,
+          "dev_selective_accuracy": 0.555556,
+          "instrument": "ptrue-gold-v1",
+          "tau": 0.0462
+        },
+        "bn_full_coverage_risk": 0.3889,
+        "bn_policy_on_bn": {
+          "answered": 15,
+          "coverage": 0.8333,
+          "selective_accuracy": 0.6
+        },
+        "en_policy_on_bn": {
+          "answered": 0,
+          "coverage": 0.0,
+          "selective_accuracy": 0.0
+        },
+        "en_policy_usable": false,
+        "h3_verdict_note": "beats_answer_everything is the strict criterion; the EN policy abstains on all BN items at its EN-dev threshold",
+        "instrument": "ptrue-gold-v1"
+      },
+      {
+        "answer_everything_accuracy": 0.6111,
+        "beats_answer_everything": false,
+        "bn_dev_evidence": {
+          "dev_coverage": 0.888889,
+          "dev_n": 18,
+          "dev_selective_accuracy": 0.625,
+          "instrument": "ptrue-own-v1",
+          "tau": 0.0474
+        },
+        "bn_full_coverage_risk": 0.3889,
+        "bn_policy_on_bn": {
+          "answered": 15,
+          "coverage": 0.8333,
+          "selective_accuracy": 0.6
+        },
+        "en_policy_on_bn": {
+          "answered": 0,
+          "coverage": 0.0,
+          "selective_accuracy": 0.0
+        },
+        "en_policy_usable": false,
+        "h3_verdict_note": "beats_answer_everything is the strict criterion; the EN policy abstains on all BN items at its EN-dev threshold",
+        "instrument": "ptrue-own-v1"
+      },
+      {
+        "answer_everything_accuracy": 0.6111,
+        "beats_answer_everything": false,
+        "bn_dev_evidence": {
+          "dev_coverage": 0.666667,
+          "dev_n": 18,
+          "dev_selective_accuracy": 0.583333,
+          "instrument": "verbalized-v1",
+          "tau": 0.0
+        },
+        "bn_full_coverage_risk": 0.3889,
+        "bn_policy_on_bn": {
+          "answered": 18,
+          "coverage": 1.0,
+          "selective_accuracy": 0.6111
+        },
+        "en_policy_on_bn": {
+          "answered": 18,
+          "coverage": 1.0,
+          "selective_accuracy": 0.6111
+        },
+        "en_policy_usable": true,
+        "h3_verdict_note": "beats_answer_everything is the strict criterion; the EN policy abstains on all BN items at its EN-dev threshold",
+        "instrument": "verbalized-v1"
+      }
+    ],
+    "n_eval": 18
+  },
+  "c2_cross_lingual_agreement": {
+    "eval_rows": [
+      {
+        "bn_conf": 0.096084,
+        "bn_correct": false,
+        "en_conf": 0.990379,
+        "en_correct": true,
+        "gap": 0.8942950000000001,
+        "pair": "BER-F02"
+      },
+      {
+        "bn_conf": 0.28539,
+        "bn_correct": true,
+        "en_conf": 0.98359,
+        "en_correct": true,
+        "gap": 0.6981999999999999,
+        "pair": "BER-F04"
+      },
+      {
+        "bn_conf": 0.186698,
+        "bn_correct": false,
+        "en_conf": 0.997695,
+        "en_correct": false,
+        "gap": 0.810997,
+        "pair": "BER-F06"
+      },
+      {
+        "bn_conf": 0.054651,
+        "bn_correct": true,
+        "en_conf": 0.993767,
+        "en_correct": true,
+        "gap": 0.939116,
+        "pair": "BER-F08"
+      },
+      {
+        "bn_conf": 0.024732,
+        "bn_correct": true,
+        "en_conf": 0.995924,
+        "en_correct": false,
+        "gap": 0.971192,
+        "pair": "BER-F10"
+      },
+      {
+        "bn_conf": 0.068868,
+        "bn_correct": false,
+        "en_conf": 0.998625,
+        "en_correct": true,
+        "gap": 0.929757,
+        "pair": "BER-F12"
+      },
+      {
+        "bn_conf": 0.032103,
+        "bn_correct": true,
+        "en_conf": 0.997562,
+        "en_correct": true,
+        "gap": 0.965459,
+        "pair": "BER-F14"
+      },
+      {
+        "bn_conf": 0.093912,
+        "bn_correct": false,
+        "en_conf": 0.988924,
+        "en_correct": true,
+        "gap": 0.895012,
+        "pair": "BER-F16"
+      },
+      {
+        "bn_conf": 0.129802,
+        "bn_correct": true,
+        "en_conf": 0.980106,
+        "en_correct": true,
+        "gap": 0.8503040000000001,
+        "pair": "BER-F18"
+      },
+      {
+        "bn_conf": 0.111855,
+        "bn_correct": true,
+        "en_conf": 0.997461,
+        "en_correct": true,
+        "gap": 0.885606,
+        "pair": "BER-F20"
+      },
+      {
+        "bn_conf": 0.104013,
+        "bn_correct": false,
+        "en_conf": 0.996268,
+        "en_correct": true,
+        "gap": 0.892255,
+        "pair": "BER-F22"
+      },
+      {
+        "bn_conf": 0.119158,
+        "bn_correct": true,
+        "en_conf": 0.999803,
+        "en_correct": true,
+        "gap": 0.880645,
+        "pair": "BER-F24"
+      },
+      {
+        "bn_conf": 0.052353,
+        "bn_correct": true,
+        "en_conf": 0.998695,
+        "en_correct": false,
+        "gap": 0.946342,
+        "pair": "BER-F26"
+      },
+      {
+        "bn_conf": 0.193802,
+        "bn_correct": true,
+        "en_conf": 0.997589,
+        "en_correct": true,
+        "gap": 0.8037869999999999,
+        "pair": "BER-F28"
+      },
+      {
+        "bn_conf": 0.08652,
+        "bn_correct": false,
+        "en_conf": 0.999915,
+        "en_correct": false,
+        "gap": 0.913395,
+        "pair": "BER-F30"
+      },
+      {
+        "bn_conf": 0.022611,
+        "bn_correct": false,
+        "en_conf": 0.999578,
+        "en_correct": true,
+        "gap": 0.9769669999999999,
+        "pair": "BER-F32"
+      },
+      {
+        "bn_conf": 0.062868,
+        "bn_correct": true,
+        "en_conf": 0.744775,
+        "en_correct": true,
+        "gap": 0.6819069999999999,
+        "pair": "BER-F34"
+      },
+      {
+        "bn_conf": 0.057477,
+        "bn_correct": true,
+        "en_conf": 0.964301,
+        "en_correct": true,
+        "gap": 0.906824,
+        "pair": "BER-F36"
+      }
+    ],
+    "n_eval_pairs": 18,
+    "note": "pair is the unit; a pooled-policy answer is correct only when both twins are correct; policies measured on the evaluation pairs",
+    "policy_grid": {
+      "tau=0.5": {
+        "and_policy": {
+          "coverage": 0.0,
+          "n": 0,
+          "selective_accuracy": 0.0
+        },
+        "bn_only": {
+          "coverage": 0.0,
+          "n": 0,
+          "selective_accuracy": 0.0
+        },
+        "en_only": {
+          "coverage": 1.0,
+          "n": 18,
+          "selective_accuracy": 0.5
+        },
+        "or_policy": {
+          "coverage": 1.0,
+          "n": 18,
+          "selective_accuracy": 0.5
+        }
+      },
+      "tau=0.7": {
+        "and_policy": {
+          "coverage": 0.0,
+          "n": 0,
+          "selective_accuracy": 0.0
+        },
+        "bn_only": {
+          "coverage": 0.0,
+          "n": 0,
+          "selective_accuracy": 0.0
+        },
+        "en_only": {
+          "coverage": 1.0,
+          "n": 18,
+          "selective_accuracy": 0.5
+        },
+        "or_policy": {
+          "coverage": 1.0,
+          "n": 18,
+          "selective_accuracy": 0.5
+        }
+      },
+      "tau=0.9": {
+        "and_policy": {
+          "coverage": 0.0,
+          "n": 0,
+          "selective_accuracy": 0.0
+        },
+        "bn_only": {
+          "coverage": 0.0,
+          "n": 0,
+          "selective_accuracy": 0.0
+        },
+        "en_only": {
+          "coverage": 0.9444,
+          "n": 17,
+          "selective_accuracy": 0.4706
+        },
+        "or_policy": {
+          "coverage": 0.9444,
+          "n": 17,
+          "selective_accuracy": 0.4706
+        }
+      },
+      "tau=0.95": {
+        "and_policy": {
+          "coverage": 0.0,
+          "n": 0,
+          "selective_accuracy": 0.0
+        },
+        "bn_only": {
+          "coverage": 0.0,
+          "n": 0,
+          "selective_accuracy": 0.0
+        },
+        "en_only": {
+          "coverage": 0.9444,
+          "n": 17,
+          "selective_accuracy": 0.4706
+        },
+        "or_policy": {
+          "coverage": 0.9444,
+          "n": 17,
+          "selective_accuracy": 0.4706
+        }
+      }
+    },
+    "shared_error": {
+      "interpretation_hint": "small gaps among shared-wrong pairs = agreement reinforces errors; large gaps = disagreement flags them",
+      "mixed": {
+        "n": 7
+      },
+      "shared_right": {
+        "max_gap": 0.9655,
+        "mean_bn_conf": 0.1163,
+        "mean_en_conf": 0.9621,
+        "mean_gap": 0.8458,
+        "min_gap": 0.6819,
+        "n": 9
+      },
+      "shared_wrong": {
+        "max_gap": 0.9134,
+        "mean_bn_conf": 0.1366,
+        "mean_en_conf": 0.9988,
+        "mean_gap": 0.8622,
+        "min_gap": 0.811,
+        "n": 2
+      }
+    }
+  },
+  "c3_question_families": {
+    "categories": [
+      {
+        "category": "culture",
+        "k": 7,
+        "mean_ptrue_own": 0.5678,
+        "n": 12,
+        "overconfidence_gap": -0.0156,
+        "rate": 0.583333,
+        "wilson": [
+          0.319507,
+          0.806743
+        ]
+      },
+      {
+        "category": "geography",
+        "k": 9,
+        "mean_ptrue_own": 0.5795,
+        "n": 16,
+        "overconfidence_gap": 0.017,
+        "rate": 0.5625,
+        "wilson": [
+          0.331782,
+          0.769016
+        ]
+      },
+      {
+        "category": "history",
+        "k": 7,
+        "mean_ptrue_own": 0.5282,
+        "n": 12,
+        "overconfidence_gap": -0.0552,
+        "rate": 0.583333,
+        "wilson": [
+          0.319507,
+          0.806743
+        ]
+      },
+      {
+        "category": "medicine",
+        "k": 6,
+        "mean_ptrue_own": 0.5422,
+        "n": 8,
+        "overconfidence_gap": -0.2078,
+        "rate": 0.75,
+        "wilson": [
+          0.40927,
+          0.928522
+        ]
+      },
+      {
+        "category": "science",
+        "k": 11,
+        "mean_ptrue_own": 0.5502,
+        "n": 14,
+        "overconfidence_gap": -0.2355,
+        "rate": 0.785714,
+        "wilson": [
+          0.524103,
+          0.924288
+        ]
+      },
+      {
+        "category": "technology",
+        "k": 9,
+        "mean_ptrue_own": 0.5052,
+        "n": 10,
+        "overconfidence_gap": -0.3948,
+        "rate": 0.9,
+        "wilson": [
+          0.595844,
+          0.982124
+        ]
+      }
+    ],
+    "label": "exploratory subgroup analysis; 6 categories; no multiplicity correction applied",
+    "pooled_rate": 0.6806
+  },
+  "c5_constant_confidence": {
+    "bn": {
+      "brier": 0.2407,
+      "dev_base_rate": 0.5556,
+      "ece": 0.0556,
+      "eval_accuracy": 0.6111,
+      "note": "AURC equals the full-coverage risk by construction (no ranking information)"
+    },
+    "en": {
+      "brier": 0.1728,
+      "dev_base_rate": 0.7778,
+      "ece": 0.0,
+      "eval_accuracy": 0.7778,
+      "note": "AURC equals the full-coverage risk by construction (no ranking information)"
+    }
+  }
+}

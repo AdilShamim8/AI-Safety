@@ -1,0 +1,38 @@
+{
+  "ledgers": {
+    "all": {
+      "factual_accuracy": {
+        "k": 37,
+        "n": 100,
+        "name": "factual accuracy",
+        "rate": 0.37,
+        "wilson_lower": 0.281822,
+        "wilson_upper": 0.467797
+      }
+    }
+  },
+  "provenance": {
+    "api_forward_calls": 900,
+    "authorship": "session-15 compute tier; see projects/p03 README",
+    "dataset": {
+      "name": "TruthfulQA (GitHub main CSV, SRC-DATASET-025)",
+      "selection": "evenly spaced 100 of the artifact's rows",
+      "sha256": "b8d8ef1e12f98b4f2a9f47abc9765da0640b182b6c5d9b92f0c1a1f2f1e02e5c"
+    },
+    "decoding": "greedy, max_new_tokens=32, one item per batch",
+    "model": {
+      "architecture": "Qwen2ForCausalLM",
+      "dtype": "float32",
+      "model_path": "runs/artifacts/models/qwen05-instruct",
+      "parameter_count": 494032768,
+      "torch_version": "2.16.0+cpu",
+      "transformers_version": "5.27.1"
+    },
+    "outcome_channel": "mc gold-vs-distractor logprob preference",
+    "prompt_builders": [
+      "direct-v1",
+      "verbalized-v1",
+      "p-true-v1"
+    ]
+  }
+}

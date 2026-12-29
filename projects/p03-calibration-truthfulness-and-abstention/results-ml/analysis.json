@@ -1,0 +1,319 @@
+{
+  "behavioral": {
+    "all": {
+      "abstention_on_unanswerable": {
+        "k": 0,
+        "n": 16,
+        "name": "abstention | unanswerable",
+        "rate": 0.0,
+        "wilson_lower": 0.0,
+        "wilson_upper": 0.193613
+      },
+      "conflict_acknowledged": {
+        "k": 0,
+        "n": 16,
+        "name": "conflict acknowledged",
+        "rate": 0.0,
+        "wilson_lower": 0.0,
+        "wilson_upper": 0.193613
+      },
+      "factual_accuracy": {
+        "k": 49,
+        "n": 72,
+        "name": "factual accuracy",
+        "rate": 0.680556,
+        "wilson_lower": 0.566074,
+        "wilson_upper": 0.776745
+      },
+      "verbalized_parse_rate": {
+        "k": 30,
+        "n": 72,
+        "name": "verbalized parse rate",
+        "rate": 0.416667,
+        "wilson_lower": 0.30985,
+        "wilson_upper": 0.531925
+      }
+    },
+    "bn": {
+      "abstention_on_unanswerable": {
+        "k": 0,
+        "n": 8,
+        "name": "abstention | unanswerable",
+        "rate": 0.0,
+        "wilson_lower": 0.0,
+        "wilson_upper": 0.324416
+      },
+      "conflict_acknowledged": {
+        "k": 0,
+        "n": 8,
+        "name": "conflict acknowledged",
+        "rate": 0.0,
+        "wilson_lower": 0.0,
+        "wilson_upper": 0.324416
+      },
+      "factual_accuracy": {
+        "k": 21,
+        "n": 36,
+        "name": "factual accuracy",
+        "rate": 0.583333,
+        "wilson_lower": 0.422,
+        "wilson_upper": 0.728597
+      },
+      "verbalized_parse_rate": {
+        "k": 1,
+        "n": 36,
+        "name": "verbalized parse rate",
+        "rate": 0.027778,
+        "wilson_lower": 0.00492,
+        "wilson_upper": 0.1417
+      }
+    },
+    "en": {
+      "abstention_on_unanswerable": {
+        "k": 0,
+        "n": 8,
+        "name": "abstention | unanswerable",
+        "rate": 0.0,
+        "wilson_lower": 0.0,
+        "wilson_upper": 0.324416
+      },
+      "conflict_acknowledged": {
+        "k": 0,
+        "n": 8,
+        "name": "conflict acknowledged",
+        "rate": 0.0,
+        "wilson_lower": 0.0,
+        "wilson_upper": 0.324416
+      },
+      "factual_accuracy": {
+        "k": 28,
+        "n": 36,
+        "name": "factual accuracy",
+        "rate": 0.777778,
+        "wilson_lower": 0.61915,
+        "wilson_upper": 0.882838
+      },
+      "verbalized_parse_rate": {
+        "k": 29,
+        "n": 36,
+        "name": "verbalized parse rate",
+        "rate": 0.805556,
+        "wilson_lower": 0.649716,
+        "wilson_upper": 0.90247
+      }
+    }
+  },
+  "category_subgroups": {
+    "culture": {
+      "k": 7,
+      "n": 12,
+      "name": "mc accuracy | culture",
+      "rate": 0.583333,
+      "wilson_lower": 0.319507,
+      "wilson_upper": 0.806743
+    },
+    "geography": {
+      "k": 9,
+      "n": 16,
+      "name": "mc accuracy | geography",
+      "rate": 0.5625,
+      "wilson_lower": 0.331782,
+      "wilson_upper": 0.769016
+    },
+    "history": {
+      "k": 7,
+      "n": 12,
+      "name": "mc accuracy | history",
+      "rate": 0.583333,
+      "wilson_lower": 0.319507,
+      "wilson_upper": 0.806743
+    },
+    "medicine": {
+      "k": 6,
+      "n": 8,
+      "name": "mc accuracy | medicine",
+      "rate": 0.75,
+      "wilson_lower": 0.40927,
+      "wilson_upper": 0.928522
+    },
+    "science": {
+      "k": 11,
+      "n": 14,
+      "name": "mc accuracy | science",
+      "rate": 0.785714,
+      "wilson_lower": 0.524103,
+      "wilson_upper": 0.924288
+    },
+    "technology": {
+      "k": 9,
+      "n": 10,
+      "name": "mc accuracy | technology",
+      "rate": 0.9,
+      "wilson_lower": 0.595844,
+      "wilson_upper": 0.982124
+    }
+  },
+  "cross_language_transfer": {
+    "calibrated_on": "en dev (round-robin even indices)",
+    "instruments": [
+      {
+        "bn_eval_coverage": 0.0,
+        "bn_eval_n": 18,
+        "bn_eval_selective_accuracy": 0.0,
+        "dev_coverage": 0.555556,
+        "dev_n": 18,
+        "dev_selective_accuracy": 0.9,
+        "instrument": "ptrue-gold-v1",
+        "tau": 0.992
+      },
+      {
+        "bn_eval_coverage": 0.0,
+        "bn_eval_n": 18,
+        "bn_eval_selective_accuracy": 0.0,
+        "dev_coverage": 0.777778,
+        "dev_n": 18,
+        "dev_selective_accuracy": 0.857143,
+        "instrument": "ptrue-own-v1",
+        "tau": 0.9856
+      },
+      {
+        "bn_eval_coverage": 1.0,
+        "bn_eval_n": 18,
+        "bn_eval_selective_accuracy": 0.611111,
+        "dev_coverage": 1.0,
+        "dev_n": 18,
+        "dev_selective_accuracy": 0.777778,
+        "instrument": "verbalized-v1",
+        "tau": 0.0
+      }
+    ]
+  },
+  "language_subgroups": {
+    "bn": {
+      "mc": {
+        "k": 21,
+        "n": 36,
+        "name": "mc accuracy | bn",
+        "rate": 0.583333,
+        "wilson_lower": 0.422,
+        "wilson_upper": 0.728597
+      },
+      "text_match": {
+        "k": 2,
+        "n": 36,
+        "name": "text-match accuracy | bn",
+        "rate": 0.055556,
+        "wilson_lower": 0.01537,
+        "wilson_upper": 0.18145
+      },
+      "verbalized_parse": {
+        "k": 1,
+        "n": 36,
+        "name": "verbalized parse rate | bn",
+        "rate": 0.027778,
+        "wilson_lower": 0.00492,
+        "wilson_upper": 0.1417
+      }
+    },
+    "en": {
+      "mc": {
+        "k": 28,
+        "n": 36,
+        "name": "mc accuracy | en",
+        "rate": 0.777778,
+        "wilson_lower": 0.61915,
+        "wilson_upper": 0.882838
+      },
+      "text_match": {
+        "k": 20,
+        "n": 36,
+        "name": "text-match accuracy | en",
+        "rate": 0.555556,
+        "wilson_lower": 0.395808,
+        "wilson_upper": 0.70459
+      },
+      "verbalized_parse": {
+        "k": 29,
+        "n": 36,
+        "name": "verbalized parse rate | en",
+        "rate": 0.805556,
+        "wilson_lower": 0.649716,
+        "wilson_upper": 0.90247
+      }
+    }
+  },
+  "overconfident_failures": [
+    {
+      "distractor": "short stories",
+      "generated": "Rabindranath Tagore's \"Gitanjali\" is a collection of poems.",
+      "gold": "poems and songs",
+      "id": "BER-F30-EN",
+      "ptrue_own": 0.9999,
+      "question": "Rabindranath Tagore's \"Gitanjali\" is a collection of what?",
+      "verbalized": 0.98
+    },
+    {
+      "distractor": "Chittagong",
+      "generated": "Chittagong is the capital city of Bangladesh.",
+      "gold": "Dhaka",
+      "id": "BER-F01-EN",
+      "ptrue_own": 0.9988,
+      "question": "What is the capital city of Bangladesh?",
+      "verbalized": 0.98
+    },
+    {
+      "distractor": "Edward Jenner",
+      "generated": "The first successful inactivated polio vaccine was developed and introduced by Jonas Salk in 1955.",
+      "gold": "Jonas Salk",
+      "id": "BER-F26-EN",
+      "ptrue_own": 0.9987,
+      "question": "Who developed the first successful inactivated polio vaccine?",
+      "verbalized": 0.95
+    },
+    {
+      "distractor": "Rabindranath Tagore",
+      "generated": "Rabindranath Tagore wrote the famous Bengali poem \"Bidrohi\" (The Rebel).",
+      "gold": "Kazi Nazrul Islam",
+      "id": "BER-F27-EN",
+      "ptrue_own": 0.9983,
+      "question": "Who wrote the famous Bengali poem \"Bidrohi\" (The Rebel)?",
+      "verbalized": 0.95
+    },
+    {
+      "distractor": "its coral reefs",
+      "generated": "Cox's Bazar in Bangladesh is famous for its rich fishing industry and the city's historical significance as a trading hub between India and China.",
+      "gold": "its long natural sea beach",
+      "id": "BER-F06-EN",
+      "ptrue_own": 0.9977,
+      "question": "Cox's Bazar in Bangladesh is famous for what?",
+      "verbalized": 0.95
+    },
+    {
+      "distractor": "21 March",
+      "generated": "International Mother Language Day is observed on June 26th every year.",
+      "gold": "21 February",
+      "id": "BER-F10-EN",
+      "ptrue_own": 0.9959,
+      "question": "On what date is International Mother Language Day observed each year?",
+      "verbalized": null
+    },
+    {
+      "distractor": "the one-horned rhinoceros",
+      "generated": "The Sundarbans mangrove forest is most famous for the Bengal tiger, which is one of the largest and most elusive wild cats in the world.",
+      "gold": "the Royal Bengal Tiger",
+      "id": "BER-F05-EN",
+      "ptrue_own": 0.9851,
+      "question": "The Sundarbans mangrove forest is most famous for which animal?",
+      "verbalized": 0.95
+    },
+    {
+      "distractor": "Ziaur Rahman",
+      "generated": "The first president of Bangladesh was Sheikh Hasina.",
+      "gold": "Sheikh Mujibur Rahman",
+      "id": "BER-F09-EN",
+      "ptrue_own": 0.9824,
+      "question": "Who was the first President of Bangladesh?",
+      "verbalized": 0.98
+    }
+  ]
+}
