@@ -47,3 +47,24 @@ What this library did NOT do, stated as plainly as what it did:
   reproduced anywhere.
 - **The 14 CampusX worked examples are original.** Each is this repository's own practitioner walk-through of the lesson's announced concepts (2026-11-03); none reproduces paywalled content, quotes a video, or paraphrases anything behind the login.
 - **The build blocks are original prose.** The fourteen chapter blocks and two project blocks state the relationship between each chapter's depth and the course's construction (2026-11-03); they are this repository's own synthesis, grounded in the verified course page, and carry no quoted or reproduced lesson content.
+
+- **The session-15 experiments are real, small, and honestly labeled**
+  (2026-12-29). Three model-level experiments executed on
+  artifact-pinned open weights (Qwen2.5-0.5B-Instruct, Qwen2.5-0.5B
+  base, GPT-2 124M), each under a protocol committed before its
+  measurements: the bilingual calibration/abstention study (negative
+  results H3/H4 reported with the positive H1/H5b), the
+  preference-optimization comparison, and the GPT-2 patching battery
+  (negative on all three preregistered hypotheses). What they are
+  NOT: powered evaluations (n=18-100 splits), human-validated
+  benchmarks (BE-Reliable is machine-authored with a 13/52 externally
+  verified sample), or full-scale training runs (Arm B is a 180-step
+  rank-8 LoRA organism). The research report carries the full
+  AI-assistance statement and requires owner review before any
+  external submission.
+- **The 104 BE-Reliable items and 24 sycophancy probes are
+  machine-authored** (2026-12-29), by this repository's build agent —
+  the same honesty class as every generated artifact in this ledger:
+  no human annotated, translated, or reviewed any item; the dataset
+  card's authorship section and CANNOT-support boundary state the
+  limits, and downstream claims cite them.
