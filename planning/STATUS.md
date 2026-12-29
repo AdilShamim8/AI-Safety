@@ -1771,3 +1771,61 @@ the browser" as h2; a lab panel inside a lesson uses h3). `tests/
 test_academy_a11y.py` pins what the audit depends on; the rendered audit
 passes on 24 routes. Standing after E25: 56 genuine units; the
 150-commit target is NOT reached and nothing was manufactured toward it.
+
+**Ledger continued (3) — every sha on origin/main, 2026-12-30:** C15 22620b5
+— Day 07, the first cumulative checkpoint (35 items over 31 concepts of
+Days 01–06, exercised through the real engine); C16 cbe6f9a — Day 09
+(lab P03); C17 af37064 — Day 25 (78 items); C18 3aac893 — Day 26 (116);
+D02 28d65b4 — ROADMAP, FAQ, SYLLABUS, CHANGELOG, MAINTENANCE,
+CONTRIBUTING and the plan's acceptance list brought to the honest state;
+E25 a6d3c57 — the accessibility pass (heading levels fixed forward, eight
+pins); C20 5979752 — Day 12 (86) with the phone-wrap rule its lab steps
+exposed; C21 5145211 — Day 28 (100); LAB08 acf07d7 — P08 `control-protocol`;
+LAB07 c4ca003 — P07 `injection-defense`; FIX-06 e8ea22b — the P06 lab's
+unrunnable torch command; FIX-07 4ce4497 — three more labs carried prose
+inside a command; a validator rule now refuses it; D03 5546969 —
+THIRD_PARTY_NOTICES maps the Academy's files; C22 2ced4ac — Day 19 (61,
+lab P07); C23 029ca22 — Day 11 (102, lab P08); E26 f38cfbc — thirteen
+cross-day prerequisites, only where both days are on disk and the source
+day is earlier; LAB10 1341053 — P10 `assurance-dossier` (and the
+inline-label rule its scenario picker exposed); LAB09 91b07f7 — P09
+`shift-audit`. One slip on the record: LAB09's message says "nine of the
+ten projects run in the browser"; LAB10 had already landed, so the count
+at that commit was ten. Not rewritten — recorded.
+
+**Standing at this ledger commit (honest):** 68 genuine units before this
+one; 107 headless Node tests; ALL TEN projects ported as labs and
+parity-tested against their packages (P01–P10); lessons and banks for 22
+of 30 days (01–12, 16–20, 22, 23, 25, 26, 28: 1,523 lesson items, 120
+concepts), the Day 07 checkpoint (35 items) and the 40-item diagnostic
+bank; fourteen views, the question component, the dashboard's Academy
+section, the content-matrix block, the docs and the licensing map. In
+flight in the working tree, not committed: the lessons of Days 21, 27 and
+29 and the two P06-derived labs for Days 13 and 14. Unbuilt: Days 13, 14,
+15, 24, 29, 30 (labs for 13 and 14 and the Day 29 lesson are in flight);
+checkpoints 15, 24 and 30 wait for the days they cover. The 150-commit
+target is NOT reached and nothing was manufactured toward it.
+
+**Project and chapter inconsistencies found by the ports and the
+authoring runs, recorded for their owners and not fixed in the Academy's
+units:** P02 — α = 65 536 not on its ladder, a "diverge by more than
+either is large" claim that is false; P03 — threshold operating points
+said to carry Wilson intervals that `ThresholdPolicy` never computes, and
+a README test count that disagrees with its own tree diagram; P04 — "1.38579
+= ln 4"; P06 — the core channel's sign agreement overstated (≈ 82% claimed,
+0.78–0.80 measured), a "not executed" compute-tier paragraph contradicting
+its own status header, a torch-tier command that could not run as written;
+P07 — "41 dedicated tests" where the file defines 42, and two rules
+load-bearing in the trace but not in the ledger; P08 — a nominal "95% of
+benign tasks" and a budget the package does not model, a dead branch; P09
+— a "plain SGD" docstring on full-batch descent; P10 — a verdict gate that
+reads only the benign rate, fixed-text claim statements, "stop" meaning
+any non-execution, an empty ledger side that does not fail closed.
+Chapters: 03 (the mutant E discrepancy against P02), 07 (the Newcombe
+variant), 13 (the "45 points" gap), 14 (CaMeL overlap bounds), 16 (the
+canary n), 18 (Instrument 3), 19 (Instrument 4's "17 unchanged"), 20 (the
+20.2(a) sketch that does not reproduce; "worst case 0.25" beside a 0.3147
+the same page uses), 21 (Instrument 2's catch count and Instrument 1's
+2×2 do not close), 15 (two last-digit slips in intervals; the Meridian
+paired ledger does not reconcile), 23 (seven mapped entries, five controls
+named).

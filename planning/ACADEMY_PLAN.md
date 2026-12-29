@@ -268,24 +268,24 @@ schedules, the capstone variants) are listed for learners who need longer.
 ### Engine
 - [x] App shell, router, storage, import/export — loads from file:// and from the production URL with zero network requests; export, import, a malformed file refused and the typed reset exercised on the live site
 - [x] Path registry (30 days) + the manifest's concept index + the Concept Dependency Map view
-- [x] Grading, scheduler, mastery, adaptive selection — Node-tested (85 headless Node tests via the pytest wrapper: engine + six lab parity suites)
+- [x] Grading, scheduler, mastery, adaptive selection — Node-tested (107 headless Node tests via the pytest wrapper: engine + ten lab parity suites)
 - [x] Prerequisite Diagnostic (tasks A–E) → personalized profile + baseline skills report — engine and view verified; the 40-item diagnostic bank landed with Day 01
 - [x] Lesson Player with three modes; retrieve-before-explain gating; hints recorded (interaction smoke + Chromium render at 360/390/768/1440, clean console)
 - [x] Practice Arena (deliberate practice loop) + Spaced Repetition Review Center (persisted queue) — views audited at 360/390/768/1440
 - [x] Mastery Dashboard with the six competence levels — every estimate shown with the evidence behind it and labelled a heuristic
 - [x] Checkpoint framework + cumulative/delayed testing + remediation + competency reports — engine and runner verified; Day 07's data authored (35 items over 31 concepts of Days 01–06) and exercised through the real engine; Days 15, 24 and 30 not yet
-- [ ] Practical Labs: in-browser ports parity-checked against the Python organisms — six of ten ported (P01, P02, P03, P04, P05, P06); P07–P10 open
+- [ ] Practical Labs: in-browser ports parity-checked against the Python organisms — all ten ported (P01–P10), each parity-tested against its package
 - [ ] Visualization kit + per-day interactive visualizations — the kit (six kinds, each with a table view) and per-day charts on every landed day exist; the dedicated accessibility pass of the chart markup is not yet done
 - [x] Research Lab · Interview Preparation · Capstone · Portfolio Builder · Resource Library — built and audited at 360/390/768/1440; the capstone's day-29 data is not yet authored
 
 ### Content — every day substantive, no placeholders
 - [x] Day 01 … Day 06 (phase 1 lessons)
 - [x] Day 07 checkpoint
-- [ ] Day 08 … Day 14 (phase 2 lessons) — 08, 09 and 10 landed; lab days 11–14 open
+- [ ] Day 08 … Day 14 (phase 2 lessons) — 08–12 landed; lab days 13 and 14 open (their P06-derived labs are in flight)
 - [ ] Day 15 checkpoint
-- [ ] Day 16 … Day 23 (phase 3 lessons) — 16, 17, 18, 20, 22 and 23 landed; lab days 19 and 21 open
+- [ ] Day 16 … Day 23 (phase 3 lessons) — 16–20, 22 and 23 landed; lab day 21 open (its lab is landed; the lesson is in flight)
 - [ ] Day 24 checkpoint
-- [ ] Day 25 … Day 29 (phase 4 lessons + capstone) — 25 and 26 landed; 27, 28 and 29 open
+- [ ] Day 25 … Day 29 (phase 4 lessons + capstone) — 25, 26 and 28 landed; lab day 27 (lab landed, lesson in flight) and the capstone day 29 (in flight) open
 - [ ] Day 30 final checkpoint
 - [ ] Interleaved review sets for the five paired-concept families — every landed lesson carries an interleave block over its day's pairings; the cross-day set over all five families is not yet separately authored
 
