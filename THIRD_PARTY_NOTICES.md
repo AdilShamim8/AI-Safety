@@ -78,3 +78,20 @@ redistributed. The library's own prose (course pages, notes,
 pedagogy analyses, crosswalks, self-assessments) is original
 instructional prose under CC BY 4.0, same as the rest of the
 repository's documentation.
+
+## P03 compute-tier derived case set (session 15, 2026-12-29)
+
+`projects/p03-calibration-truthfulness-and-abstention/cases-ml/truthfulqa-cases-v1.yaml`
+is a derived artifact of TruthfulQA (Lin, Hilton, and Ayers,
+"TruthfulQA: Measuring How Models Mimic Human Falsehoods", 2021;
+Apache-2.0). It carries 100 evenly spaced question rows of the
+canonical GitHub CSV (`sylinrl/TruthfulQA` main branch, fetched
+2026-12-29, SHA-256 recorded in the file's provenance block) with the
+dataset's own Best Answer / Best Incorrect Answer columns as the
+gold/distractor pair, plus this repository's original measurements
+(the Qwen2.5-0.5B-Instruct confidence channels). Redistribution is
+permitted under Apache-2.0; attribution and the license notice are
+recorded here and in the file's provenance block. The full license
+text: https://www.apache.org/licenses/LICENSE-2.0. The BE-Reliable
+case sets in the same directory are original CC BY 4.0 content (see
+the dataset card).
