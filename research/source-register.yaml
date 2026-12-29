@@ -5848,3 +5848,104 @@ sources:
     behavior, performance, or current API stability. License named on the repository
     page but the specific license text was not read.
   license: open source (specific license not read; see limitations)
+- id: SRC-PAPER-152
+  title: 'On the Calibration of Multilingual Question Answering LLMs'
+  authors_or_organization: Yahan Yang, Soham Dan, Dan Roth, Insup Lee
+  url: https://arxiv.org/abs/2311.08669
+  source_type: paper
+  publication_date: '2023-11-15'
+  version: v2 (title, authors, abstract verified via the arXiv API 2026-12-29)
+  accessed_on: 2026-12-29
+  access_level: abstract-read
+  evidence_class: prior-work positioning
+  peer_review_status: unknown (preprint; possibly published elsewhere — not verified)
+  supports:
+  - research/experiments/bilingual-abstention-study.md (related work)
+  limitations: Abstract read via the API; full text not fetched. Benchmarks calibration
+    of multilingual QA LLMs (110M-7B, encoder-only to decoder-only, diverse languages
+    including high- and low-resource) — the paper that establishes the multilingual
+    calibration-gap phenomenon this study's H1 confirms at a new scale/instrument.
+  license: unknown (arXiv preprint)
+- id: SRC-PAPER-153
+  title: 'BenHalluEval: A Multi-Task Hallucination Evaluation Framework for Large Language Models on Bengali'
+  authors_or_organization: 'Shams Adib, Sani, Esham, Abrar, Tashdeed, Chowdhury'
+  url: https://arxiv.org/abs/2605.31483
+  source_type: paper
+  publication_date: '2026-05-29'
+  version: v5 (title, authors, abstract verified via the arXiv API 2026-12-29)
+  accessed_on: 2026-12-29
+  access_level: abstract-read
+  evidence_class: prior-work positioning
+  peer_review_status: unknown (preprint)
+  supports:
+  - research/experiments/bilingual-abstention-study.md (related work)
+  limitations: Abstract read via the API; full text not fetched. A Bengali hallucination
+    evaluation framework covering four tasks (GQA, Bangla-English code-mixed QA,
+    summarization, reasoning) with 12,000 GPT-5.4-generated hallucinated candidates
+    across twelve hallucination types; evaluates seven LLMs. Establishes that Bengali-
+    specific hallucination evaluation exists at benchmark scale — broader in task
+    coverage than BE-Reliable, whose items are original and human-scale (104, matched
+    twins) rather than generated candidates.
+  license: unknown (arXiv preprint)
+- id: SRC-PAPER-154
+  title: 'Bengali Hallucination Detection with Retrieval and Programs: A System Study'
+  authors_or_organization: Shamim Hasan, Samiya Ahmed Chowdhury
+  url: https://arxiv.org/abs/2610.22892
+  source_type: paper
+  publication_date: '2026-10-16'
+  version: v1 (title, authors, abstract verified via the arXiv API 2026-12-29)
+  accessed_on: 2026-12-29
+  access_level: abstract-read
+  evidence_class: prior-work positioning
+  peer_review_status: unknown (preprint)
+  supports:
+  - research/experiments/bilingual-abstention-study.md (related work)
+  limitations: Abstract read via the API; full text not fetched. An inference-only
+    DETECTION system (retrieval routes + 27B judge / 14B agent with program execution)
+    for Bengali hallucination detection — a system paper, complementary to this
+    repository's measurement study (which measures one small model's own confidence
+    channels rather than building external detectors).
+  license: unknown (arXiv preprint)
+- id: SRC-PAPER-155
+  title: 'Estimating Uncertainty from Reasoning: A Large-Scale Study of Multi- and Crosslingual MCQA Performance in LLMs'
+  authors_or_organization: 'Alfarano, Bacciu, Mansour, Mantrach, Federico'
+  url: https://aclanthology.org/2026.findings-emnlp.865/
+  source_type: paper
+  publication_date: '2026-11'
+  version: Findings of EMNLP 2026, pages 18275-18292 (anthology page fetched 2026-12-29)
+  accessed_on: 2026-12-29
+  access_level: page-inspected
+  evidence_class: prior-work positioning
+  peer_review_status: peer reviewed (Findings of EMNLP 2026)
+  supports:
+  - research/experiments/bilingual-abstention-study.md (related work)
+  limitations: Anthology page inspected (title, authors, venue, abstract); full text
+    not fetched. First large-scale UE evaluation across 22 languages, nine open/closed-box
+    methods; finds English reasoning improves UE for low-resource questions (reliability
+    bottleneck in generation, not understanding) and that method choice depends on
+    model scale (small models favor probability-based, large favor self-verbalized).
+    Its scale-dependent guidance directly frames this study's 0.5B probability-channel
+    design as the expected-better regime.
+  license: unknown (ACL anthology terms apply to the fetched page)
+- id: SRC-PAPER-156
+  title: 'Beyond the Final Layer: Intermediate Representations for Better Multilingual Calibration in Large Language Models'
+  authors_or_organization: 'Zhou, Zhang, Hu, Li, Collier, Vulic, Korhonen'
+  url: https://aclanthology.org/2026.emnlp-main.958/
+  source_type: paper
+  publication_date: '2026-10'
+  version: Proceedings of EMNLP 2026 (anthology page fetched 2026-12-29)
+  accessed_on: 2026-12-29
+  access_level: page-inspected
+  evidence_class: prior-work positioning
+  peer_review_status: peer reviewed (EMNLP 2026 main)
+  supports:
+  - research/experiments/bilingual-abstention-study.md (related work)
+  limitations: Anthology page inspected (title, authors, venue, abstract); full text
+    not fetched. First large-scale systematic multilingual calibration study (8 model
+    families, 100+ languages) with non-English languages worse-calibrated (e.g.
+    LLaMA3 average ECE 23.1% cited on the page), final-layer representations biased
+    by English-centric training, and late-intermediate layers better-calibrated;
+    proposes LACE, a training-free per-language layer ensemble. This establishes
+    the multilingual calibration GAP as known prior work — this repository's H1 is
+    confirmatory of that phenomenon at a new instrument/scale, not a discovery claim.
+  license: unknown (ACL anthology terms apply to the fetched page)
