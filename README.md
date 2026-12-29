@@ -36,10 +36,11 @@ build is also navigable as a generated dashboard: **[index.html](index.html)**
    [AWESOME.md](AWESOME.md) (the annotated source map),
    [MAINTENANCE.md](MAINTENANCE.md) (how the truth is kept).
 6. **Watch alongside**: the [lecture library](courses/README.md) —
-   four courses (Harvard CS 2881, DeepMind's AGI Safety Course, the
-   CAIS Ethics & Society course, Safeshield's governance series),
-   57 verified videos with 61 companion notes, scheduled against the
-   chapters in [courses/study-plans.md](courses/study-plans.md).
+   six courses (Harvard CS 2881, DeepMind's AGI Safety Course, the
+   CAIS Ethics & Society course, Safeshield's governance series, DataCamp's
+   AI Security and Risk Management, and CampusX's AI Security & Guardrails),
+   117 companion notes, scheduled against the chapters in
+   [courses/study-plans.md](courses/study-plans.md).
 
 ## What this repository is
 

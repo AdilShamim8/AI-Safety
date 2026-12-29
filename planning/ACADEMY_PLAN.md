@@ -261,7 +261,7 @@ schedules, the capstone variants) are listed for learners who need longer.
 - [x] `planning/ACADEMY_PLAN.md` manifest + checklist committed
 - [x] ADR-0005 accepted
 - [x] Learning-science sources verified and registered; counts resynced; dashboard regenerated
-- [ ] Audit drift corrected forward (§1.6)
+- [x] Audit drift corrected forward (§1.6)
 
 ### Engine
 - [ ] App shell, router, storage, import/export (file:// and Pages)

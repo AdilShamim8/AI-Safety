@@ -123,8 +123,8 @@ come from, what index.html is — answered with links in
 **The lecture library (2026-10-27):** four external courses — Harvard
 CS 2881, the Google DeepMind AGI Safety Course, the CAIS Ethics &
 Society course, and the Safeshield governance series — are now
-companion-noted end to end: 57 verified videos, 61 notes, study
-plans, self-assessments, and reading maps, with watching companions
+companion-noted end to end: 57 verified videos, 61 notes at that date
+(117 notes across six courses now), study plans, self-assessments, and reading maps, with watching companions
 in every chapter and watching pointers in every solutions file.
 Start from [courses/README.md](courses/README.md).
 

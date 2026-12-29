@@ -46,7 +46,7 @@ src/ai_safety_course/reward_spec/
 │                    budgeted-search (evaluation budget), bon-width (BoN n)
 ├── runner.py        config-driven, resumable, fail-closed runner + CLI
 └── report.py        dated markdown reports with full provenance blocks
-tests/test_p02_*.py                157 deterministic tests (offline)
+tests/test_p02_*.py                150 deterministic tests (offline)
 ```
 
 Repository data policy: raw run outputs (`runs/`, `state.json`,

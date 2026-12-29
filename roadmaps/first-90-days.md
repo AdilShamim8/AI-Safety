@@ -52,7 +52,7 @@ entry mechanisms).
 |---|---|---|
 | 5 | Ch.12 adversarial ML | the attacker-knowledge grid |
 | 6 | Ch.13 LLM application security | the injection-to-OWASP mapping |
-| 7 | The three [incident reviews](../research/notes/incidents/README.md) | your own "what control was missing" table per incident |
+| 7 | The first three [incident reviews](../research/notes/incidents/README.md) (14 exist in all) | your own "what control was missing" table per incident |
 | 8 | Ch.14 agents, tools, memory, MCP | a privilege & trust-boundary matrix for a system you use |
 | 9 | P07 injection defense | the paired attack/defense evaluation rerun |
 | 10 | Ch.15 red teaming + note 24 (E3) | a red-team report skeleton with denominators |

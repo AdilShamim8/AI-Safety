@@ -1,11 +1,12 @@
-# How the five courses organize knowledge
+# How the courses organize knowledge
 
 **Navigate:** [← lecture library](README.md) · [study plans](study-plans.md)
 
 *A cross-course analysis · part of the [lecture library](README.md) ·
-written 2026-10-27 from the verified course structures; the fifth
-course (DataCamp, 2026-11-03) is analyzed in its own companion's
-pedagogy note*
+written 2026-10-27 from the verified course structures of the four
+lecture-based courses; the later additions — DataCamp (2026-11-03) and
+CampusX (2026-11-03) — are analyzed in their own companions' pedagogy
+notes, which is why this note compares four architectures*
 
 ## The question this note answers
 

@@ -67,7 +67,7 @@ mandatory. Register the sources first (fetch the tribunal ruling, the
 first-party postmortem, or the best press you can actually reach — and
 say which it is). Add the row to
 `research/notes/incidents/README.md` — the dashboard's incident cards
-parse that table. See the three existing notes for the house style.
+parse that table. See the existing notes under `research/notes/incidents/` for the house style.
 
 ## The registers' invariants (what the audit enforces)
 

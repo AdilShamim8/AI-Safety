@@ -97,7 +97,7 @@ The `courses/` layer follows the repository's evidence discipline with
 its own shape:
 
 1. **Register before you link.** Every playlist, channel, and course
-   page gets a source-register entry (13-field schema) with an honest
+   page gets a source-register entry (14-field schema) with an honest
    access level: `page-inspected` for playlist structure verified via
    the API, `full-text-read` for course pages read end-to-end,
    `metadata-only` for channels identified from ownership. Run

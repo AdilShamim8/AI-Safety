@@ -61,7 +61,7 @@ example AdvBench's 520-row canonical CSV vs. a mirror card describing the
 paper's 500-behavior framing), the card records **both** numbers with both
 provenances rather than silently picking one.
 
-## The catalog (43 verified datasets)
+## The catalog (48 verified datasets)
 
 | # | Dataset | Risk area | Task shape | License (as observed) | Card |
 |---|---------|-----------|------------|-----------------------|------|

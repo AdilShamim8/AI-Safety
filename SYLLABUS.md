@@ -62,11 +62,12 @@ specific pairings and the reason for each.
 
 ## How chapters are assessed
 
-Each chapter carries: two demanding exercises (one analysis/derivation, one
-empirical/design/critical), hints and worked solutions or an assessor rubric
-published separately from the prompts, and a concrete completion artifact
-(the "core artifact" column above) with explicit completion criteria. Rubrics
-live in `assessment/` as chapters land. Reading lists are 2–4 essential
+Each chapter carries two to five demanding exercises (72 across the 24
+chapters — at least one analysis/derivation and one empirical/design/critical;
+`tests/test_exercise_alignment.py` counts them), hints and worked solutions or
+an assessor rubric published separately from the prompts in the chapter's
+`solutions.md`, and a concrete completion artifact (the "core artifact"
+column above) with explicit completion criteria. Reading lists are 2–4 essential
 primary sources with reasons and section pointers, verified in the
 [source register](research/source-register.yaml) at the stated access level.
 

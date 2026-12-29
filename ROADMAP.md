@@ -125,8 +125,10 @@ your reviewers.
 ## The session-3 layer (2026-10-27): the lecture library
 
 The [lecture library](courses/README.md) added the video-course
-companions: four courses, 57 verified videos, 61 companion notes, per-
-course pedagogy analyses, and study plans scheduling the watching
+companions: four courses, 57 verified videos, 61 companion notes (the
+2026-10-27 state; the library has since grown to six courses and 117
+companion notes, per the library page), per-course pedagogy analyses, and
+study plans scheduling the watching
 against the chapter sequence. Chapters now carry watching-companions
 blocks; the AWESOME index carries the full-courses track; and the
 link instrument's rotation 4 (2026-10-27) verified every new URL

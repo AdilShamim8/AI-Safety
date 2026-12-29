@@ -40,7 +40,7 @@ benchmark NOT name in its omissions?
 
 ## M2 — The incident literacy block (~3 weeks)
 
-- [ ] All eleven [incident reviews](../../research/notes/incidents/README.md) read — the three eras: liability/authority, rollout/channel, history
+- [ ] All fourteen [incident reviews](../../research/notes/incidents/README.md) read — the four eras: liability/authority, rollout/channel, history, accountability
 - [ ] One incident rewritten in my own words as a one-page brief for a non-technical executive, mechanism and remediation-judgment included
 - [ ] [Incident 05](../../research/notes/incidents/05-nyc-mycity-chatbot.md) as the governance case: detection succeeded, remediation failed
 - [ ] [Incident 01](../../research/notes/incidents/01-air-canada-chatbot-liability.md) as the legal case: the generation channel is not a source of record

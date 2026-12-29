@@ -4,7 +4,8 @@
 
 What this library did NOT do, stated as plainly as what it did:
 
-- **No video was watched.** All 57 companion notes are grounded in
+- **No video was watched.** All 57 companion notes of that date (117 with
+  the later DataCamp and CampusX layers) are grounded in
   the lectures' announced scopes — titles, course-page schedules,
   published reading lists, experiment descriptions — never in the
   spoken content. If a lecture surprised its audience beyond its
