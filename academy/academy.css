@@ -103,7 +103,11 @@ table.dtable { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 /* lesson */
 .lesson-head .lede { font-size: 1.05rem; color: var(--ink-2); }
 .block { margin: 18px 0; padding: 14px 16px; background: #fff; border: 1px solid var(--rule); border-radius: var(--radius); }
-.block > h3 .tag { margin-left: 8px; }
+/* block titles are h2 under the lesson's h1; their sub-headings h3 */
+.block > h2 { font-size: 1.1rem; }
+.block > h2 .tag { margin-left: 8px; }
+.block h3 { font-size: 1rem; }
+.card-title { font-size: 1.1rem; margin: 0 0 0.4em; }
 .block .block-meta { font-size: 0.8rem; color: var(--ink-3); margin-bottom: 6px; }
 .reveal { border: 1px dashed var(--rule-2); padding: 10px 12px; border-radius: var(--radius); margin-top: 10px; background: var(--paper-2); }
 .steps li { margin: 6px 0; }

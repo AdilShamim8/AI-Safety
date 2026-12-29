@@ -78,7 +78,9 @@
 
   function commandsBlock(lab) {
     var box = U.el('div', { class: 'card' });
-    box.appendChild(U.el('p', { class: 'small muted', text: 'In the repository (the real organism — deterministic, offline):' }));
+    // an h2 under the page's h1: the result cards below are h3, and a heading
+    // level is never skipped (the a11y audit of session 16)
+    box.appendChild(U.el('h2', { class: 'card-title', text: 'In the repository (the real organism — deterministic, offline)' }));
     box.appendChild(U.el('pre', { class: 'commands', text: lab.commands.join('\n') }));
     var dir = PROJECT_DIR[lab.project];
     if (dir) box.appendChild(U.el('a', { href: '../projects/' + dir + '/README.md', text: 'The project README (the real organism, its tests and its protocol)' }));
@@ -92,6 +94,7 @@
     node.appendChild(U.el('p', { class: 'muted small', text: 'Loading the in-browser lab…' }));
     A.labs.load(id).then(function (loaded) {
       U.clear(node);
+      opts.headingLevel = 'h3';
       node.appendChild(build(loaded.lab, loaded.def, opts));
     }, function (err) {
       U.clear(node);
@@ -105,7 +108,11 @@
     var params = lab.params || [];
     var inputs = {};
     var form = U.el('form', { class: 'lab-form', onsubmit: 'return false' });
-    form.appendChild(U.el('p', { class: 'small muted', text: 'Run it in the browser — change the parameters and run; every number below is computed by the port from these values.' }));
+    // the heading level follows where the panel sits: h2 on a lab page (under
+    // the page's h1), h3 inside a lesson block (under the block's h2)
+    var H = opts.headingLevel || 'h2';
+    form.appendChild(U.el(H, { class: 'card-title', text: 'Run it in the browser' }));
+    form.appendChild(U.el('p', { class: 'small muted', text: 'Change the parameters and run; every number below is computed by the port from these values.' }));
     params.forEach(function (p) {
       var row = U.el('label', { class: 'opt' });
       row.appendChild(U.el('span', { class: 'lab-param-label', text: p.label || p.key }));

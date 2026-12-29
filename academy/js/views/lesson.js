@@ -225,7 +225,7 @@
     var list = U.el('div', { class: 'blocks' });
     blocks.forEach(function (b) {
       var sec = U.el('section', { class: 'block block-' + b.type, id: 'block-' + b.id });
-      sec.appendChild(U.el('h3', {}, [U.el('span', { text: blockTitle(b) }), U.el('span', { class: 'tag', text: b.type }), (b.minutes || {})[s.settings.mode[0]] ? U.el('span', { class: 'tag', text: b.minutes[s.settings.mode[0]] + ' min' }) : null]));
+      sec.appendChild(U.el('h2', {}, [U.el('span', { text: blockTitle(b) }), U.el('span', { class: 'tag', text: b.type }), (b.minutes || {})[s.settings.mode[0]] ? U.el('span', { class: 'tag', text: b.minutes[s.settings.mode[0]] + ' min' }) : null]));
       renderBlock(sec, b, lesson, bank, meta, results, day);
       list.appendChild(sec);
       var a = U.el('a', { href: '#block-' + b.id }, blockTitle(b));
@@ -248,7 +248,7 @@
       var assessed = !!(d.assessment && d.assessment.completedAt);
       var passed = !!(d.assessment && d.assessment.passed);
       var hasArtifact = !!st.artifacts[day];
-      panel.appendChild(U.el('h3', { text: 'Day ' + String(meta.number).padStart(2, '0') + ' status' }));
+      panel.appendChild(U.el('h2', { text: 'Day ' + String(meta.number).padStart(2, '0') + ' status' }));
       var rows = [
         statusRow('Lesson opened', !!d.introducedAt, 'opening a lesson never completes a day'),
         statusRow('Assessment ' + (assessed ? '(' + Math.round((d.assessment.passFraction || 0) * 100) + '% clean needed)' : ''), passed, assessed ? 'Scored ' + d.assessment.clean + '/' + d.assessment.of + ' clean in ' + d.assessment.mode + ' mode' : 'not taken yet — the assessment block is below'),
@@ -297,14 +297,14 @@
     } else if (b.type === 'concept') {
       var c = (lesson.concepts || []).filter(function (x) { return x.id === b.concept; })[0] || {};
       sec.appendChild(U.el('p', { class: 'small muted', text: 'Concept: ' + (c.label || b.concept) + (c.oneLine ? ' — ' + c.oneLine : '') }));
-      sec.appendChild(U.el('h4', { text: 'First, from memory' }));
+      sec.appendChild(U.el('h3', { text: 'First, from memory' }));
       sec.appendChild(UI.elaboration({ q: b.activate, model: b.idea, essentials: ['I recalled something relevant from earlier (my own judgement)', 'I wrote down what I think happens before reading on'] }, 'retrieve-' + b.id, b.concept));
-      sec.appendChild(U.el('h4', { text: 'The idea' }));
+      sec.appendChild(U.el('h3', { text: 'The idea' }));
       sec.appendChild(U.el('div', { html: U.paragraphs(b.idea) }));
-      sec.appendChild(U.el('h4', { text: 'A concrete example' }));
+      sec.appendChild(U.el('h3', { text: 'A concrete example' }));
       sec.appendChild(U.el('div', { html: U.paragraphs(b.example) }));
       if (b.notation) {
-        sec.appendChild(U.el('h4', { text: 'Notation, only because it is needed' }));
+        sec.appendChild(U.el('h3', { text: 'Notation, only because it is needed' }));
         sec.appendChild(U.el('div', { html: U.paragraphs(b.notation) }));
       }
       if (b.viz) {
@@ -313,12 +313,12 @@
         A.viz.render(b.viz, host, b.data || {}, { caption: b.caption || '' });
       }
       if (b.implement) {
-        sec.appendChild(U.el('h4', { text: 'See it implemented' }));
+        sec.appendChild(U.el('h3', { text: 'See it implemented' }));
         sec.appendChild(U.el('pre', { text: b.implement.code }));
         sec.appendChild(U.el('p', { class: 'small', html: U.inline(b.implement.explain) }));
       }
       if (b.apply) {
-        sec.appendChild(U.el('h4', { text: 'Now apply it' }));
+        sec.appendChild(U.el('h3', { text: 'Now apply it' }));
         sec.appendChild(UI.question(A.activity.item(b.apply), { source: 'lesson' }));
       }
     } else if (b.type === 'worked') {
@@ -326,7 +326,7 @@
         var modes = st.modes || b.modes || ['e', 's', 'd'];
         if (modes.indexOf(A.store.get().settings.mode[0]) < 0) return;
         var box = U.el('div', { class: 'stage stage-' + st.stage });
-        box.appendChild(U.el('h4', { text: stageName(st.stage) + ' — ' + (st.title || '') }));
+        box.appendChild(U.el('h3', { text: stageName(st.stage) + ' — ' + (st.title || '') }));
         box.appendChild(U.el('div', { html: U.paragraphs(st.prompt) }));
         if (st.stage === 'full') {
           box.appendChild(U.el('div', { class: 'reveal', html: U.paragraphs(st.solution) }));
@@ -375,7 +375,7 @@
     } else if (b.type === 'deep') {
       (b.blocks || []).forEach(function (sb) {
         var box = U.el('div', { class: 'stage' });
-        box.appendChild(U.el('h4', { text: deepName(sb.type) + (sb.title ? ' — ' + sb.title : '') }));
+        box.appendChild(U.el('h3', { text: deepName(sb.type) + (sb.title ? ' — ' + sb.title : '') }));
         if (sb.text) box.appendChild(U.el('div', { html: U.paragraphs(sb.text) }));
         if (sb.prompt) box.appendChild(U.el('div', { html: U.paragraphs(sb.prompt) }));
         if (sb.type === 'paper') box.appendChild(U.el('ul', {}, (sb.notes || []).map(function (n) { return U.el('li', {}, U.el('a', { href: U.repoUrl(n), target: '_blank', rel: 'noopener' }, n.replace(/^.*\//, ''))); })));

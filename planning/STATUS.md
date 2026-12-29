@@ -1758,3 +1758,16 @@ malformed file is refused with a message and the typed reset erases —
 that route is closed once the fix redeploys. Standing after FIX-05: 50
 genuine units; the 150-commit target is NOT reached and nothing was
 manufactured toward it.
+
+**E25 (2026-12-29) — the accessibility pass of the Academy shell.** A
+rendered a11y audit (headless Chromium over every landed route: accessible
+names of every control, svg labelling, one h1 and heading order, no
+positive tabindex, progressbar semantics) found one real defect, repeated
+everywhere: lesson block titles and the status panel jumped from h1 to h3
+and their sub-headings were h4; lab pages had no h2 above their result
+cards. Fixed forward in the lesson view, the lab page and the CSS
+(block titles h2, inner headings h3; "In the repository" and "Run it in
+the browser" as h2; a lab panel inside a lesson uses h3). `tests/
+test_academy_a11y.py` pins what the audit depends on; the rendered audit
+passes on 24 routes. Standing after E25: 56 genuine units; the
+150-commit target is NOT reached and nothing was manufactured toward it.
