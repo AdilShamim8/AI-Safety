@@ -19,7 +19,8 @@ ACADEMY_DEFINE("lesson.day-26", {
    "prereqs": [
     "oversight-gap",
     "uncertainty-effect-size",
-    "epistemics-uncertainty"
+    "epistemics-uncertainty",
+    "subgroup-reliability"
    ]
   },
   {
@@ -76,7 +77,8 @@ ACADEMY_DEFINE("lesson.day-26", {
     "preference-audit",
     "paired-ledger",
     "release-gate-design",
-    "release-framework-claims"
+    "release-framework-claims",
+    "subgroup-reliability"
    ]
   }
  ],

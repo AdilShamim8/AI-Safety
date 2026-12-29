@@ -19,7 +19,8 @@ ACADEMY_DEFINE("lesson.day-25", {
    "prereqs": [
     "construct-validity",
     "uncertainty-effect-size",
-    "baselines-and-metrics"
+    "baselines-and-metrics",
+    "shift-taxonomy"
    ]
   },
   {

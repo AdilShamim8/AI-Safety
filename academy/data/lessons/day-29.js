@@ -20,7 +20,8 @@ ACADEMY_DEFINE("lesson.day-29", {
    "prereqs": [
     "threat-hypothesis",
     "preregistration",
-    "epistemics-uncertainty"
+    "epistemics-uncertainty",
+    "safety-case-form"
    ]
   },
   {
@@ -48,7 +49,8 @@ ACADEMY_DEFINE("lesson.day-29", {
    "prereqs": [
     "preregistration",
     "paired-ledger",
-    "falsifiability-bar"
+    "falsifiability-bar",
+    "safety-case-form"
    ]
   },
   {
@@ -68,7 +70,8 @@ ACADEMY_DEFINE("lesson.day-29", {
    "prereqs": [
     "responsible-reporting",
     "license-lineage",
-    "release-gate-design"
+    "release-gate-design",
+    "safety-case-form"
    ]
   }
  ],

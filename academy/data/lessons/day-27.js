@@ -29,7 +29,8 @@ ACADEMY_DEFINE("lesson.day-27", {
    "prereqs": [
     "obfuscated-reasoning",
     "adaptive-phase",
-    "regression-pinning"
+    "regression-pinning",
+    "monitoring-loop"
    ]
   },
   {

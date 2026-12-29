@@ -36,7 +36,8 @@ ACADEMY_DEFINE("lesson.day-28", {
    "prereqs": [
     "owasp-llm-top10",
     "release-framework-claims",
-    "standards-genres"
+    "standards-genres",
+    "safety-case-form"
    ]
   },
   {
@@ -69,7 +70,8 @@ ACADEMY_DEFINE("lesson.day-28", {
     "obligation-vs-guidance",
     "citation-forensics",
     "sociotechnical-case-audit",
-    "defensive-evaluation-design"
+    "defensive-evaluation-design",
+    "safety-case-form"
    ]
   }
  ],

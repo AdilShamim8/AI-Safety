@@ -54,7 +54,9 @@ ACADEMY_DEFINE("lesson.day-23", {
    "oneLine": "Sensor degradation is covariate shift with an actuator downstream; a digital audit certifies the simulated sensor distribution, and the transfer to the physical one is an argument with named assumptions, never a measurement.",
    "prereqs": [
     "embodied-pipeline-stages",
-    "construct-validity"
+    "construct-validity",
+    "shift-taxonomy",
+    "subgroup-reliability"
    ]
   },
   {
