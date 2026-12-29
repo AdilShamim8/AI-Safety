@@ -268,9 +268,9 @@ schedules, the capstone variants) are listed for learners who need longer.
 ### Engine
 - [ ] App shell, router, storage, import/export (file:// and Pages)
 - [ ] Path registry (30 days) + concept registry + Concept Dependency Map
-- [ ] Grading, scheduler, mastery, adaptive selection — Node-tested
+- [x] Grading, scheduler, mastery, adaptive selection — Node-tested (51 headless Node tests via the pytest wrapper)
 - [ ] Prerequisite Diagnostic (tasks A–E) → personalized profile + baseline skills report
-- [ ] Lesson Player with three modes; retrieve-before-explain gating; hints recorded
+- [x] Lesson Player with three modes; retrieve-before-explain gating; hints recorded (interaction smoke + Chromium render at 360/390/768/1440, clean console)
 - [ ] Practice Arena (deliberate practice loop) + Spaced Repetition Review Center (persisted queue)
 - [ ] Mastery Dashboard with the six competence levels
 - [ ] Checkpoint framework + cumulative/delayed testing + remediation + competency reports

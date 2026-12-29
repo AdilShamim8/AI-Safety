@@ -9,7 +9,9 @@ ACADEMY_DEFINE("manifest", {
   "charts"
  ],
  "features": [
+  "lesson",
   "path",
+  "question",
   "start"
  ],
  "diagnostic": false

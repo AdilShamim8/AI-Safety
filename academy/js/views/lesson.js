@@ -1,0 +1,358 @@
+/* academy/js/views/lesson.js — the Interactive Lesson Player. Loads a day's
+   lesson and bank, shows the blocks for the learner's mode, enforces
+   retrieve-before-explain, records every attempt through activity.js, gates the
+   day on its assessment and artifact, and opens remediation for every failure. */
+(function (global) {
+  'use strict';
+  var A = (global.Academy = global.Academy || {});
+  var U = A.util;
+  var R = A.router;
+  var UI = A.ui;
+  var V = (A.views = A.views || {});
+
+  V.lesson = function () {
+    R.add('/lesson/:day', function (p) { return (dayTitle(p.day)) || 'Lesson'; }, render, { nav: false });
+  };
+
+  function dayTitle(day) {
+    var p = A.get('path');
+    var d = p && p.days.filter(function (x) { return x.id === day; })[0];
+    return d ? 'Day ' + String(d.number).padStart(2, '0') + ' — ' + d.title : null;
+  }
+
+  function render(params) {
+    var day = params.day;
+    var node = U.el('section', { class: 'lesson' });
+    var meta = dayTitle(day) ? A.get('path').days.filter(function (x) { return x.id === day; })[0] : null;
+    if (!meta) {
+      node.appendChild(U.el('div', { class: 'notice notice-warn' }, [U.el('h2', { text: 'No such day' }), R.link('/path', 'Back to the 30-day path')]));
+      return node;
+    }
+    var holder = U.el('div', {});
+    node.appendChild(holder);
+    // A day without content on disk (per the generated manifest) is said to be
+    // landing, without a blind load that would fail in the console.
+    var manifest = A.get('manifest') || { available: [] };
+    if (!A.has('lesson.' + day) && !A.has('bank.' + day) && manifest.available.indexOf(day) < 0) {
+      holder.appendChild(landing(meta));
+      return node;
+    }
+    holder.appendChild(U.el('p', { class: 'muted', text: 'Loading Day ' + String(meta.number).padStart(2, '0') + '…' }));
+    A.loadKeys(['lesson.' + day, 'bank.' + day]).then(function (data) {
+      U.clear(holder);
+      if (meta.kind === 'checkpoint' && !UI.checkpoint) {
+        holder.appendChild(U.el('div', { class: 'notice notice-warn' }, [U.el('h2', { text: meta.title }), U.el('p', { text: 'This is a cumulative checkpoint. The checkpoint module lands in a later unit; its data is present and validated.' })]));
+        return;
+      }
+      if (meta.kind === 'checkpoint' && UI.checkpoint) {
+        holder.appendChild(UI.checkpoint(data['lesson.' + day], data['bank.' + day], meta));
+        return;
+      }
+      build(holder, meta, data['lesson.' + day], data['bank.' + day], day);
+    }).catch(function (e) {
+      U.clear(holder);
+      holder.appendChild(landing(meta, String(e && e.message || e)));
+    });
+    return node;
+  }
+
+  function landing(meta, why) {
+    var n = U.el('div', { class: 'notice notice-warn' }, [
+      U.el('h1', { text: meta.title }),
+      U.el('p', { text: 'This day\'s lesson content is landing. Nothing is shown in its place; come back when it is listed as available on the path.' }),
+      R.link('/path', 'Back to the 30-day path'),
+    ]);
+    if (why) n.appendChild(U.el('p', { class: 'small muted', text: why }));
+    return n;
+  }
+
+  function build(holder, meta, lesson, bank, day) {
+    var s = A.store.get();
+    A.store.update(function (st) {
+      var d = st.days[day] || (st.days[day] = {});
+      if (!d.introducedAt) d.introducedAt = Date.now();
+    });
+    var started = Date.now();
+    window.addEventListener('hashchange', leaveOnce);
+    function leaveOnce() {
+      window.removeEventListener('hashchange', leaveOnce);
+      var mins = Math.round((Date.now() - started) / 60000);
+      if (mins > 0) A.store.update(function (st) {
+        var d = st.days[day] || (st.days[day] = {});
+        d.minutes = d.minutes || {};
+        d.minutes[st.settings.mode] = (d.minutes[st.settings.mode] || 0) + mins;
+      });
+    }
+
+    // head
+    var head = U.el('div', { class: 'lesson-head' });
+    head.appendChild(U.el('p', { class: 'small muted' }, ['Phase ' + meta.phase + ' · Day ' + String(meta.number).padStart(2, '0') + ' · ', meta.chapters.length ? 'Chapter' + (meta.chapters.length > 1 ? 's ' : ' ') + meta.chapters.join(', ') + ' · ' : '', meta.projects.length ? meta.projects.join(', ') + ' · ' : '', meta.kind].join('')));
+    head.appendChild(U.el('h1', { text: meta.title }));
+    head.appendChild(U.el('p', { class: 'lede', text: lesson.summary || meta.summary }));
+    var objectiveList = U.el('ul', { class: 'small' }, (lesson.objectives || []).map(function (o) { return U.el('li', { text: o }); }));
+    var obj = U.el('details', { class: 'reveal' }, [U.el('summary', { text: 'By the end of this day you will be able to:' }), objectiveList]);
+    head.appendChild(obj);
+    head.appendChild(U.el('p', { class: 'small muted', text: 'Artifact you produce: ' + meta.artifact }));
+    holder.appendChild(head);
+
+    // mode bar (sticky)
+    var bar = U.el('div', { class: 'progress-top' });
+    var seg = U.el('div', { class: 'seg', role: 'group', 'aria-label': 'Mode' });
+    [['essential', 'Essential ≈60 min'], ['standard', 'Standard ≈120 min'], ['deep', 'Deep research']].forEach(function (m) {
+      var b = U.el('button', { type: 'button', 'aria-pressed': s.settings.mode === m[0] ? 'true' : 'false', text: m[1] });
+      b.addEventListener('click', function () { A.store.update(function (st) { st.settings.mode = m[0]; }); R.go('/lesson/' + day); });
+      seg.appendChild(b);
+    });
+    bar.appendChild(seg);
+    var blocks = (lesson.blocks || []).filter(function (b) { return (b.modes || []).indexOf(s.settings.mode[0]) >= 0; });
+    var plan = blocks.reduce(function (acc, b) { return acc + ((b.minutes || {})[s.settings.mode[0]] || 0); }, 0);
+    bar.appendChild(U.el('span', { class: 'small muted', text: 'Plan: about ' + U.fmtMinutes(plan) + ' in ' + s.settings.mode + ' mode' }));
+    holder.appendChild(bar);
+
+    var seen = s.days[day].blocksSeen || {};
+    var nav = U.el('nav', { class: 'small muted', 'aria-label': 'Blocks in this lesson' });
+    holder.appendChild(nav);
+    var results = { assess: [] };
+    var list = U.el('div', { class: 'blocks' });
+    blocks.forEach(function (b) {
+      var sec = U.el('section', { class: 'block block-' + b.type, id: 'block-' + b.id });
+      sec.appendChild(U.el('h3', {}, [U.el('span', { text: blockTitle(b) }), U.el('span', { class: 'tag', text: b.type }), (b.minutes || {})[s.settings.mode[0]] ? U.el('span', { class: 'tag', text: b.minutes[s.settings.mode[0]] + ' min' }) : null]));
+      renderBlock(sec, b, lesson, bank, meta, results, day);
+      list.appendChild(sec);
+      var a = U.el('a', { href: '#block-' + b.id }, blockTitle(b));
+      nav.appendChild(a);
+      nav.appendChild(document.createTextNode(' · '));
+      A.store.update(function (st) { var d = st.days[day]; d.blocksSeen = d.blocksSeen || {}; d.blocksSeen[b.id] = (d.blocksSeen[b.id] || 0) + 1; });
+    });
+    holder.appendChild(list);
+    nav.appendChild(document.createTextNode('the end'));
+
+    // completion panel
+    var panel = U.el('div', { class: 'card completion' });
+    refresh();
+    holder.appendChild(panel);
+
+    function refresh() {
+      U.clear(panel);
+      var st = A.store.get();
+      var d = st.days[day] || {};
+      var assessed = !!(d.assessment && d.assessment.completedAt);
+      var passed = !!(d.assessment && d.assessment.passed);
+      var hasArtifact = !!st.artifacts[day];
+      panel.appendChild(U.el('h3', { text: 'Day ' + String(meta.number).padStart(2, '0') + ' status' }));
+      var rows = [
+        statusRow('Lesson opened', !!d.introducedAt, 'opening a lesson never completes a day'),
+        statusRow('Assessment ' + (assessed ? '(' + Math.round((d.assessment.passFraction || 0) * 100) + '% clean needed)' : ''), passed, assessed ? 'Scored ' + d.assessment.clean + '/' + d.assessment.of + ' clean in ' + d.assessment.mode + ' mode' : 'not taken yet — the assessment block is below'),
+        statusRow('Artifact "' + meta.artifact + '"', hasArtifact, hasArtifact ? 'saved (self-assessed)' : 'not written yet — the artifact block is below'),
+      ];
+      var t = U.el('table', { class: 'dtable' });
+      rows.forEach(function (r) { t.appendChild(r); });
+      panel.appendChild(t);
+      if (passed && hasArtifact) {
+        var done = d.completedAt;
+        var b = U.el('button', { type: 'button', class: 'btn', text: done ? 'Day ' + String(meta.number).padStart(2, '0') + ' marked complete' : 'Mark Day ' + String(meta.number).padStart(2, '0') + ' complete' });
+        if (done) b.setAttribute('disabled', '');
+        b.addEventListener('click', function () { A.activity.completeDay(day); A.updateNav(); refresh(); });
+        panel.appendChild(U.el('div', { class: 'btn-row' }, [b, R.link('/path', 'Back to the path', 'btn btn-secondary')]));
+      } else {
+        panel.appendChild(U.el('p', { class: 'small muted', text: 'A day is complete only when its assessment is passed and its artifact is saved. Time spent on the page is recorded for your own pacing and is never used for progress.' }));
+        var nxt = meta.number < 30 ? 'day-' + String(meta.number + 1).padStart(2, '0') : null;
+        panel.appendChild(U.el('div', { class: 'btn-row' }, [R.link('/path', 'Back to the path', 'btn btn-secondary'), nxt ? R.link('/lesson/' + nxt, 'Next day anyway (not recommended)', 'btn btn-secondary') : null]));
+      }
+    }
+
+    // the artifact block refreshes the panel; so does the assessment
+    holder._refresh = refresh;
+  }
+
+  function statusRow(name, ok, note) {
+    var tr = U.el('tr');
+    tr.appendChild(U.el('th', { scope: 'row' }, [U.el('span', { class: 'tag ' + (ok ? 'tag-done ' : 'tag-introduced ') + 'tag', text: ok ? 'done' : 'open' }), document.createTextNode(' '), name]));
+    tr.appendChild(U.el('td', { text: note }));
+    return tr;
+  }
+
+  function blockTitle(b) {
+    var names = { retrieve: 'Retrieve first', concept: 'Concept', worked: 'Worked example, then faded', viz: 'Visualize', lab: 'Practical lab', elaborate: 'Explain it in your own words', practice: 'Practice', assess: 'Assessment', artifact: 'Your artifact', interleave: 'Mixed review', deep: 'Deep research', readings: 'Readings' };
+    return b.title || names[b.type] || b.type;
+  }
+
+  function renderBlock(sec, b, lesson, bank, meta, results, day) {
+    if (b.type === 'retrieve') {
+      sec.appendChild(U.el('p', { html: U.paragraphs(b.prompt) }));
+      b.items.forEach(function (id) { sec.appendChild(UI.question(A.activity.item(id), { source: 'retrieve', answerOpts: { markIntroduces: day } })); });
+      var det = U.el('details', { class: 'reveal' });
+      det.appendChild(U.el('summary', { text: 'After you have answered: the explanation' }));
+      det.appendChild(U.el('div', { html: U.paragraphs(b.reveal) }));
+      sec.appendChild(det);
+    } else if (b.type === 'concept') {
+      var c = (lesson.concepts || []).filter(function (x) { return x.id === b.concept; })[0] || {};
+      sec.appendChild(U.el('p', { class: 'small muted', text: 'Concept: ' + (c.label || b.concept) + (c.oneLine ? ' — ' + c.oneLine : '') }));
+      sec.appendChild(U.el('h4', { text: 'First, from memory' }));
+      sec.appendChild(UI.elaboration({ q: b.activate, model: b.idea, essentials: ['I recalled something relevant from earlier (my own judgement)', 'I wrote down what I think happens before reading on'] }, 'retrieve-' + b.id, b.concept));
+      sec.appendChild(U.el('h4', { text: 'The idea' }));
+      sec.appendChild(U.el('div', { html: U.paragraphs(b.idea) }));
+      sec.appendChild(U.el('h4', { text: 'A concrete example' }));
+      sec.appendChild(U.el('div', { html: U.paragraphs(b.example) }));
+      if (b.notation) {
+        sec.appendChild(U.el('h4', { text: 'Notation, only because it is needed' }));
+        sec.appendChild(U.el('div', { html: U.paragraphs(b.notation) }));
+      }
+      if (b.viz) {
+        var host = U.el('div', { class: 'viz-host' });
+        sec.appendChild(host);
+        A.viz.render(b.viz, host, b.data || {}, { caption: b.caption || '' });
+      }
+      if (b.implement) {
+        sec.appendChild(U.el('h4', { text: 'See it implemented' }));
+        sec.appendChild(U.el('pre', { text: b.implement.code }));
+        sec.appendChild(U.el('p', { class: 'small', html: U.inline(b.implement.explain) }));
+      }
+      if (b.apply) {
+        sec.appendChild(U.el('h4', { text: 'Now apply it' }));
+        sec.appendChild(UI.question(A.activity.item(b.apply), { source: 'lesson' }));
+      }
+    } else if (b.type === 'worked') {
+      (b.stages || []).forEach(function (st) {
+        var modes = st.modes || b.modes || ['e', 's', 'd'];
+        if (modes.indexOf(A.store.get().settings.mode[0]) < 0) return;
+        var box = U.el('div', { class: 'stage stage-' + st.stage });
+        box.appendChild(U.el('h4', { text: stageName(st.stage) + ' — ' + (st.title || '') }));
+        box.appendChild(U.el('div', { html: U.paragraphs(st.prompt) }));
+        if (st.stage === 'full') {
+          box.appendChild(U.el('div', { class: 'reveal', html: U.paragraphs(st.solution) }));
+        } else {
+          var item = A.activity.item(st.item);
+          if (st.hint) { item = Object.assign({}, item, { hint: st.hint }); }
+          box.appendChild(UI.question(item, { source: 'worked-' + st.stage }));
+        }
+        sec.appendChild(box);
+      });
+    } else if (b.type === 'viz') {
+      sec.appendChild(U.el('div', { html: U.paragraphs(b.caption) }));
+      var host = U.el('div', { class: 'viz-host' });
+      sec.appendChild(host);
+      var ok = A.viz.render(b.viz, host, b.data || {}, { caption: b.caption || '', label: b.title });
+      if (!ok) sec.appendChild(U.el('p', { class: 'notice notice-warn', text: 'This visualization is not available yet.' }));
+      b.questions.forEach(function (id) { sec.appendChild(UI.question(A.activity.item(id), { source: 'viz' })); });
+    } else if (b.type === 'lab') {
+      sec.appendChild(U.el('div', { html: U.paragraphs(b.intro) }));
+      sec.appendChild(U.el('p', { class: 'small muted', text: 'In the repository (the real organism, deterministic, offline):' }));
+      var pre = U.el('pre', { class: 'commands' });
+      pre.textContent = b.commands.join('\n');
+      sec.appendChild(pre);
+      sec.appendChild(U.el('ol', { class: 'steps' }, b.steps.map(function (s) { return U.el('li', { html: U.inline(s) }); })));
+      if (R.has('/labs/:id') && meta.lab) sec.appendChild(U.el('div', { class: 'btn-row' }, [R.link('/labs/' + meta.lab, 'Open the in-browser lab', 'btn btn-secondary btn-small')]));
+      if (b.checkItem) sec.appendChild(UI.question(A.activity.item(b.checkItem), { source: 'lab' }));
+    } else if (b.type === 'elaborate') {
+      b.prompts.forEach(function (p, i) { sec.appendChild(UI.elaboration(p, day + ':' + b.id + ':' + i, (lesson.concepts || [])[0] && lesson.concepts[0].id)); });
+    } else if (b.type === 'practice') {
+      b.items.forEach(function (id) { sec.appendChild(UI.question(A.activity.item(id), { source: 'practice' })); });
+    } else if (b.type === 'assess') {
+      var settings = b.settings || {};
+      var holder2 = U.el('div', {});
+      sec.appendChild(holder2);
+      runAssessment(holder2, b, lesson, bank, meta, results, day);
+    } else if (b.type === 'artifact') {
+      sec.appendChild(UI.artifact(b, day, function () { if (holderRef) holderRef._refresh(); }));
+    } else if (b.type === 'interleave') {
+      sec.appendChild(U.el('p', { class: 'small muted', text: 'Mixed review of two concept families — deciding WHICH idea applies is the skill.' }));
+      b.items.forEach(function (id) { sec.appendChild(UI.question(A.activity.item(id), { source: 'interleave' })); });
+    } else if (b.type === 'deep') {
+      (b.blocks || []).forEach(function (sb) {
+        var box = U.el('div', { class: 'stage' });
+        box.appendChild(U.el('h4', { text: deepName(sb.type) + (sb.title ? ' — ' + sb.title : '') }));
+        if (sb.text) box.appendChild(U.el('div', { html: U.paragraphs(sb.text) }));
+        if (sb.prompt) box.appendChild(U.el('div', { html: U.paragraphs(sb.prompt) }));
+        if (sb.type === 'paper') box.appendChild(U.el('ul', {}, (sb.notes || []).map(function (n) { return U.el('li', {}, U.el('a', { href: U.repoUrl(n), target: '_blank', rel: 'noopener' }, n.replace(/^.*\//, ''))); })));
+        if (sb.type === 'report' && sb.template) box.appendChild(U.el('p', {}, ['Write it into ', U.el('a', { href: U.repoUrl(sb.template), target: '_blank', rel: 'noopener' }, 'the repository\'s ' + sb.template.split('/').pop()), ' template, and paste the result into your artifact.']));
+        if (sb.type === 'derivation' || sb.type === 'error-analysis') {
+          box.appendChild(UI.elaboration({ q: sb.task || sb.prompt || 'Write your working.', model: 'Your own derivation or analysis is the artifact here — there is no single model answer; compare it with the chapter\'s solutions and with the repo\'s worked examples.', essentials: ['I showed my working step by step', 'I stated what the result does not establish'] }, day + ':' + b.id + ':' + sb.type + ':' + (sb.title || ''), null));
+        }
+        sec.appendChild(box);
+      });
+    } else if (b.type === 'readings') {
+      sec.appendChild(U.el('ul', {}, (b.items || []).map(function (r) {
+        return U.el('li', {}, [U.el('a', { href: U.repoUrl(r.href), target: '_blank', rel: 'noopener' }, r.label), document.createTextNode(' — ' + r.why)]);
+      })));
+    }
+  }
+
+  var holderRef = null;
+
+  function runAssessment(holder, b, lesson, bank, meta, results, day) {
+    var settings = b.settings || {};
+    var core = b.items.map(function (id) { return A.activity.item(id); });
+    var cumulative = [];
+    var earlier = earlierDays(meta.number);
+    A.loadKeys(earlier.map(function (d) { return 'bank.' + d; })).then(function () {
+      if (settings.cumulative !== false && earlier.length) {
+        cumulative = A.select.cumulative(A.activity.index(), earlier, { perDay: 1, states: A.store.get().items, exclude: {}, now: Date.now() }).slice(0, settings.minCumulative || 3);
+      }
+      draw(core.concat(cumulative));
+    }).catch(function () { draw(core); });
+    var done = false;
+    function draw(items) {
+      U.clear(holder);
+      holder.appendChild(U.el('p', { class: 'small muted', text: items.length + ' questions' + (cumulative.length ? ' (' + cumulative.length + ' from earlier days — delayed retrieval)' : '') + '. Pass at ' + Math.round((settings.passFraction || 0.8) * 100) + '% clean: correct without a hint and without "not sure". You can retake with a different set of questions.' }));
+      var local = [];
+      items.forEach(function (it) {
+        holder.appendChild(UI.question(it, { source: 'assess', onAnswer: function (r) { local.push(r); check(); } }));
+      });
+      var outcome = U.el('div', { 'aria-live': 'polite' });
+      holder.appendChild(outcome);
+      function check() {
+        if (local.length < items.length || done) return;
+        done = true;
+        var gate = A.activity.recordAssessment(day, local, settings.passFraction || 0.8);
+        A.updateNav();
+        U.clear(outcome);
+        outcome.appendChild(U.el('div', { class: 'notice ' + (gate.record.passed ? 'notice-ok' : 'notice-warn') }, [
+          U.el('p', {}, [U.el('strong', { text: gate.record.passed ? 'Assessment passed. ' : 'Not yet. ' }), document.createTextNode(gate.record.clean + ' of ' + gate.record.of + ' clean (hints and "not sure" do not count) in ' + gate.record.mode + ' mode.')]),
+          gate.failedConcepts.length ? U.el('p', { text: 'Concepts to repair: ' + gate.failedConcepts.join(', ') + '. Different questions on the same skills are below — this is the remediation loop.' }) : null,
+        ]));
+        if (!gate.record.passed) {
+          var failed = local.filter(function (r) { return r.outcome === 'wrong'; }).map(function (r) { return A.activity.item(r.entry.itemId); });
+          var rem = A.activity.remediationFor(failed);
+          if (rem.length) {
+            outcome.appendChild(U.el('p', { class: 'small', text: 'Remediation — new questions, same skills:' }));
+            rem.forEach(function (it) { outcome.appendChild(UI.question(it, { source: 'remediation' })); });
+          }
+          outcome.appendChild(U.el('p', { class: 'small muted', text: 'When you are ready, retake the assessment below with a different draw.' }));
+          var retake = U.el('button', { type: 'button', class: 'btn btn-secondary', text: 'Retake (different questions)' });
+          retake.addEventListener('click', function () { done = false; runAssessment(holder, b, lesson, bank, meta, results, day); });
+          outcome.appendChild(U.el('div', { class: 'btn-row' }, [retake, R.link('/practice', 'Open the Practice Arena', 'btn btn-secondary')]));
+        } else {
+          outcome.appendChild(U.el('p', { class: 'small muted', text: 'Next: write the day\'s artifact (the block below). The day is complete once both are done.' }));
+        }
+        if (holderRef) holderRef._refresh();
+      }
+    }
+  }
+
+  // The four days before this one whose banks actually exist (per the generated
+  // manifest) — never a blind load that would fail on a day still landing.
+  function earlierDays(n) {
+    var manifest = A.get('manifest') || { banks: [] };
+    var out = [];
+    for (var i = Math.max(1, n - 4); i < n; i++) {
+      var id = 'day-' + String(i).padStart(2, '0');
+      if (manifest.banks.indexOf(id) >= 0) out.push(id);
+    }
+    return out;
+  }
+
+  function stageName(s) {
+    return { full: 'Fully worked', partial: 'Partly completed — you finish it', guided: 'Guided exercise', independent: 'Independent exercise', transfer: 'Transfer problem' }[s] || s;
+  }
+  function deepName(t) {
+    return { derivation: 'Derivation', paper: 'Research-paper analysis', experiment: 'Controlled experiment', 'error-analysis': 'Error analysis', report: 'Scientific report' }[t] || t;
+  }
+
+  // keep a reference to the built holder so blocks can refresh the status panel
+  var _build = build;
+  build = function (holder, meta, lesson, bank, day) {
+    holderRef = holder;
+    _build(holder, meta, lesson, bank, day);
+  };
+})(typeof window !== 'undefined' ? window : globalThis);

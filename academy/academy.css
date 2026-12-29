@@ -129,7 +129,9 @@ table.dtable { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 .viz-node-box { fill: #ffffff; stroke: #1f4e79; stroke-width: 1.4; }
 .viz-node:focus .viz-node-box, .viz-node:hover .viz-node-box { stroke-width: 3; }
 .viz-node-label { font: 11px var(--sans); fill: #1b1a17; pointer-events: none; }
-.viz-table { font-size: 0.9rem; }
+.viz-table { font-size: 0.9rem; border-collapse: collapse; min-width: 50%; }
+.viz-table th, .viz-table td { padding: 5px 8px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.viz-table thead th { background: var(--paper-2); white-space: nowrap; }
 .viz-table caption, .dtable caption { text-align: left; color: var(--ink-3); padding: 4px 0; }
 
 @media (max-width: 640px) {

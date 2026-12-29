@@ -47,7 +47,10 @@
     function show(which) {
       U.clear(view);
       if (which === 'table') {
-        view.appendChild(table());
+        // a wide table scrolls inside its wrapper, never the page (360px phones)
+        var tw = U.el('div', { class: 'tabwrap' });
+        tw.appendChild(table());
+        view.appendChild(tw);
         bTable.setAttribute('aria-pressed', 'true'); bChart.setAttribute('aria-pressed', 'false');
       } else {
         view.appendChild(drawSvg());
@@ -369,7 +372,9 @@
     U.clear(host);
     var wrap = U.el('div', { class: 'viz' });
     var t = table(data.headers, data.rows, opts.caption || data.caption);
-    wrap.appendChild(t);
+    var tw = U.el('div', { class: 'tabwrap' });
+    tw.appendChild(t);
+    wrap.appendChild(tw);
     host.appendChild(wrap);
     return wrap;
   }

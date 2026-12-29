@@ -12,11 +12,18 @@ learner's progress stays in their own browser.
 > this directory holds the learning-science basis
 > ([PEDAGOGY.md](PEDAGOGY.md)), the data contract
 > ([SCHEMA.md](SCHEMA.md)) with its validator, the 30-day path registry
-> (`data/path.js`), and the app shell: `index.html` opens to Start Here
-> and the 30-Day Path (the engine core — store, scheduler, mastery, grading
-> and adaptive selection — is in `js/core/` and tested headlessly). Lesson
-> content and the remaining views land unit by unit; Start Here lists only
-> the modules that exist. The acceptance checklist in
+> (`data/path.js`), and the app shell: `index.html` opens to Start Here,
+> the 30-Day Path and the Lesson Player (`/lesson/day-NN` — retrieve
+> before explain, three modes, hints and "not sure" recorded, a cumulative
+> assessment and a rubric self-assessed artifact). The engine core —
+> store, scheduler, mastery, grading and adaptive selection — is in
+> `js/core/` and tested headlessly. Lessons and banks land one day at a
+> time; the generated manifest (`data/manifest.js`) is what tells the
+> truth about which days have content, and the Path and Start Here read
+> it, so an unbuilt day is shown as such rather than as a dead link. The
+> remaining views (Practice Arena, Review Center, Mastery Dashboard,
+> Diagnostic, Labs, Research Lab, Interview Preparation, Capstone,
+> Portfolio) land unit by unit. The acceptance checklist in
 > [planning/ACADEMY_PLAN.md](../planning/ACADEMY_PLAN.md) is ticked only
 > as each item genuinely lands, and the unit ledger is the session-16
 > table in [planning/STATUS.md](../planning/STATUS.md). This paragraph is

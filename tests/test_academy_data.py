@@ -29,9 +29,13 @@ DATA = REPO_ROOT / "academy" / "data"
 # the test fails if one of them disappears from disk.
 AUTHORED_LESSONS: tuple[str, ...] = ()
 
-MONTHS = re.compile(
-    r"\b(january|february|march|april|may|june|july|august|september|october|"
-    r"november|december)\b",
+# A calendar DAY is a month name next to a day number, in either order
+# ("15 March", "March 15"). The bare month name alone is not flagged: the
+# modal verb ("the policy may refuse") is not a date, and a month-year in a
+# source line is not a path day.
+_MONTH = r"(january|february|march|april|may|june|july|august|september|october|november|december)"
+CALENDAR_DAY = re.compile(
+    rf"\b{_MONTH}\s+\d{{1,2}}\b|\b\d{{1,2}}\s+{_MONTH}\b|\b{_MONTH},?\s+\d{{4}}\b",
     re.I,
 )
 ISO_DATE = re.compile(r"\b20\d\d-\d\d-\d\d\b")
@@ -70,7 +74,9 @@ def test_authored_lessons_ratchet() -> None:
 def test_no_calendar_dates_in_academy_data() -> None:
     for f in _data_files():
         text = f.read_text(encoding="utf-8")
-        assert not MONTHS.search(text), f"{f.name} names a calendar month"
+        assert not CALENDAR_DAY.search(
+            text
+        ), f"{f.name} carries a calendar date (a month next to a day or year)"
         assert not ISO_DATE.search(text), f"{f.name} carries an ISO date"
 
 

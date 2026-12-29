@@ -319,6 +319,16 @@ def check_lesson(
             impl = b.get("implement")
             if impl and not (impl.get("code") and impl.get("explain")):
                 rep.h(f"{w}/{bid}: implement needs code and explain")
+            if b.get("viz"):
+                # a concept block may carry a visualization; same rules as a viz block
+                if b["viz"] not in viz_ids:
+                    rep.h(f"{w}/{bid}: viz {b['viz']!r} is not registered in js/viz")
+                need = viz_required.get(b["viz"])
+                if need and not isinstance(b.get("data"), dict):
+                    rep.h(f"{w}/{bid}: viz {b['viz']!r} needs a data object")
+                for k in need or []:
+                    if k not in (b.get("data") or {}):
+                        rep.h(f"{w}/{bid}: viz {b['viz']!r} needs data.{k!r}")
         elif bt == "worked":
             stages = b.get("stages") or []
             names = [s.get("stage") for s in stages]
@@ -714,6 +724,7 @@ def validate() -> Report:
             srcs,
             chapters,
             viz_ids,
+            viz_required,
             lab_ids,
             rep,
             lid in CHECKPOINT_DAYS,
