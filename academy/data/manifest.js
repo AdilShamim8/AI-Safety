@@ -29,7 +29,9 @@ ACADEMY_DEFINE("manifest", {
  ],
  "checkpoints": [],
  "labs": [
-  "evaluation-harness"
+  "evaluation-harness",
+  "preference-objective",
+  "reward-spec"
  ],
  "viz": [
   "charts"

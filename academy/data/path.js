@@ -185,6 +185,7 @@ ACADEMY_DEFINE("path", {
    "projects": [
     "P02"
    ],
+   "lab": "reward-spec",
    "summary": "Watch an optimizer maximise a proxy while breaking what you cared about, and produce a counterexample analysis.",
    "artifact": "Reward failure analysis with a counterexample",
    "modes": {
@@ -215,6 +216,7 @@ ACADEMY_DEFINE("path", {
    "projects": [
     "P04"
    ],
+   "lab": "preference-objective",
    "summary": "Trace SFT, reward models, RLHF and DPO, compute a small preference objective, and audit a preference dataset's labels.",
    "artifact": "Preference optimization audit",
    "modes": {
