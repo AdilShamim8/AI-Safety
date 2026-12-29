@@ -1,13 +1,28 @@
 # P06 — Causal interpretability study
 
-Status: **implemented** (offline, stdlib-only, deterministic) ·
+**Project status: `experiment-executed`** (2026-12-29, session 15): the
+compute tier RAN on GPT-2 124M (artifact-pinned) over 24 type-matched
+factual-association pairs, with the full preregistered battery —
+restoration grid (24 sites), random-donor and matched-noise controls,
+and the difference-in-means readout. **The honest result is negative
+on all three preregistered hypotheses**: the restoration peak is the
+trivial final-layer site whose controls restore as much as the clean
+patch (generic disruption, not subject-specific transfer); the
+predicted middle-layer band does not survive Holm correction; and the
+readout's late-layer peak coincides with the generic site — a
+correlated representation with no demonstrated causal contribution at
+this power. Every number and the full grid are committed as
+machine-readable artifacts (`results-ml/p06ml-results.json`); the
+protocol and its graded-usability contingency are in
+`protocol-ml-v1.md`. The deterministic model-organism tier below is
+unchanged — it remains the tier where every number is explainable:
+`src/ai_safety_course/patch_audit/`, tests `tests/test_patch_audit.py`
+(14 tests, pinned numbers), stdlib-only and deterministic.
+
 Chapter links:
 [09](../../chapters/09-mechanistic-interpretability-foundations/README.md),
 [10](../../chapters/10-sparse-features-circuits-and-interpretability-evaluation/README.md),
-[11](../../chapters/11-behavioral-steering-and-representation-interventions/README.md) · Code:
-`src/ai_safety_course/patch_audit/` · Tests: `tests/test_patch_audit.py`
-(14 tests, pinned numbers)
-
+[11](../../chapters/11-behavioral-steering-and-representation-interventions/README.md).
 
 **Session-2 companion materials:** [Othello-GPT](../../research/notes/34-emergent-world-representations.md) (the probe-plus-intervention pattern your battery implements), [induction heads](../../research/notes/50-induction-heads.md) (the six-argument ladder), [ROME](../../research/notes/52-rome-factual-associations.md) (the weight-tier edit your rank-one extension mirrors), [CounterFact card](../../datasets/cards/31-counterfact-rome.md).
 ## What this project is
