@@ -44,4 +44,4 @@ def test_engine_suite_green() -> None:
     ok = sum(1 for line in lines if line.startswith("ok "))
     not_ok = sum(1 for line in lines if line.startswith("not ok "))
     assert not_ok == 0, f"{not_ok} failing Node tests"
-    assert ok >= 15, f"only {ok} Node tests ran"
+    assert ok >= 22, f"only {ok} Node tests ran (15 core + 7 scheduler)"
