@@ -71,11 +71,18 @@ hint used, study session). A level counts as **established** when:
   with the dossier exported — labelled *self-assessed*.
 
 A level is only reported if every level below it is established. The
-0–100 "mastery estimate" is the weighted share of evidence across levels
-(recent attempts weigh more), and it is shown next to the attempt count so
-nobody reads a number without its sample. This is not item-response theory,
-not a calibrated score, and not a psychometrically validated measure; it is
-a reproducible rule that the learner can inspect in `mastery.js`.
+0–100 "mastery estimate" is the weighted evidence share at and below the
+frontier rung: each level contributes its weight (recognition 0.10, recall
+0.20, application 0.25, analysis 0.20, transfer 0.20, research 0.05)
+times its clean unhinted hits over two, counted only while every rung below
+it holds; nothing above a missing rung counts. So one clean recognition hit
+reads 0.05, two read 0.10, and a learner with five transfer hits but no
+recall evidence still reads below 0.10. The estimate is shown next to the
+attempt count so nobody reads a number without its sample. This is not
+item-response theory, not a calibrated score, and not a psychometrically
+validated measure; it is a reproducible rule the learner can inspect in
+`js/core/mastery.js` and that `academy/tests/mastery.test.mjs` pins
+number for number.
 
 ## 3. The spaced-repetition schedule — a configurable default
 
