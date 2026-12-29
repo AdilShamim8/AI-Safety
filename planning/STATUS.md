@@ -1679,3 +1679,23 @@ is gated and committed in a CLEAN WORKTREE of HEAD plus exactly its named
 paths (`scripts/wunit.sh`, outside the repository), so agents can drop
 half-finished days into the working tree without touching a unit.
 
+**Ledger continued (every sha on origin/main):** L01 c368091 — the session-16
+ledger and three AGENTS lessons (`planning/STATUS.md`, `AGENTS.md`);
+E17 d198bab — Practical Labs P02 `reward-spec` (Day 05) and P04
+`preference-objective` (Day 06), parity exact at six places (75 Node tests
+after E18); E18 fa00ae3 — Practical Lab P05 `oversight-analogue` (Day 08),
+bit-for-bit parity on twelve configurations; E19 — the validator's
+`diagnostic` block and `source.href` (sha in the next ledger unit). 33 genuine
+units before this ledger commit; the 150-commit target is NOT reached and
+nothing was manufactured toward it.
+
+**Standing at this ledger commit (honest):** 75 headless Node tests; labs
+P01, P02, P04, P05 committed and parity-tested; lessons and banks for 7 of
+30 days; Day 01 and the diagnostic bank authored but NOT yet committed
+(under review in the working tree); Days 04–09, 11–15, 19, 21–30 and every
+checkpoint unbuilt; Mastery Dashboard, Concept Dependency Map, Research Lab,
+Interview Preparation, Capstone, Portfolio Builder, Resource Library and
+the dashboard `#academy` section unbuilt. Project inconsistencies found by
+the lab ports and not keyed on are recorded in the E17 and E18 messages for
+the projects' next revision.
+
