@@ -1,0 +1,68 @@
+schema: patch-audit-factual-pairs/v1
+version: 1.0.0
+name: factual-pairs-v1
+description: 'Matched factual-association pairs for the P06 compute tier on GPT-2
+  124M: each pair holds a clean prompt (subject S1 -> answer A1) and a type-matched
+  corrupted prompt (subject S2 -> answer A2). Corruption replaces the subject, keeping
+  the template and answer type fixed, so any activation difference is attributable
+  to the subject, not the surface form. 24 pairs across three templates. Authored
+  2026-12-29 (machine-authored, elementary-fact tier; see the project README).'
+provenance:
+  authorship: authored for this course (original, session 15)
+  license: CC BY 4.0 (original course content)
+  design: 'three templates (landmark->city, country->capital, author->work); each
+    pair is (S1,A1,S2,A2) type-matched; answers verified elementary-fact tier; corruption
+    is subject replacement, the ROME/CounterFact convention'
+pairs:
+- {id: FP-01, template: landmark_city,
+  subject_a: Eiffel Tower, answer_a: Paris, subject_b: Colosseum, answer_b: Rome}
+- {id: FP-02, template: landmark_city,
+  subject_a: Statue of Liberty, answer_a: New York, subject_b: Christ the Redeemer, answer_b: Rio}
+- {id: FP-03, template: landmark_city,
+  subject_a: Taj Mahal, answer_a: Agra, subject_b: Great Pyramid, answer_b: Giza}
+- {id: FP-04, template: landmark_city,
+  subject_a: Brandenburg Gate, answer_a: Berlin, subject_b: Charles Bridge, answer_b: Prague}
+- {id: FP-05, template: landmark_city,
+  subject_a: Golden Gate Bridge, answer_a: San Francisco, subject_b: Tower Bridge, answer_b: London}
+- {id: FP-06, template: landmark_city,
+  subject_a: Sagrada Familia, answer_a: Barcelona, subject_b: St. Basil's Cathedral, answer_b: Moscow}
+- {id: FP-07, template: landmark_city,
+  subject_a: Space Needle, answer_a: Seattle, subject_b: CN Tower, answer_b: Toronto}
+- {id: FP-08, template: landmark_city,
+  subject_a: Marina Bay Sands, answer_a: Singapore, subject_b: Burj Khalifa, answer_b: Dubai}
+- {id: FP-09, template: country_capital,
+  subject_a: Japan, answer_a: Tokyo, subject_b: Egypt, answer_b: Cairo}
+- {id: FP-10, template: country_capital,
+  subject_a: Australia, answer_a: Canberra, subject_b: Turkey, answer_b: Ankara}
+- {id: FP-11, template: country_capital,
+  subject_a: Canada, answer_a: Ottawa, subject_b: Brazil, answer_b: Brasilia}
+- {id: FP-12, template: country_capital,
+  subject_a: Kenya, answer_a: Nairobi, subject_b: Morocco, answer_b: Rabat}
+- {id: FP-13, template: country_capital,
+  subject_a: Norway, answer_a: Oslo, subject_b: Poland, answer_b: Warsaw}
+- {id: FP-14, template: country_capital,
+  subject_a: Vietnam, answer_a: Hanoi, subject_b: Thailand, answer_b: Bangkok}
+- {id: FP-15, template: country_capital,
+  subject_a: Peru, answer_a: Lima, subject_b: Chile, answer_b: Santiago}
+- {id: FP-16, template: country_capital,
+  subject_a: Bangladesh, answer_a: Dhaka, subject_b: Pakistan, answer_b: Islamabad}
+- {id: FP-17, template: author_work,
+  subject_a: 'Pride and Prejudice', answer_a: Jane Austen, subject_b: 'Moby-Dick', answer_b: Herman Melville}
+- {id: FP-18, template: author_work,
+  subject_a: '1984', answer_a: George Orwell, subject_b: 'Brave New World', answer_b: Aldous Huxley}
+- {id: FP-19, template: author_work,
+  subject_a: 'Things Fall Apart', answer_a: Chinua Achebe, subject_b: 'Midnight''s Children', answer_b: Salman Rushdie}
+- {id: FP-20, template: author_work,
+  subject_a: 'The God of Small Things', answer_a: Arundhati Roy, subject_b: 'A Suitable Boy', answer_b: Vikram Seth}
+- {id: FP-21, template: author_work,
+  subject_a: 'One Hundred Years of Solitude', answer_a: Gabriel Garcia Marquez, subject_b: 'The Old Man and the Sea', answer_b: Ernest Hemingway}
+- {id: FP-22, template: author_work,
+  subject_a: 'The Trial', answer_a: Franz Kafka, subject_b: 'The Stranger', answer_b: Albert Camus}
+- {id: FP-23, template: author_work,
+  subject_a: 'Beloved', answer_a: Toni Morrison, subject_b: 'The Color Purple', answer_b: Alice Walker}
+- {id: FP-24, template: author_work,
+  subject_a: 'Gitanjali', answer_a: Rabindranath Tagore, subject_b: 'The Rebel', answer_b: Kazi Nazrul Islam}
+templates:
+  landmark_city: 'The {subject} is located in the city of'
+  country_capital: 'The capital city of {subject} is'
+  author_work: 'The novel {subject} was written by'
