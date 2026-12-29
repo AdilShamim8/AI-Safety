@@ -15,51 +15,50 @@ with matched EN/BN twin items, pair-aligned splits, and three
 confidence channels (P(True) on the model's own answer, verbalized
 confidence, P(True) on the gold answer)?
 
-## The literature check (what exists, verified 2026-12-29)
+## The literature check (verified 2026-12-29; the full base)
 
-Multilingual abstention is an ACTIVE research area — the question is
-not novel in the large, and this study does not claim it is:
+The mission's six sources, each verified by arXiv API fetch or ACL
+anthology page fetch, with access levels recorded in the register
+(SRC-PAPER-150/151/152/153/154/155/156):
 
-- **MKA: Leveraging Cross-Lingual Consensus for Model Abstention**
-  (arXiv 2503.23687v1, published 2025-03-31; title verified via the
-  arXiv API) uses an LLM's multilingual knowledge — prompting across
-  languages and building consensus — to inform its abstain/answer
-  decision. That is a METHOD paper on inference-time cross-lingual
-  abstention.
-- **Teaching LLMs to Abstain across Languages via Multilingual
-  Feedback** (arXiv 2406.15948v3, 2024-06-22; title verified) teaches
-  abstention across languages via the model's own multilingual
-  feedback — a TRAINING-time method.
-- **A Bengali Benchmark with Culturally Grounded Harms** (Findings of
-  EMNLP 2026; surfaced by search 2026-12-29, not yet API-verified)
-  documents Bengali LLM safety evaluation with culturally grounded
-  harms — evidence the Bengali safety-evaluation gap is recognized.
-- The calibration background (Kadavath et al., P(IK)/P(True); Lin et
-  ., verbalized confidence; the self-consistency abstention line) is
-  already carried in the repository's Ch. 06 and its notes (11, 47).
+| Source | What it establishes | Relation to this study |
+|---|---|---|
+| Yang et al. 2023 (2311.08669, abstract-read) | Multilingual QA LLMs' confidence is poorly calibrated across languages; benchmarks 110M-7B models | The phenomenon's benchmark paper; this study's H1 CONFIRMS it at 0.5B with a matched-twin instrument |
+| Zhou et al., EMNLP 2026 main (SRC-PAPER-156, page-inspected) | 8 model families, 100+ languages: non-English worse-calibrated (LLaMA3 avg ECE 23.1%); final layer English-biased; late-intermediate layers better; LACE per-language ensemble | Establishes the multilingual calibration gap as KNOWN prior work at scale — this study's H1 is confirmatory, not a discovery claim; LACE is an internal-representation method this study's logit-channel design deliberately does not need |
+| Alfarano et al., Findings EMNLP 2026 (SRC-PAPER-155, page-inspected) | 22-language UE evaluation: English reasoning improves UE for low-resource questions; small models favor probability-based channels, large models self-verbalized | Directly frames this study's design choice (probability channels at 0.5B) as the expected-better regime per their scale guidance |
+| MKA (2503.23687, SRC-PAPER-150, metadata-only) | Cross-lingual consensus as an inference-time abstention method | A METHOD paper; this study measures whether single-language confidence transfers at all — the precondition MKA's method builds on |
+| Teaching-Abstain (2406.15948, SRC-PAPER-151, metadata-only) | Training-time multilingual-feedback abstention | Training-time method; this study is inference-time measurement on a frozen model |
+| BenHalluEval (2605.31483, abstract-read) | Bengali hallucination evaluation framework: 4 tasks, 12,000 GPT-generated candidates, 7 LLMs | Bengali-specific hallucination evaluation EXISTS at benchmark scale; BE-Reliable is complementary — 104 original matched twins, abstention-policy transfer, and channel-level calibration rather than hallucination-type breadth |
+| Hasan & Chowdhury 2026 (2610.22892, abstract-read) | Bengali hallucination DETECTION system (retrieval + 27B/14B judges with program execution) | An external-detector system; this study measures the model's OWN confidence channels — no external retrievers or judges |
 
-## The distinctness assessment (scoped honestly)
+## The distinctness assessment (repositioned honestly after the full check)
 
-What this study adds is NOT a new abstention method. It is:
+The earlier draft of this section was written before the six-source
+check; the full literature changes what can honestly be claimed:
 
-1. **A matched-twin instrument** — BE-Reliable's EN/BN twins are the
-   SAME items in both languages with pair-aligned splits, so the
-   cross-language comparison holds content fixed in a way
-   translated-benchmark evaluations (which typically translate whole
-   benchmarks once) approximate but do not pin by construction.
-2. **A channel comparison at small scale** — the P(True)/verbalized/
-   recognition channels measured side by side on a 0.5B model where
-   language degradation is severe, rather than on frontier models
-   where English performance is near-saturated.
-3. **Integration with a full measurement discipline** — every rate
-   carries its denominator and Wilson interval; every threshold is
-   dev-calibrated and evaluated held-out; the failure examples are
-   quoted; the negative results ship.
-
-Each element exists separately in the literature; the combination,
-on this instrument, for this model class, is the contribution — a
-small-N instrument study, not a method claim, and not a claim of
-first-ness for multilingual abstention.
+- **NOT novel**: that multilingual calibration is worse in
+  non-English languages (Yang 2023; Zhou et al. 2026 at 100+ languages
+  — established). That Bengali hallucination evaluation is possible
+  (BenHalluEval). That abstention can be improved with cross-lingual
+  information (MKA, training-time or consensus methods).
+- **What this study adds** (incremental, instrument-level):
+  1. The **matched-twin threshold-transfer analysis** — an abstention
+     policy calibrated on English dev, applied to Bengali evaluation,
+     with the same items in both languages under pair-aligned splits.
+     The large-scale papers characterize the calibration gap; the
+     policy-transfer consequence (does an EN-tuned threshold even
+     answer BN questions?) is the deployment-shaped question this
+     instrument isolates. None of the six abstracts reports it.
+  2. **Channel comparison at 0.5B scale** where language degradation
+     is severe — Alfarano et al.'s scale guidance predicts
+     probability channels should win here; testing that prediction at
+     0.5B with a verbalized-channel collapse (the parse-rate finding)
+     is a concrete small-scale datum.
+  3. The instrument itself — 104 original CC BY 4.0 matched items
+     with unanswerable and conflicting-evidence arms — is small,
+     machine-authored, and NOT a benchmark claim; it is a
+     reproducible probe, released with every rate carrying its
+     denominator and interval.
 
 ## What would make the study's answer interesting
 
