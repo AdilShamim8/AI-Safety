@@ -3,16 +3,19 @@ ACADEMY_DEFINE("manifest", {
  "lessons": [
   "day-02",
   "day-03",
+  "day-10",
   "day-16"
  ],
  "banks": [
   "day-02",
   "day-03",
+  "day-10",
   "day-16"
  ],
  "available": [
   "day-02",
   "day-03",
+  "day-10",
   "day-16"
  ],
  "checkpoints": [],
