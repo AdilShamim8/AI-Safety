@@ -95,7 +95,10 @@ critique, a project, or a specific research deliverable.
 ## Current build state (read this once)
 
 The build has reached its target scope and its judged deepening: all 24
-chapters, all 10 projects (deterministic and runnable on a laptop), 48
+chapters, all 10 projects (deterministic and runnable on a laptop), three
+executed real-model experiments (2026-12-29 — the bilingual study, the
+preference-audit arms, and the GPT-2 patching battery; the research report
+is research/experiments/bereliable-report.md), 48
 verified dataset cards, 74 paper notes + 12 comparisons + 14 incident
 reviews, and the from-scratch researcher track — with
 [planning/STATUS.md](planning/STATUS.md)
