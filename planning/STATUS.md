@@ -1592,6 +1592,19 @@ exposure):** the owner pasted a token into chat. It is passed transiently
 via `http.extraheader` only — never written to any file, the remote URL,
 or this ledger — and the owner must rotate it when the session closes.
 
+**First red gate of the session, found late and fixed forward:** the
+GitHub Pages build ("pages build and deployment") was red from 7f85b07
+through f09bb1c — six pushes — because the first planning document printed
+the Liquid token it forbade and Jekyll refuses to render the site for one
+unterminated double curly brace in any Markdown file. Every CI run over
+the same commits was green, and the production site therefore stayed at
+0f9bc88 while the repository moved. Caught only when the Actions run list
+was read by workflow rather than by the CI workflow alone. Fixed forward
+(the two documents now name the token instead of printing it;
+`validate_repo.py` gained `check_liquid` over every Jekyll-rendered file
+with three regression tests; the lesson is in AGENTS.md). The commit sha
+and the Pages run's result are in the unit ledger.
+
 **Per-unit gate discipline for this session (stated so that no unit is
 reported greener than it is):** every unit runs `ruff`, `black --check`,
 `validate_repo`, `audit_missing`, the count-sync check, and the tests

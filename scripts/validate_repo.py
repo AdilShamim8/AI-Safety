@@ -6,6 +6,10 @@ Checks (run before every commit):
   2. Markdown files contain no hyperlinks to non-existent local files
      (plain-text mentions in backticks are allowed; only real md links count).
   3. No file exceeds a sanity size (catches accidental data/weights commits).
+  4. No convertible file (Markdown, HTML, Textile — what Jekyll renders for
+     GitHub Pages) contains a Liquid sequence. One unterminated double curly
+     brace in planning/ kept the production site from redeploying for six
+     pushes while CI stayed green (2026-12-29); the Pages workflow is a gate.
 
 Usage: python3 validate_repo.py /path/to/repo
 Exit code 0 = all checks pass.
@@ -54,6 +58,23 @@ VALID_ACCESS_LEVELS = {
 MAX_FILE_BYTES = 2 * 1024 * 1024  # 2 MiB per tracked text file
 
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)[^)]*\)")
+
+# Files GitHub Pages' Jekyll renders through Liquid (kramdown-markdown and
+# html/textile converters). Everything else is copied as a static file and is
+# exempt — a Python f-string or a JS template literal is not served content.
+LIQUID_CONVERTIBLE = (
+    ".md",
+    ".markdown",
+    ".mdwn",
+    ".mkd",
+    ".mkdn",
+    ".textile",
+    ".text",
+    ".html",
+    ".htm",
+    ".xhtml",
+)
+LIQUID_RE = re.compile(r"\{\{|\{%")
 
 
 def check_yaml(repo: Path) -> list:
@@ -159,18 +180,50 @@ def check_sizes(repo: Path) -> list:
     return errors
 
 
+def check_liquid(repo: Path) -> list:
+    """Flag Liquid sequences in files Jekyll renders for GitHub Pages.
+
+    A double-curly or percent-brace sequence in a served Markdown or HTML
+    file is either a build error (unterminated) or silent content loss
+    (a valid variable renders empty). Both are failures; the fix is always to
+    describe the token in words, never to print it in a rendered file.
+    """
+    errors = []
+    tracked = _tracked_files(repo)
+    if tracked is not None:
+        candidates = [f for f in tracked if f.is_file()]
+    else:
+        candidates = [
+            f
+            for f in repo.rglob("*")
+            if f.is_file() and ".git" not in f.parts and ".venv" not in f.parts
+        ]
+    for f in candidates:
+        if f.suffix.lower() not in LIQUID_CONVERTIBLE:
+            continue
+        try:
+            text = f.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        for n, line in enumerate(text.splitlines(), 1):
+            if LIQUID_RE.search(line):
+                errors.append(f"liquid sequence in a Jekyll-rendered file: {f}:{n}")
+                break
+    return errors
+
+
 def main() -> int:
     repo = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
     if not (repo / ".git").exists():
         print(f"not a git repo: {repo}")
         return 2
-    errors = check_yaml(repo) + check_links(repo) + check_sizes(repo)
+    errors = check_yaml(repo) + check_links(repo) + check_sizes(repo) + check_liquid(repo)
     if errors:
         print("VALIDATION FAILED")
         for e in errors:
             print(f"  - {e}")
         return 1
-    print("validation OK: yaml schema, local links, file sizes")
+    print("validation OK: yaml schema, local links, file sizes, no Liquid")
     return 0
 
 

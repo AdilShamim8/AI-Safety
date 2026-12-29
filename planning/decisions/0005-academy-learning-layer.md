@@ -68,7 +68,9 @@ dashboard workflow. The constraints that shaped the decision:
    parity-checked against the Python package on the same inputs; what
    cannot be made faithful ships the committed Python artifacts for
    analysis instead of a simulation pretending to be the organism.
-8. **Jekyll-safe output.** No `{{` or `{%` sequences and no
+8. **Jekyll-safe output.** No Liquid double-curly or
+   percent-brace sequences (the tokens are named, not printed — printing
+   them is what broke the Pages build at 7f85b07) and no
    underscore-prefixed directories anywhere under `academy/`; a test
    enforces both so the Pages build never changes the site's mode.
 9. **Testing.** Python validators for data integrity; Node-driven tests

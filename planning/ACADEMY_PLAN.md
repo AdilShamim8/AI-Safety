@@ -167,7 +167,9 @@ classic-script data files so `file://` works; hash routing; a heuristic
 and clearly labelled mastery model; spaced intervals as **configurable
 defaults** (1/3/7/14/30 days) never presented as an optimum; honest
 self-assessment for free text (keyword matching is never used to grade
-meaning); Jekyll-safe output (no `{{`/`{%`, no `_`-prefixed directories)
+meaning); Jekyll-safe output (no Liquid double-curly or percent-brace
+sequences — named here, never printed: printing them is what broke the Pages
+build at 7f85b07 — and no `_`-prefixed directories)
 so GitHub Pages keeps serving the root site unchanged.
 
 ## 3. The 30-day path (Day 01 … Day 30; never calendar dates)

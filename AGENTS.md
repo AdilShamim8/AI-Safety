@@ -202,6 +202,25 @@ Six catches this session, each now an instrument or a written rule:
    failure point before the rerun; the three failure records stay in
    the ledger.
 
+## Session-16 lessons (2026-12-29, the Academy build)
+
+1. **The Pages workflow is a gate that CI cannot see.** Six pushes
+   (7f85b07 → f09bb1c) kept the production site from redeploying while
+   every CI run stayed green: `planning/ACADEMY_PLAN.md` spelled out the
+   Liquid token it forbade, and GitHub Pages' Jekyll render fails for the
+   *whole site* on one unterminated double curly brace in any Markdown
+   file. `scripts/validate_repo.py` now fails on any Liquid sequence in a
+   Jekyll-rendered file (Markdown, HTML, Textile); `validate_academy.py`
+   already had the rule but only for `academy/` — an instrument must cover
+   every served file, not the directory you happen to be building. The
+   fix-forward commit records the outage; the Pages run was read green
+   after it.
+2. **Never print a forbidden token; name it.** The plan and the ADR both
+   wrote the token in order to forbid it. "A double-curly-brace Liquid
+   sequence" costs nothing to write.
+3. **Read the Pages run, not just CI, after any push that adds Markdown.**
+   `CI` green means the gates ran; it does not mean the site deployed.
+
 ## Session-5 lessons (2026-10-28)
 
 - Responsive work opens with a measurement, not an opinion. The

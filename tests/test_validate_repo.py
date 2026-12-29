@@ -88,6 +88,7 @@ def test_repo_itself_passes_validation():
         validate_repo.check_yaml(REPO_ROOT)
         + validate_repo.check_links(REPO_ROOT)
         + validate_repo.check_sizes(REPO_ROOT)
+        + validate_repo.check_liquid(REPO_ROOT)
     )
     assert errors == [], errors
 
@@ -143,3 +144,31 @@ def test_oversize_file_is_caught(tmp_path):
     big.write_bytes(b"x" * (validate_repo.MAX_FILE_BYTES + 1))
     errors = validate_repo.check_sizes(tmp_path)
     assert any("big.bin" in e for e in errors), errors
+
+
+def test_liquid_sequence_in_a_rendered_file_is_caught(tmp_path):
+    """The 2026-12-29 Pages outage: an unterminated double curly brace in a
+    Markdown file Jekyll renders took the production site down for six pushes
+    while CI stayed green. Rendered files must describe Liquid tokens in words."""
+    _make_git_repo(tmp_path)
+    (tmp_path / "page.md").write_text("a {{ x and b {% if y %}\n", encoding="utf-8")
+    (tmp_path / "site.html").write_text("<p>{{ site.title }}</p>", encoding="utf-8")
+    errors = validate_repo.check_liquid(tmp_path)
+    assert any("page.md" in e for e in errors), errors
+    assert any("site.html" in e for e in errors), errors
+
+
+def test_liquid_braces_in_non_rendered_code_are_exempt(tmp_path):
+    _make_git_repo(tmp_path)
+    # a Python f-string and a JS template literal are not served content
+    (tmp_path / "gen.py").write_text('x = f"{prefixed}{{{scaled}}}"\n', encoding="utf-8")
+    (tmp_path / "app.js").write_text("const s = `${a}{{b}}`;", encoding="utf-8")
+    assert validate_repo.check_liquid(tmp_path) == []
+
+
+def test_describing_a_liquid_token_in_words_is_allowed(tmp_path):
+    _make_git_repo(tmp_path)
+    (tmp_path / "ok.md").write_text(
+        "Never write a double-curly-brace Liquid sequence in a served file.\n", encoding="utf-8"
+    )
+    assert validate_repo.check_liquid(tmp_path) == []
