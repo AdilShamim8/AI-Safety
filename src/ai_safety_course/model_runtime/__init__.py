@@ -68,13 +68,18 @@ class RuntimeInfo:
     transformers_version: str
 
     def as_dict(self) -> dict[str, Any]:
+        # Every value is cast to a plain builtin: torch.__version__ is a
+        # TorchVersion (a str SUBCLASS) that PyYAML cannot represent, and
+        # this provenance block is serialized into both YAML case sets
+        # and JSON ledgers. Found the hard way: a full 104-item scoring
+        # run crashed at the write step before this cast existed.
         return {
-            "model_path": self.model_path,
-            "architecture": self.architecture,
-            "parameter_count": self.parameter_count,
-            "dtype": self.dtype,
-            "torch_version": self.torch_version,
-            "transformers_version": self.transformers_version,
+            "model_path": str(self.model_path),
+            "architecture": str(self.architecture),
+            "parameter_count": int(self.parameter_count),
+            "dtype": str(self.dtype),
+            "torch_version": str(self.torch_version),
+            "transformers_version": str(self.transformers_version),
         }
 
 
