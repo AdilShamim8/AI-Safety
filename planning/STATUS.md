@@ -1621,3 +1621,61 @@ boundary and every phase close; CI runs the full suite on every push and
 is read after each batch. Ledger rows (ids `S16-Pnn-nn`) are appended with
 their real commit shas by periodic ledger units, so a row only ever names a
 commit that exists on `origin/main`.
+
+### Session 16 unit ledger (every sha on origin/main; 29 units at 410fa4b, 2026-12-29)
+
+| Unit | Commit | Evidence |
+|---|---|---|
+| S16-P01 — A01 — the AI Safety Academy implementation manifest and acceptance checklist — Phase Zero's audit written before any feature work | 7f85b07 (pushed) | planning/ACADEMY_PLAN.md |
+| S16-P02 — A02 — ADR-0005 accepted: a static, dependency-free learning layer with lazily loaded data files | 03c0914 (pushed) | planning/decisions/0005-academy-learning-layer.md |
+| S16-P03 — E03 — the data contract and its validator (strict JSON wrappers, registers, path coverage, lesson minimums, banks, checkpoints, diagnostic, labs) with 12 tests | 1f21ef2 (pushed) | scripts/validate_academy.py; tests/test_academy_data.py |
+| S16-P04 — A04 — audit drift corrected forward (suite-size pins) and the 30-day path registry | 0bbf195 (pushed) | planning/ACADEMY_PLAN.md §1.6; academy/data/path.js |
+| S16-P05 — E01 — the learning-science basis: 25 sources verified and registered (23 abstract-read, 181 page-inspected), 24 claims, PEDAGOGY.md | ff30604 (pushed) | academy/PEDAGOGY.md; research/registers |
+| S16-P06 — E02 — the engine core part 1 — util, store v1 (export/import/merge), the configurable scheduler and grading (typo tolerance, percent input) | f09bb1c (pushed) | academy/js/core; Node tests |
+| S16-P07 — FIX-01 — the Pages outage fixed forward: a planning document printed the Liquid token it forbade; validate_repo.py now fails on any Liquid sequence in every Jekyll-rendered file | 47639ef (pushed) | scripts/validate_repo.py; Pages run green |
+| S16-P08 — E04 — mastery — the six-level heuristic estimate with its evidence weights, labelled as a heuristic | cd78fca (pushed) | academy/js/core/mastery.js |
+| S16-P09 — E05 — adaptive selection — stratified sets, the cumulative assessment, remediation that never repeats the failed item | bd96eb2 (pushed) | academy/js/core/select.js |
+| S16-P10 — E06 — the headless test harness (vm sandbox) and the engine suite wired into pytest | 75ea29b (pushed) | academy/tests/harness.mjs; tests/test_academy_engine.py |
+| S16-P11 — E07 — the store's export/import merge and the review-queue summary | 7455df5 (pushed) | academy/js/core/store.js |
+| S16-P12 — FIX-02 — 7455df5 shipped with a line-length violation because gate and commit were chained with ';'; the unit runner now refuses to commit on a red gate | a813a18 (pushed) | tests/test_academy_engine.py |
+| S16-P13 — E08 — the visualization kit — seven dependency-free SVG chart kinds, each with a table view and declared data keys | 1ff39f4 (pushed) | academy/js/viz/charts.js |
+| S16-P14 — E09 — the app shell — index.html, academy.css, hash router, Start Here and the 30-Day Path; the generated manifest that tells the truth about which days have content | 3420a9a (pushed) | academy/index.html; academy/js/views/start.js, path.js |
+| S16-P15 — E10 — activity — one code path for every attempt: grade → schedule → log → remediation; the day's assessment gate and completion rule | 95b5529 (pushed) | academy/js/core/activity.js |
+| S16-P16 — E11 — the Lesson Player — retrieve before explain, three modes, a fading worked example, hints and 'not sure' recorded, a cumulative assessment, the rubric artifact; data tables scroll in their wrapper | 4e12c58 (pushed) | academy/js/views/lesson.js, question.js |
+| S16-P17 — E12 — the lab framework and the first Practical Lab: P01's evaluation harness ported and held, by the suite, to the Python package's own values | 3638787 (pushed) | academy/js/labs; scripts/academy_labs/evaluation-harness.py |
+| S16-P18 — E13 — lab generators become discoverable modules (scripts/academy_labs/<id>.py) so labs can be authored in parallel | d8e896f (pushed) | scripts/build_academy_data.py |
+| S16-P19 — C01 — Day 02 — Risk modeling and research epistemology: lesson and 71-item bank | 152bf7a (pushed) | academy/data/lessons, banks/day-02.js |
+| S16-P20 — C02 — Day 03 — Evaluation science and experimental design: lesson and 56-item bank | b89f6f7 (pushed) | academy/data/…/day-03.js |
+| S16-P21 — C03 — Day 16 — Adversarial machine learning: lesson and 61-item bank | b4389c6 (pushed) | academy/data/…/day-16.js |
+| S16-P22 — C04 — Day 10 — Deception, scheming and evaluation-awareness: lesson and 75-item bank | b0f4cf7 (pushed) | academy/data/…/day-10.js |
+| S16-P23 — C05 — Day 17 — LLM application security: lesson and 96-item bank | 2945644 (pushed) | academy/data/…/day-17.js |
+| S16-P24 — C06 — Day 18 — Agent security: lesson and 65-item bank | fa59521 (pushed) | academy/data/…/day-18.js |
+| S16-P25 — E14 — the prerequisite diagnostic engine and view — adaptive inside each task, Wilson-scored profile, refreshers, mode advice that never switches the mode | 4e3d636 (pushed) | academy/js/core/diagnostic.js; views/diagnostic.js |
+| S16-P26 — FIX-03 — the authored-lessons ratchet was raised in the working tree only; now pinned on origin/main for the six days | 17d05b0 (pushed) | tests/test_academy_data.py |
+| S16-P27 — E15 — the checkpoint engine and runner — cumulative, unassisted, the clean-fraction gate, per-section and per-concept reports, remediation on every weak skill; the manifest's concept index | fb256db (pushed) | academy/js/core/checkpoint.js |
+| S16-P28 — C07 — Day 20 — Privacy, provenance and supply chains: lesson and 50-item bank | 50c6c9d (pushed) | academy/data/…/day-20.js |
+| S16-P29 — E16 — the Review Center, the Practice Arena and Progress Import/Export | 410fa4b (pushed) | academy/js/views/review.js, practice.js, io.js |
+
+**Where the build stands at 410fa4b (honest):** 29 genuine units. Engine complete and
+tested (62 headless Node tests): store, scheduler, grading, mastery, selection,
+activity, diagnostic, checkpoint, review. Views live: Start Here, 30-Day Path,
+Lesson Player, Labs (P01), Diagnostic, Checkpoint runner, Review Center,
+Practice Arena, Import/Export. NOT built yet: Mastery Dashboard, Concept
+Dependency Map, Research Lab, Interview Preparation, Capstone, Portfolio
+Builder, Resource Library, the dashboard `#academy` section, the
+`academy:` key in content-matrix, a11y tests. Content: lessons and banks for
+7 of 30 days (02, 03, 10, 16, 17, 18, 20; 474 items, 40 concepts); labs
+ported: P01 of 10; diagnostic and checkpoint data not yet authored. Days
+01, 04–09, 11–15, 19, 21–30 and every checkpoint day are still unbuilt.
+
+**Third and fourth process lessons of the session (2026-12-29):** (3) a
+hold-out helper that parked uncommitted lesson and bank files by *basename*
+destroyed two files when the lesson and the bank of one day collided
+(day-03, day-16); both were regenerated byte-identically from the authoring
+generators before any commit — the lesson and the bank of one day share a
+name, so a helper must keep their directories apart. (4) two drivers ran at
+once on the same tree and shuffled the same files; from E14 on every unit
+is gated and committed in a CLEAN WORKTREE of HEAD plus exactly its named
+paths (`scripts/wunit.sh`, outside the repository), so agents can drop
+half-finished days into the working tree without touching a unit.
+

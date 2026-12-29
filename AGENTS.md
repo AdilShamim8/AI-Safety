@@ -221,6 +221,22 @@ Six catches this session, each now an instrument or a written rule:
 3. **Read the Pages run, not just CI, after any push that adds Markdown.**
    `CI` green means the gates ran; it does not mean the site deployed.
 
+4. **A hold-out helper must keep a lesson and its bank apart.** Both are
+   `day-NN.js` in different directories; a helper that parks uncommitted files
+   by basename silently overwrote one with the other (session 16, two files;
+   regenerated from the authoring generators). Never move agents' files by
+   name; hold them under their own relative path, or better, gate and commit
+   in a clean worktree of HEAD plus exactly the unit's paths.
+5. **Gate the unit, not the directory.** With authoring agents dropping
+   half-finished days into the working tree, a working-tree gate passes on
+   content that does not ship. The unit driver builds a detached worktree of
+   HEAD, copies in only the named paths, regenerates the data there, gates
+   there, commits and pushes from there. Two drivers must never run at once
+   on the same tree.
+6. **An instrument raised only in the working tree protects nothing.** The
+   authored-lessons ratchet went six commits unstaged (FIX-03); a driver that
+   edits an instrument must stage that instrument with the unit.
+
 ## Session-5 lessons (2026-10-28)
 
 - Responsive work opens with a measurement, not an opinion. The

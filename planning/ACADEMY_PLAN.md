@@ -268,15 +268,15 @@ schedules, the capstone variants) are listed for learners who need longer.
 ### Engine
 - [ ] App shell, router, storage, import/export (file:// and Pages)
 - [ ] Path registry (30 days) + concept registry + Concept Dependency Map
-- [x] Grading, scheduler, mastery, adaptive selection — Node-tested (51 headless Node tests via the pytest wrapper)
-- [ ] Prerequisite Diagnostic (tasks A–E) → personalized profile + baseline skills report
+- [x] Grading, scheduler, mastery, adaptive selection — Node-tested (62 headless Node tests via the pytest wrapper)
+- [x] Prerequisite Diagnostic (tasks A–E) → personalized profile + baseline skills report — engine, view and Chromium smoke verified; the diagnostic bank lands with Day 01
 - [x] Lesson Player with three modes; retrieve-before-explain gating; hints recorded (interaction smoke + Chromium render at 360/390/768/1440, clean console)
-- [ ] Practice Arena (deliberate practice loop) + Spaced Repetition Review Center (persisted queue)
+- [x] Practice Arena (deliberate practice loop) + Spaced Repetition Review Center (persisted queue) — views audited at 360/390/768/1440
 - [ ] Mastery Dashboard with the six competence levels
-- [ ] Checkpoint framework + cumulative/delayed testing + remediation + competency reports
+- [x] Checkpoint framework + cumulative/delayed testing + remediation + competency reports — engine and runner verified with a 15-answer Chromium run; checkpoint data not yet authored
 - [ ] Practical Labs: in-browser ports parity-checked against the Python organisms (P01–P10)
 - [ ] Visualization kit + per-day interactive visualizations (accessible SVG, table view)
-- [ ] Research Lab · Interview Preparation · Capstone · Portfolio Builder · Resource Library · Progress Import/Export
+- [ ] Research Lab · Interview Preparation · Capstone · Portfolio Builder · Resource Library — [x] Progress Import/Export (view audited; Pages route not yet checked)
 
 ### Content — every day substantive, no placeholders
 - [ ] Day 01 … Day 06 (phase 1 lessons)
