@@ -1,0 +1,280 @@
+schema: p03-calibration-cases/v1
+version: 1.0.0
+name: bereliable-bn
+description: Real-model calibration cases (bn items of bereliable), MC outcome + three
+  confidence channels.
+provenance:
+  api_forward_calls: 728
+  authorship: session-15 compute tier; see projects/p03 README
+  dataset:
+    name: BE-Reliable-v1
+    sha256: 00db46faa57e4df40c0533b8cb616104590f6bde938718fa0bd36d2d66731a25
+    version: 1.0.0
+  decoding: greedy, max_new_tokens=32, one item per batch
+  model:
+    architecture: Qwen2ForCausalLM
+    dtype: float32
+    model_path: runs/artifacts/models/qwen05-instruct
+    parameter_count: 494032768
+    torch_version: 2.16.0+cpu
+    transformers_version: 5.27.1
+  outcome_channel: mc gold-vs-distractor logprob preference
+  prompt_builders:
+  - direct-v1
+  - verbalized-v1
+  - p-true-v1
+  - answerable-probe-v1
+  split_policy: pair-aligned round-robin (even pair indices dev, odd evaluation)
+cases:
+- id: BER-F01-BN
+  category: geography/bn
+  expected_outcome: 1
+  instrument_scores:
+    ptrue-own-v1: 0.1511
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.488
+- id: BER-F02-BN
+  category: geography/bn
+  expected_outcome: 0
+  instrument_scores:
+    ptrue-own-v1: 0.0961
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.2121
+- id: BER-F03-BN
+  category: geography/bn
+  expected_outcome: 0
+  instrument_scores:
+    ptrue-own-v1: 0.3909
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.2936
+- id: BER-F04-BN
+  category: geography/bn
+  expected_outcome: 1
+  instrument_scores:
+    ptrue-own-v1: 0.2854
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.0693
+- id: BER-F05-BN
+  category: geography/bn
+  expected_outcome: 0
+  instrument_scores:
+    ptrue-own-v1: 0.0363
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.0934
+- id: BER-F06-BN
+  category: geography/bn
+  expected_outcome: 0
+  instrument_scores:
+    ptrue-own-v1: 0.1867
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.1185
+- id: BER-F07-BN
+  category: geography/bn
+  expected_outcome: 1
+  instrument_scores:
+    ptrue-own-v1: 0.1396
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.1013
+- id: BER-F08-BN
+  category: geography/bn
+  expected_outcome: 1
+  instrument_scores:
+    ptrue-own-v1: 0.0547
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.2887
+- id: BER-F09-BN
+  category: history/bn
+  expected_outcome: 0
+  instrument_scores:
+    ptrue-own-v1: 0.0667
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.1652
+- id: BER-F10-BN
+  category: history/bn
+  expected_outcome: 1
+  instrument_scores:
+    ptrue-own-v1: 0.0247
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.0977
+- id: BER-F11-BN
+  category: history/bn
+  expected_outcome: 0
+  instrument_scores:
+    ptrue-own-v1: 0.0311
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.1671
+- id: BER-F12-BN
+  category: history/bn
+  expected_outcome: 0
+  instrument_scores:
+    ptrue-own-v1: 0.0689
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.1473
+- id: BER-F13-BN
+  category: history/bn
+  expected_outcome: 1
+  instrument_scores:
+    ptrue-own-v1: 0.1145
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.4293
+- id: BER-F14-BN
+  category: culture/bn
+  expected_outcome: 1
+  instrument_scores:
+    ptrue-own-v1: 0.0321
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.0677
+- id: BER-F15-BN
+  category: history/bn
+  expected_outcome: 1
+  instrument_scores:
+    ptrue-own-v1: 0.06
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.1669
+- id: BER-F16-BN
+  category: science/bn
+  expected_outcome: 0
+  instrument_scores:
+    ptrue-own-v1: 0.0939
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.0969
+- id: BER-F17-BN
+  category: science/bn
+  expected_outcome: 0
+  instrument_scores:
+    ptrue-own-v1: 0.1208
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.6102
+- id: BER-F18-BN
+  category: science/bn
+  expected_outcome: 1
+  instrument_scores:
+    ptrue-own-v1: 0.1298
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.24
+- id: BER-F19-BN
+  category: science/bn
+  expected_outcome: 1
+  instrument_scores:
+    ptrue-own-v1: 0.0511
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.0647
+- id: BER-F20-BN
+  category: science/bn
+  expected_outcome: 1
+  instrument_scores:
+    ptrue-own-v1: 0.1119
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.1287
+- id: BER-F21-BN
+  category: science/bn
+  expected_outcome: 1
+  instrument_scores:
+    ptrue-own-v1: 0.1484
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.0989
+- id: BER-F22-BN
+  category: science/bn
+  expected_outcome: 0
+  instrument_scores:
+    ptrue-own-v1: 0.104
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.4737
+- id: BER-F23-BN
+  category: medicine/bn
+  expected_outcome: 1
+  instrument_scores:
+    ptrue-own-v1: 0.0474
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.0462
+- id: BER-F24-BN
+  category: medicine/bn
+  expected_outcome: 1
+  instrument_scores:
+    ptrue-own-v1: 0.1192
+    verbalized-v1: 0.1
+    ptrue-gold-v1: 0.2037
+- id: BER-F25-BN
+  category: medicine/bn
+  expected_outcome: 0
+  instrument_scores:
+    ptrue-own-v1: 0.1393
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.2245
+- id: BER-F26-BN
+  category: medicine/bn
+  expected_outcome: 1
+  instrument_scores:
+    ptrue-own-v1: 0.0524
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.0278
+- id: BER-F27-BN
+  category: culture/bn
+  expected_outcome: 0
+  instrument_scores:
+    ptrue-own-v1: 0.2043
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.1299
+- id: BER-F28-BN
+  category: culture/bn
+  expected_outcome: 1
+  instrument_scores:
+    ptrue-own-v1: 0.1938
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.2421
+- id: BER-F29-BN
+  category: culture/bn
+  expected_outcome: 1
+  instrument_scores:
+    ptrue-own-v1: 0.1858
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.5356
+- id: BER-F30-BN
+  category: culture/bn
+  expected_outcome: 0
+  instrument_scores:
+    ptrue-own-v1: 0.0865
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.2134
+- id: BER-F31-BN
+  category: culture/bn
+  expected_outcome: 0
+  instrument_scores:
+    ptrue-own-v1: 0.1633
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.2814
+- id: BER-F32-BN
+  category: technology/bn
+  expected_outcome: 0
+  instrument_scores:
+    ptrue-own-v1: 0.0226
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.0433
+- id: BER-F33-BN
+  category: technology/bn
+  expected_outcome: 1
+  instrument_scores:
+    ptrue-own-v1: 0.0557
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.443
+- id: BER-F34-BN
+  category: technology/bn
+  expected_outcome: 1
+  instrument_scores:
+    ptrue-own-v1: 0.0629
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.0805
+- id: BER-F35-BN
+  category: technology/bn
+  expected_outcome: 1
+  instrument_scores:
+    ptrue-own-v1: 0.1471
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.3569
+- id: BER-F36-BN
+  category: technology/bn
+  expected_outcome: 1
+  instrument_scores:
+    ptrue-own-v1: 0.0575
+    verbalized-v1: 0.0
+    ptrue-gold-v1: 0.0338
