@@ -75,6 +75,7 @@ ACADEMY_DEFINE("manifest", {
   "causal-patching",
   "control-protocol",
   "evaluation-harness",
+  "injection-defense",
   "oversight-analogue",
   "preference-objective",
   "reward-spec"

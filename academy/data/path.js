@@ -595,6 +595,7 @@ ACADEMY_DEFINE("path", {
    "projects": [
     "P07"
    ],
+   "lab": "injection-defense",
    "summary": "Run authorised local defensive evaluations, compare baseline and mitigated behaviour, and count false positives as well as misses.",
    "artifact": "Defensive red-team and remediation report",
    "modes": {

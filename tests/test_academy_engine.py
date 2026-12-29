@@ -45,9 +45,9 @@ def test_engine_suite_green() -> None:
     ok = sum(1 for line in lines if line.startswith("ok "))
     not_ok = sum(1 for line in lines if line.startswith("not ok "))
     assert not_ok == 0, f"{not_ok} failing Node tests"
-    assert ok >= 90, (
+    assert ok >= 96, (
         f"only {ok} Node tests ran (15 core + 7 scheduler + 6 grading + 9 mastery "
-        "+ 8 select + 7 activity + 31 lab parity + 3 diagnostic + 4 checkpoint)"
+        "+ 8 select + 7 activity + 37 lab parity + 3 diagnostic + 4 checkpoint)"
     )
 
 
