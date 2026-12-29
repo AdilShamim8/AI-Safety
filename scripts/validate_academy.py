@@ -43,6 +43,7 @@ BLOCK_TYPES = {
     "assess": ("title", "items", "settings"),
     "artifact": ("title", "spec", "rubric", "template", "example"),
     "interleave": ("title", "pairs", "items"),
+    "diagnostic": ("title", "prompt"),
     "deep": ("title", "blocks"),
     "readings": ("items",),
 }
@@ -179,8 +180,11 @@ def check_item(
     for s in src.get("src") or []:
         if s not in srcs:
             rep.h(f"{where}/{iid}: source {s!r} is not registered")
-    if ch is None and not src.get("src"):
-        rep.h(f"{where}/{iid}: needs source.chapter or source.src")
+    if src.get("href"):
+        # a prerequisite-skill item cites its task in the existing diagnostic
+        check_file(src["href"], ACADEMY, f"{where}/{iid} source", rep)
+    if ch is None and not src.get("src") and not src.get("href"):
+        rep.h(f"{where}/{iid}: needs source.chapter, source.src or source.href")
     for tag in it.get("interleave") or []:
         if tag not in concepts:
             rep.h(f"{where}/{iid}: interleave concept {tag!r} unknown")
@@ -446,6 +450,8 @@ def check_lesson(
     }
     if path_day.get("lab"):
         need["lab"] = 1
+    if path_day.get("kind") == "diagnostic":
+        need["diagnostic"] = 1
     for t, n in need.items():
         if len(by_type.get(t, [])) < n:
             rep.h(f"{w}: needs ≥{n} {t} block(s), found {len(by_type.get(t, []))}")
