@@ -242,7 +242,8 @@
       pre.textContent = b.commands.join('\n');
       sec.appendChild(pre);
       sec.appendChild(U.el('ol', { class: 'steps' }, b.steps.map(function (s) { return U.el('li', { html: U.inline(s) }); })));
-      if (R.has('/labs/:id') && meta.lab) sec.appendChild(U.el('div', { class: 'btn-row' }, [R.link('/labs/' + meta.lab, 'Open the in-browser lab', 'btn btn-secondary btn-small')]));
+      if (meta.lab && A.labs && A.labs.has(meta.lab)) sec.appendChild(UI.labPanel(meta.lab));
+      if (R.has('/labs/:id') && meta.lab) sec.appendChild(U.el('div', { class: 'btn-row' }, [R.link('/labs/' + meta.lab, 'Open the lab on its own page', 'btn btn-secondary btn-small')]));
       if (b.checkItem) sec.appendChild(UI.question(A.activity.item(b.checkItem), { source: 'lab' }));
     } else if (b.type === 'elaborate') {
       b.prompts.forEach(function (p, i) { sec.appendChild(UI.elaboration(p, day + ':' + b.id + ':' + i, (lesson.concepts || [])[0] && lesson.concepts[0].id)); });

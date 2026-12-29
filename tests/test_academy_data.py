@@ -255,13 +255,31 @@ def test_a_viz_block_without_its_required_data_is_caught() -> None:
     assert any("needs data.'series'" in m for m in rep.hard), rep.hard
 
 
-def test_generated_manifest_is_fresh() -> None:
-    """The path page marks a day available from the generated manifest; it must
-    equal a fresh build over the files actually on disk."""
-    committed = json.loads(
-        (DATA / "manifest.js").read_text(encoding="utf-8")[len('ACADEMY_DEFINE("manifest", ') : -3]
-    )
-    assert committed == build_academy_data.build_manifest()
+def test_generated_data_is_fresh() -> None:
+    """Every generated data file — the manifest (the path page marks a day
+    available from it) and each lab's data (the port is held to the expected
+    values it carries) — must equal a fresh build over the files on disk,
+    byte for byte."""
+    built = build_academy_data.generated()
+    assert built, "the generator produced nothing"
+    for key, obj in built.items():
+        path = build_academy_data._path_for(key)
+        assert path.exists(), f"generated file missing: {path}"
+        assert path.read_text(encoding="utf-8") == build_academy_data.render(key, obj), path
+
+
+def test_every_lab_port_has_generated_data_with_expected_values() -> None:
+    """The parity chain: a registered port ⇔ its generated data file, and that
+    data carries the values the Python package computed (academy/tests/
+    labs.test.mjs holds the port to them)."""
+    ids, _ = va.registered("labs")
+    files = sorted(p.stem for p in (DATA / "labs").glob("*.js")) if (DATA / "labs").exists() else []
+    assert sorted(ids) == files, (sorted(ids), files)
+    for lid in files:
+        text = (DATA / "labs" / f"{lid}.js").read_text(encoding="utf-8")
+        lab = json.loads(text[len(f'ACADEMY_DEFINE("labs.{lid}", ') : -3])
+        assert lab["id"] == lid
+        assert "expected" in lab["data"], f"labs.{lid} carries no expected values to be held to"
 
 
 def test_every_day_with_a_lesson_has_a_bank_and_vice_versa() -> None:

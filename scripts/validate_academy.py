@@ -412,11 +412,13 @@ def check_lesson(
                     rep.h(f"{w}/{bid}: experiment lab {sb.get('lab')!r} not registered")
                 if st == "report":
                     check_file(sb.get("template", ""), ACADEMY, f"{w}/{bid} report", rep)
-        # item references inside blocks
-        for key in ("items", "questions"):
-            for ref in b.get(key) or []:
-                if ref not in items:
-                    rep.h(f"{w}/{bid}: item reference {ref!r} not in any bank")
+        # item references inside blocks (a readings block's items are {href,
+        # label, why} records, checked below — not item ids)
+        if bt != "readings":
+            for key in ("items", "questions"):
+                for ref in b.get(key) or []:
+                    if ref not in items:
+                        rep.h(f"{w}/{bid}: item reference {ref!r} not in any bank")
         for key in ("apply", "checkItem"):
             ref = b.get(key)
             if ref is not None and ref not in items:
@@ -576,8 +578,10 @@ def check_lab(lab: dict, projects: dict, rep: Report) -> None:
         for path in re.findall(r"[\w./-]+\.(?:yaml|yml|json|md|csv|py)", cmd):
             check_file(path, REPO, f"{w} command", rep)
     for p in lab.get("params") or []:
-        if p.get("type") not in ("int", "float", "bool", "select"):
+        if p.get("type") not in ("int", "float", "bool", "select", "pattern"):
             rep.h(f"{w}/{p.get('key')}: bad param type {p.get('type')!r}")
+        if p.get("type") == "pattern" and not isinstance(p.get("default"), str):
+            rep.h(f"{w}/{p.get('key')}: pattern param needs a string default")
         if p.get("type") in ("int", "float"):
             for k in ("min", "max", "step", "default"):
                 if not isinstance(p.get(k), (int, float)) or isinstance(p.get(k), bool):
@@ -677,8 +681,19 @@ def validate() -> Report:
             rep.h(f"path/{d.get('id')}: lab {d['lab']!r} not registered in js/labs")
     for lab in labs_data.values():
         check_lab(lab, projects, rep)
-        if lab.get("id") not in lab_ids:
-            rep.n(f"labs.{lab.get('id')}: data present but no js/labs registration yet")
+        lid = lab.get("id")
+        # code and data must exist together: either half alone is a lab that cannot run
+        if lid not in lab_ids:
+            rep.h(f"labs.{lid}: data present but no js/labs port registers it")
+        day = day_by_id.get(lab.get("day"))
+        if day is None:
+            rep.h(f"labs.{lid}: day {lab.get('day')!r} is not a path day")
+        elif day.get("lab") != lid:
+            rep.h(
+                f"labs.{lid}: names day {lab.get('day')!r} but that path day does not name the lab"
+            )
+    for lid in sorted(lab_ids - set(labs_data)):
+        rep.h(f"lab {lid!r}: registered in js/labs but no data/labs/{lid}.js")
 
     # concepts: every lesson's declared concepts, globally unique
     concept_owner: dict[str, str] = {}

@@ -15,9 +15,12 @@ learner's progress stays in their own browser.
 > (`data/path.js`), and the app shell: `index.html` opens to Start Here,
 > the 30-Day Path and the Lesson Player (`/lesson/day-NN` — retrieve
 > before explain, three modes, hints and "not sure" recorded, a cumulative
-> assessment and a rubric self-assessed artifact). The engine core —
-> store, scheduler, mastery, grading and adaptive selection — is in
-> `js/core/` and tested headlessly. Lessons and banks land one day at a
+> assessment and a rubric self-assessed artifact) and the Practical Labs
+> route (`/labs/<id>`): a project's deterministic organism re-implemented in
+> the browser and held, by the test suite, to the values the Python package
+> computes on the project's committed cases (the P01 evaluation harness is
+> the first). The engine core — store, scheduler, mastery, grading and
+> adaptive selection — is in `js/core/` and tested headlessly. Lessons and banks land one day at a
 > time; the generated manifest (`data/manifest.js`) is what tells the
 > truth about which days have content, and the Path and Start Here read
 > it, so an unbuilt day is shown as such rather than as a dead link. The

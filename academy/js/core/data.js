@@ -16,13 +16,15 @@
     data[key] = obj;
   };
 
-  // "lesson.day-05" → "data/lessons/day-05.js" (relative to academy/index.html)
+  // "lesson.day-05" → "data/lessons/day-05.js" (relative to academy/index.html);
+  // "labs.x" → "data/labs/x.js" (that family is already plural)
   A.keyToFile = function (key) {
     var dot = key.indexOf('.');
     if (dot === -1) return 'data/' + key + '.js';
     var family = key.slice(0, dot);
     var name = key.slice(dot + 1);
-    return 'data/' + family + 's/' + name + '.js';
+    var dir = family === 'labs' ? 'labs' : family + 's';
+    return 'data/' + dir + '/' + name + '.js';
   };
 
   A.load = function (src) {

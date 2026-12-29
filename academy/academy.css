@@ -134,6 +134,20 @@ table.dtable { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 .viz-table thead th { background: var(--paper-2); white-space: nowrap; }
 .viz-table caption, .dtable caption { text-align: left; color: var(--ink-3); padding: 4px 0; }
 
+/* labs */
+.lab-panel { border-top: 1px dashed var(--rule-2); margin-top: 12px; padding-top: 8px; }
+.lab-form { display: grid; gap: 8px; margin: 10px 0; }
+.lab-form label.opt { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; max-width: 32rem; padding: 6px 8px; border: 1px solid var(--rule); border-radius: var(--radius); cursor: pointer; }
+.lab-form select, .lab-form input[type=text], .lab-form input[type=number] { font: inherit; padding: 6px 8px; border: 1px solid var(--rule-2); border-radius: var(--radius); background: #fff; color: var(--ink); max-width: 100%; }
+.lab-form input[type=text] { flex: 1 1 14rem; }
+.lab-param-label { font-size: 0.95rem; }
+.lab-out { margin-top: 8px; }
+pre.commands { white-space: pre-wrap; word-break: break-word; }
+.dtable.nowrap-first td:not(:last-child), .dtable.nowrap-first th:not(:last-child) { white-space: nowrap; }
+.dtable.wide-last td:last-child { min-width: 18rem; max-width: 32rem; }
+.lab-list { padding-left: 1.2em; }
+.lab-list li { margin: 6px 0; }
+
 @media (max-width: 640px) {
   body { font-size: 15px; }
   .top { padding: 10px 12px; }

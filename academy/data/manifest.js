@@ -4,11 +4,14 @@ ACADEMY_DEFINE("manifest", {
  "banks": [],
  "available": [],
  "checkpoints": [],
- "labs": [],
+ "labs": [
+  "evaluation-harness"
+ ],
  "viz": [
   "charts"
  ],
  "features": [
+  "labs",
   "lesson",
   "path",
   "question",

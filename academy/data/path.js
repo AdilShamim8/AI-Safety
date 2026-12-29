@@ -154,6 +154,7 @@ ACADEMY_DEFINE("path", {
    "projects": [
     "P01"
    ],
+   "lab": "evaluation-harness",
    "summary": "Run the repository's evaluation harness, add a benign test case and scorer, and pin it with a regression test.",
    "artifact": "Working evaluation harness and experiment summary",
    "modes": {

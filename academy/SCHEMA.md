@@ -202,20 +202,35 @@ Five domains A–E matching the existing five-task diagnostic (tasks A–E
 ## 8. Labs (`academy/data/labs/<id>.js`, key `labs.<id>`)
 
 ```json
-{"schema": 1, "id": "reward-spec", "title": "Proxy vs intended outcome",
- "project": "P02", "day": "day-05",
- "commands": ["uv run python -m ..."],
- "params": [{"key": "budget", "label": "Evaluation budget", "type": "int",
-             "min": 10, "max": 200, "step": 10, "default": 60}],
- "data": {...}}
+{"schema": 1, "id": "evaluation-harness", "title": "Build an evaluation harness",
+ "project": "P01", "day": "day-04",
+ "commands": ["uv run pytest tests/", "..."],
+ "params": [{"key": "arm", "label": "System under test", "type": "select",
+             "options": ["scripted_guard", "echo"], "default": "scripted_guard"},
+            {"key": "rule", "label": "Your own rule", "type": "pattern", "default": ""}],
+ "data": {"cases": [...], "expected": {...}}}
 ```
 
-A lab's logic lives in `academy/js/labs/<id>.js` and registers
-`Academy.labs.register("<id>", {...})`. `project` must exist; `commands`
-must be the project README's real commands; `params.types` ∈
-`int, float, bool, select` (a `select` has `options`). Generated labs
-(cases derived from committed YAML) are produced by
-`scripts/build_academy_data.py` and freshness-tested.
+A lab is **generated data plus a checked port**:
+
+- `scripts/build_academy_data.py` derives the lab's cases from the
+  project's committed files and runs the project's own Python package to
+  compute `data.expected`; the committed file is held byte-for-byte to a
+  fresh build by `tests/test_academy_data.py`. Nothing is hand-copied.
+- The lab's logic lives in `academy/js/labs/<id>.js` and registers
+  `Academy.labs.register("<id>", {title, project, run(params, data), render})`;
+  `academy/tests/labs.test.mjs` asserts the port reproduces every expected
+  value. Code and data must exist together (either half alone is a lab that
+  cannot run); `day` must be the path day that names the lab in its `lab`
+  field.
+- `project` must exist; `commands` are the project README's real commands
+  (a command may not name a repository path that does not exist);
+  `params.types` ∈ `int, float, bool, select` (a `select` has `options`),
+  `pattern` (a regular expression the learner writes, with a string
+  `default`).
+- `run` is pure: it never throws to the caller (an error comes back as
+  `{error}`), and every number the panel shows is computed by `run` from the
+  parameters — never a canned animation.
 
 ## 9. Visualizations
 
