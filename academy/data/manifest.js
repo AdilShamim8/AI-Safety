@@ -1,8 +1,14 @@
 ACADEMY_DEFINE("manifest", {
  "schema": 1,
- "lessons": [],
- "banks": [],
- "available": [],
+ "lessons": [
+  "day-02"
+ ],
+ "banks": [
+  "day-02"
+ ],
+ "available": [
+  "day-02"
+ ],
  "checkpoints": [],
  "labs": [
   "evaluation-harness"
