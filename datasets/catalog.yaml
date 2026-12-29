@@ -1918,3 +1918,39 @@ datasets:
     url: https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine/
     collected: 'page render: authors, six-facts framing, 19% figure, update note'
     accessed_on: '2026-10-27'
+- id: DS-048
+  name: 'BE-Reliable v1 (original Bengali-English factual reliability dataset)'
+  organization: this repository (session-15 original authorship)
+  canonical_url: https://github.com/AdilShamim8/AI-Safety/tree/main/datasets/bereliable
+  paper:
+    id: null
+    url: null
+    title: null
+    verified_title: false
+  risk_area: hallucination / calibration / cross-language reliability
+  task:
+  - matched EN/BN factual QA with gold + distractor
+  - unanswerable-question abstention
+  - conflicting-evidence handling
+  license:
+    as_observed: CC BY 4.0 (original repository content)
+    where_observed: dataset provenance block + CARD.md
+  size_facts:
+  - fact: 104 items = 36 factual pairs + 8 unanswerable pairs + 8 conflicting pairs, each with EN and BN twins
+    ref: R1
+  - fact: 13 of 52 pairs verified against external references 2026-12-29; machine-authored, no human annotators
+    ref: R1
+  course_use:
+    chapters:
+    - '06'
+    - '17'
+    projects:
+    - P03
+  access_level: full-text-read (authored in-repository)
+  verified_on: '2026-12-29'
+  card: cards/48-bereliable.md
+  references:
+  - id: R1
+    url: https://github.com/AdilShamim8/AI-Safety/tree/main/datasets/bereliable
+    collected: 'the committed dataset file and card themselves (original content)'
+    accessed_on: '2026-12-29'

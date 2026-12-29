@@ -20,7 +20,7 @@ ROWS = CAT["datasets"]
 
 def test_ds_ids_sequence_without_gaps() -> None:
     nums = sorted(int(r["id"][3:]) for r in ROWS)
-    assert nums == list(range(1, 48)), "DS id sequence has gaps"
+    assert nums == list(range(1, 49)), "DS id sequence has gaps"
 
 
 def test_every_row_has_url_and_license() -> None:

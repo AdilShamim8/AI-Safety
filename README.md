@@ -7,7 +7,7 @@ or subscription is required for the core path.
 
 **Status (honest, updated 2026-10-28):** the build is complete at its target
 scope and deepened — 24 of 24 chapters, 10 of 10 projects implemented
-(deterministic, offline, stdlib-first), 47 verified dataset cards, 279
+(deterministic, offline, stdlib-first), 48 verified dataset cards, 280
 registered sources, 238 registered claims, 74 paper notes + 12 comparisons
 + 14 incident reviews, and a 932-test suite green in CI. Every project marks
 its honest not-executed tiers where compute was out of scope. Live counters
@@ -101,9 +101,9 @@ arithmetic: [ROADMAP.md](ROADMAP.md).
 | `roadmaps/` | Route pages, study schedules, careers index with the progress ladder | **complete** |
 | `chapters/` | 24 chapter units (the course itself) | **complete** (24/24) — readings verified, solutions with rubrics |
 | `projects/` | 10 runnable research learning units | **implemented** (10/10) — deterministic, pinned numbers, honest tiers |
-| `research/` | Method, article map, source + claims registers, notes (74 paper + 12 comparison + 14 incident reviews) | **complete** — 279 sources / 238 claims, audit-clean |
+| `research/` | Method, article map, source + claims registers, notes (74 paper + 12 comparison + 14 incident reviews) | **complete** — 280 sources / 238 claims, audit-clean |
 | `research/ai-researcher-from-scratch/` | The from-scratch researcher track (stdlib-only modules) | **complete** (7/7) — 174 tests |
-| `datasets/` | 47 verified real-world dataset cards + machine-readable catalog | **complete** — queue empty |
+| `datasets/` | 48 verified real-world dataset cards + machine-readable catalog | **complete** — queue empty |
 | `planning/` | Build plan, status, content matrix, ADRs | **exists** — the build's durable record |
 | `templates/` | Chapter, paper-note, experiment-report, threat-model, dataset-card, safety-case, research-proposal, incident-review templates | **complete** (8; the DataCamp and CampusX layers add generated crosswalk types: per-lesson chapter maps and course-to-glossary maps) |
 | `src/ai_safety_course/` | Project packages (evaluation, reward_spec, calibration, pref_audit, w2s_audit, patch_audit, agent_guard, control_protocol, shift_audit, assurance) + from_scratch | **implemented** — 932-test suite (670 package + 176 from-scratch + 86 repo-instrument) |

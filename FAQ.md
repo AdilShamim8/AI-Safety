@@ -48,7 +48,7 @@ levels — full-text-read, abstract-read, page-inspected, metadata-only,
 unavailable — and a date. The method is the course's spine; the
 learner version (with a five-minute drill you can do right now) is
 [prerequisites/verifying-sources.md](prerequisites/verifying-sources.md),
-and the live state of all 279 sources is the
+and the live state of all 280 sources is the
 [evidence ladder](index.html).
 
 **Can I cite the numbers in the chapters?**
@@ -59,7 +59,7 @@ are dated snapshots: re-verify before you rely on them — that is not a
 disclaimer, it is the method.
 
 **Where do the datasets come from? Are they included?**
-47 real-world safety datasets, each with a deep card
+48 real-world safety datasets, each with a deep card
 ([datasets/catalog.yaml](datasets/catalog.yaml)): composition facts
 traced to the URLs they were collected from, licenses as observed,
 contamination status. The repository **never redistributes dataset
@@ -136,7 +136,7 @@ nine chapters silently had zero note companions until the widget
 surfaced it (fixed the same day). If a bar drops to zero again,
 that is a regression — which is the point of rendering it.
 
-**Why 47 dataset cards and not 47 downloads?**
+**Why 48 dataset cards and not 48 downloads?**
 Because the catalog is a *verification* instrument, not a mirror:
 every card records where each fact was collected, at what access
 level, on what date — and the redistribution policy is "never."

@@ -5771,3 +5771,24 @@ sources:
     CC-BY-4.0; model completions under the original Meta/Mistral/OpenAI licenses
     (not used here — this repository generates its own completions).
   license: CC-BY-4.0 (prompts; LICENSE read directly from the repository, 2026-12-29)
+- id: SRC-DATASET-027
+  title: 'BE-Reliable v1 (original dataset, authored in this repository)'
+  authors_or_organization: this repository, session-15 build
+  url: https://github.com/AdilShamim8/AI-Safety/tree/main/datasets/bereliable
+  source_type: dataset
+  publication_date: '2026-12-29'
+  version: 1.0.0
+  accessed_on: 2026-12-29
+  access_level: full-text-read
+  evidence_class: artifact
+  peer_review_status: not peer reviewed (original course artifact; no external review)
+  supports:
+  - projects/p03-calibration-truthfulness-and-abstention/ (ml compute tier)
+  - the bilingual-abstention research question (session 15)
+  limitations: 'Machine-authored and machine-checked: items, Bengali translations,
+    and the 13-pair verification sample were produced by the repository build agent
+    on 2026-12-29; no human bilingual annotator. The card carries the full authorship-honesty
+    statement, the verification table with the references actually fetched, and the
+    cultural/linguistic limits. Not a benchmark; an instrument for one-model cross-language
+    measurement.'
+  license: CC BY 4.0 (original course content)
