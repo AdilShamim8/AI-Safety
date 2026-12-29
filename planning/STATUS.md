@@ -102,6 +102,15 @@ as the work it describes. On session start, read this file, then
 
 ## Current phase
 
+**The AI Safety Academy build (2026-12-29, session 16):** the
+owner-directed mission to add the structured learning layer — a 30-day
+path over all 24 chapters and 10 projects, interactive practice, adaptive
+selection, spaced review, cumulative checkpoints, offline and free —
+opened with a verified green baseline at 0f9bc88 (977 commits). The
+manifest and acceptance checklist live in
+[ACADEMY_PLAN.md](ACADEMY_PLAN.md); the unit ledger is the session-16
+table at the end of this file. Nothing in the existing layers moves.
+
 **The 150-commit milestone build (2026-10-25):** the owner-directed
 session completed the target scope and the deliverables around it —
 P06 and P10 closed (10/10 projects), the missing-values audit became a
@@ -1541,3 +1550,53 @@ must rotate it now that the session is complete.
 | S15-CI-01 — the session's largest catch: CI red 15 straight runs; three environment-consistency defects fixed (module-level torch import; environment-dependent suite pins -> canonical offline core via tests/_suite_canon.py; register-id collisions renumbered SRC-PAPER-150/151 + SRC-TOOL-002); both suites green in both environments; CI green at de63a708 | de63a708 (pushed, CI verified green) | tests/_suite_canon.py + three counting sites |
 | S15-P03-11 — the BE-Reliable executed case sets committed (combined + per-language, pair-alignment invariant test-pinned) + the three runner configs | 0d9f520 (pushed) | projects/p03.../cases-ml/ + configs-ml/ |
 
+## Session 16 — the AI Safety Academy: the structured learning layer (opened 2026-12-29)
+
+Owner directive (2026-12-29): transform the existing repository into an
+additional structured learning environment — the **AI Safety Academy —
+Learn, Practice, Research**: a 30-day path covering all 24 chapters and
+10 projects; active learning with interactive practice; working adaptive
+learning and spaced repetition; automated and rubric-based assessments;
+cumulative checkpoints with delayed retrieval; completely free, offline,
+no registration; every existing layer preserved; integrated with the
+dashboard workflow; at least 150 commits, each a genuine unit (the
+session-15 rule governs: scientific quality over the milestone, and the
+real number is what gets reported).
+
+**Verified baseline at open (2026-12-29):** remote `main` at
+`0f9bc884969a1f659a18d84339e39cfc1d5e0762`; 977 commits; working tree
+clean; single branch. Full local suite 993 passed + 3 ml-gated skips
+(995 collected, 158 s); ruff clean; black clean; validator OK; audit 0
+hard findings / 78 soft notes. The count-sync check reports one drifted
+surface (the README structure table's from-scratch "174 tests" vs 176
+collected) — recorded for the audit-drift unit, not built upon.
+
+**Environment, verified before any feature code:** 2 CPU cores, 7 GiB
+RAM, no GPU; uv 0.14.0, Python 3.12; Node 24 and bun for headless
+engine tests; Playwright 1.57 with cached Chromium for rendering audits
+(outside the locked environment — committed tests that need it skip
+cleanly). Core tier only: the `ml` group is not installed, so lessons
+that point at the ml tiers link to the committed artifacts and protocols
+instead of re-running them.
+
+**Spec truncation, recorded honestly:** the owner's contract arrived cut
+mid-sentence in Day 21 (the Day 21 visualization list), and nothing after
+its §8 arrived. Days 22-30 (and any contract sections beyond §8) were
+therefore designed by the build following the contract's own pattern —
+chapter → day with Teach / Practical / Visualization / Artifact — and are
+labelled `[designed]` in `ACADEMY_PLAN.md` so they can be reconciled if
+the owner supplies the missing text.
+
+**Security standing action (carried from sessions 2-15; tenth
+exposure):** the owner pasted a token into chat. It is passed transiently
+via `http.extraheader` only — never written to any file, the remote URL,
+or this ledger — and the owner must rotate it when the session closes.
+
+**Per-unit gate discipline for this session (stated so that no unit is
+reported greener than it is):** every unit runs `ruff`, `black --check`,
+`validate_repo`, `audit_missing`, the count-sync check, and the tests
+that own the surfaces it touches; the full suite runs at every engine
+boundary and every phase close; CI runs the full suite on every push and
+is read after each batch. Ledger rows (ids `S16-Pnn-nn`) are appended with
+their real commit shas by periodic ledger units, so a row only ever names a
+commit that exists on `origin/main`.
