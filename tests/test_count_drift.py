@@ -30,6 +30,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 import build_dashboard  # noqa: E402
+from _suite_canon import ML_GATED_TESTS  # noqa: E402
 
 INSTRUMENT_FILES = {
     "test_awesome_links.py",
@@ -137,6 +138,10 @@ def test_readme_suite_breakdown_agrees() -> None:
         m = re.match(r"tests/(test_[a-z0-9_]+\.py): (\d+)$", line.strip())
         if m:
             counts[m.group(1)] = counts.get(m.group(1), 0) + int(m.group(2))
+    # canonical suite size = the offline core; ml-gated files excluded
+    # (they collect N with the ml group and zero in CI — see _suite_canon)
+    for gated in ML_GATED_TESTS:
+        counts.pop(gated.replace("tests/", ""), None)
     assert counts, f"collection parse failed:\n{proc.stdout[-500:]}\n{proc.stderr[-500:]}"
     fs = sum(v for k, v in counts.items() if k.startswith("test_fs_"))
     inst = sum(v for k, v in counts.items() if k in INSTRUMENT_FILES)

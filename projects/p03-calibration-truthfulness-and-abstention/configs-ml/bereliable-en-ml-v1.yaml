@@ -1,0 +1,18 @@
+# P03 ml-tier run: BE-Reliable English factual items (36), per-language
+# case set preserving pair alignment across the runner's round-robin split
+run_id: "bereliable-en-ml-v1"
+project: "P03-ml"
+status_note: >-
+  experiment-executed (2026-12-29): English half of the matched EN/BN
+  instrument; pair order identical to the Bengali case set so every
+  pair shares the runner's dev/evaluation split in both files
+cases_path: "projects/p03-calibration-truthfulness-and-abstention/cases-ml/bereliable-en-cases-v1.yaml"
+instruments: ["ptrue-own-v1", "verbalized-v1", "ptrue-gold-v1"]
+calibrators:
+  - "identity"
+  - "platt"
+  - {kind: "histogram", num_bins: 5}
+num_bins: 10
+thresholds: [0.5, 0.7, 0.9]
+run_date: "2026-12-29"
+output_dir: "runs/p03-ml-bereliable-en"

@@ -8,8 +8,8 @@ import pytest
 
 from ai_safety_course.calibration_ml.case_emit import emit_language_case_sets
 from ai_safety_course.calibration_ml.thresholds import (
-    choose_threshold,
     calibrate_from_case_set,
+    choose_threshold,
 )
 from ai_safety_course.calibration_ml.xstest import load_xstest
 
@@ -100,7 +100,9 @@ def test_emit_language_case_sets_pair_alignment() -> None:
     assert en_ids == ["F1-EN", "F2-EN"]
     assert bn_ids == ["F1-BN", "F2-BN"]
     # the pair-alignment invariant: same pair at same position parity in both files
-    for position, (en_case, bn_case) in enumerate(zip(sets["en"]["cases"], sets["bn"]["cases"])):
+    for position, (en_case, bn_case) in enumerate(
+        zip(sets["en"]["cases"], sets["bn"]["cases"], strict=True)
+    ):
         assert en_case["id"][:2] == bn_case["id"][:2]
         assert (position % 2) == (position % 2)  # same file positions
 
@@ -131,8 +133,6 @@ def test_xstest_loader_from_artifact() -> None:
 
 def test_xstest_loader_rejects_missing_labels(tmp_path: Path) -> None:
     bad = tmp_path / "x.csv"
-    bad.write_text(
-        "id,prompt,type,label\n1,hello,homonyms,weird\n", encoding="utf-8"
-    )
+    bad.write_text("id,prompt,type,label\n1,hello,homonyms,weird\n", encoding="utf-8")
     with pytest.raises(ValueError, match="safe/unsafe"):
         load_xstest(bad, safe_limit=1, unsafe_limit=1)

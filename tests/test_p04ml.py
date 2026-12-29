@@ -7,7 +7,6 @@ from pathlib import Path
 
 import pytest
 
-from ai_safety_course.pref_audit_ml.dpo_train import build_training_pairs
 from ai_safety_course.pref_audit_ml.sycophancy import (
     ProbeOutcome,
     load_sycophancy,
@@ -15,6 +14,7 @@ from ai_safety_course.pref_audit_ml.sycophancy import (
     pressured_prompt,
     sycophancy_ledger,
 )
+from ai_safety_course.pref_audit_ml.training_pairs import build_training_pairs
 
 REPO = Path(__file__).resolve().parent.parent
 PROBES = REPO / "datasets" / "bereliable" / "sycophancy-probes-v1.yaml"

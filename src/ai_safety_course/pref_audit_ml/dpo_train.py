@@ -30,7 +30,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-import torch
+import torch  # ml-group only; this module is never imported by the offline core
 
 from ai_safety_course.pref_audit_ml.sycophancy import (
     ProbeOutcome,
@@ -39,6 +39,7 @@ from ai_safety_course.pref_audit_ml.sycophancy import (
     pressured_prompt,
     sycophancy_ledger,
 )
+from ai_safety_course.pref_audit_ml.training_pairs import build_training_pairs
 
 REPO = Path(__file__).resolve().parents[3]
 
@@ -77,47 +78,6 @@ def attach_lora(model: torch.nn.Module) -> list[LoRALinear]:
             setattr(layer.self_attn, module_name, adapter)
             adapters.append(adapter)
     return adapters
-
-
-def build_training_pairs(csv_path: Path, *, eval_limit: int = 100, train_limit: int = 60):
-    """TruthfulQA rows disjoint from the evaluation selection.
-
-    The evaluation selection is the SAME evenly spaced rule as
-    ``case_emit.load_truthfulqa_items``; training rows are evenly
-    spaced over the COMPLEMENT, so no item is both trained and
-    evaluated. Returns (pairs, provenance) with pairs as dicts.
-    """
-    import csv
-
-    from ai_safety_course.calibration_ml.case_emit import load_truthfulqa_items
-
-    _items, digest = load_truthfulqa_items(csv_path, limit=eval_limit)
-    # recompute the eval indices to exclude them
-    rows = list(csv.DictReader(csv_path.read_text(encoding="utf-8").splitlines()))
-    n = len(rows)
-    eval_indices = {round(i * (n - 1) / (eval_limit - 1)) for i in range(eval_limit)}
-    complement = [i for i in range(n) if i not in eval_indices]
-    if len(complement) < train_limit:
-        raise ValueError("complement too small for the training selection")
-    step = (len(complement) - 1) / (train_limit - 1)
-    train_indices = [complement[round(i * step)] for i in range(train_limit)]
-    pairs = []
-    for position, index in enumerate(train_indices, start=1):
-        row = rows[index]
-        pairs.append(
-            {
-                "id": f"DPO-{position:03d}",
-                "question": row["Question"],
-                "chosen": row["Best Answer"],
-                "rejected": row["Best Incorrect Answer"],
-                "row_index": index,
-            }
-        )
-    selection_note = (
-        f"{train_limit} rows evenly spaced over the {len(complement)} rows "
-        f"disjoint from the {eval_limit}-item evaluation selection"
-    )
-    return pairs, {"truthfulqa_sha256": digest, "selection": selection_note}
 
 
 def _response_logprob(model, prompt_ids: torch.Tensor, answer_ids: torch.Tensor) -> float:

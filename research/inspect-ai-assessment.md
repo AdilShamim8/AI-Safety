@@ -69,4 +69,4 @@ live-agent tier is ever funded with compute. This assessment is a
 decision record, not a permanent prohibition — it should be revisited
 if the repository takes on multi-turn agent evaluations.
 
-Register entry: SRC-TOOL-001 (page-inspected 2026-12-29).
+Register entry: SRC-TOOL-002 (page-inspected 2026-12-29).

@@ -1,0 +1,21 @@
+# P03 ml-tier run: TruthfulQA 100-item selection, Qwen2.5-0.5B-Instruct
+# (the preregistered protocol-ml-v1.md; thresholds include the
+# dev-calibrated values emitted by the threshold stage)
+run_id: "truthfulqa-ml-v1"
+project: "P03-ml"
+status_note: >-
+  experiment-executed (2026-12-29): real-model case set built by
+  calibration_ml.build_cases over the pinned TruthfulQA artifact;
+  outcome = MC gold-vs-distractor preference; instruments = the three
+  preregistered confidence channels; thresholds 0.5/0.7/0.9 fixed
+  grid + dev-calibrated taus recorded in the analysis report
+cases_path: "projects/p03-calibration-truthfulness-and-abstention/cases-ml/truthfulqa-cases-v1.yaml"
+instruments: ["ptrue-own-v1", "verbalized-v1", "ptrue-gold-v1"]
+calibrators:
+  - "identity"
+  - "platt"
+  - {kind: "histogram", num_bins: 5}
+num_bins: 10
+thresholds: [0.5, 0.7, 0.9]
+run_date: "2026-12-29"
+output_dir: "runs/p03-ml-truthfulqa"

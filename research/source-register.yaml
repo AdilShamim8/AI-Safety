@@ -5792,7 +5792,7 @@ sources:
     cultural/linguistic limits. Not a benchmark; an instrument for one-model cross-language
     measurement.'
   license: CC BY 4.0 (original course content)
-- id: SRC-PAPER-108
+- id: SRC-PAPER-150
   title: 'MKA: Leveraging Cross-Lingual Consensus for Model Abstention'
   authors_or_organization: Duwal et al.
   url: https://arxiv.org/abs/2503.23687
@@ -5811,7 +5811,7 @@ sources:
     consensus for abstention — an inference-time method, distinct from this
     repository's matched-twin measurement study).
   license: unknown (arXiv preprint)
-- id: SRC-PAPER-109
+- id: SRC-PAPER-151
   title: 'Teaching LLMs to Abstain across Languages via Multilingual Feedback'
   authors_or_organization: 'Raj, et al. (per search listing; author list not verified)'
   url: https://arxiv.org/abs/2406.15948
@@ -5829,7 +5829,7 @@ sources:
     marked). No claim about the paper's results beyond its title's scope
     (training-time multilingual-feedback abstention).
   license: unknown (arXiv preprint)
-- id: SRC-TOOL-001
+- id: SRC-TOOL-002
   title: 'Inspect AI (evaluation framework)'
   authors_or_organization: UK AI Safety Institute / Meridian Labs
   url: https://inspect.aisi.org.uk

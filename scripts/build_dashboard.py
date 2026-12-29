@@ -251,9 +251,18 @@ def _commit_count() -> tuple[int, bool]:
     return count, False
 
 
+#: Test files gated on the ml dependency group: they collect zero tests
+#: in the offline core (CI) and N with the group installed. The pinned
+#: suite size is the OFFLINE core (the CI contract); these are stated
+#: separately. Mirrors tests/_suite_canon.py (kept in both places so
+#: the instrument scripts stay standalone).
+ML_GATED_TESTS = ("tests/test_model_runtime.py",)
+
+
 def _test_count() -> int:
     """Sum the per-file counts from pytest -q --collect-only output
-    (this pytest version emits `tests/test_x.py: N` lines, no total)."""
+    (this pytest version emits `tests/test_x.py: N` lines, no total),
+    EXCLUDING the ml-gated files so the count is environment-stable."""
     out = subprocess.run(
         [sys.executable, "-m", "pytest", "--collect-only", "-q"],
         cwd=REPO,
@@ -261,12 +270,14 @@ def _test_count() -> int:
         text=True,
         check=True,
     )
+    per_file = re.findall(r"(tests/[^:]+): (\d+)", out.stdout)
+    counts = {path: int(c) for path, c in per_file}
+    total = sum(c for path, c in counts.items() if path not in ML_GATED_TESTS)
+    if total:
+        return total
     m = re.search(r"(\d+) tests collected", out.stdout)
     if m:
         return int(m.group(1))
-    counts = re.findall(r"tests/[^:]+: (\d+)", out.stdout)
-    if counts:
-        return sum(int(c) for c in counts)
     raise SystemExit("could not count tests from pytest --collect-only output")
 
 

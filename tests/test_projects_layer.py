@@ -23,6 +23,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from _suite_canon import ML_GATED_TESTS
+
 REPO = Path(__file__).resolve().parent.parent
 
 
@@ -33,7 +35,13 @@ def _counts() -> dict[str, int]:
         text=True,
         cwd=REPO,
     )
-    return {k: int(v) for k, v in re.findall(r"(tests/test_[a-z0-9_]+\.py): (\d+)", proc.stdout)}
+    counts = {k: int(v) for k, v in re.findall(r"(tests/test_[a-z0-9_]+\.py): (\d+)", proc.stdout)}
+    # the canonical suite size is the offline core (see _suite_canon):
+    # ml-gated files collect zero in CI and N with the ml group — the
+    # pins must not depend on which environment runs the instrument.
+    for gated in ML_GATED_TESTS:
+        counts.pop(gated, None)
+    return counts
 
 
 INLINE_CLAIMS = {
