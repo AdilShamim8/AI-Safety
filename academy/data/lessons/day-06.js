@@ -43,7 +43,9 @@ ACADEMY_DEFINE("lesson.day-06", {
    "label": "RLHF and the KL budget",
    "oneLine": "Maximize expected reward minus beta times KL from the reference: the KL term is a leash on average drift, not a per-output safety bound, and it has a ceiling.",
    "prereqs": [
-    "bradley-terry-reward-model"
+    "bradley-terry-reward-model",
+    "proxy-objective",
+    "goodhart-gap"
    ]
   },
   {
@@ -52,7 +54,9 @@ ACADEMY_DEFINE("lesson.day-06", {
    "oneLine": "The KL-regularized optimum has a closed form, so the reward cancels out of Bradley-Terry and the policy is trained by a classification loss on the pairs: margin only, levels unconstrained.",
    "prereqs": [
     "rlhf-kl-budget",
-    "bradley-terry-reward-model"
+    "bradley-terry-reward-model",
+    "proxy-objective",
+    "goodhart-gap"
    ]
   },
   {
@@ -65,7 +69,9 @@ ACADEMY_DEFINE("lesson.day-06", {
     "construct-validity",
     "uncertainty-effect-size",
     "preregistration",
-    "evidence-weakening"
+    "evidence-weakening",
+    "proxy-objective",
+    "goodhart-gap"
    ]
   }
  ],
