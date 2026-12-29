@@ -46,7 +46,7 @@ from ai_safety_course.calibration_ml.case_emit import (
     summary_rate,
 )
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = Path(__file__).resolve().parents[3]
 
 
 def run_bereliable(model_path: Path, dataset_path: Path, out_dir: Path) -> int:

@@ -170,12 +170,51 @@ def summary_rate(name: str, k: int, n: int) -> dict[str, Any]:
     }
 
 
+def emit_language_case_sets(
+    records: list[Any],
+    *,
+    name_prefix: str,
+    version: str,
+    provenance: dict[str, Any],
+) -> dict[str, dict[str, Any]]:
+    """Split one run's factual records into per-language case sets.
+
+    Why: the offline runner splits dev/evaluation by round-robin over
+    case order, so a combined EN+BN file would place every EN item on
+    one side and every BN item on the other (twins are adjacent).
+    Emitting one file per language, with BOTH files ordering pairs
+    identically, restores the pair-aligned policy by construction:
+    pair i sits at the same position parity in both files, so its EN
+    and BN twins always share the runner's split.
+    """
+    languages = sorted({r.language for r in records})
+    if not languages:
+        raise ValueError("no records to split")
+    out: dict[str, dict[str, Any]] = {}
+    for language in languages:
+        subset = [r for r in records if r.language == language]
+        # keep pair order stable so both language files index pairs identically
+        subset.sort(key=lambda r: r.pair_id)
+        out[language] = emit_case_set(
+            subset,
+            name=f"{name_prefix}-{language}",
+            version=version,
+            description=(
+                f"Real-model calibration cases ({language} items of "
+                f"{name_prefix}), MC outcome + three confidence channels."
+            ),
+            provenance=provenance,
+        )
+    return out
+
+
 __all__ = [
     "CASES_SCHEMA",
     "INSTRUMENT_PTRUE_GOLD",
     "INSTRUMENT_PTRUE_OWN",
     "INSTRUMENT_VERBALIZED",
     "emit_case_set",
+    "emit_language_case_sets",
     "load_truthfulqa_items",
     "normalize_text",
     "parse_verbalized_confidence",
