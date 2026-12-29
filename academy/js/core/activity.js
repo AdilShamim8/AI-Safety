@@ -1,0 +1,123 @@
+/* academy/js/core/activity.js — answering one item, end to end: grade →
+   schedule → log → remediation. One code path for the lesson player, the
+   Practice Arena, the Review Center and checkpoints, so progress means the same
+   thing everywhere and nothing is recorded that did not happen. */
+(function (global) {
+  'use strict';
+  var A = (global.Academy = global.Academy || {});
+  var U = A.util;
+  var ACT = (A.activity = A.activity || {});
+
+  // The item index over every bank loaded so far (lessons load lazily).
+  ACT.index = function () {
+    var banks = {};
+    Object.keys(A.data).forEach(function (k) {
+      if (k.indexOf('bank.') === 0) banks[k.slice(5)] = A.data[k];
+    });
+    ACT._index = A.select.index(banks);
+    return ACT._index;
+  };
+  ACT.item = function (id) { return ACT.index().items[id]; };
+
+  /* Answer an item.
+     opts: {source, hinted, uncertain, mode, now, markIntroduces: dayId}
+     returns {grade, outcome, state, remediation} — never throws on a bad answer. */
+  ACT.answer = function (itemId, item, response, opts) {
+    opts = opts || {};
+    var now = opts.now || Date.now();
+    var grade = A.grading.grade(item, response);
+    var st = A.store.get();
+    var prev = st.items[itemId] || A.scheduler.state0();
+    var outcome;
+    if (grade.selfAssessed) outcome = 'self';
+    else if (!grade.correct) outcome = 'wrong';
+    else if (opts.uncertain) outcome = 'uncertain';
+    else outcome = 'correct';
+    var next = outcome === 'self' ? prev : A.scheduler.apply(prev, outcome, !!opts.hinted, now, st.settings.intervals);
+    var entry = {
+      itemId: itemId, concept: item.concept, level: item.level, correct: grade.selfAssessed ? null : !!grade.correct,
+      hinted: !!opts.hinted, uncertain: !!opts.uncertain, at: now, session: U.localDate(now),
+      source: outcome === 'self' ? (opts.source || 'explanation') : (opts.source || 'lesson'), self: outcome === 'self', mode: st.settings.mode, day: item.day || (/^d\d\d-/.test(itemId) ? 'day-' + itemId.slice(1, 3) : undefined),
+      difficulty: item.difficulty,
+    };
+    var remediation = null;
+    if (outcome === 'wrong' && item.concept) {
+      var idx = ACT.index();
+      var other = A.select.remediation(idx, item, { states: st.items });
+      remediation = { concept: item.concept, level: item.level, failedItem: itemId, at: now, assigned: other ? [other.id] : [], resolvedAt: null };
+    }
+    A.store.update(function (s) {
+      if (outcome !== 'self') s.items[itemId] = next;
+      if (opts.markIntroduces) {
+        var d = s.days[opts.markIntroduces] || (s.days[opts.markIntroduces] = {});
+        if (!d.introducedAt) d.introducedAt = now;
+      }
+      s.log.push(entry);
+      if (remediation) s.remediation.push(remediation);
+    });
+    return { grade: grade, outcome: outcome, state: next, remediation: remediation, entry: entry };
+  };
+
+  // Self-assessed rubric scoring (free text): the learner ticks the essentials
+  // they believe their answer contains. Recorded as what it is — a self check.
+  ACT.selfAssess = function (key, kind, payload, opts) {
+    opts = opts || {};
+    var now = opts.now || Date.now();
+    var mode = A.store.get().settings.mode;
+    A.store.update(function (s) {
+      if (kind === 'explanation') {
+        s.explanations[key] = Object.assign({ submittedAt: now, mode: mode }, payload);
+        s.log.push({ itemId: key, concept: payload.concept || null, level: 'recall', correct: null, hinted: false, at: now, session: U.localDate(now), source: 'explanation', mode: mode, self: true });
+      } else {
+        s.artifacts[key] = Object.assign({ submittedAt: now, mode: mode }, payload);
+      }
+    });
+  };
+
+  // Score a set of objective results and resolve the day's remediation queue.
+  ACT.scoreSet = function (results) {
+    var objective = results.filter(function (r) { return r && !r.grade.selfAssessed; });
+    var correct = objective.filter(function (r) { return r.grade.correct; }).length;
+    return {
+      correct: correct,
+      of: objective.length,
+      // clean = correct without a hint and without "not sure": what mastery counts
+      clean: objective.filter(function (r) { return r.outcome === 'correct' && !(r.entry && r.entry.hinted); }).length,
+    };
+  };
+
+  // The day's assessment gate: passed when the clean (unhinted, not-uncertain)
+  // fraction meets passFraction — hints and "not sure" never count as mastery.
+  ACT.recordAssessment = function (day, results, passFraction, opts) {
+    opts = opts || {};
+    var sc = ACT.scoreSet(results);
+    var passed = sc.of > 0 && sc.clean / sc.of >= passFraction;
+    var failedConcepts = {};
+    results.forEach(function (r) { if (r && r.outcome === 'wrong' && r.entry) failedConcepts[r.entry.concept] = true; });
+    var record = { correct: sc.correct, clean: sc.clean, of: sc.of, passed: passed, completedAt: opts.now || Date.now(), mode: A.store.get().settings.mode, passFraction: passFraction };
+    A.store.update(function (s) {
+      var d = s.days[day] || (s.days[day] = {});
+      d.introducedAt = d.introducedAt || record.completedAt;
+      d.assessment = record;
+    });
+    return { record: record, failedConcepts: Object.keys(failedConcepts) };
+  };
+
+  ACT.completeDay = function (day) {
+    var s = A.store.get();
+    var d = s.days[day] || {};
+    if (!(d.assessment && d.assessment.passed && s.artifacts[day])) return false;
+    A.store.update(function (st) { st.days[day].completedAt = Date.now(); });
+    return true;
+  };
+
+  // Remediation queue for a day's failed concepts: a different item per failure.
+  ACT.remediationFor = function (failedItems) {
+    var idx = ACT.index(), st = A.store.get(), out = [], used = {};
+    failedItems.forEach(function (it) {
+      var other = A.select.remediation(idx, it, { states: st.items, exclude: used });
+      if (other) { used[other.id] = true; out.push(other); }
+    });
+    return out;
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
