@@ -291,7 +291,7 @@ schedules, the capstone variants) are listed for learners who need longer.
 
 ### Integration and honesty
 - [x] Dashboard `#academy` section generated from `academy/data/path.js` and the manifest; `index.html` regenerated; freshness test extended
-- [ ] README, START_HERE, ROADMAP, FAQ, SYLLABUS, CHANGELOG, MAINTENANCE, CONTRIBUTING updated with truthful status; THIRD_PARTY_NOTICES not yet reviewed for the Academy's files
+- [x] README, START_HERE, ROADMAP, FAQ, SYLLABUS, CHANGELOG, MAINTENANCE, CONTRIBUTING and THIRD_PARTY_NOTICES updated with truthful status
 - [x] `content-matrix.yaml` `academy:` key (rewritten from disk before every unit); STATUS ledger rows with commit shas (continued through FIX-05)
 - [x] a11y + responsive tests for the Academy shell — `tests/test_academy_a11y.py` pins landmarks, focus visibility, reduced motion, button types, heading levels, chart labelling, the phone rules and control names; the rendered a11y audit (accessible names, heading order, progressbar semantics) and the visual audit at 360/390/768/1440 run on every landed route
 - [x] Offline check: `file://` load with zero external requests on every audited route; progress persists in localStorage and survives export/import
