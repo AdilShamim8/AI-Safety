@@ -24,6 +24,7 @@ ACADEMY_DEFINE("manifest", {
   "day-21",
   "day-22",
   "day-23",
+  "day-24",
   "day-25",
   "day-26",
   "day-27",
@@ -54,6 +55,7 @@ ACADEMY_DEFINE("manifest", {
   "day-21",
   "day-22",
   "day-23",
+  "day-24",
   "day-25",
   "day-26",
   "day-27",
@@ -85,6 +87,7 @@ ACADEMY_DEFINE("manifest", {
   "day-21",
   "day-22",
   "day-23",
+  "day-24",
   "day-25",
   "day-26",
   "day-27",
@@ -93,7 +96,8 @@ ACADEMY_DEFINE("manifest", {
  ],
  "checkpoints": [
   "day-07",
-  "day-15"
+  "day-15",
+  "day-24"
  ],
  "labs": [
   "assurance-dossier",
