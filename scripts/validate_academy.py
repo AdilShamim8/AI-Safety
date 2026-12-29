@@ -485,8 +485,18 @@ def check_bank(
         if iid in all_items:
             rep.h(f"{w}/{iid}: duplicate item id (also in {all_items[iid][0]})")
         all_items[iid] = (str(day), it)
-        check_item(it, w, concepts, srcs, chapters, rep)
+        if day == "diagnostic":
+            # prerequisite items belong to a diagnostic task, not to a lesson concept
+            check_item(it, w, {"__diagnostic__"}, srcs, chapters, rep)
+            if it.get("concept") != "__diagnostic__" or "domain" not in it:
+                rep.h(f"{w}/{iid}: needs domain and concept '__diagnostic__'")
+            if it.get("level") != "recall":
+                rep.n(f"{w}/{iid}: diagnostic items are level 'recall' by convention")
+        else:
+            check_item(it, w, concepts, srcs, chapters, rep)
     if day == "diagnostic":
+        if len(items) < 25:
+            rep.h(f"{w}: needs ≥25 items ({len(items)})")
         return
     per_concept: Counter = Counter()
     levels: Counter = Counter()

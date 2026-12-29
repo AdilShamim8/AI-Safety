@@ -32,6 +32,7 @@ ACADEMY_DEFINE("manifest", {
   "charts"
  ],
  "features": [
+  "diagnostic",
   "labs",
   "lesson",
   "path",

@@ -173,7 +173,7 @@
   }
 
   function blockTitle(b) {
-    var names = { retrieve: 'Retrieve first', concept: 'Concept', worked: 'Worked example, then faded', viz: 'Visualize', lab: 'Practical lab', elaborate: 'Explain it in your own words', practice: 'Practice', assess: 'Assessment', artifact: 'Your artifact', interleave: 'Mixed review', deep: 'Deep research', readings: 'Readings' };
+    var names = { retrieve: 'Retrieve first', concept: 'Concept', worked: 'Worked example, then faded', viz: 'Visualize', lab: 'Practical lab', diagnostic: 'Prerequisite diagnostic', elaborate: 'Explain it in your own words', practice: 'Practice', assess: 'Assessment', artifact: 'Your artifact', interleave: 'Mixed review', deep: 'Deep research', readings: 'Readings' };
     return b.title || names[b.type] || b.type;
   }
 
@@ -245,6 +245,10 @@
       if (meta.lab && A.labs && A.labs.has(meta.lab)) sec.appendChild(UI.labPanel(meta.lab));
       if (R.has('/labs/:id') && meta.lab) sec.appendChild(U.el('div', { class: 'btn-row' }, [R.link('/labs/' + meta.lab, 'Open the lab on its own page', 'btn btn-secondary btn-small')]));
       if (b.checkItem) sec.appendChild(UI.question(A.activity.item(b.checkItem), { source: 'lab' }));
+    } else if (b.type === 'diagnostic') {
+      // Day 01: the prerequisite diagnostic runs inside the lesson; saving the
+      // report as the artifact refreshes the day's status panel.
+      sec.appendChild(UI.diagnosticPanel({ onSaved: function () { if (holderRef) holderRef._refresh(); } }));
     } else if (b.type === 'elaborate') {
       b.prompts.forEach(function (p, i) { sec.appendChild(UI.elaboration(p, day + ':' + b.id + ':' + i, (lesson.concepts || [])[0] && lesson.concepts[0].id)); });
     } else if (b.type === 'practice') {

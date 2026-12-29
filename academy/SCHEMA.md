@@ -116,6 +116,7 @@ each mode the block is shown in.
 | `artifact` | `title`, `spec`, `rubric[]` (`{criterion, points}`, ≥3), `template[]` (≥3), `example` | the day's portfolio artifact, rubric self-assessed |
 | `interleave` | `title`, `pairs` (2 concept ids from different days), `items` (≥4) | mixed review of two concept families |
 | `deep` | `title`, `blocks[]` each of `derivation` `{title, text, task}`, `paper` `{notes[] (real files), prompt}`, `experiment` `{lab, config, task}`, `error-analysis` `{prompt}`, `report` `{template (real file), prompt}` | modes always `["d"]`; ≥2 sub-blocks |
+| `diagnostic` | `modes` | Day 01 only: runs the prerequisite diagnostic in place; saving its report (with the learner's plan) is the day's artifact |
 | `readings` | `items[]` `{href, label, why, modes}` | may appear inline as a block |
 
 Every lesson day needs, at minimum: one `retrieve` first; one `concept`
@@ -196,8 +197,16 @@ retrieval; remediation assigns a different item for every concept with
 ```
 
 Five domains A–E matching the existing five-task diagnostic (tasks A–E
-→ refreshers R1–R6). Items in `bank.diagnostic` carry `"domain"` and a
-`difficulty`; ≥25 items; every domain ≥5.
+→ refreshers R1–R6). Items in `bank.diagnostic` carry `"domain"`, a
+`"difficulty"` (1–5; the adaptive step uses it), `"level": "recall"` and
+`"concept": "__diagnostic__"` (they probe a prerequisite skill, not a lesson
+concept); ≥25 items; every domain ≥5. The diagnostic is adaptive inside each
+domain (a correct answer asks for a harder item, a wrong one for an easier;
+never the same item twice); the profile reports each domain's score with a
+Wilson interval and a level from `thresholds` (`secure`, `shaky`,
+`refresher`), routes to the domain's refreshers, and gives mode advice that
+is advice only — the mode is never switched automatically. It measures the
+five prerequisite skills and says so (`scope`).
 
 ## 8. Labs (`academy/data/labs/<id>.js`, key `labs.<id>`)
 
