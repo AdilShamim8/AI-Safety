@@ -20,6 +20,7 @@ import pytest
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
+import build_academy_data  # noqa: E402
 import validate_academy as va  # noqa: E402
 
 DATA = REPO_ROOT / "academy" / "data"
@@ -246,3 +247,20 @@ def test_a_viz_block_without_its_required_data_is_caught() -> None:
         les, path_day, items, set(), srcs, chapters, viz_ids, viz_required, set(), rep, False
     )
     assert any("needs data.'series'" in m for m in rep.hard), rep.hard
+
+
+def test_generated_manifest_is_fresh() -> None:
+    """The path page marks a day available from the generated manifest; it must
+    equal a fresh build over the files actually on disk."""
+    committed = json.loads(
+        (DATA / "manifest.js").read_text(encoding="utf-8")[len('ACADEMY_DEFINE("manifest", ') : -3]
+    )
+    assert committed == build_academy_data.build_manifest()
+
+
+def test_every_day_with_a_lesson_has_a_bank_and_vice_versa() -> None:
+    rep = va.Report()
+    data = va.load_data_files(rep)
+    lessons = {k.split(".", 1)[1] for k in data if k.startswith("lesson.")}
+    banks = {k.split(".", 1)[1] for k in data if k.startswith("bank.")} - {"diagnostic"}
+    assert lessons == banks, (sorted(lessons - banks), sorted(banks - lessons))

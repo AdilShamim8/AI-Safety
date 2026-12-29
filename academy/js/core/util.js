@@ -145,6 +145,15 @@
       return '<p>' + U.inline(p).replace(/\n/g, '<br>') + '</p>';
     }).join('');
   };
+  // A repository file by path relative to academy/ ("../chapters/.../README.md"):
+  // a relative link when the app runs from file:// (the file is right there),
+  // the GitHub blob view when it is served from Pages (where a .md link would
+  // be re-rendered by Jekyll or 404).
+  U.repoUrl = function (rel) {
+    var proto = (typeof location !== 'undefined' && location.protocol) || 'http:';
+    var base = (global.Academy && global.Academy.repoBase) || 'https://github.com/AdilShamim8/AI-Safety/blob/main/';
+    return proto === 'file:' ? rel : base + String(rel).replace(/^(\.\.\/)+/, '');
+  };
   U.byid = function (id) { return document.getElementById(id); };
   U.el = function (tag, attrs, children) {
     var e = document.createElement(tag);

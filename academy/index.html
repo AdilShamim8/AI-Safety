@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Safety Academy — Learn, Practice, Research</title>
+<meta name="description" content="A 30-day structured learning path over the AI Safety curriculum: retrieve-before-explain lessons, adaptive practice, spaced review, cumulative checkpoints and a capstone. Free, offline, no account.">
+<link rel="stylesheet" href="academy.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#/start">AI&nbsp;Safety Academy<em>.</em></a>
+  <span class="strap">Learn · Practice · Research</span>
+  <nav class="acts" aria-label="Academy">
+    <a href="#/path">30-day path</a><span class="sep">·</span>
+    <a href="#/review" id="nav-due">Review</a><span class="sep">·</span>
+    <a href="#/mastery">Mastery</a><span class="sep">·</span>
+    <a href="#/start">Start here</a><span class="sep">·</span>
+    <a href="https://github.com/AdilShamim8/AI-Safety">Curriculum</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1"></main>
+<div id="live" class="visually-hidden" role="status" aria-live="polite"></div>
+<footer class="foot">
+  <p>The Academy is a learning layer over the <a href="https://github.com/AdilShamim8/AI-Safety">AI Safety</a> curriculum. Your progress lives only in this browser; nothing is sent anywhere. The mastery estimate and the review schedule are transparent heuristics, not validated measurements. Lessons and items were produced by the repository's build agent under the owner's direction — see the repository's <a href="https://github.com/AdilShamim8/AI-Safety/blob/main/academy/PEDAGOGY.md">pedagogy note</a> and <a href="https://github.com/AdilShamim8/AI-Safety/blob/main/academy/README.md">authorship statement</a>.</p>
+</footer>
+
+<script src="js/core/util.js"></script>
+<script src="js/core/data.js"></script>
+<script src="data/path.js"></script>
+<script src="data/manifest.js"></script>
+<script src="js/core/store.js"></script>
+<script src="js/core/scheduler.js"></script>
+<script src="js/core/mastery.js"></script>
+<script src="js/core/grading.js"></script>
+<script src="js/core/select.js"></script>
+<script src="js/viz/charts.js"></script>
+<script src="js/core/router.js"></script>
+<script src="js/views/start.js"></script>
+<script src="js/views/path.js"></script>
+<script src="js/app.js"></script>
+<script>window.addEventListener('DOMContentLoaded', function () { window.Academy.boot(); });</script>
+</body>
+</html>

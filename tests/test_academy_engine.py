@@ -9,6 +9,7 @@ session-15 lesson in AGENTS.md).
 
 from __future__ import annotations
 
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -47,3 +48,40 @@ def test_engine_suite_green() -> None:
     assert (
         ok >= 44
     ), f"only {ok} Node tests ran (15 core + 7 scheduler + 6 grading + 8 mastery + 8 select)"
+
+
+def test_every_academy_script_parses() -> None:
+    """`node --check` over every classic script: the engine suite only loads the
+    core files, so a syntax error in a view slipped past it once (session 16)."""
+    node = _node()
+    if node is None:
+        pytest.skip("node not available")
+    files = sorted(str(p) for p in (REPO / "academy" / "js").rglob("*.js"))
+    assert len(files) >= 10, files
+    for f in files:
+        proc = subprocess.run([node, "--check", f], capture_output=True, text=True, cwd=REPO)
+        assert proc.returncode == 0, f"{f}: {proc.stderr[-800:]}"
+
+
+def test_shell_html_is_self_contained_and_accessible() -> None:
+    """index.html must load only local files, carry a lang, a skip link and a
+    live region, and never pull a script or stylesheet from the network."""
+    html = (REPO / "academy" / "index.html").read_text(encoding="utf-8")
+    assert '<html lang="en">' in html
+    assert 'name="viewport"' in html
+    assert 'aria-live="polite"' in html
+    assert 'class="skip"' in html
+    assert "{{" not in html and "{%" not in html
+    assert "<img" not in html
+    srcs = re.findall(r'<script src="([^"]+)"', html) + re.findall(r'<link href="([^"]+)"', html)
+    assert srcs, "no local scripts"
+    for src in srcs:
+        assert not src.startswith(("http://", "https://", "//")), src
+        assert (REPO / "academy" / src).is_file(), f"index.html references missing {src}"
+    # the data registry must load before the first data file that calls it
+    order = re.findall(r'<script src="([^"]+)"', html)
+    assert (
+        order.index("js/core/util.js")
+        < order.index("js/core/data.js")
+        < order.index("data/path.js")
+    ), order
