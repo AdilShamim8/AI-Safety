@@ -219,7 +219,7 @@ A lab is **generated data plus a checked port**:
   fresh build by `tests/test_academy_data.py`. Nothing is hand-copied.
 - The lab's logic lives in `academy/js/labs/<id>.js` and registers
   `Academy.labs.register("<id>", {title, project, run(params, data), render})`;
-  `academy/tests/labs.test.mjs` asserts the port reproduces every expected
+  `academy/tests/<id>.test.mjs` asserts the port reproduces every expected
   value. Code and data must exist together (either half alone is a lab that
   cannot run); `day` must be the path day that names the lab in its `lab`
   field.

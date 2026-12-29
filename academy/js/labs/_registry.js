@@ -4,7 +4,7 @@
    function (js/labs/<id>.js) that re-implements the Python organism. The
    re-implementation is parity-checked against expected values computed by the
    Python package itself (scripts/build_academy_data.py writes them into the
-   lab data; academy/tests/labs.test.mjs holds the port to them) — a lab that
+   lab data; academy/tests/<id>.test.mjs holds the port to them) — a lab that
    drifts from the package fails the suite. */
 (function (global) {
   'use strict';

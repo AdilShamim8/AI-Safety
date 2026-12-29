@@ -68,7 +68,7 @@
       holder.appendChild(commandsBlock(lab));
       document.title = (def.title || lab.title || params.id) + ' — Practical Lab — AI Safety Academy';
       holder.appendChild(build(lab, def, {}));
-      holder.appendChild(U.el('p', { class: 'small muted', text: 'Parity: every label, rate and interval this port produces is checked against the Python package on the project\'s committed cases by the repository\'s test suite (academy/tests/labs.test.mjs, built by scripts/build_academy_data.py).' }));
+      holder.appendChild(U.el('p', { class: 'small muted', text: 'Parity: every label, rate and interval this port produces is checked against the Python package on the project\'s committed cases by the repository\'s test suite (academy/tests/<id>.test.mjs, built by scripts/build_academy_data.py).' }));
     }, function (err) {
       U.clear(holder);
       holder.appendChild(U.el('div', { class: 'notice notice-warn', text: 'This lab could not be loaded (' + err.message + ').' }));

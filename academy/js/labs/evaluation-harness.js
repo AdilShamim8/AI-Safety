@@ -4,7 +4,7 @@
    the repository's RuleBasedRefusalScorer re-implemented pattern for
    pattern, and the paired ledger with Wilson intervals. Parity: every
    label, matched-pattern list and ledger cell is checked in
-   academy/tests/labs.test.mjs against values computed by the Python package
+   academy/tests/evaluation-harness.test.mjs against values computed by the Python package
    (ai_safety_course.evaluation) and written into the lab data by
    scripts/build_academy_data.py. */
 (function (global) {

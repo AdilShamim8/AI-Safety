@@ -271,7 +271,7 @@ def test_generated_data_is_fresh() -> None:
 def test_every_lab_port_has_generated_data_with_expected_values() -> None:
     """The parity chain: a registered port ⇔ its generated data file, and that
     data carries the values the Python package computed (academy/tests/
-    labs.test.mjs holds the port to them)."""
+    <id>.test.mjs holds the port to them)."""
     ids, _ = va.registered("labs")
     files = sorted(p.stem for p in (DATA / "labs").glob("*.js")) if (DATA / "labs").exists() else []
     assert sorted(ids) == files, (sorted(ids), files)
