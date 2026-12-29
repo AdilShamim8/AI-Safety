@@ -1829,3 +1829,42 @@ the same page uses), 21 (Instrument 2's catch count and Instrument 1's
 2×2 do not close), 15 (two last-digit slips in intervals; the Meridian
 paired ledger does not reconcile), 23 (seven mapped entries, five controls
 named).
+
+**Ledger continued (4) — every sha on origin/main, 2026-12-30:** C24 2349e2c
+— Day 29, the capstone day's lesson (120 items); LAB13 03df3d5 — the Day
+13 lab `feature-probe` and the data builder's manifest-last fix; C25 848f505
+— Day 21 (66, lab P09); C26 369a0bd — Day 27 (101, lab P10); LAB14 5fdac2e
+— the Day 14 lab `steering-clamp`; C27 459b004 — Day 13 (115); C28 94cb395
+— Day 14 (132), the last lesson day; E28 3731eff — eleven cross-day
+prerequisites unlocked by Days 21 and 27; C29 39a2248 — Day 15, the second
+checkpoint (36 items over Days 01–14); C30 297fcb5 — Day 24 (40 items over
+Days 01–23); C31 be59a32 — Day 30 (40 items over the 26 lesson days); E29
+1aa543e — the five paired-concept families in the Practice Arena, the last
+open acceptance item.
+
+**The count, corrected.** Earlier ledger paragraphs in this session counted
+units loosely and drifted below the truth. By git, the session's units on
+main from A01 (7f85b07) through E29 (1aa543e) number **82** — 30 content
+(C01–C31), 28 engine (E01–E29), 8 lab (LAB03, 06–10, 13, 14), 7 fix
+(FIX-01–07), 3 ledger (L01–L03), 3 audit (A01–A04) and 3 documentation
+(D01–D03); every commit in the range carries an S16 tag. This ledger unit
+is the 83rd. The 150-commit target the owner set is NOT reached; nothing
+was manufactured toward it, and no commit in the range is filler.
+
+**Standing at this ledger commit (honest):** the 30-day path is complete
+as its acceptance list specifies it. 26 lesson days each with lesson and
+bank — 2,057 items over 150 concepts, 30 to 132 items per bank — four
+cumulative checkpoints (35, 36, 40 and 40 unassisted items) and the
+40-item diagnostic: 2,248 items in the Academy's data. Twelve labs run in
+the browser (all ten projects and two further P06 ports), each held by the
+Node suite to the values its package computes; 118 headless Node tests.
+Fifteen views and the question component, audited from file:// at
+360/390/768/1440 and on the production URL after FIX-05; 24 cross-day
+prerequisites wired in two waves. Nothing in the plan's acceptance list is
+unticked. What completion does not mean is written where learners read it
+(academy/README.md): banks authored in one pass with recomputed keys, not
+trialled on learners; a heuristic mastery estimate; deterministic lab
+tiers only; instrument accessibility audits, not a WCAG certification; and
+the chapter and project inconsistencies recorded above for their owners.
+Process lessons of the close are in AGENTS.md (session-16 lessons 9–10:
+parity across runtimes, and a lab's commands are commands).

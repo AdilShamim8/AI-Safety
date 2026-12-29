@@ -253,6 +253,22 @@ Six catches this session, each now an instrument or a written rule:
    refuses an underscore- or dot-leading asset reference, and the registry
    is renamed. A route on the production URL is verified by loading the
    production URL — a file:// audit cannot see what the publisher drops.
+9. **Parity across runtimes fails on the arithmetic you did not write.**
+   Four lab ports each lost a first parity run to a different numeric habit:
+   V8's `Math.exp` differs from glibc's by an ulp in about one call in ten;
+   CPython's built-in `sum()` over floats is Neumaier-compensated, so a
+   package norm computed with `sum(x*x)` differs from a naive loop by an
+   ulp; `1/16` prints half-even in Python and rounds up under `toFixed`; and
+   CPython's `random.Random` seeds its Mersenne Twister with a one-word key
+   that must be reproduced exactly to regenerate a slice. Compare at the
+   package's printed precision or six places, never bitwise, and when a
+   value must be bitwise, write the summation loop explicitly on both sides.
+10. **A lab's commands are commands.** Four shipped labs carried a note or an
+   unrunnable line inside their command block ("(needs torch)", "(the
+   pinned tests)"); copied verbatim, the command fails. The validator now
+   refuses a parenthetical note on a command, and a command that needs an
+   artifact the repository does not ship is described in the intro, not
+   listed as a command.
 
 ## Session-5 lessons (2026-10-28)
 

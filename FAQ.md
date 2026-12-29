@@ -224,13 +224,16 @@ a capstone. The week-based routes in [ROADMAP.md](ROADMAP.md) remain
 the plan for people who have longer than a day at a time.
 
 **Is it finished?**
-No — it is under construction, and it says so on every surface. A day
-is shown as available only when both its lesson and its question bank
-exist on disk; every other day says it is landing rather than showing a
-placeholder. The live state is the Academy section of the
+The 30-day path is complete as its acceptance list specifies it: every
+day has its lesson and question bank, four cumulative checkpoints and the
+diagnostic exist, and twelve labs run in the browser. "Complete" is meant
+narrowly — [academy/README.md](academy/README.md) says what it does not
+mean (banks authored in one pass with recomputed keys, not trialled on
+learners; a heuristic mastery estimate; deterministic lab tiers only).
+The live state is still read from disk — the Academy section of the
 [dashboard](index.html#academy) and the `academy:` block of
-[planning/content-matrix.yaml](planning/content-matrix.yaml); the plan
-and the acceptance list are in
+[planning/content-matrix.yaml](planning/content-matrix.yaml) — and the
+acceptance list, each line with what was verified, is in
 [planning/ACADEMY_PLAN.md](planning/ACADEMY_PLAN.md).
 
 **Does it need an account, the internet, or a paid API?**

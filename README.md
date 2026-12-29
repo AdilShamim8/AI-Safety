@@ -32,9 +32,12 @@ build is also navigable as a generated dashboard: **[index.html](index.html)**
    cumulative checkpoints, rubric self-assessment, and practical labs
    re-implemented in the browser and parity-tested against the project
    packages. Free, offline, no account; progress stays in your browser.
-   **Under construction, and honest about it** — lessons land day by
-   day and the 30-Day Path shows which days have content; the design and
-   its limits are in [academy/PEDAGOGY.md](academy/PEDAGOGY.md) and
+   **All 30 days are built** (lessons, four cumulative checkpoints, the
+   diagnostic, twelve labs) as the acceptance list in
+   [planning/ACADEMY_PLAN.md](planning/ACADEMY_PLAN.md) specifies — and the
+   30-Day Path still reads which days have content from disk, never from
+   memory. The design, its limits and what completion does not mean are in
+   [academy/PEDAGOGY.md](academy/PEDAGOGY.md) and
    [academy/README.md](academy/README.md).
 4. **Pick a route** — [alignment research](roadmaps/alignment-research.md),
    [AI security engineering](roadmaps/ai-security-engineering.md),
@@ -110,7 +113,7 @@ arithmetic: [ROADMAP.md](ROADMAP.md).
 |---|---|---|
 | `index.html` | The generated dashboard website (regenerate: `uv run python scripts/build_dashboard.py`) | **exists** — generated from the repo's own data |
 | `prerequisites/` | Diagnostic, targeted refreshers, skip guidance | **complete** — with worked answers |
-| `academy/` | The AI Safety Academy: the 30-day structured learning layer (lessons, banks, labs, engine, views) | **under construction** — see [academy/README.md](academy/README.md) for what has landed |
+| `academy/` | The AI Safety Academy: the 30-day structured learning layer (lessons, banks, labs, engine, views) | **built: all 30 days, 12 labs, 4 checkpoints** — see [academy/README.md](academy/README.md) for what that does and does not mean |
 | `roadmaps/` | Route pages, study schedules, careers index with the progress ladder | **complete** |
 | `chapters/` | 24 chapter units (the course itself) | **complete** (24/24) — readings verified, solutions with rubrics |
 | `projects/` | 10 runnable research learning units | **implemented** (10/10) — deterministic, pinned numbers, honest tiers |

@@ -116,7 +116,7 @@ intermediate gates; these are the route-level exits.
    named and a falsifiable question — the capstone builds only after this
    narrows.
 
-## The AI Safety Academy — the guided 30-day path (under construction)
+## The AI Safety Academy — the guided 30-day path
 
 The Academy is the structured-learning layer built over this same course:
 [academy/index.html](academy/index.html), a dependency-free web app that
@@ -131,12 +131,14 @@ study, a mastery dashboard, and a capstone. It does not replace this
 roadmap: the week-based routes below stay the plan for people who have
 longer than a day at a time.
 
-It is **under construction**. A day is shown as available only when both
-its lesson and its bank exist on disk; everything else says it is
-landing, and nothing is claimed that is not on disk — the live state is
-the Academy section of the [dashboard](index.html) and the `academy:`
-block of `planning/content-matrix.yaml`; the plan and the acceptance list
-are in [planning/ACADEMY_PLAN.md](planning/ACADEMY_PLAN.md). The engine
+All 30 days are built as the acceptance list specifies it (2026-12-30);
+what completion does and does not mean is in
+[academy/README.md](academy/README.md). The rule that kept the build honest
+still holds: a day is shown as available only when both its lesson and its
+bank exist on disk, and nothing is claimed that is not on disk — the live
+state is the Academy section of the [dashboard](index.html) and the
+`academy:` block of `planning/content-matrix.yaml`; the plan and the
+acceptance list are in [planning/ACADEMY_PLAN.md](planning/ACADEMY_PLAN.md). The engine
 schedules reviews on configurable intervals (the default 1/3/7/14/30
 days is a starting default, not an optimum) and its six-level mastery
 ladder is a transparent heuristic, not a calibrated score.

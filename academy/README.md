@@ -7,30 +7,33 @@ spaced review, cumulative checkpoints, rubric-based practical
 assessments, and a capstone. Free, offline, no account, no API key; every
 learner's progress stays in their own browser.
 
-> **Build state (honest, 2026-12-29): under construction.** The Academy
-> is being built in session 16 as one verified unit at a time. Right now
-> this directory holds the learning-science basis
-> ([PEDAGOGY.md](PEDAGOGY.md)), the data contract
-> ([SCHEMA.md](SCHEMA.md)) with its validator, the 30-day path registry
-> (`data/path.js`), and the app shell: `index.html` opens to Start Here,
-> the 30-Day Path and the Lesson Player (`/lesson/day-NN` — retrieve
-> before explain, three modes, hints and "not sure" recorded, a cumulative
-> assessment and a rubric self-assessed artifact) and the Practical Labs
-> route (`/labs/<id>`): a project's deterministic organism re-implemented in
-> the browser and held, by the test suite, to the values the Python package
-> computes on the project's committed cases (the P01 evaluation harness is
-> the first). The engine core — store, scheduler, mastery, grading and
-> adaptive selection — is in `js/core/` and tested headlessly. Lessons and banks land one day at a
-> time; the generated manifest (`data/manifest.js`) is what tells the
-> truth about which days have content, and the Path and Start Here read
-> it, so an unbuilt day is shown as such rather than as a dead link. The
-> remaining views (Practice Arena, Review Center, Mastery Dashboard,
-> Diagnostic, Labs, Research Lab, Interview Preparation, Capstone,
-> Portfolio) land unit by unit. The acceptance checklist in
-> [planning/ACADEMY_PLAN.md](../planning/ACADEMY_PLAN.md) is ticked only
-> as each item genuinely lands, and the unit ledger is the session-16
-> table in [planning/STATUS.md](../planning/STATUS.md). This paragraph is
-> rewritten at each milestone.
+> **Build state (honest, 2026-12-30): the 30-day path is complete as its
+> acceptance list specifies it.** Every day of the path carries its data
+> on disk: 26 lesson days each with a lesson and a bank (2,057 items over
+> 150 concepts; 30 to 132 items per bank), four cumulative checkpoints
+> (Days 07, 15, 24 and 30; 35, 36, 40 and 40 unassisted items), and the
+> 40-item prerequisite diagnostic. Twelve labs run in the browser — all ten
+> projects and two further ports of P06's organism for Days 13 and 14 — each
+> held by the test suite to the values its Python package computes. The
+> fifteen views and the question component are in `js/views/`, the engine in
+> `js/core/` (118 headless Node tests through the pytest wrapper); the data
+> contract ([SCHEMA.md](SCHEMA.md)) is enforced by
+> `scripts/validate_academy.py`, and the generated manifest
+> (`data/manifest.js`) still tells the truth about which days have content
+> — the Path and Start Here read it, never memory. The acceptance checklist in
+> [planning/ACADEMY_PLAN.md](../planning/ACADEMY_PLAN.md) is fully ticked,
+> each line with what was actually verified; the unit ledger is the
+> session-16 record in [planning/STATUS.md](../planning/STATUS.md).
+>
+> What this does NOT mean: the item banks were authored in one pass with
+> every key recomputed against its chapter, not trialled on learners; the
+> mastery estimate is a transparent heuristic, not a calibrated score; the
+> labs port the deterministic tiers of the projects, not their torch tiers;
+> the accessibility checks are instrument audits (names, heading order,
+> focus, overflow at four widths), not a WCAG certification; and the
+> chapters carry inconsistencies the authoring runs recorded for their
+> owners (the ledger lists them by chapter). This paragraph is rewritten at
+> each milestone.
 
 ## What it is for
 

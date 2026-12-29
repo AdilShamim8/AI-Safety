@@ -31,9 +31,17 @@ Unreleased until a tagged release exists.
 - **Content landed at this entry:** lessons and banks for 18 of 30 days
   (01–10, 16, 17, 18, 20, 22, 23, 25, 26), the 40-item diagnostic bank,
   the Day 07 checkpoint (35 items), and six labs parity-tested (P01, P02,
-  P03, P04, P05, P06). The remaining days, labs P07–P10 and the other three
-  checkpoints are recorded as unbuilt in the ledger — nothing is claimed
-  that is not on disk.
+  P03, P04, P05, P06).
+- **Completed (2026-12-30):** all 30 days — 26 lesson days with lesson and
+  bank (2,057 items, 150 concepts), four cumulative checkpoints (35, 36, 40
+  and 40 items), the diagnostic; twelve labs (all ten projects and two
+  further P06 ports for Days 13 and 14); the five paired-concept families
+  in the Practice Arena; every line of the acceptance list ticked with what
+  was verified; 118 headless Node tests. Three production defects were
+  found and fixed on the way (FIX-04, FIX-05, FIX-07) and the data
+  builder's first-build omission (LAB13). The chapter and project
+  inconsistencies the authoring runs recorded are listed in the ledger for
+  their owners.
 - **Two production defects found and fixed, recorded in AGENTS.md:** CI ran
   red for five pushes while local gates were green (a unit's own test never
   ran in its gate — FIX-04), and GitHub Pages never published the

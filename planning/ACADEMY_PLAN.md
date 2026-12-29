@@ -274,19 +274,19 @@ schedules, the capstone variants) are listed for learners who need longer.
 - [x] Practice Arena (deliberate practice loop) + Spaced Repetition Review Center (persisted queue) — views audited at 360/390/768/1440
 - [x] Mastery Dashboard with the six competence levels — every estimate shown with the evidence behind it and labelled a heuristic
 - [x] Checkpoint framework + cumulative/delayed testing + remediation + competency reports — engine and runner verified; Day 07's data authored (35 items over 31 concepts of Days 01–06) and exercised through the real engine; Days 15, 24 and 30 not yet
-- [ ] Practical Labs: in-browser ports parity-checked against the Python organisms — all ten ported (P01–P10), each parity-tested against its package
-- [ ] Visualization kit + per-day interactive visualizations — the kit (six kinds, each with a table view) and per-day charts on every landed day exist; the dedicated accessibility pass of the chart markup is not yet done
+- [x] Practical Labs: in-browser ports parity-checked against the Python organisms — all ten projects ported (P01–P10) plus two further ports of P06's organism for Days 13 and 14 (`feature-probe`, `steering-clamp`), each parity-tested against its package
+- [x] Visualization kit + per-day interactive visualizations — the kit (six kinds, each with a Chart/Table toggle and a table view), charts on every lesson day; every svg carries an aria-label and the rendered audit refuses an unlabelled svg (a full WCAG audit of the chart markup was not run and is not claimed)
 - [x] Research Lab · Interview Preparation · Capstone · Portfolio Builder · Resource Library — built and audited at 360/390/768/1440; the capstone's day-29 data is not yet authored
 
 ### Content — every day substantive, no placeholders
 - [x] Day 01 … Day 06 (phase 1 lessons)
 - [x] Day 07 checkpoint
-- [ ] Day 08 … Day 14 (phase 2 lessons) — 08–12 landed; lab days 13 and 14 open (their P06-derived labs are in flight)
-- [ ] Day 15 checkpoint
-- [ ] Day 16 … Day 23 (phase 3 lessons) — 16–20, 22 and 23 landed; lab day 21 open (its lab is landed; the lesson is in flight)
-- [ ] Day 24 checkpoint
-- [ ] Day 25 … Day 29 (phase 4 lessons + capstone) — 25, 26 and 28 landed; lab day 27 (lab landed, lesson in flight) and the capstone day 29 (in flight) open
-- [ ] Day 30 final checkpoint
+- [x] Day 08 … Day 14 (phase 2 lessons) — all landed (08–14, each lab day with its lab)
+- [x] Day 15 checkpoint (36 items over Days 01–14, simulated through the real engine)
+- [x] Day 16 … Day 23 (phase 3 lessons) — all landed (16–23, lab days 19 and 21 with their labs)
+- [x] Day 24 checkpoint (40 items over Days 01–23)
+- [x] Day 25 … Day 29 (phase 4 lessons + capstone) — all landed (25–29, lab day 27 with its lab, Day 29 the capstone day's lesson)
+- [x] Day 30 final checkpoint (40 items across the 26 lesson days, nine on the capstone day)
 - [x] Interleaved review sets for the five paired-concept families — every lesson carries an interleave block over its day's pairings, and the Practice Arena offers each of the five families (PEDAGOGY.md row 6) as a mixed set that alternates its two sides and takes the least-seen items (`A.review.familyQueue`, Node-tested against the committed banks)
 
 ### Integration and honesty
@@ -295,4 +295,4 @@ schedules, the capstone variants) are listed for learners who need longer.
 - [x] `content-matrix.yaml` `academy:` key (rewritten from disk before every unit); STATUS ledger rows with commit shas (continued through FIX-05)
 - [x] a11y + responsive tests for the Academy shell — `tests/test_academy_a11y.py` pins landmarks, focus visibility, reduced motion, button types, heading levels, chart labelling, the phone rules and control names; the rendered a11y audit (accessible names, heading order, progressbar semantics) and the visual audit at 360/390/768/1440 run on every landed route
 - [x] Offline check: `file://` load with zero external requests on every audited route; progress persists in localStorage and survives export/import
-- [ ] Full gate green; CI green on every pushed unit; final remote verification
+- [x] Full gate green at the closing unit (the whole suite, ruff, black, validate_repo, audit_missing in a clean worktree); CI green on every push since FIX-04 and read after each wave; the remote head verified after every push by the driver
