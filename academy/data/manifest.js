@@ -1,6 +1,7 @@
 ACADEMY_DEFINE("manifest", {
  "schema": 1,
  "lessons": [
+  "day-01",
   "day-02",
   "day-03",
   "day-10",
@@ -10,15 +11,18 @@ ACADEMY_DEFINE("manifest", {
   "day-20"
  ],
  "banks": [
+  "day-01",
   "day-02",
   "day-03",
   "day-10",
   "day-16",
   "day-17",
   "day-18",
-  "day-20"
+  "day-20",
+  "diagnostic"
  ],
  "available": [
+  "day-01",
   "day-02",
   "day-03",
   "day-10",
@@ -49,6 +53,9 @@ ACADEMY_DEFINE("manifest", {
   "start"
  ],
  "concepts": {
+  "safety-security-alignment": "day-01",
+  "failure-hypothesis": "day-01",
+  "how-the-academy-works": "day-01",
   "risk-primitives": "day-02",
   "causal-pathway": "day-02",
   "threat-hypothesis": "day-02",
@@ -90,5 +97,5 @@ ACADEMY_DEFINE("manifest", {
   "supply-chain-security": "day-20",
   "license-lineage": "day-20"
  },
- "diagnostic": false
+ "diagnostic": true
 });

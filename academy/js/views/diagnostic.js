@@ -29,7 +29,12 @@
       var status = D.status();
       if (opts.full) holder.appendChild(U.el('h1', { text: (meta && meta.title) || 'Prerequisite diagnostic' }));
       if (!meta) {
-        holder.appendChild(U.el('p', { class: 'notice notice-warn', text: 'The diagnostic has not landed yet.' }));
+        // the diagnostic's data loads on demand (data/diagnostic.js + its bank)
+        holder.appendChild(U.el('p', { class: 'muted', text: 'Loading the diagnostic…' }));
+        A.loadKeys(['diagnostic', 'bank.diagnostic']).then(function () { draw(); }, function (err) {
+          U.clear(holder);
+          holder.appendChild(U.el('p', { class: 'notice notice-warn', text: 'The diagnostic could not be loaded (' + err.message + '). It may not have landed yet.' }));
+        });
         return;
       }
       if (status === 'new') {

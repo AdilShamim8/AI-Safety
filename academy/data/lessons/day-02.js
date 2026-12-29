@@ -32,7 +32,8 @@ ACADEMY_DEFINE("lesson.day-02", {
    "oneLine": "A context-bound, thresholded claim about a system's behavior that can be evidenced, attacked and revised.",
    "prereqs": [
     "risk-primitives",
-    "causal-pathway"
+    "causal-pathway",
+    "failure-hypothesis"
    ]
   },
   {
