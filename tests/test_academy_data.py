@@ -27,7 +27,14 @@ DATA = REPO_ROOT / "academy" / "data"
 
 # Lessons that have landed. Raised in the same commit as each day's content;
 # the test fails if one of them disappears from disk.
-AUTHORED_LESSONS: tuple[str, ...] = ()
+AUTHORED_LESSONS: tuple[str, ...] = (
+    "day-02",
+    "day-03",
+    "day-10",
+    "day-16",
+    "day-17",
+    "day-18",
+)
 
 # A calendar DAY is a month name next to a day number, in either order
 # ("15 March", "March 15"). The bare month name alone is not flagged: the
@@ -63,7 +70,7 @@ def test_path_covers_every_chapter_and_project_exactly() -> None:
 
 def test_authored_lessons_ratchet() -> None:
     present = (
-        {p.stem[len("day-") :] for p in (DATA / "lessons").glob("day-*.js")}
+        {p.stem for p in (DATA / "lessons").glob("day-*.js")}
         if (DATA / "lessons").exists()
         else set()
     )
