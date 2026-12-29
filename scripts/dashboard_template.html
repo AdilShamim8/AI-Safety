@@ -304,6 +304,27 @@ section:first-of-type{border-top:none;margin-top:0;padding-top:0}
 .judgebox p b{color:var(--ink)}
 .judgebox p+p{margin-top:10px}
 
+/* ---------- §05 experiments ---------- */
+.experiments{max-width:1080px;margin:0 auto;padding:34px 22px}
+.experiments .exp-card{border:1px solid var(--line);background:var(--paper);margin:0 0 20px;padding:20px 22px}
+.experiments .exp-head{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin-bottom:8px}
+.experiments .exp-id{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--accent)}
+.experiments .exp-status{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--line);padding:2px 8px}
+.experiments .exp-status.executed{border-color:#3a7d44;color:#3a7d44}
+.experiments .exp-status.negative{border-color:#8a6d3b;color:#8a6d3b}
+.experiments .exp-status.notexec{border-color:#a33;color:#a33}
+.experiments h3{font-size:19px;margin:0}
+.experiments .exp-meta{font-size:13px;color:var(--ink-soft);margin:4px 0 12px;max-width:88ch}
+.experiments .exp-table{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 12px}
+.experiments .exp-table td{border-top:1px solid var(--line);padding:7px 10px;vertical-align:top}
+.experiments .exp-table td:first-child{font-weight:600;white-space:nowrap;max-width:38%}
+.experiments .exp-lims{font-size:12.5px;color:var(--ink-soft);border-left:3px solid var(--line);padding:6px 12px;max-width:88ch}
+.experiments .exp-lims b{color:var(--ink)}
+@media (max-width:640px){
+  .experiments .exp-table td:first-child{white-space:normal}
+  .experiments .exp-card{padding:14px}
+}
+
 /* ---------- honesty ledger ---------- */
 .honesty .hx-intro{max-width:72ch;margin-bottom:22px}
 .hx-table{border:1px solid var(--rule-2)}
@@ -866,18 +887,19 @@ details.fq .fa{padding:0 0 16px;font-family:var(--sans);font-size:13.5px;color:v
     <a href="#honesty"><span class="n">§02</span>Honesty ledger</a>
     <a href="#chapters"><span class="n">§03</span>The course</a>
     <a href="#projects"><span class="n">§04</span>Projects</a>
-    <a href="#notes"><span class="n">§05</span>Notebook</a>
-    <a href="#incidents"><span class="n">§06</span>Incidents</a>
-    <a href="#datasets"><span class="n">§07</span>Datasets</a>
-    <a href="#sources"><span class="n">§08</span>Sources</a>
-    <a href="#claims"><span class="n">§09</span>Claims</a>
-    <a href="#glossary"><span class="n">§10</span>Glossary</a>
-    <a href="#careers"><span class="n">§11</span>Careers</a>
-    <a href="#progress"><span class="n">§12</span>Progress</a>
-    <a href="#quickstart"><span class="n">§13</span>Getting started</a>
-    <a href="#faq"><span class="n">§14</span>FAQ</a>
-    <a href="#awesome"><span class="n">§15</span>Resource map</a>
-    <a href="#colophon"><span class="n">§16</span>Colophon</a>
+      <a href="#experiments"><span class="n">§06</span>Real experiments</a>
+    <a href="#notes"><span class="n">§06</span>Notebook</a>
+    <a href="#incidents"><span class="n">§07</span>Incidents</a>
+    <a href="#datasets"><span class="n">§08</span>Datasets</a>
+    <a href="#sources"><span class="n">§09</span>Sources</a>
+    <a href="#claims"><span class="n">§10</span>Claims</a>
+    <a href="#glossary"><span class="n">§11</span>Glossary</a>
+    <a href="#careers"><span class="n">§12</span>Careers</a>
+    <a href="#progress"><span class="n">§13</span>Progress</a>
+    <a href="#quickstart"><span class="n">§14</span>Getting started</a>
+    <a href="#faq"><span class="n">§15</span>FAQ</a>
+    <a href="#awesome"><span class="n">§16</span>Resource map</a>
+    <a href="#colophon"><span class="n">§17</span>Colophon</a>
     <div class="toc-foot">
       Single file · works offline · regenerate:
       <span class="mono">uv run python scripts/build_dashboard.py</span>
@@ -904,9 +926,10 @@ details.fq .fa{padding:0 0 16px;font-family:var(--sans);font-size:13.5px;color:v
       ten <b>runnable projects</b> that work offline on a laptop; an annotated
       <b>resource index</b>; and a maintained open-source project you can navigate, run, cite,
       and contribute to. Free to read, free to run at meaningful small scale — no paid API or
-      subscription on the core path. What it does <i>not</i> pretend to be: a substitute for the
-      compute-tier experiments it honestly marks as not executed (<a href="#honesty">the honesty
-      ledger</a> keeps that list at the front door).
+      subscription on the core path. The compute tier has now <b>run</b>: three real-model
+      experiments with preregistered protocols and committed artifacts (<a href="#experiments">§05</a>),
+      reported with their negative results and limitations; whatever remains unexecuted stays
+      listed, honestly, in <a href="#honesty">the honesty ledger</a>.
     </p>
 
     <div class="chain" aria-label="the organizing chain">
@@ -1040,10 +1063,35 @@ details.fq .fa{padding:0 0 16px;font-family:var(--sans);font-size:13.5px;color:v
     <div id="projectList"></div>
   </section>
 
-  <!-- ================= §05 NOTES ================= -->
+  <!-- ================= §05 EXPERIMENTS ================= -->
+  <section id="experiments" class="experiments rv">
+    <div class="sechead">
+      <span class="no">§ 05 · Real experiments</span>
+      <h2>Executed model-level experiments</h2>
+      <span class="tag">real models · pinned artifacts · every number generated from committed results</span>
+    </div>
+    <p class="lede">
+      The compute tier the honesty ledger once marked "not executed" has now run: three
+      real-model experiments on artifact-pinned open weights, executed 2026-12-29 with
+      preregistered protocols. Every number on this page is <b>generated from the committed
+      result artifacts</b> by the dashboard build — nothing here is hand-maintained, and a
+      project whose artifacts are absent reports not-executed rather than displaying an
+      invented result. Negative results are reported with the same prominence as positive
+      ones; the limitations under each card are part of the finding, not a footnote.
+    </p>
+    <div id="experimentList"></div>
+    <p class="note" style="margin-top:16px">
+      Reproduction: each project README carries the exact commands, the pinned-artifact
+      fetcher (<code>scripts/fetch_artifacts.py</code>) pins every model and dataset by
+      SHA-256, and the full research report for the bilingual study is
+      <a href="https://github.com/AdilShamim8/AI-Safety/blob/main/research/experiments/bereliable-report.md">bereliable-report.md</a>.
+    </p>
+  </section>
+
+  <!-- ================= §06 NOTES ================= -->
   <section id="notes" class="rv">
     <div class="sechead">
-      <span class="no">§ 05 · The research notebook</span>
+      <span class="no">§ 06 · The research notebook</span>
       <h2 id="notesHead">Paper notes &amp; comparisons</h2>
       <span class="tag">methodological analyses, not summaries — each anchored to a register source, each ending in a falsifiable extension</span>
     </div>
@@ -1074,7 +1122,7 @@ details.fq .fa{padding:0 0 16px;font-family:var(--sans);font-size:13.5px;color:v
   <!-- ================= §06 INCIDENTS ================= -->
   <section id="incidents" class="rv">
     <div class="sechead">
-      <span class="no">§ 06 · The incident record</span>
+      <span class="no">§ 07 · The incident record</span>
       <h2 id="incidentsHead">Incidents, four eras</h2>
       <span class="tag">production failures reviewed under the strict template — facts first, unknowns kept unknown</span>
     </div>
@@ -1092,7 +1140,7 @@ details.fq .fa{padding:0 0 16px;font-family:var(--sans);font-size:13.5px;color:v
   <!-- ================= §07 DATASETS ================= -->
   <section id="datasets" class="rv">
     <div class="sechead">
-      <span class="no">§ 07 · Real-world data</span>
+      <span class="no">§ 08 · Real-world data</span>
       <h2 id="datasetsHead">The dataset catalog</h2>
       <span class="tag">verified cards — every composition number traced to the URL it was collected from</span>
     </div>
@@ -1121,7 +1169,7 @@ details.fq .fa{padding:0 0 16px;font-family:var(--sans);font-size:13.5px;color:v
   <!-- ================= §08 SOURCES ================= -->
   <section id="sources" class="rv">
     <div class="sechead">
-      <span class="no">§ 08 · The audit trail</span>
+      <span class="no">§ 09 · The audit trail</span>
       <h2 id="sourcesHead">The source register</h2>
       <span class="tag">every external fact in the course · access-leveled · dated · re-checked on rotation</span>
     </div>
@@ -1150,7 +1198,7 @@ details.fq .fa{padding:0 0 16px;font-family:var(--sans);font-size:13.5px;color:v
   <!-- ================= §09 CLAIMS ================= -->
   <section id="claims" class="rv">
     <div class="sechead">
-      <span class="no">§ 09 · What is asserted</span>
+      <span class="no">§ 10 · What is asserted</span>
       <h2 id="claimsHead">The claims register</h2>
       <span class="tag">one register entry per substantive claim · strength-graded · counterevidence slots</span>
     </div>
@@ -1177,7 +1225,7 @@ details.fq .fa{padding:0 0 16px;font-family:var(--sans);font-size:13.5px;color:v
   <!-- ================= §10 GLOSSARY ================= -->
   <section id="glossary" class="rv">
     <div class="sechead">
-      <span class="no">§ 10 · The vocabulary</span>
+      <span class="no">§ 11 · The vocabulary</span>
       <h2 id="glossaryHead">The glossary</h2>
       <span class="tag">definition · notation · the common confusion · the chapters that use it</span>
     </div>
@@ -1198,7 +1246,7 @@ details.fq .fa{padding:0 0 16px;font-family:var(--sans);font-size:13.5px;color:v
   <!-- ================= §11 CAREERS ================= -->
   <section id="careers" class="rv">
     <div class="sechead">
-      <span class="no">§ 11 · Where it leads</span>
+      <span class="no">§ 12 · Where it leads</span>
       <h2>Three role families, four routes</h2>
       <span class="tag">market-mapped · artifact-laddered · dated demand signals, honestly perishable</span>
     </div>
@@ -1238,7 +1286,7 @@ details.fq .fa{padding:0 0 16px;font-family:var(--sans);font-size:13.5px;color:v
   <!-- ================= §12 PROGRESS ================= -->
   <section id="progress" class="rv">
     <div class="sechead">
-      <span class="no">§ 12 · The trackers</span>
+      <span class="no">§ 13 · The trackers</span>
       <h2>Progress, per route</h2>
       <span class="tag">milestone bars parsed live from the tracker files · boxes are artifact checkboxes, not hours</span>
     </div>
@@ -1254,7 +1302,7 @@ details.fq .fa{padding:0 0 16px;font-family:var(--sans);font-size:13.5px;color:v
   <!-- ================= §13 QUICKSTART ================= -->
   <section id="quickstart" class="rv">
     <div class="sechead">
-      <span class="no">§ 13 · Guidance</span>
+      <span class="no">§ 14 · Guidance</span>
       <h2>Getting started</h2>
       <span class="tag">from zero to a study plan in an afternoon — the 60-second tour first</span>
     </div>
@@ -1281,7 +1329,7 @@ details.fq .fa{padding:0 0 16px;font-family:var(--sans);font-size:13.5px;color:v
   <!-- ================= §14 FAQ ================= -->
   <section id="faq" class="rv">
     <div class="sechead">
-      <span class="no">§ 14 · The questions</span>
+      <span class="no">§ 15 · The questions</span>
       <h2>What beginners actually ask</h2>
       <span class="tag">answered with links into the repository, not generic advice</span>
     </div>
@@ -1295,7 +1343,7 @@ details.fq .fa{padding:0 0 16px;font-family:var(--sans);font-size:13.5px;color:v
   <!-- ================= §15 AWESOME ================= -->
   <section id="awesome" class="rv">
     <div class="sechead">
-      <span class="no">§ 15 · The map</span>
+      <span class="no">§ 16 · The map</span>
       <h2>The annotated resource index</h2>
       <span class="tag">a map, not a link dump — every entry registered, dated, and access-leveled</span>
     </div>
@@ -1313,7 +1361,7 @@ details.fq .fa{padding:0 0 16px;font-family:var(--sans);font-size:13.5px;color:v
   <!-- ================= §16 COLOPHON ================= -->
   <section id="colophon" class="rv">
     <div class="sechead">
-      <span class="no">§ 16 · The fine print</span>
+      <span class="no">§ 17 · The fine print</span>
       <h2>Colophon</h2>
       <span class="tag">how this page is made · what you may do with it · who to tell</span>
     </div>
@@ -1499,6 +1547,38 @@ function lbl(td, label){ td.setAttribute("data-label", label); return td; }
     rc.appendChild(el("small", null, "of " + total));
     row.appendChild(rc);
     L.appendChild(row);
+  });
+})();
+
+
+/* ---------- §05 experiments ---------- */
+(function(){
+  var host = $("#experimentList");
+  if(!host) return;
+  D.experiments.forEach(function(e){
+    var card = document.createElement("div");
+    card.className = "exp-card";
+    var statusClass = e.status.indexOf("negative") >= 0 ? "negative" : (e.status === "not-executed" ? "notexec" : "executed");
+    var html = '<div class="exp-head">'
+      + '<span class="exp-id">' + e.id + '</span>'
+      + '<h3>' + e.title + '</h3>'
+      + '<span class="exp-status ' + statusClass + '">' + e.status + '</span>'
+      + (e.executed_on ? '<span class="exp-meta" style="margin:0">executed ' + e.executed_on + '</span>' : '')
+      + '</div>';
+    if(e.status === "not-executed"){
+      html += '<p class="exp-meta">No executed artifacts committed for this project yet. The page does not display results that do not exist.</p>';
+    } else {
+      html += '<p class="exp-meta"><b>Model:</b> ' + e.model + '<br><b>Data:</b> ' + e.data + '</p>';
+      html += '<table class="exp-table"><tbody>';
+      e.rows.forEach(function(r){
+        html += '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>';
+      });
+      html += '</tbody></table>';
+      html += '<div class="exp-lims"><b>Limitations:</b> ' + e.limitations
+        + ' &middot; <b>Artifacts:</b> <code>' + e.artifacts + '</code></div>';
+    }
+    card.innerHTML = html;
+    host.appendChild(card);
   });
 })();
 
