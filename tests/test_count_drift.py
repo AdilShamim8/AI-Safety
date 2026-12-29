@@ -33,6 +33,7 @@ import build_dashboard  # noqa: E402
 from _suite_canon import ML_GATED_TESTS  # noqa: E402
 
 INSTRUMENT_FILES = {
+    "test_academy_data.py",
     "test_awesome_links.py",
     "test_audit_missing.py",
     "test_count_drift.py",

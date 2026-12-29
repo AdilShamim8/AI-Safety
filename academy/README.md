@@ -10,8 +10,9 @@ learner's progress stays in their own browser.
 > **Build state (honest, 2026-12-29): under construction.** The Academy
 > is being built in session 16 as one verified unit at a time. Right now
 > this directory holds the learning-science basis
-> ([PEDAGOGY.md](PEDAGOGY.md)) and this file. Nothing interactive exists
-> yet. The acceptance checklist in
+> ([PEDAGOGY.md](PEDAGOGY.md)), the data contract
+> ([SCHEMA.md](SCHEMA.md)) with its validator, the 30-day path registry
+> (`data/path.js`), and this file. Nothing interactive exists yet. The acceptance checklist in
 > [planning/ACADEMY_PLAN.md](../planning/ACADEMY_PLAN.md) is ticked only
 > as each item genuinely lands, and the unit ledger is the session-16
 > table in [planning/STATUS.md](../planning/STATUS.md). This paragraph is
@@ -48,8 +49,8 @@ project it practices, and never restates them.
 - Learning science and its limits: [PEDAGOGY.md](PEDAGOGY.md). The mastery
   estimate and the interval table are transparent heuristics, labelled as
   such; no learner study has evaluated the Academy.
-- Data contract for lessons, item banks and labs: `SCHEMA.md`, which
-  lands with its validator in the next unit.
+- Data contract for lessons, item banks and labs: [SCHEMA.md](SCHEMA.md),
+  enforced by `scripts/validate_academy.py` and `tests/test_academy_data.py`.
 
 ## Licensing and authorship
 

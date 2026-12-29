@@ -17,8 +17,7 @@ tests.
 
 Companion documents: the architecture decision
 ([ADR-0005](../planning/decisions/0005-academy-learning-layer.md)), the
-data contract (`SCHEMA.md`, which lands
-with its validator), the audit that scoped the build
+data contract ([SCHEMA.md](SCHEMA.md)), the audit that scoped the build
 ([ACADEMY_PLAN.md](../planning/ACADEMY_PLAN.md)), and the pre-existing
 self-graded diagnostic the Academy's diagnostic builds on
 ([prerequisites/diagnostic.md](../prerequisites/diagnostic.md)).

@@ -1,0 +1,201 @@
+"""Academy data instrument: the validator's verdict, plus self-tests that
+prove the instrument catches what it claims to catch.
+
+`scripts/validate_academy.py` is the single schema-and-reference check for
+everything under academy/. These tests assert (a) it is green on the
+committed tree, (b) the path really covers the curriculum, (c) the
+instrument itself fails on known-bad inputs — a validator nobody tests is
+a validator nobody trusts — and (d) no lesson carries a calendar date.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+import pytest
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
+
+import validate_academy as va  # noqa: E402
+
+DATA = REPO_ROOT / "academy" / "data"
+
+# Lessons that have landed. Raised in the same commit as each day's content;
+# the test fails if one of them disappears from disk.
+AUTHORED_LESSONS: tuple[str, ...] = ()
+
+MONTHS = re.compile(
+    r"\b(january|february|march|april|may|june|july|august|september|october|"
+    r"november|december)\b",
+    re.I,
+)
+ISO_DATE = re.compile(r"\b20\d\d-\d\d-\d\d\b")
+
+
+def _data_files() -> list[Path]:
+    return sorted(DATA.rglob("*.js")) if DATA.exists() else []
+
+
+def test_validator_is_green_on_the_committed_tree() -> None:
+    rep = va.validate()
+    assert not rep.hard, "\n".join(rep.hard[:20])
+
+
+def test_path_covers_every_chapter_and_project_exactly() -> None:
+    rep = va.Report()
+    path = va.load_data_files(rep)["path"]
+    chapters = [c for d in path["days"] for c in d["chapters"]]
+    projects = [p for d in path["days"] for p in d["projects"]]
+    assert sorted(chapters) == [f"{n:02d}" for n in range(1, 25)] and len(chapters) == 24
+    assert sorted(set(projects)) == [f"P{n:02d}" for n in range(1, 11)]
+    assert [d["id"] for d in path["days"]] == [f"day-{n:02d}" for n in range(1, 31)]
+    assert all(d["number"] == i + 1 for i, d in enumerate(path["days"]))
+
+
+def test_authored_lessons_ratchet() -> None:
+    present = (
+        {p.stem[len("day-") :] for p in (DATA / "lessons").glob("day-*.js")}
+        if (DATA / "lessons").exists()
+        else set()
+    )
+    missing = set(AUTHORED_LESSONS) - present
+    assert not missing, f"authored lessons missing from disk: {sorted(missing)}"
+
+
+def test_no_calendar_dates_in_academy_data() -> None:
+    for f in _data_files():
+        text = f.read_text(encoding="utf-8")
+        assert not MONTHS.search(text), f"{f.name} names a calendar month"
+        assert not ISO_DATE.search(text), f"{f.name} carries an ISO date"
+
+
+def test_jekyll_safety_of_the_whole_academy_tree() -> None:
+    rep = va.Report()
+    va.check_jekyll_safety(rep)
+    assert not rep.hard, rep.hard
+
+
+def test_wrapper_parses_strict_json_and_rejects_anything_else() -> None:
+    key, body = "lesson.day-99", {"schema": 1, "id": "day-99"}
+    good = f'ACADEMY_DEFINE("{key}", {json.dumps(body)});\n'
+    m = va.WRAPPER.match(good)
+    assert m and m.group(1) == key and json.loads(m.group(2)) == body
+    for not_a_wrapper in (
+        f"window.A = {json.dumps(body)};",  # not the wrapper
+        f'ACADEMY_DEFINE("{key}", {json.dumps(body)})',  # no semicolon
+        f'// comment\nACADEMY_DEFINE("{key}", {{}});',  # anything before
+        f'ACADEMY_DEFINE("{key}", {json.dumps(body)}); trailing',  # anything after
+    ):
+        assert not va.WRAPPER.match(not_a_wrapper), not_a_wrapper
+    # the wrapper is only the first gate: the body must also be strict JSON
+    trailing_comma = f'ACADEMY_DEFINE("{key}", {{"schema": 1,}});'
+    m = va.WRAPPER.match(trailing_comma)
+    assert m, "wrapper should match so the JSON gate can speak"
+    with pytest.raises(json.JSONDecodeError):
+        json.loads(m.group(2))
+
+
+def _good_item(**over: object) -> dict:
+    it = {
+        "id": "d99-c1-recall",
+        "type": "mc",
+        "concept": "some-concept",
+        "level": "recognition",
+        "difficulty": 2,
+        "prompt": "What does a proxy objective stand for?",
+        "choices": [
+            {"text": "The measurable stand-in the optimizer actually maximises", "correct": True},
+            {"text": "The evaluator's scoring rubric", "correct": False},
+            {"text": "The deployment configuration", "correct": False},
+        ],
+        "feedback": "A proxy objective is the measurable quantity an optimizer actually "
+        "maximises in place of the intended objective, which is why the two can come apart.",
+        "source": {"chapter": "03", "anchor": "§3", "src": ["SRC-PAPER-003"]},
+    }
+    it.update(over)
+    return it
+
+
+def test_instrument_catches_broken_items() -> None:
+    srcs = va.load_sources()
+    chapters = va.load_chapters()
+    concepts = {"some-concept"}
+    rep = va.Report()
+    va.check_item(_good_item(), "bank.day-99", concepts, srcs, chapters, rep)
+    assert not rep.hard, rep.hard
+    bad = [
+        _good_item(type="quiz"),
+        _good_item(concept="undeclared"),
+        _good_item(level="understanding"),
+        _good_item(difficulty=9),
+        _good_item(feedback="Wrong."),
+        _good_item(choices=[{"text": "a", "correct": True}, {"text": "b", "correct": True}]),
+        _good_item(choices=[{"text": "a", "correct": True}]),
+        _good_item(source={"src": ["SRC-PAPER-999"]}),
+        _good_item(source={"chapter": "99"}),
+        _good_item(source={"anchor": "§1"}),
+        _good_item(type="tf"),
+        _good_item(type="numeric", answer=1),
+        _good_item(type="short", accept=["only one"]),
+        _good_item(type="free", model="short"),
+        _good_item(interleave=["ghost"]),
+    ]
+    for i, it in enumerate(bad):
+        rep = va.Report()
+        va.check_item(it, "bank.day-99", concepts, srcs, chapters, rep)
+        assert rep.hard, f"bad item {i} passed the instrument"
+
+
+def test_instrument_catches_broken_lessons() -> None:
+    srcs, chapters = va.load_sources(), va.load_chapters()
+    items = {"d99-i1": {"id": "d99-i1"}, "d99-i2": {"id": "d99-i2"}}
+    concept = {"id": "some-concept", "label": "x", "oneLine": "y", "prereqs": []}
+    path_day = {"id": "day-99", "title": "T", "phase": 1, "lab": None}
+    retrieve = {
+        "id": "b1",
+        "type": "retrieve",
+        "modes": ["e", "s", "d"],
+        "minutes": {"e": 10, "s": 15, "d": 15},
+        "title": "r",
+        "prompt": "p",
+        "items": ["d99-i1", "d99-i2"],
+        "reveal": "x",
+    }
+    les = {
+        "schema": 1,
+        "id": "day-99",
+        "title": "T",
+        "phase": 1,
+        "objectives": ["a"] * 4,
+        "concepts": [concept],
+        "nonClaims": ["n"] * 2,
+        "readings": [{"href": "../README.md", "label": "l", "why": "w", "modes": ["e"]}] * 2,
+        "blocks": [retrieve],
+    }
+    rep = va.Report()
+    va.check_lesson(
+        les, path_day, items, {"some-concept"}, srcs, chapters, set(), set(), rep, False
+    )
+    msgs = "\n".join(rep.hard)
+    # the minimal lesson above must be reported for every missing required block
+    for t in ("worked", "viz", "elaborate", "practice", "assess", "artifact", "deep"):
+        assert f"needs ≥1 {t} block(s)" in msgs, t
+    assert "has no concept block" in msgs
+    # a lesson whose first block is not retrieve
+    les2 = dict(les, blocks=[dict(retrieve, type="readings", items=[])])
+    rep = va.Report()
+    va.check_lesson(
+        les2, path_day, items, {"some-concept"}, srcs, chapters, set(), set(), rep, False
+    )
+    assert any("first block must be a retrieve" in m for m in rep.hard)
+    # a broken reading href and a non-existent viz/lab id
+    les3 = dict(les, readings=[{"href": "../NOPE.md", "why": "w", "modes": ["e"]}] * 2)
+    rep = va.Report()
+    va.check_lesson(
+        les3, path_day, items, {"some-concept"}, srcs, chapters, set(), set(), rep, False
+    )
+    assert any("broken file reference" in m for m in rep.hard)
