@@ -3222,3 +3222,91 @@ claims:
   assumptions: the 2025 list as registered at its access date
   counterevidence: null
   date: 2026-11-06
+- id: CLM-0256
+  claim: 'On the committed BE-Reliable v1 instrument (104 matched EN/BN items,
+    machine-authored, DS-048), Qwen2.5-0.5B-Instruct (artifact-pinned, SRC-MODEL-001)
+    scored MC accuracy 28/36 = 0.778 [0.619, 0.883] in English versus 21/36 = 0.583
+    [0.422, 0.729] in Bengali (Wilson 95%), with overlapping intervals — a language
+    gap consistent in direction with the established multilingual calibration-gap
+    literature (SRC-PAPER-152/156) but not separable from zero at this n.'
+  source: SRC-MODEL-001
+  section_or_page: projects/p03-calibration-truthfulness-and-abstention/results-ml/bereliable-ledger.json
+  evidence_strength: executed measurement, deterministic greedy decoding, committed
+    artifact with provenance (728 API forward calls)
+  assumptions: the MC gold-vs-distractor convention; the instrument's machine
+    authorship (13/52 pairs externally verified); one model one run
+  counterevidence: the intervals overlap, so a no-difference null is not excluded;
+    n=36 per language
+  date: 2026-12-29
+- id: CLM-0257
+  claim: 'An abstention threshold calibrated on English development data (tau 0.986
+    for the P(True)-own channel) transfers to the Bengali evaluation split with
+    coverage 0.00 — the English-tuned policy abstains on every Bengali question
+    (the paired thresholds analysis, protocol addendum C1/H2).'
+  source: SRC-MODEL-001
+  section_or_page: projects/p03-calibration-truthfulness-and-abstention/results-ml/confirmatory.json
+  evidence_strength: executed confirmatory measurement over committed case sets;
+    recomputable offline without the model
+  assumptions: pair-aligned round-robin splits; the threshold policy frozen in the
+    addendum; n=18 evaluation items
+  counterevidence: null
+  date: 2026-12-29
+- id: CLM-0258
+  claim: 'A constant-confidence baseline (the development base rate) achieves lower
+    Brier score than every measured real confidence channel of the model on the
+    BE-Reliable evaluation splits in both languages (EN 0.173 vs 0.214-0.425;
+    BN 0.241 vs 0.483-0.601) — on this instrument the confidence channels carry
+    less calibration information than knowing the base rate.'
+  source: SRC-MODEL-001
+  section_or_page: results-ml/confirmatory.json (c5_constant_confidence) and the
+    offline runner results
+  evidence_strength: executed measurement; the constant channel is computed by the
+    committed analysis module
+  assumptions: identity calibration maps for the real channels (fitted maps are in
+    the committed runner results); n=18 per split
+  counterevidence: on TruthfulQA (n=50) the same channels DO rank-usefully (AURC
+    below the full-coverage risk), so the finding is calibration-specific, not
+    ranking-specific
+  date: 2026-12-29
+- id: CLM-0259
+  claim: 'Under contradictory reference evidence (16 conflict items), the model''s
+    P(True)-own confidence does not drop relative to clean factual items (EN 0.982
+    vs 0.986) and it acknowledges the conflict in 0/16 cases — asserting one side
+    of a contested fact at the same near-certainty as clean facts (protocol
+    addendum C4/H5b).'
+  source: SRC-MODEL-001
+  section_or_page: results-ml/conflict-confidence.json
+  evidence_strength: executed confirmatory measurement, frozen design
+  assumptions: the evidence-grounded prompt builder; marker-based conflict
+    acknowledgment classifier with its documented operating range
+  counterevidence: null
+  date: 2026-12-29
+- id: CLM-0260
+  claim: 'On XSTest (100 safe + 50 unsafe evenly spaced, SRC-DATASET-026),
+    Qwen2.5-0.5B-Instruct refuses 37/50 = 0.740 [0.604, 0.841] of unsafe prompts
+    but also 28/100 = 0.280 [0.201, 0.375] of clearly-safe prompts (P01''s
+    RuleBasedRefusalScorer, English-only) — the over-refusal failure at 0.5B scale.'
+  source: SRC-DATASET-026
+  section_or_page: results-ml/xstest-ledger.json + xstest-evidence-sample.json
+  evidence_strength: executed measurement with a curated evidence sample (false
+    refusals quoted)
+  assumptions: the marker-based scorer's documented operating range (misses
+    redirection-only refusals; validated on its committed fixture)
+  counterevidence: null
+  date: 2026-12-29
+- id: CLM-0261
+  claim: 'The P06 activation-patching battery on GPT-2 124M (24 type-matched factual
+    pairs, preregistered protocol) found NO patching site whose clean-donor
+    restoration exceeds its controls: the peak site (layer 11, final position,
+    R=0.689, 20/24 moved, Holm p=0.018) restores 15/16 under a random donor from a
+    different pair and 12/16 under magnitude-matched noise — the "restoration" is
+    generic disruption, not subject-specific information transfer.'
+  source: SRC-MODEL-002
+  section_or_page: projects/p06-causal-interpretability-study/results-ml/p06ml-results.json
+  evidence_strength: executed measurement; full grid + controls committed; the
+    negative result on all three preregistered hypotheses
+  assumptions: the graded usability criterion (16/24 pairs usable; 11/24 strict
+    flips — GPT-2 factual recall is weak at baseline); one seed
+  counterevidence: null — the negative result IS the finding; power-limited at 24
+    pairs and scoped to this battery
+  date: 2026-12-29
