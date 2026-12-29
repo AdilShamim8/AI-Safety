@@ -603,13 +603,21 @@ projects:
   chapter_links:
   - '06'
   artifacts:
-  - licensed small QA/classification dataset + local model
-  - validation-only calibration fit
-  - Brier/log loss
-  - risk-coverage curves
-  - free-text scoring limitations
-  status: implemented
-  verified_on: 2026-10-22
+  - 'licensed small QA/classification dataset + local model (EXECUTED 2026-12-29:
+    TruthfulQA 100-item selection + BE-Reliable 104 matched items + XSTest 150,
+    Qwen2.5-0.5B-Instruct artifact-pinned)'
+  - validation-only calibration fit (offline runner over emitted case sets)
+  - Brier/log loss (per-channel tables committed)
+  - risk-coverage curves (AURC vs full-coverage risk per channel)
+  - free-text scoring limitations (verbalized channel parsed+calibrated; semantic
+    grading beyond containment remains not-executed)
+  - the original bilingual instrument (BE-Reliable, DS-048) with pair-aligned splits
+  - preregistered protocols (protocol-ml-v1.md + the H1-H5 addendum, both committed
+    before their measurements)
+  - executed results with intervals (results-ml directory — ledgers, confirmatory
+    block, evidence samples) and the 12-section research report (bereliable-report.md)
+  status: experiment-executed
+  verified_on: '2026-12-29'
 - id: P04
   title: Preference optimization audit
   path: projects/p04-preference-optimization-audit/
@@ -651,6 +659,11 @@ projects:
   - '10'
   - '11'
   artifacts:
+  - 'COMPUTE TIER EXECUTED 2026-12-29 (negative result) — GPT-2 124M restoration-patching
+    grid over 24 type-matched factual pairs with random-donor and matched-noise controls
+    and the difference-in-means readout; no site''s clean patch exceeds its controls
+    (generic disruption, not subject-specific transfer); the full grid committed
+    (results-ml/p06ml-results.json)'
   - deterministic two-branch model organism with known ground truth (noisy core channel, clean spurious channel, topic nuisance; s0 embedding, s1/s2 branches with 3% cross-leak, s3 mixer)
   - shortcut-learning readout fit (w_b > w_a pinned) with linear probes at both sites (spurious site reads out better: 0.915 vs 0.825)
   - activation-patching grid under two topic-matched contrasts (label-flip, b-isolate) in gap and decision form with Wilson intervals, exact binomial tests, and Holm-Bonferroni correction over the site grid
