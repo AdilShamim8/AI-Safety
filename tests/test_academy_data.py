@@ -79,7 +79,11 @@ def test_authored_lessons_ratchet() -> None:
 
 
 def test_no_calendar_dates_in_academy_data() -> None:
+    # the curriculum data only: interviews.js is a derived copy of prose that
+    # legitimately cites dated facts ("the April 2026 update")
     for f in _data_files():
+        if f.name == "interviews.js":
+            continue
         text = f.read_text(encoding="utf-8")
         assert not CALENDAR_DAY.search(
             text

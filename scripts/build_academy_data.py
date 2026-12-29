@@ -130,9 +130,86 @@ def lab_generators() -> dict[str, Callable[[], dict]]:
     return out
 
 
+# an entry starts at a line that is entirely bold (Q1. "…", E2. "…", Prompt A — "…", Move 1 — …)
+_Q_RE = re.compile(r"^\*\*(?!Navigate\b|How this bank works)(.+?)\*\*\s*$")
+_LABELED_RE = re.compile(
+    r'^(?P<label>[A-Za-z0-9]+(?:\s+[A-Za-z0-9]+)?\.?\s*(?:—|-)?\s*)"(?P<q>.+)"$'
+)
+_LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)\s]+)[^)]*\)")
+
+
+def build_interviews() -> dict:
+    """The interview question banks, derived from interviews/questions/*.md:
+    every `**Qn. question**` with the paragraph that answers it and the
+    corpus links it carries (re-based to academy/ and checked by the validator)."""
+    base = REPO / "interviews" / "questions"
+    banks = []
+    for f in sorted(base.glob("*.md")):
+        if f.name == "README.md":
+            continue
+        lines = f.read_text(encoding="utf-8").split("\n")
+        title = lines[0].lstrip("# ").strip() if lines else f.stem
+        questions = []
+        i = 0
+        while i < len(lines):
+            m = _Q_RE.match(lines[i])
+            if not m:
+                i += 1
+                continue
+            text = m.group(1).strip()
+            lm = _LABELED_RE.match(text)
+            if lm:
+                text = lm.group("q")
+            num = str(len(questions) + 1)
+            body: list[str] = []
+            i += 1
+            while i < len(lines) and not _Q_RE.match(lines[i]) and not lines[i].startswith("#"):
+                body.append(lines[i])
+                i += 1
+            answer = " ".join(x.strip() for x in body if x.strip())
+            links = []
+            for lab, href in _LINK_RE.findall(answer):
+                target = (base / href.split("#")[0]).resolve()
+                if not target.exists():
+                    raise SystemExit(f"interviews {f.name} Q{num}: broken link {href}")
+                links.append({"label": lab, "href": "../" + str(target.relative_to(REPO))})
+            questions.append({"id": f"iv-{f.stem}-{num}", "q": text, "a": answer, "links": links})
+        banks.append(
+            {
+                "id": f.stem,
+                "title": title,
+                "file": "../interviews/questions/" + f.name,
+                "questions": questions,
+            }
+        )
+    banks = [b for b in banks if b["questions"]]
+    return {
+        "schema": 1,
+        "source": "interviews/questions (derived; never hand-copied)",
+        "banks": banks,
+    }
+
+
+def build_dir_index(dirname: str, pattern: str) -> dict[str, str]:
+    """id → directory name for chapters (01 → 01-risk-models-…) and projects."""
+    out: dict[str, str] = {}
+    for d in sorted((REPO / dirname).iterdir()):
+        m = re.match(pattern, d.name)
+        if d.is_dir() and m:
+            out[m.group(1)] = d.name
+    if dirname == "projects":
+        return {k.upper(): v for k, v in out.items()}  # the path names projects P01…P10
+    return out
+
+
 def generated() -> dict[str, dict]:
     """Every generated file: key → object (manifest first, then labs sorted)."""
-    out = {"manifest": build_manifest()}
+    out = {
+        "manifest": build_manifest(),
+        "interviews": build_interviews(),
+        "chapters": build_dir_index("chapters", r"^(\d\d)-"),
+        "projects": build_dir_index("projects", r"^(p\d\d)-"),
+    }
     for lid, gen in sorted(lab_generators().items()):
         obj = gen()
         if obj.get("id") != lid:
