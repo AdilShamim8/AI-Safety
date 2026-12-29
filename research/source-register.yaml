@@ -5949,3 +5949,478 @@ sources:
     the multilingual calibration GAP as known prior work — this repository's H1 is
     confirmatory of that phenomenon at a new instrument/scale, not a discovery claim.
   license: unknown (ACL anthology terms apply to the fetched page)
+- id: SRC-PAPER-157
+  title: 'Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention'
+  authors_or_organization: Roediger, Henry L.; Karpicke, Jeffrey D.
+  url: https://doi.org/10.1111/j.1467-9280.2006.01693.x
+  source_type: paper
+  publication_date: '2006'
+  version: Psychological Science 17(3), 249-255
+  accessed_on: 2026-12-29
+  access_level: abstract-read
+  evidence_class: empirical
+  peer_review_status: peer reviewed (Psychological Science)
+  supports:
+  - academy/PEDAGOGY.md (learning-science basis of the Academy's design)
+  limitations: abstract read from the Crossref record 2026-12-29; full text not fetched (publisher
+    blocked automated access). Two experiments, prose passages, college students; the abstract reports
+    the direction of the delayed-test advantage without effect sizes; the immediate (5 min) test favoured
+    repeated studying.
+  license: standard publisher terms; bibliographic metadata and abstract via Crossref (metadata CC0);
+    no full text held
+- id: SRC-PAPER-158
+  title: Retrieval Practice Produces More Learning than Elaborative Studying with Concept Mapping
+  authors_or_organization: Karpicke, Jeffrey D.; Blunt, Janell R.
+  url: https://doi.org/10.1126/science.1199327
+  source_type: paper
+  publication_date: '2011'
+  version: Science 331(6018), 772-775
+  accessed_on: 2026-12-29
+  access_level: abstract-read
+  evidence_class: empirical
+  peer_review_status: peer reviewed (Science)
+  supports:
+  - academy/PEDAGOGY.md (learning-science basis of the Academy's design)
+  limitations: abstract read from the PubMed record 2026-12-29; full text not fetched (publisher blocked
+    automated access) (PMID 21252317). Laboratory study with science-education texts; the abstract
+    states no sample size or effect magnitude; the Crossref abstract field carries only Science's
+    one-sentence summary, so the PubMed abstract was used.
+  license: standard publisher terms; bibliographic metadata and abstract via Crossref (metadata CC0);
+    no full text held
+- id: SRC-PAPER-159
+  title: 'Rethinking the Use of Tests: A Meta-Analysis of Practice Testing'
+  authors_or_organization: Adesope, Olusola O.; Trevisan, Dominic A.; Sundararajan, Narayankripa
+  url: https://doi.org/10.3102/0034654316689306
+  source_type: paper
+  publication_date: '2017'
+  version: Review of Educational Research 87(3), 659-701
+  accessed_on: 2026-12-29
+  access_level: abstract-read
+  evidence_class: empirical
+  peer_review_status: peer reviewed (Review of Educational Research)
+  supports:
+  - academy/PEDAGOGY.md (learning-science basis of the Academy's design)
+  limitations: abstract read from the Crossref record 2026-12-29; full text not fetched (publisher
+    blocked automated access). Meta-analysis; the abstract reports that practice testing beat restudying
+    and all other comparison conditions and that effect sizes were moderated, but not the pooled effect
+    size or study count, so none is quoted.
+  license: standard publisher terms; bibliographic metadata and abstract via Crossref (metadata CC0);
+    no full text held
+- id: SRC-PAPER-160
+  title: Generalizing test-enhanced learning from the laboratory to the classroom
+  authors_or_organization: Mcdaniel, Mark A.; Roediger, Henry L.; Mcdermott, Kathleen B.
+  url: https://doi.org/10.3758/bf03194052
+  source_type: paper
+  publication_date: '2007'
+  version: Psychonomic Bulletin & Review 14(2), 200-206
+  accessed_on: 2026-12-29
+  access_level: abstract-read
+  evidence_class: empirical
+  peer_review_status: peer reviewed (Psychonomic Bulletin & Review)
+  supports:
+  - academy/PEDAGOGY.md (learning-science basis of the Academy's design)
+  limitations: abstract read from the PubMed record 2026-12-29; full text not fetched (publisher blocked
+    automated access) (PMID 17694901). Three experiments with articles, lectures and a college course;
+    reports the direction of the short-answer-over-multiple-choice advantage without magnitudes.
+  license: standard publisher terms; bibliographic metadata and abstract via Crossref (metadata CC0);
+    no full text held
+- id: SRC-PAPER-161
+  title: 'Improving Students’ Learning With Effective Learning Techniques: Promising Directions From
+    Cognitive and Educational Psychology'
+  authors_or_organization: Dunlosky, John; Rawson, Katherine A.; Marsh, Elizabeth J.; Nathan, Mitchell
+    J.; Willingham, Daniel T.
+  url: https://doi.org/10.1177/1529100612453266
+  source_type: paper
+  publication_date: '2013'
+  version: Psychological Science in the Public Interest 14(1), 4-58
+  accessed_on: 2026-12-29
+  access_level: abstract-read
+  evidence_class: synthesis
+  peer_review_status: peer reviewed (Psychological Science in the Public Interest)
+  supports:
+  - academy/PEDAGOGY.md (learning-science basis of the Academy's design)
+  limitations: abstract read from the Crossref record 2026-12-29; full text not fetched (publisher
+    blocked automated access). Monograph reviewing ten techniques; the abstract names the ten techniques
+    and the four moderator categories but NOT the per-technique utility ratings, which live in the
+    full text; this repository therefore quotes no rating from it.
+  license: standard publisher terms; bibliographic metadata and abstract via Crossref (metadata CC0);
+    no full text held
+- id: SRC-PAPER-162
+  title: 'Distributed practice in verbal recall tasks: A review and quantitative synthesis'
+  authors_or_organization: Cepeda, Nicholas J.; Pashler, Harold; Vul, Edward; Wixted, John T.; Rohrer,
+    Doug
+  url: https://doi.org/10.1037/0033-2909.132.3.354
+  source_type: paper
+  publication_date: '2006'
+  version: Psychological Bulletin 132(3), 354-380
+  accessed_on: 2026-12-29
+  access_level: abstract-read
+  evidence_class: empirical
+  peer_review_status: peer reviewed (Psychological Bulletin)
+  supports:
+  - academy/PEDAGOGY.md (learning-science basis of the Academy's design)
+  limitations: abstract read from the OpenAlex index record 2026-12-29; full text not fetched (publisher
+    blocked automated access). Meta-analysis of 317 experiments / 839 assessments; the abstract's
+    finding is that the optimal interstudy interval increases with retention interval, which is why
+    no fixed interval table can be called optimal.
+  license: standard publisher terms; bibliographic metadata and abstract via Crossref (metadata CC0);
+    no full text held
+- id: SRC-PAPER-163
+  title: 'Cognitive Architecture and Instructional Design: 20 Years Later'
+  authors_or_organization: Sweller, John; van Merriënboer, Jeroen J. G.; Paas, Fred
+  url: https://doi.org/10.1007/s10648-019-09465-5
+  source_type: paper
+  publication_date: '2019'
+  version: Educational Psychology Review 31(2), 261-292
+  accessed_on: 2026-12-29
+  access_level: abstract-read
+  evidence_class: theoretical
+  peer_review_status: peer reviewed (Educational Psychology Review)
+  supports:
+  - academy/PEDAGOGY.md (learning-science basis of the Academy's design)
+  limitations: abstract read from the OpenAlex index record 2026-12-29; full text not fetched (publisher
+    blocked automated access) (same text in the Semantic Scholar record). Review of cognitive load
+    theory; open-access per Unpaywall (published version) but the full text could not be fetched from
+    this network; supports the theory's working-memory/long-term-memory architecture statement only,
+    not individual effects.
+  license: standard publisher terms; bibliographic metadata and abstract via Crossref (metadata CC0);
+    no full text held
+- id: SRC-PAPER-164
+  title: Cognitive Load Theory
+  authors_or_organization: Sweller, John; Ayres, Paul; Kalyuga, Slava
+  url: https://doi.org/10.1007/978-1-4419-8126-4
+  source_type: book
+  publication_date: '2011'
+  version: Springer (book) (Crossref-verified 2026-12-29)
+  accessed_on: 2026-12-29
+  access_level: metadata-only
+  evidence_class: theoretical
+  peer_review_status: scholarly book (Springer; not journal peer review)
+  supports:
+  - academy/PEDAGOGY.md (learning-science basis of the Academy's design)
+  limitations: Crossref book record verified 2026-12-29 (title, authors, publisher, year); no abstract
+    or text read. Book; only bibliographic metadata was verified. Cited for the existence and naming
+    of the theory, not for any specific claim.
+  license: standard publisher terms; bibliographic metadata and abstract via Crossref (metadata CC0);
+    no full text held
+- id: SRC-PAPER-165
+  title: Expertise Reversal Effect and Its Implications for Learner-Tailored Instruction
+  authors_or_organization: Kalyuga, Slava
+  url: https://doi.org/10.1007/s10648-007-9054-3
+  source_type: paper
+  publication_date: '2007'
+  version: Educational Psychology Review 19(4), 509-539
+  accessed_on: 2026-12-29
+  access_level: abstract-read
+  evidence_class: synthesis
+  peer_review_status: peer reviewed (Educational Psychology Review)
+  supports:
+  - academy/PEDAGOGY.md (learning-science basis of the Academy's design)
+  limitations: abstract read from the Semantic Scholar record 2026-12-29; full text not fetched (publisher
+    blocked automated access). Review article; the abstract reports the prior-knowledge-by-technique
+    interaction and its fit to aptitude-treatment-interaction patterns; supports adaptive sequencing
+    as a rationale, not a validated rule.
+  license: standard publisher terms; bibliographic metadata and abstract via Crossref (metadata CC0);
+    no full text held
+- id: SRC-PAPER-166
+  title: 'Learning from Examples: Instructional Principles from the Worked Examples Research'
+  authors_or_organization: Atkinson, Robert K.; Derry, Sharon J.; Renkl, Alexander; Wortham, Donald
+  url: https://doi.org/10.3102/00346543070002181
+  source_type: paper
+  publication_date: '2000'
+  version: Review of Educational Research 70(2), 181-214
+  accessed_on: 2026-12-29
+  access_level: abstract-read
+  evidence_class: synthesis
+  peer_review_status: peer reviewed (Review of Educational Research)
+  supports:
+  - academy/PEDAGOGY.md (learning-science basis of the Academy's design)
+  limitations: abstract read from the Crossref record 2026-12-29; full text not fetched (publisher
+    blocked automated access). Framework paper; the abstract lists design principles (integrated components,
+    multiple modalities, labelling/segmenting, multiple examples per problem type, proximity to matched
+    practice) without quantitative support per principle.
+  license: standard publisher terms; bibliographic metadata and abstract via Crossref (metadata CC0);
+    no full text held
+- id: SRC-PAPER-167
+  title: How Fading Worked Solution Steps Works – A Cognitive Load Perspective
+  authors_or_organization: Renkl, Alexander; Atkinson, Robert K.; Große, Cornelia S.
+  url: https://doi.org/10.1023/b:truc.0000021815.74806.f6
+  source_type: paper
+  publication_date: 2004
+  version: Instructional Science 32(1-2), 59-82
+  accessed_on: 2026-12-29
+  access_level: abstract-read
+  evidence_class: empirical
+  peer_review_status: peer reviewed (Instructional Science)
+  supports:
+  - academy/PEDAGOGY.md (learning-science basis of the Academy's design)
+  limitations: abstract read from the ERIC record 2026-12-29; full text not fetched (publisher blocked
+    automated access) (EJ732331). Two experiments in a computer-based learning environment; the first
+    found no effect of faded-step position, the second found no increase in productive learning events,
+    only fewer unproductive ones; supports fading as a transition device, not as a guaranteed gain.
+  license: standard publisher terms; bibliographic metadata and abstract via Crossref (metadata CC0);
+    no full text held
+- id: SRC-PAPER-168
+  title: The Power of Feedback
+  authors_or_organization: Hattie, John; Timperley, Helen
+  url: https://doi.org/10.3102/003465430298487
+  source_type: paper
+  publication_date: '2007'
+  version: Review of Educational Research 77(1), 81-112
+  accessed_on: 2026-12-29
+  access_level: abstract-read
+  evidence_class: synthesis
+  peer_review_status: peer reviewed (Review of Educational Research)
+  supports:
+  - academy/PEDAGOGY.md (learning-science basis of the Academy's design)
+  limitations: abstract read from the Crossref record 2026-12-29; full text not fetched (publisher
+    blocked automated access). Conceptual analysis and review; the abstract states that feedback's
+    effect can be positive or negative depending on type and manner, but gives no effect sizes; it
+    supports the design rule 'specific, timely feedback', not any magnitude.
+  license: standard publisher terms; bibliographic metadata and abstract via Crossref (metadata CC0);
+    no full text held
+- id: SRC-PAPER-169
+  title: Assessment and Classroom Learning
+  authors_or_organization: Black, Paul; Wiliam, Dylan
+  url: https://doi.org/10.1080/0969595980050102
+  source_type: paper
+  publication_date: '1998'
+  version: 'Assessment in Education: Principles, Policy & Practice 5(1), 7-74'
+  accessed_on: 2026-12-29
+  access_level: abstract-read
+  evidence_class: synthesis
+  peer_review_status: peer reviewed (Assessment in Education)
+  supports:
+  - academy/PEDAGOGY.md (learning-science basis of the Academy's design)
+  limitations: abstract read from the OpenAlex index record 2026-12-29; full text not fetched (publisher
+    blocked automated access). Literature review of formative assessment; the abstract says studies
+    show 'substantial' learning gains from strengthened frequent feedback without quantifying them;
+    a dated and general source.
+  license: standard publisher terms; bibliographic metadata and abstract via Crossref (metadata CC0);
+    no full text held
+- id: SRC-PAPER-170
+  title: The shuffling of mathematics problems improves learning
+  authors_or_organization: Rohrer, Doug; Taylor, Kelli
+  url: https://doi.org/10.1007/s11251-007-9015-8
+  source_type: paper
+  publication_date: '2007'
+  version: Instructional Science 35(6), 481-498
+  accessed_on: 2026-12-29
+  access_level: abstract-read
+  evidence_class: empirical
+  peer_review_status: peer reviewed (Instructional Science)
+  supports:
+  - academy/PEDAGOGY.md (learning-science basis of the Academy's design)
+  limitations: abstract read from the ERIC record 2026-12-29; full text not fetched (publisher blocked
+    automated access) (EJ786797). Two experiments with college students on mathematics problems, 1-week
+    retention; supports interleaving and spacing in this domain; the abstract reports 'much greater'
+    and 'vastly superior' without numbers.
+  license: standard publisher terms; bibliographic metadata and abstract via Crossref (metadata CC0);
+    no full text held
+- id: SRC-PAPER-171
+  title: Interleaved practice improves mathematics learning
+  authors_or_organization: Rohrer, Doug; Dedrick, Robert F.; Stershic, Sandra
+  url: https://doi.org/10.1037/edu0000001
+  source_type: paper
+  publication_date: '2015'
+  version: Journal of Educational Psychology 107(3), 900-908
+  accessed_on: 2026-12-29
+  access_level: abstract-read
+  evidence_class: empirical
+  peer_review_status: peer reviewed (Journal of Educational Psychology)
+  supports:
+  - academy/PEDAGOGY.md (learning-science basis of the Academy's design)
+  limitations: abstract read from the OpenAlex index record 2026-12-29; full text not fetched (publisher
+    blocked automated access). 126 seventh-grade students over 3 months; Cohen's ds 0.42 (immediate)
+    and 0.79 (30-day) as stated in the abstract; mathematics domain only.
+  license: standard publisher terms; bibliographic metadata and abstract via Crossref (metadata CC0);
+    no full text held
+- id: SRC-PAPER-172
+  title: 'Self-Explanations: How Students Study and Use Examples in Learning to Solve Problems'
+  authors_or_organization: Chi, Michelene T.H.; Bassok, Miriam; Lewis, Matthew W.; Reimann, Peter;
+    Glaser, Robert
+  url: https://doi.org/10.1207/s15516709cog1302_1
+  source_type: paper
+  publication_date: '1989'
+  version: Cognitive Science 13(2), 145-182
+  accessed_on: 2026-12-29
+  access_level: abstract-read
+  evidence_class: empirical
+  peer_review_status: peer reviewed (Cognitive Science)
+  supports:
+  - academy/PEDAGOGY.md (learning-science basis of the Academy's design)
+  limitations: abstract read from the Crossref record 2026-12-29; full text not fetched (publisher
+    blocked automated access). Talk-aloud protocol study contrasting 'good' and 'poor' students; an
+    observational contrast, not an intervention; small samples typical of protocol studies (n not
+    in the abstract); author list as deposited in the Crossref record, which gives 'Lewis, Matthew
+    W.' (also in OpenAlex) and was not checked against the printed byline.
+  license: standard publisher terms; bibliographic metadata and abstract via Crossref (metadata CC0);
+    no full text held
+- id: SRC-PAPER-173
+  title: Eliciting Self-Explanations Improves Understanding
+  authors_or_organization: Chi, Michelene T.H.; De Leeuw, Nicholas; Chiu, Mei‐Hung; Lavancher, Christian
+  url: https://doi.org/10.1207/s15516709cog1803_3
+  source_type: paper
+  publication_date: 1994
+  version: Cognitive Science 18(3), 439-477
+  accessed_on: 2026-12-29
+  access_level: abstract-read
+  evidence_class: empirical
+  peer_review_status: peer reviewed (Cognitive Science)
+  supports:
+  - academy/PEDAGOGY.md (learning-science basis of the Academy's design)
+  limitations: 'abstract read from the Crossref record 2026-12-29; full text not fetched (publisher
+    blocked automated access). Small study: 14 prompted eighth-graders vs 10 controls reading one
+    expository text; a demonstration that a prompt alone can help, not an effect-size estimate.'
+  license: standard publisher terms; bibliographic metadata and abstract via Crossref (metadata CC0);
+    no full text held
+- id: SRC-PAPER-174
+  title: 'Inducing Self-Explanation: a Meta-Analysis'
+  authors_or_organization: Bisra, Kiran; Liu, Qing; Nesbit, John C.; Salimi, Farimah; Winne, Philip
+    H.
+  url: https://doi.org/10.1007/s10648-018-9434-x
+  source_type: paper
+  publication_date: '2018'
+  version: Educational Psychology Review 30(3), 703-725
+  accessed_on: 2026-12-29
+  access_level: abstract-read
+  evidence_class: empirical
+  peer_review_status: peer reviewed (Educational Psychology Review)
+  supports:
+  - academy/PEDAGOGY.md (learning-science basis of the Academy's design)
+  limitations: abstract read from the ERIC record 2026-12-29; full text not fetched (publisher blocked
+    automated access) (EJ1186664). Random-effects weighted mean g = 0.55 across 69 effect sizes from
+    64 reports, with 20 moderators; the abstract's own caveat is that scripted prompts are limiting.
+  license: standard publisher terms; bibliographic metadata and abstract via Crossref (metadata CC0);
+    no full text held
+- id: SRC-PAPER-175
+  title: The role of deliberate practice in the acquisition of expert performance
+  authors_or_organization: Ericsson, K. Anders; Krampe, Ralf T.; Tesch-Römer, Clemens
+  url: https://doi.org/10.1037/0033-295x.100.3.363
+  source_type: paper
+  publication_date: '1993'
+  version: Psychological Review 100(3), 363-406
+  accessed_on: 2026-12-29
+  access_level: abstract-read
+  evidence_class: theoretical
+  peer_review_status: peer reviewed (Psychological Review)
+  supports:
+  - academy/PEDAGOGY.md (learning-science basis of the Academy's design)
+  limitations: abstract read from the OpenAlex index record 2026-12-29; full text not fetched (publisher
+    blocked automated access). Theoretical framework; the abstract relates individual differences
+    to assessed amounts of deliberate practice; it does not establish that any specific practice schedule
+    produces expertise, which this repository does not claim.
+  license: standard publisher terms; bibliographic metadata and abstract via Crossref (metadata CC0);
+    no full text held
+- id: SRC-PAPER-176
+  title: 'When and where do we apply what we learn?: A taxonomy for far transfer'
+  authors_or_organization: Barnett, Susan M.; Ceci, Stephen J.
+  url: https://doi.org/10.1037/0033-2909.128.4.612
+  source_type: paper
+  publication_date: '2002'
+  version: Psychological Bulletin 128(4), 612-637
+  accessed_on: 2026-12-29
+  access_level: abstract-read
+  evidence_class: conceptual
+  peer_review_status: peer reviewed (Psychological Bulletin)
+  supports:
+  - academy/PEDAGOGY.md (learning-science basis of the Academy's design)
+  limitations: abstract read from the OpenAlex index record 2026-12-29; full text not fetched (publisher
+    blocked automated access). Framework of nine transfer dimensions; the abstract itself warns that
+    a single far-transfer effect size is misguided and that critical conditions remain untested; used
+    here to limit transfer claims.
+  license: standard publisher terms; bibliographic metadata and abstract via Crossref (metadata CC0);
+    no full text held
+- id: SRC-PAPER-177
+  title: 'Effectiveness of Mastery Learning Programs: A Meta-Analysis'
+  authors_or_organization: Kulik, Chen-Lin C.; Kulik, James A.; Bangert-Drowns, Robert L.
+  url: https://doi.org/10.3102/00346543060002265
+  source_type: paper
+  publication_date: '1990'
+  version: Review of Educational Research 60(2), 265-299
+  accessed_on: 2026-12-29
+  access_level: abstract-read
+  evidence_class: empirical
+  peer_review_status: peer reviewed (Review of Educational Research)
+  supports:
+  - academy/PEDAGOGY.md (learning-science basis of the Academy's design)
+  limitations: abstract read from the Crossref record 2026-12-29; full text not fetched (publisher
+    blocked automated access). 108 controlled evaluations; the abstract reports positive examination
+    effects, stronger for weaker students, and a completion-rate cost for self-paced programs in college
+    classes; older literature, pre-dating adaptive software.
+  license: standard publisher terms; bibliographic metadata and abstract via Crossref (metadata CC0);
+    no full text held
+- id: SRC-PAPER-178
+  title: 'The ICAP Framework: Linking Cognitive Engagement to Active Learning Outcomes'
+  authors_or_organization: Chi, Michelene T. H.; Wylie, Ruth
+  url: https://doi.org/10.1080/00461520.2014.965823
+  source_type: paper
+  publication_date: '2014'
+  version: Educational Psychologist 49(4), 219-243
+  accessed_on: 2026-12-29
+  access_level: abstract-read
+  evidence_class: theoretical
+  peer_review_status: peer reviewed (Educational Psychologist)
+  supports:
+  - academy/PEDAGOGY.md (learning-science basis of the Academy's design)
+  limitations: abstract read from the OpenAlex index record 2026-12-29; full text not fetched (publisher
+    blocked automated access). A framework and hypothesis (Interactive > Constructive > Active > Passive)
+    with the authors' own stated limitations; used as a design vocabulary, not as a measured outcome.
+  license: standard publisher terms; bibliographic metadata and abstract via Crossref (metadata CC0);
+    no full text held
+- id: SRC-PAPER-179
+  title: Active learning increases student performance in science, engineering, and mathematics
+  authors_or_organization: Freeman, Scott; Eddy, Sarah L.; McDonough, Miles; Smith, Michelle K.; Okoroafor,
+    Nnadozie; Jordt, Hannah; Wenderoth, Mary Pat
+  url: https://doi.org/10.1073/pnas.1319030111
+  source_type: paper
+  publication_date: '2014'
+  version: Proceedings of the National Academy of Sciences 111(23), 8410-8415
+  accessed_on: 2026-12-29
+  access_level: abstract-read
+  evidence_class: empirical
+  peer_review_status: peer reviewed (PNAS)
+  supports:
+  - academy/PEDAGOGY.md (learning-science basis of the Academy's design)
+  limitations: abstract read from the Crossref record 2026-12-29; full text not fetched (publisher
+    blocked automated access). Meta-analysis of undergraduate STEM courses; the abstract states a
+    rise of about half a letter grade and a 55% higher failure rate under traditional lecturing; undergraduate
+    STEM only.
+  license: standard publisher terms; bibliographic metadata and abstract via Crossref (metadata CC0);
+    no full text held
+- id: SRC-PAPER-180
+  title: 'Learning Versus Performance: An Integrative Review'
+  authors_or_organization: Soderstrom, Nicholas C.; Bjork, Robert A.
+  url: https://doi.org/10.1177/1745691615569000
+  source_type: paper
+  publication_date: '2015'
+  version: Perspectives on Psychological Science 10(2), 176-199
+  accessed_on: 2026-12-29
+  access_level: abstract-read
+  evidence_class: synthesis
+  peer_review_status: peer reviewed (Perspectives on Psychological Science)
+  supports:
+  - academy/PEDAGOGY.md (learning-science basis of the Academy's design)
+  limitations: abstract read from the Crossref record 2026-12-29; full text not fetched (publisher
+    blocked automated access). Review of the learning-performance distinction across motor and verbal
+    domains plus metacognition; conceptual support for not treating visible performance as learning.
+  license: standard publisher terms; bibliographic metadata and abstract via Crossref (metadata CC0);
+    no full text held
+- id: SRC-PAPER-181
+  title: Multimedia Learning
+  authors_or_organization: Mayer, Richard E.
+  url: https://doi.org/10.1017/CBO9780511811678
+  source_type: book
+  publication_date: '2009'
+  version: Cambridge University Press (book) (Crossref-verified 2026-12-29)
+  accessed_on: 2026-12-29
+  access_level: page-inspected
+  evidence_class: synthesis
+  peer_review_status: scholarly book (Cambridge University Press; not journal peer review)
+  supports:
+  - academy/PEDAGOGY.md (learning-science basis of the Academy's design)
+  limitations: publisher description read from the Crossref record 2026-12-29; no text read. Only
+    the publisher's description was read; the twelve principles and their three groupings are named
+    there, with the book's own statement that each principle has boundary conditions.
+  license: standard publisher terms; bibliographic metadata and abstract via Crossref (metadata CC0);
+    no full text held

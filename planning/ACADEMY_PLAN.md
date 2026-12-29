@@ -218,23 +218,29 @@ cumulative checkpoints (07, 15, 24, 30).
 
 ## 4. Scientific method implemented (sources verified before registration)
 
-The evidence base is named here by author and year only; the ids are
-assigned when the sources are verified and registered (unit E3), and
-`academy/PEDAGOGY.md` then carries the id → claim mapping. Nothing in
-this section is a registered claim yet.
-
-| Method | Implementation | Evidence base (to be registered in unit E3) |
+| Method | Implementation | Evidence base (registered: `SRC-PAPER-157` … `-181`; claims `CLM-0262` … `CLM-0285`) |
 |---|---|---|
-| Retrieval practice | every lesson opens with retrieve-before-explain items; solutions render only after an attempt; cumulative and delayed retrieval at checkpoints | Roediger & Karpicke 2006; Karpicke & Blunt 2011; Dunlosky et al. 2013 |
-| Spaced repetition | per-item scheduler, defaults 1/3/7/14/30 days measured from each actual review; errors reschedule earlier; queue persisted | Cepeda et al. 2006; Dunlosky et al. 2013 |
-| Cognitive load | one concept per unit in the order activate → idea → example → visualization → notation → implementation → application | Sweller, van Merriënboer & Paas 2019; Paas & van Merriënboer 2020 |
-| Worked examples, faded | full → partial → guided → independent → transfer; hints recorded and never counted as mastery | Atkinson et al. 2000; Renkl, Atkinson & Große 2004 |
-| Feedback | immediate, specific, explanation-first feedback on every graded item | Hattie & Timperley 2007 |
-| Interleaving | paired-concept mixed sets after foundations (calibration × shift, threat modeling × evaluation design, reward hacking × oversight, interpretability × causal reasoning, security controls × assurance) | Rohrer & Taylor 2007; Rohrer, Dedrick & Stershic 2015 |
-| Self-explanation and elaboration | explain-in-your-own-words prompts with essential-idea checklists, misconception checks and model explanations revealed after an attempt; rubric self-assessed | Chi et al. 1989; Bisra et al. 2018 |
+| Retrieval practice | every lesson opens with retrieve-before-explain items; solutions render only after an attempt; cumulative and delayed retrieval at checkpoints | Roediger & Karpicke 2006 · Karpicke & Blunt 2011 · Adesope et al. 2017 · McDaniel et al. 2007 |
+| Spaced repetition | per-item scheduler, defaults 1/3/7/14/30 days measured from each actual review; errors reschedule earlier; queue persisted | Cepeda et al. 2006 |
+| Cognitive load | one concept per unit in the order activate → idea → example → visualization → notation → implementation → application | Sweller, van Merriënboer & Paas 2019 · Sweller, Ayres & Kalyuga 2011 (book) |
+| Worked examples, faded | full → partial → guided → independent → transfer; hints recorded and never counted as mastery | Atkinson et al. 2000 · Renkl, Atkinson & Große 2004 |
+| Feedback and formative assessment | immediate, specific, explanation-first feedback on every graded item; days gated by demonstrated performance | Hattie & Timperley 2007 · Black & Wiliam 1998 |
+| Interleaving | paired-concept mixed sets after foundations (calibration × shift, threat modeling × evaluation design, reward hacking × oversight, interpretability × causal reasoning, security controls × assurance) | Rohrer & Taylor 2007 · Rohrer, Dedrick & Stershic 2015 |
+| Self-explanation and elaboration | explain-in-your-own-words prompts with essential-idea checklists, misconception checks and model explanations revealed after an attempt; rubric self-assessed | Chi et al. 1989 · Chi et al. 1994 · Bisra et al. 2018 |
 | Deliberate practice | every error records the skill gap and assigns a different item on the same skill | Ericsson, Krampe & Tesch-Römer 1993 |
-| Mastery and transfer | level ladder (recognition → recall → application → analysis → independent transfer → research competence) with distinct-session and delayed-retrieval conditions; never time-on-page | Barnett & Ceci 2002; Kulik, Kulik & Bangert-Drowns 1990 |
-| Active learning | the ICAP framework as the design vocabulary for constructive and interactive tasks | Chi & Wylie 2014; Freeman et al. 2014 |
+| Mastery and transfer | level ladder (recognition → recall → application → analysis → independent transfer → research competence) with distinct-session and delayed-retrieval conditions; never time-on-page | Barnett & Ceci 2002 · Kulik, Kulik & Bangert-Drowns 1990 · Soderstrom & Bjork 2015 |
+| Active learning | the ICAP framework as the design vocabulary for constructive and interactive tasks | Chi & Wylie 2014 · Freeman et al. 2014 · Dunlosky et al. 2013 |
+| Prior knowledge and adaptation | diagnostic-driven refreshers, easier items after errors, harder after streaks | Kalyuga 2007 |
+| Visualization | interactive SVG with a table view for every chart | Mayer 2009 (book; description only) |
+
+All 25 sources were verified by Crossref title search **and** direct DOI
+lookup before registration (four remembered records were wrong and were
+corrected from the record, not from memory); the access level achieved is
+`abstract-read` for 23, `metadata-only` for the 2011 book and
+`page-inspected` for Mayer's description — no full text was obtainable
+from this network, so nothing is quoted beyond the abstracts
+(`academy/PEDAGOGY.md` §5). One candidate (Kapler et al. 2015) was
+dropped for lack of an abstract.
 
 The registration commit records the access level actually achieved for
 each source. Nothing here is presented as a validated psychometric
@@ -254,7 +260,7 @@ schedules, the capstone variants) are listed for learners who need longer.
 - [x] Audit complete; baseline gates green before new work (0f9bc88)
 - [x] `planning/ACADEMY_PLAN.md` manifest + checklist committed
 - [x] ADR-0005 accepted
-- [ ] Learning-science sources verified and registered; counts resynced; dashboard regenerated
+- [x] Learning-science sources verified and registered; counts resynced; dashboard regenerated
 - [ ] Audit drift corrected forward (§1.6)
 
 ### Engine

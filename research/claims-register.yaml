@@ -3310,3 +3310,252 @@ claims:
   counterevidence: null — the negative result IS the finding; power-limited at 24
     pairs and scoped to this battery
   date: 2026-12-29
+- id: CLM-0262
+  claim: Repeated free-recall testing of prose passages (no feedback) produced substantially greater
+    retention on delayed tests (2 days, 1 week) than repeated studying, whereas repeated studying
+    improved recall on the immediate 5-minute test and raised students' confidence.
+  source: SRC-PAPER-157
+  section_or_page: abstract
+  evidence_strength: experimental result stated in the abstract (two experiments)
+  assumptions: prose passages; college students; abstract-read only, no effect sizes read
+  counterevidence: on the immediate test studying beat testing; confidence tracked studying, not retention
+  date: 2026-12-29
+- id: CLM-0263
+  claim: Retrieval practice produced greater gains in meaningful learning than elaborative studying
+    with concept mapping, including on comprehension/inference questions and when the criterion test
+    was creating a concept map.
+  source: SRC-PAPER-158
+  section_or_page: abstract (PubMed 21252317)
+  evidence_strength: experimental result stated in the abstract
+  assumptions: science-education texts; sample size and effect magnitude not stated in the abstract
+  counterevidence: laboratory materials and durations; abstract-read only
+  date: 2026-12-29
+- id: CLM-0264
+  claim: A meta-analysis found practice tests more beneficial for learning than restudying and all
+    other comparison conditions, with mean effect sizes moderated by test features, participant and
+    study characteristics, outcome constructs and methodological features.
+  source: SRC-PAPER-159
+  section_or_page: abstract
+  evidence_strength: meta-analytic finding stated in the abstract
+  assumptions: the pooled effect size and study count are not in the abstract and are not quoted
+  counterevidence: moderation means the benefit is condition-dependent, not uniform
+  date: 2026-12-29
+- id: CLM-0265
+  claim: Three experiments with educationally relevant material (articles, lectures, a college course)
+    showed a test-enhanced learning effect; an initial short-answer test produced greater gains than
+    an initial multiple-choice test, and immediate feedback had a positive effect.
+  source: SRC-PAPER-160
+  section_or_page: abstract (PubMed 17694901)
+  evidence_strength: three experiments summarized in the abstract
+  assumptions: directions only; no magnitudes in the abstract
+  counterevidence: short experiments; one feedback experiment
+  date: 2026-12-29
+- id: CLM-0266
+  claim: Dunlosky et al. reviewed ten learning techniques (elaborative interrogation, self-explanation,
+    summarization, highlighting, keyword mnemonic, imagery, rereading, practice testing, distributed
+    practice, interleaved practice) and evaluated whether their benefits generalize across learning
+    conditions, student characteristics, materials and criterion tasks.
+  source: SRC-PAPER-161
+  section_or_page: abstract
+  evidence_strength: scope statement from the abstract
+  assumptions: the per-technique utility ratings are in the full text, not the abstract; none is quoted
+  counterevidence: a 2013 snapshot of the literature; not an effectiveness trial of any single course
+    design
+  date: 2026-12-29
+- id: CLM-0267
+  claim: 'A meta-analysis of 839 assessments of distributed practice in 317 experiments found that
+    the interstudy interval and the retention interval operate jointly: the interval producing maximal
+    retention increased as the retention interval increased.'
+  source: SRC-PAPER-162
+  section_or_page: abstract
+  evidence_strength: meta-analytic finding stated in the abstract
+  assumptions: verbal recall tasks; abstract-read only
+  counterevidence: no fixed spacing schedule is optimal for every retention horizon; interval tables
+    are heuristics
+  date: 2026-12-29
+- id: CLM-0268
+  claim: Cognitive load theory holds that novel information is first processed by a capacity- and
+    duration-limited working memory and then stored in an unlimited long-term memory, after which
+    those working-memory limits no longer apply.
+  source: SRC-PAPER-163
+  section_or_page: abstract
+  evidence_strength: theory statement from the abstract
+  assumptions: a review article; the specific effects (worked-example, guidance-fading, expertise
+    reversal) are cited through their own sources
+  counterevidence: a theory of instruction, not a measurement of any particular course
+  date: 2026-12-29
+- id: CLM-0269
+  claim: 'The expertise reversal effect: interactions between learner prior knowledge and the effectiveness
+    of instructional techniques mean that guidance that helps novices can lose effectiveness or become
+    detrimental for more knowledgeable learners; the review discusses implications for learner-tailored
+    instruction.'
+  source: SRC-PAPER-165
+  section_or_page: abstract
+  evidence_strength: review article stated finding
+  assumptions: abstract-read via Semantic Scholar
+  counterevidence: findings fit long-studied aptitude-treatment interactions; implemented adaptations
+    are 'recent experimental attempts'
+  date: 2026-12-29
+- id: CLM-0270
+  claim: 'Worked-example research yields design principles: examples should have integrated components,
+    use multiple modalities, label or segment to emphasize structure; lessons should use multiple
+    and variedly formatted examples per problem type, place matched practice problems nearby, and
+    encourage self-explanation.'
+  source: SRC-PAPER-166
+  section_or_page: abstract
+  evidence_strength: framework stated in the abstract
+  assumptions: no quantitative support per principle in the abstract
+  counterevidence: principles apply to early stages of skill development
+  date: 2026-12-29
+- id: CLM-0271
+  claim: Successively fading worked solution steps is an effective way to move learners from studying
+    examples to problem solving; in the first experiment the position of faded steps did not matter
+    and learners learned most about the faded principles; fading was associated with fewer unproductive
+    learning events.
+  source: SRC-PAPER-167
+  section_or_page: abstract (ERIC EJ732331)
+  evidence_strength: two experiments summarized in the abstract
+  assumptions: computer-based learning environment; abstract-read via ERIC
+  counterevidence: the second experiment found no effect on productive learning events such as self-explanations
+  date: 2026-12-29
+- id: CLM-0272
+  claim: Feedback is among the most powerful influences on learning and achievement, but its impact
+    can be positive or negative depending on the type of feedback and how it is given.
+  source: SRC-PAPER-168
+  section_or_page: abstract
+  evidence_strength: conceptual analysis and review stated in the abstract
+  assumptions: no effect sizes in the abstract
+  counterevidence: the same source warns that feedback can harm; effect depends on type and timing
+  date: 2026-12-29
+- id: CLM-0273
+  claim: A review of classroom formative assessment found firm evidence that innovations strengthening
+    the frequent feedback students receive about their learning yield substantial learning gains.
+  source: SRC-PAPER-169
+  section_or_page: abstract
+  evidence_strength: literature review stated in the abstract
+  assumptions: no magnitudes; literature up to 1998
+  counterevidence: substantial is unquantified in the abstract; the source is dated
+  date: 2026-12-29
+- id: CLM-0274
+  claim: College students who practiced mathematics problems spaced across sessions performed much
+    better on a 1-week test than students who practiced massed in a single session, and students whose
+    practice problems were randomly mixed across problem types performed vastly better than students
+    whose practice was blocked by type.
+  source: SRC-PAPER-170
+  section_or_page: abstract (ERIC EJ786797)
+  evidence_strength: two experiments summarized in the abstract
+  assumptions: mathematics problems; 1-week retention; no magnitudes in the abstract
+  counterevidence: verbal comparators only; domain-specific
+  date: 2026-12-29
+- id: CLM-0275
+  claim: Among 126 seventh-grade students practicing the same problems over 3 months, interleaved
+    practice produced higher scores than blocked practice on both an immediate test (Cohen's d = 0.42)
+    and a test 30 days later (d = 0.79).
+  source: SRC-PAPER-171
+  section_or_page: abstract
+  evidence_strength: effect sizes as stated in the abstract
+  assumptions: mathematics; one age group
+  counterevidence: effect larger on the delayed test; classroom study in one subject
+  date: 2026-12-29
+- id: CLM-0276
+  claim: Students who learned with understanding generated many self-explanations that refined the
+    conditions of example actions and related them to principles, monitored their own understanding
+    accurately, and became example-independent; weaker students generated fewer self-explanations
+    and relied heavily on examples.
+  source: SRC-PAPER-172
+  section_or_page: abstract
+  evidence_strength: observational protocol analysis stated in the abstract
+  assumptions: talk-aloud study of mechanics examples; a contrast between groups, not an intervention
+  counterevidence: 'correlational: good students self-explain more, which does not by itself show
+    that prompting causes learning'
+  date: 2026-12-29
+- id: CLM-0277
+  claim: Eighth-graders merely asked to self-explain each line of an expository text gained more knowledge
+    from pretest to posttest than a control group that read the same text twice; prompted students
+    who produced many self-explanations learned with greater understanding.
+  source: SRC-PAPER-173
+  section_or_page: abstract
+  evidence_strength: small experiment stated in the abstract
+  assumptions: 14 prompted vs 10 control students; one text
+  counterevidence: very small sample; declarative knowledge only
+  date: 2026-12-29
+- id: CLM-0278
+  claim: A meta-analysis of 69 effect sizes from 64 reports found a random-effects weighted mean effect
+    of g = 0.55 for self-explanation prompts on learning outcomes, across a range of instructional
+    conditions, with 20 moderator variables coded.
+  source: SRC-PAPER-174
+  section_or_page: abstract (ERIC EJ1186664)
+  evidence_strength: meta-analytic effect size as stated in the abstract
+  assumptions: moderated by task type, education level, inducement and duration
+  counterevidence: the authors note limits of instructor-scripted prompts
+  date: 2026-12-29
+- id: CLM-0279
+  claim: Expert performance is explained as the outcome of prolonged deliberate practice; individual
+    differences, even among elite performers, are closely related to assessed amounts of deliberate
+    practice.
+  source: SRC-PAPER-175
+  section_or_page: abstract
+  evidence_strength: theoretical framework stated in the abstract
+  assumptions: a framework from 1993; abstract-read only
+  counterevidence: does not show that any particular practice schedule produces expert performance
+  date: 2026-12-29
+- id: CLM-0280
+  claim: Evidence for far transfer under some conditions is substantial, but critical conditions for
+    many key questions are untested; estimating a single effect size for far transfer is misguided
+    given nine relevant dimensions.
+  source: SRC-PAPER-176
+  section_or_page: abstract
+  evidence_strength: framework conclusion stated in the abstract
+  assumptions: literature through 2002
+  counterevidence: the source's own conclusion limits what any course may claim about transfer
+  date: 2026-12-29
+- id: CLM-0281
+  claim: A meta-analysis of 108 controlled evaluations found positive effects of mastery learning
+    programs on examination performance, stronger for weaker students and varying with mastery procedures,
+    design and content; self-paced mastery programs often reduced completion rates in college classes.
+  source: SRC-PAPER-177
+  section_or_page: abstract
+  evidence_strength: meta-analytic findings stated in the abstract
+  assumptions: pre-adaptive-software literature (1990)
+  counterevidence: time-on-task may increase; self-paced completion may fall
+  date: 2026-12-29
+- id: CLM-0282
+  claim: The ICAP framework classifies cognitive engagement into Interactive, Constructive, Active
+    and Passive modes and hypothesizes that learning increases from Passive toward Interactive; the
+    authors state the hypothesis's limitations and caveats.
+  source: SRC-PAPER-178
+  section_or_page: abstract
+  evidence_strength: framework stated in the abstract
+  assumptions: a hypothesis with the authors' own caveats
+  counterevidence: not itself a measured outcome for any particular course
+  date: 2026-12-29
+- id: CLM-0283
+  claim: A meta-analysis of undergraduate STEM courses found that active learning raises examination
+    performance (about half a letter grade) and that failure rates under traditional lecturing are
+    55% higher than under active learning.
+  source: SRC-PAPER-179
+  section_or_page: abstract
+  evidence_strength: meta-analytic findings stated in the abstract
+  assumptions: undergraduate STEM courses
+  counterevidence: domain and level specific; active learning varies in form and intensity
+  date: 2026-12-29
+- id: CLM-0284
+  claim: 'Performance during instruction is an unreliable index of long-term learning: improvements
+    in performance can fail to yield learning, some manipulations have opposite effects on learning
+    and performance, and learners often misread their current performance as evidence of learning.'
+  source: SRC-PAPER-180
+  section_or_page: abstract
+  evidence_strength: integrative review stated in the abstract
+  assumptions: motor and verbal learning literatures plus metacognition
+  counterevidence: a review, not an experiment on any one course
+  date: 2026-12-29
+- id: CLM-0285
+  claim: 'Mayer''s Multimedia Learning organizes twelve instructional-design principles into three
+    goals: reducing extraneous processing, managing essential processing and fostering generative
+    processing, and states boundary conditions for each principle.'
+  source: SRC-PAPER-181
+  section_or_page: publisher description (Crossref)
+  evidence_strength: book description only
+  assumptions: no text of the book was read
+  counterevidence: scholarly book; principles have boundary conditions by the author's own statement
+  date: 2026-12-29
