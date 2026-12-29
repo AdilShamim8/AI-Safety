@@ -26,7 +26,7 @@ function labData(id) {
 
 function lab(id) {
   const ctx = makeContext();
-  for (const f of ['js/core/util.js', 'js/core/data.js', 'js/labs/_registry.js', `js/labs/${id}.js`]) loadScript(ctx, f);
+  for (const f of ['js/core/util.js', 'js/core/data.js', 'js/labs/registry.js', `js/labs/${id}.js`]) loadScript(ctx, f);
   const data = labData(id);
   ctx.ACADEMY_DEFINE(`labs.${id}`, data);
   return { A: ctx.Academy, data };

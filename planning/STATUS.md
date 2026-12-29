@@ -1741,3 +1741,20 @@ threshold intervals that its code does not compute; P06's overstated
 core-channel agreement and its stale "not-executed" paragraph) are
 recorded in the LAB03 and LAB06 messages for the projects' next revision.
 
+
+**FIX-05 (2026-12-29) — the live Academy had no lab registry.** GitHub
+Pages' Jekyll never publishes a path whose name starts with an underscore:
+`academy/js/labs/_registry.js` existed in the repository, resolved in the
+link checker and in every file:// audit, and was a 404 in production —
+read on the production URL, `Academy.labs` was undefined and the Practical
+Labs page rendered empty while CI and the Pages build stayed green. The
+registry is renamed to `js/labs/registry.js`; `validate_repo.py` refuses
+any publishable-type file under an underscore-leading path outside the
+code trees (a regression test feeds it the old layout); the Academy's
+index.html test refuses an underscore- or dot-leading asset reference.
+Import/Export on the production URL (`#/import`) was exercised with a
+headless browser: export downloads a JSON file, import restores it, a
+malformed file is refused with a message and the typed reset erases —
+that route is closed once the fix redeploys. Standing after FIX-05: 50
+genuine units; the 150-commit target is NOT reached and nothing was
+manufactured toward it.

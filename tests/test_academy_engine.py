@@ -79,6 +79,10 @@ def test_shell_html_is_self_contained_and_accessible() -> None:
     for src in srcs:
         assert not src.startswith(("http://", "https://", "//")), src
         assert (REPO / "academy" / src).is_file(), f"index.html references missing {src}"
+        # GitHub Pages' Jekyll never publishes an underscore- or dot-leading
+        # path: FIX-05 — the lab registry was a 404 in production while every
+        # file:// audit passed.
+        assert not any(part.startswith(("_", ".")) for part in Path(src).parts), src
     # the data registry must load before the first data file that calls it
     order = re.findall(r'<script src="([^"]+)"', html)
     assert (

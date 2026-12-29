@@ -212,18 +212,75 @@ def check_liquid(repo: Path) -> list:
     return errors
 
 
+# GitHub Pages' Jekyll never publishes a path whose component starts with an
+# underscore or a dot: the file exists in the repository, every local link and
+# file:// audit resolves, and production answers 404. Session 16 shipped
+# academy/js/labs/_registry.js this way — the live app had no lab registry.
+PUBLISHED_SUFFIXES = (
+    ".js",
+    ".mjs",
+    ".css",
+    ".html",
+    ".htm",
+    ".md",
+    ".markdown",
+    ".txt",
+    ".json",
+    ".yaml",
+    ".yml",
+    ".csv",
+    ".svg",
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".webp",
+    ".pdf",
+)
+# code trees the site never serves
+NOT_PUBLISHED_DIRS = {"src", "tests", "scripts"}
+
+
+def check_underscore(repo: Path) -> list:
+    """Flag tracked, publishable-type files under an underscore-leading path."""
+    errors = []
+    tracked = _tracked_files(repo)
+    if tracked is not None:
+        candidates = [f for f in tracked if f.is_file()]
+    else:
+        candidates = [
+            f
+            for f in repo.rglob("*")
+            if f.is_file() and ".git" not in f.parts and ".venv" not in f.parts
+        ]
+    for f in candidates:
+        if f.suffix.lower() not in PUBLISHED_SUFFIXES:
+            continue
+        rel = f.relative_to(repo)
+        if rel.parts[0] in NOT_PUBLISHED_DIRS:
+            continue
+        if any(part.startswith("_") for part in rel.parts[:-1]) or rel.name.startswith("_"):
+            errors.append(f"underscore-leading path is never published by GitHub Pages: {rel}")
+    return errors
+
+
 def main() -> int:
     repo = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
     if not (repo / ".git").exists():
         print(f"not a git repo: {repo}")
         return 2
-    errors = check_yaml(repo) + check_links(repo) + check_sizes(repo) + check_liquid(repo)
+    errors = (
+        check_yaml(repo)
+        + check_links(repo)
+        + check_sizes(repo)
+        + check_liquid(repo)
+        + check_underscore(repo)
+    )
     if errors:
         print("VALIDATION FAILED")
         for e in errors:
             print(f"  - {e}")
         return 1
-    print("validation OK: yaml schema, local links, file sizes, no Liquid")
+    print("validation OK: yaml schema, local links, file sizes, no Liquid, no hidden paths")
     return 0
 
 

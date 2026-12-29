@@ -243,6 +243,16 @@ Six catches this session, each now an instrument or a written rule:
    green (FIX-04). Two standing rules: the unit's gate targets include every
    test file the unit touches, and the full suite runs at least once per
    wave. Read CI after every push, not after every batch.
+8. **GitHub Pages never publishes an underscore-leading path.** Jekyll
+   drops every file and directory whose name starts with `_` or `.`:
+   `academy/js/labs/_registry.js` existed in the repository, resolved in
+   the link checker and in every file:// audit, and was a 404 in production
+   — the live app loaded without its lab registry and the Labs page rendered
+   empty (FIX-05). `validate_repo.py` now refuses any publishable-type file
+   under such a path outside the code trees, the Academy's index.html test
+   refuses an underscore- or dot-leading asset reference, and the registry
+   is renamed. A route on the production URL is verified by loading the
+   production URL — a file:// audit cannot see what the publisher drops.
 
 ## Session-5 lessons (2026-10-28)
 

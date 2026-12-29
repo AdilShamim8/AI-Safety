@@ -1,4 +1,4 @@
-/* academy/js/labs/_registry.js — the lab registry. A lab is data
+/* academy/js/labs/registry.js — the lab registry. A lab is data
    (data/labs/<id>.js: title, project, the project's real commands, params,
    and the cases derived from the repository's committed files) plus a pure
    function (js/labs/<id>.js) that re-implements the Python organism. The

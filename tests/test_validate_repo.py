@@ -172,3 +172,31 @@ def test_describing_a_liquid_token_in_words_is_allowed(tmp_path):
         "Never write a double-curly-brace Liquid sequence in a served file.\n", encoding="utf-8"
     )
     assert validate_repo.check_liquid(tmp_path) == []
+
+
+def test_underscore_leading_asset_is_caught(tmp_path):
+    """The 2026-12-29 production 404: GitHub Pages' Jekyll never publishes a
+    path that starts with an underscore, so academy/js/labs/_registry.js existed
+    in the repository, resolved in every local audit and file:// render, and was
+    a 404 on the live site — the app loaded without its lab registry."""
+    _make_git_repo(tmp_path)
+    app = tmp_path / "academy" / "js" / "labs"
+    app.mkdir(parents=True)
+    (app / "_registry.js").write_text("// registry\n", encoding="utf-8")
+    (app / "registry.js").write_text("// registry\n", encoding="utf-8")
+    (tmp_path / "_drafts" / "page.md").parent.mkdir()
+    (tmp_path / "_drafts" / "page.md").write_text("draft\n", encoding="utf-8")
+    errors = validate_repo.check_underscore(tmp_path)
+    assert any("labs/_registry.js" in e for e in errors), errors
+    assert any("_drafts/page.md" in e for e in errors), errors
+    assert not any("labs/registry.js" in e for e in errors), errors
+
+
+def test_underscore_in_code_trees_is_exempt(tmp_path):
+    _make_git_repo(tmp_path)
+    # a private Python module and a test helper are never served content
+    (tmp_path / "src" / "pkg" / "_helpers.js").parent.mkdir(parents=True)
+    (tmp_path / "src" / "pkg" / "_helpers.js").write_text("x\n", encoding="utf-8")
+    (tmp_path / "tests").mkdir()
+    (tmp_path / "tests" / "_suite_canon.py").write_text("x = 1\n", encoding="utf-8")
+    assert validate_repo.check_underscore(tmp_path) == []

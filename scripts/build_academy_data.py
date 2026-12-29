@@ -43,11 +43,18 @@ def _ids(subdir: str) -> list[str]:
 
 
 def _code_ids(subdir: str) -> list[str]:
-    """ids of the lab/viz code files (the `_registry` is infrastructure)."""
+    """ids of the lab/viz code files (`js/labs/registry.js` is infrastructure, not a lab).
+
+    The registry file is named without a leading underscore on purpose: GitHub
+    Pages' Jekyll never publishes an underscore-leading path (session 16, FIX-05 —
+    the lab registry was a 404 in production while every file:// audit passed).
+    """
     d = ACADEMY / "js" / subdir
     if not d.exists():
         return []
-    return sorted(p.stem for p in d.glob("*.js") if not p.stem.startswith("_"))
+    return sorted(
+        p.stem for p in d.glob("*.js") if not p.stem.startswith("_") and p.stem != "registry"
+    )
 
 
 def build_manifest() -> dict:
