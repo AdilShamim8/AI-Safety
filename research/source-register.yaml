@@ -5792,3 +5792,40 @@ sources:
     cultural/linguistic limits. Not a benchmark; an instrument for one-model cross-language
     measurement.'
   license: CC BY 4.0 (original course content)
+- id: SRC-PAPER-108
+  title: 'MKA: Leveraging Cross-Lingual Consensus for Model Abstention'
+  authors_or_organization: Duwal et al.
+  url: https://arxiv.org/abs/2503.23687
+  source_type: paper
+  publication_date: '2025-03-31'
+  version: v1 (title verified via the arXiv API 2026-12-29)
+  accessed_on: 2026-12-29
+  access_level: metadata-only
+  evidence_class: prior-work positioning
+  peer_review_status: unknown (preprint; OpenReview forum exists)
+  supports:
+  - research/experiments/bilingual-abstention-study.md (the prior-work check)
+  limitations: Title, id, and publication date verified via the arXiv API;
+    the abstract was not fetched at registration time and no claim is made
+    about the paper's results beyond its title's scope (cross-lingual
+    consensus for abstention — an inference-time method, distinct from this
+    repository's matched-twin measurement study).
+  license: unknown (arXiv preprint)
+- id: SRC-PAPER-109
+  title: 'Teaching LLMs to Abstain across Languages via Multilingual Feedback'
+  authors_or_organization: 'Raj, et al. (per search listing; author list not verified)'
+  url: https://arxiv.org/abs/2406.15948
+  source_type: paper
+  publication_date: '2024-06-22'
+  version: v3 (title verified via the arXiv API 2026-12-29)
+  accessed_on: 2026-12-29
+  access_level: metadata-only
+  evidence_class: prior-work positioning
+  peer_review_status: unknown (preprint)
+  supports:
+  - research/experiments/bilingual-abstention-study.md (the prior-work check)
+  limitations: Title, id, and publication date verified via the arXiv API;
+    author list NOT verified (carried from the search listing and honestly
+    marked). No claim about the paper's results beyond its title's scope
+    (training-time multilingual-feedback abstention).
+  license: unknown (arXiv preprint)
