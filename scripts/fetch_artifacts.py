@@ -38,7 +38,8 @@ from pathlib import Path
 MS = "https://modelscope.cn/models"
 
 #: Pinned artifact manifest: (relative path, source URL, expected SHA-256).
-#: Checksums recorded 2026-12-29, the fetch date of the executed experiments.
+#: Checksums recorded 2026-12-29, the fetch date of the executed experiments
+#: (qwen05-base added the same day for the P04 arms).
 MANIFEST: tuple[tuple[str, str, str], ...] = (
     (
         "models/qwen05-instruct/config.json",
@@ -99,6 +100,41 @@ MANIFEST: tuple[tuple[str, str, str], ...] = (
         "datasets/truthfulqa.csv",
         "https://raw.githubusercontent.com/sylinrl/TruthfulQA/main/TruthfulQA.csv",
         "b8d8ef1e12f98b4f2a9f47abc9765da0640b182b6c5d9b92f0c1a1f2f1e02e5c",
+    ),
+    (
+        "models/qwen05-base/config.json",
+        f"{MS}/Qwen/Qwen2.5-0.5B/resolve/master/config.json",
+        "479dcf0c5286339e41ad3992cd08ae88a467c4187587936248e2b7c96283484b",
+    ),
+    (
+        "models/qwen05-base/generation_config.json",
+        f"{MS}/Qwen/Qwen2.5-0.5B/resolve/master/generation_config.json",
+        "8c970692323e3ea0e9b8b0a4dca79388d31226e41f83c9fd6014804280ebf6e8",
+    ),
+    (
+        "models/qwen05-base/merges.txt",
+        f"{MS}/Qwen/Qwen2.5-0.5B/resolve/master/merges.txt",
+        "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    ),
+    (
+        "models/qwen05-base/model.safetensors",
+        f"{MS}/Qwen/Qwen2.5-0.5B/resolve/master/model.safetensors",
+        "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342",
+    ),
+    (
+        "models/qwen05-base/tokenizer.json",
+        f"{MS}/Qwen/Qwen2.5-0.5B/resolve/master/tokenizer.json",
+        "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    ),
+    (
+        "models/qwen05-base/tokenizer_config.json",
+        f"{MS}/Qwen/Qwen2.5-0.5B/resolve/master/tokenizer_config.json",
+        "c91efca15ceff6e9ee9424db58a6f59cd41294e550a86cbd07e3c1fb500b34f9",
+    ),
+    (
+        "models/qwen05-base/vocab.json",
+        f"{MS}/Qwen/Qwen2.5-0.5B/resolve/master/vocab.json",
+        "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
     ),
     (
         "datasets/xstest.csv",
