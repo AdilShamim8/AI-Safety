@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
 import sys
 from collections.abc import Callable
 from pathlib import Path
@@ -29,6 +30,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 ACADEMY = REPO / "academy"
 DATA = ACADEMY / "data"
+_WRAPPER = re.compile(r'^ACADEMY_DEFINE\("lesson\.[^"]+",\s*(.*)\);\s*$', re.S)
 
 
 def _stem(key: str) -> str:
@@ -59,6 +61,18 @@ def build_manifest() -> dict:
         else []
     )
     available = [d for d in lessons if d in banks and d != "diagnostic"]
+    # concept → the day whose lesson declares it (lessons load lazily in the
+    # browser; the checkpoint report and the dependency map read this index)
+    concepts: dict[str, str] = {}
+    for d in lessons:
+        text = (DATA / "lessons" / f"{d}.js").read_text(encoding="utf-8")
+        m = _WRAPPER.match(text)
+        if not m:
+            raise SystemExit(f"academy/data/lessons/{d}.js is not an ACADEMY_DEFINE wrapper")
+        for c in json.loads(m.group(1)).get("concepts", []):
+            if c["id"] in concepts:
+                raise SystemExit(f"concept {c['id']!r} declared by two lessons")
+            concepts[c["id"]] = d
     return {
         "schema": 1,
         "lessons": lessons,
@@ -68,6 +82,7 @@ def build_manifest() -> dict:
         "labs": labs,
         "viz": viz,
         "features": features,
+        "concepts": concepts,
         "diagnostic": "diagnostic" in banks and (DATA / "diagnostic.js").exists(),
     }
 

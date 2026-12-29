@@ -112,7 +112,7 @@
         if (opts.onAnswer) opts.onAnswer(r);
       });
       var hintBtn = null;
-      if (item.hint) {
+      if (item.hint && !opts.noHints) {
         hintBtn = U.el('button', { type: 'button', class: 'btn btn-secondary btn-small', text: 'Show a hint' });
         hintBtn.addEventListener('click', function () {
           state.hinted = true;

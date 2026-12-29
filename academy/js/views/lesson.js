@@ -37,6 +37,17 @@
       holder.appendChild(landing(meta));
       return node;
     }
+    if (meta.kind === 'checkpoint') {
+      holder.appendChild(U.el('p', { class: 'muted', text: 'Loading the checkpoint…' }));
+      A.loadKeys(['checkpoint.' + day, 'bank.' + day, 'lesson.' + day]).then(function () {
+        U.clear(holder);
+        holder.appendChild(checkpointPanel(day, meta, { heading: true }));
+      }, function (err) {
+        U.clear(holder);
+        holder.appendChild(landing(meta, 'The checkpoint for this day is landing (' + err.message + ').'));
+      });
+      return node;
+    }
     holder.appendChild(U.el('p', { class: 'muted', text: 'Loading Day ' + String(meta.number).padStart(2, '0') + '…' }));
     A.loadKeys(['lesson.' + day, 'bank.' + day]).then(function (data) {
       U.clear(holder);
@@ -53,6 +64,104 @@
       U.clear(holder);
       holder.appendChild(landing(meta, String(e && e.message || e)));
     });
+    return node;
+  }
+
+  /* The cumulative checkpoint (Days 07, 15, 24, 30): one item at a time,
+     unassisted, then the competency report — sections, concepts with the day
+     that teaches each weak one, what was queued for remediation, and the
+     artifact (the report plus the learner's own reflection). */
+  function checkpointPanel(day, meta, opts) {
+    opts = opts || {};
+    var CP = A.checkpoint;
+    var node = U.el('section', { class: 'checkpoint' });
+    var holder = U.el('div', {});
+    node.appendChild(holder);
+    function pct(x) { return Math.round(100 * x) + '%'; }
+    function draw() {
+      U.clear(holder);
+      var cp = CP.data(day);
+      var status = CP.status(day);
+      if (opts.heading) holder.appendChild(U.el('h1', { text: meta.title }));
+      if (!cp) { holder.appendChild(U.el('p', { class: 'notice notice-warn', text: 'The checkpoint for this day has not landed yet.' })); return; }
+      if (status === 'new') {
+        holder.appendChild(U.el('p', { html: U.paragraphs(cp.intro || ('A cumulative, unassisted test of what you learned in ' + (cp.covers || []).map(function (d) { return d.replace('day-', 'Day '); }).join(', ') + '.')) }));
+        var secs = U.el('ul');
+        cp.sections.forEach(function (s) { secs.appendChild(U.el('li', {}, [U.el('strong', { text: s.title + '. ' }), document.createTextNode(s.items.length + ' items')])); });
+        holder.appendChild(secs);
+        holder.appendChild(U.el('p', { class: 'small muted', text: 'Unassisted: no hints, and a "not sure" does not count toward the pass. The pass needs ' + pct(cp.passFraction) + ' of answers clean. Five to fifteen items per section cannot resolve a rate finely — the report carries intervals, not just scores.' }));
+        var go = U.el('button', { type: 'button', class: 'btn', text: 'Begin the checkpoint' });
+        go.addEventListener('click', function () { CP.begin(day); draw(); });
+        holder.appendChild(U.el('div', { class: 'btn-row' }, [go]));
+        return;
+      }
+      if (status === 'running') {
+        var cur = CP.current(day);
+        if (!cur) { CP.finish(day); draw(); return; }
+        var p = cur.position;
+        holder.appendChild(U.el('div', { class: 'meter', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': p.of, 'aria-valuenow': p.index, 'aria-label': 'Checkpoint progress' }, [U.el('span', { style: 'width:' + Math.round(100 * p.index / p.of) + '%' })]));
+        holder.appendChild(U.el('p', { class: 'small muted', text: 'Section ' + (p.sectionIndex + 1) + ' of ' + p.ofSections + ' — ' + cur.section.title + ' · item ' + (p.inSection + 1) + ' of ' + p.ofItems + ' · ' + (p.index + 1) + ' of ' + p.of + ' overall' }));
+        holder.appendChild(UI.question(cur.item, { source: 'checkpoint', noHints: true, onAnswer: function (r) {
+          CP.answer(day, r);
+          setTimeout(draw, 1100);
+        } }));
+        return;
+      }
+      // done: the competency report
+      var rep = CP.report(day);
+      if (!rep) { holder.appendChild(U.el('p', { class: 'notice notice-warn', text: 'The checkpoint finished without a report; retake it.' })); return; }
+      holder.appendChild(U.el('h2', { text: rep.title }));
+      var verdict = U.el('div', { class: 'notice ' + (rep.passed ? 'notice-ok' : 'notice-warn') }, [
+        U.el('strong', { text: rep.passed ? 'Passed. ' : 'Not passed. ' }),
+        document.createTextNode(rep.clean + ' of ' + rep.of + ' clean (' + pct(rep.clean / rep.of) + ', Wilson 95% interval [' + pct(rep.interval.lo) + ', ' + pct(rep.interval.hi) + ']); ' + pct(rep.passFraction) + ' needed.'),
+      ]);
+      holder.appendChild(verdict);
+      var host = U.el('div', { class: 'viz-host' });
+      holder.appendChild(host);
+      if (A.viz) A.viz.render('chart-interval', host, { points: rep.sections.map(function (s) { return { label: s.title, value: s.of ? s.clean / s.of : 0, lo: s.interval.lo, hi: s.interval.hi }; }) }, { caption: 'Clean fraction per section with Wilson 95% intervals.' });
+      holder.appendChild(A.labsUI.table(['section', 'clean / of', 'interval', ''], rep.sections.map(function (s) { return [s.title, s.clean + ' / ' + s.of, '[' + pct(s.interval.lo) + ', ' + pct(s.interval.hi) + ']', rep.failedSections.indexOf(s.id) >= 0 ? 'weak' : '']; }), 'Sections.'));
+      var rows = rep.concepts.map(function (c) {
+        var d = c.day;
+        var cell = U.el('td');
+        if (d && R.has('/lesson/:day')) cell.appendChild(R.link('/lesson/' + d, d.replace('day-', 'Day '), 'link')); else cell.textContent = d || '—';
+        return [c.concept, c.clean + ' / ' + c.of, '[' + pct(c.interval.lo) + ', ' + pct(c.interval.hi) + ']', cell];
+      });
+      var tw = U.el('div', { class: 'tabwrap' });
+      var t = U.el('table', { class: 'dtable' });
+      t.appendChild(U.el('caption', { text: 'Per concept, weakest first, with the day that teaches it.' }));
+      var thead = U.el('tr'); ['concept', 'clean / of', 'interval', 'taught on'].forEach(function (h) { thead.appendChild(U.el('th', { scope: 'col', text: h })); });
+      var th = U.el('thead'); th.appendChild(thead); t.appendChild(th);
+      var tb = U.el('tbody');
+      rows.forEach(function (r) { var tr = U.el('tr'); tr.appendChild(U.el('th', { scope: 'row', text: r[0] })); tr.appendChild(U.el('td', { text: r[1] })); tr.appendChild(U.el('td', { text: r[2] })); tr.appendChild(r[3]); tb.appendChild(tr); });
+      t.appendChild(tb); tw.appendChild(t); holder.appendChild(tw);
+      if (rep.weak.length) holder.appendChild(U.el('div', { class: 'notice notice-warn' }, [U.el('strong', { text: 'Weak skills: ' }), document.createTextNode(rep.weak.join(', ') + '. A different question on each is queued in your remediation list (Practice Arena) — the failed question itself never comes back as remediation.')]));
+      else holder.appendChild(U.el('p', { class: 'small muted', text: 'No weak skill below the pass fraction.' }));
+      // the artifact: the generated report + the learner's reflection
+      var saved = A.store.get().artifacts[day];
+      var ta = U.el('textarea', { rows: 4, 'aria-label': 'Your reflection' });
+      ta.value = saved && saved.reflection ? saved.reflection : '';
+      holder.appendChild(U.el('p', { class: 'small muted', text: 'The competency report above is written from your answers. To keep it as this day\'s artifact, write your reflection in a sentence or two (what you will revisit and when) and save:' }));
+      holder.appendChild(ta);
+      var fb = U.el('div', { 'aria-live': 'polite' });
+      var save = U.el('button', { type: 'button', class: 'btn', text: 'Save my competency report and reflection' });
+      save.addEventListener('click', function () {
+        var text = ta.value.trim();
+        if (text.length < 20) { fb.textContent = 'Write a sentence or two first.'; return; }
+        A.activity.selfAssess(day, 'artifact', { title: rep.title, text: CP.reportText(day, rep) + '\n\nMy reflection:\n' + text, reflection: text, rubric: {}, generated: 'the report was written from the learner\'s answers; the reflection is the learner\'s' });
+        if (A.activity.completeDay) A.activity.completeDay(day);
+        U.clear(fb);
+        fb.appendChild(U.el('div', { class: 'feedback ok', text: 'Saved as this day\'s artifact.' }));
+        A.updateNav();
+        if (opts.onSaved) opts.onSaved();
+      });
+      holder.appendChild(U.el('div', { class: 'btn-row' }, [save]));
+      holder.appendChild(fb);
+      var retake = U.el('button', { type: 'button', class: 'btn btn-secondary', text: 'Retake the checkpoint' });
+      retake.addEventListener('click', function () { if (window.confirm('Retake? The previous report is replaced (answers already recorded stay in your review queue).')) { CP.reset(day); draw(); } });
+      holder.appendChild(U.el('div', { class: 'btn-row' }, [retake]));
+      holder.appendChild(R.link('/path', 'Back to the 30-day path', 'link'));
+    }
+    draw();
     return node;
   }
 

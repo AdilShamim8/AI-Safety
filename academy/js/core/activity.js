@@ -43,8 +43,11 @@
     var remediation = null;
     if (outcome === 'wrong' && item.concept) {
       var idx = ACT.index();
-      var other = A.select.remediation(idx, item, { states: st.items });
-      remediation = { concept: item.concept, level: item.level, failedItem: itemId, at: now, assigned: other ? [other.id] : [], resolvedAt: null };
+      // never hand back an item another open remediation already assigned
+      var used = {};
+      st.remediation.forEach(function (r) { if (!r.resolvedAt) (r.assigned || []).forEach(function (id) { used[id] = true; }); });
+      var other = A.select.remediation(idx, item, { states: st.items, exclude: used });
+      remediation = { concept: item.concept, level: item.level, failedItem: itemId, at: now, assigned: other ? [other.id] : [], resolvedAt: null, day: item.day || null };
     }
     A.store.update(function (s) {
       if (outcome !== 'self') s.items[itemId] = next;
