@@ -90,10 +90,11 @@
     return out;
   };
 
-  M.summary = function (log) {
+  M.summary = function (log, opts) {
+    // opts.capstone: {selfAssessedTop} — the only source of the research level
     var grouped = M.byConcept(log);
     var concepts = Object.keys(grouped).map(function (c) {
-      var r = M.concept(grouped[c]);
+      var r = M.concept(grouped[c], opts);
       r.concept = c;
       return r;
     });

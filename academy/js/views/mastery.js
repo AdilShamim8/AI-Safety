@@ -31,7 +31,7 @@
   function content() {
     var M2 = A.mastery;
     var s = A.store.get();
-    var summ = M2.summary(s.log);
+    var summ = M2.summary(s.log, { capstone: s.days['day-29'] });
     var manifest = A.get('manifest') || { lessons: [], concepts: {} };
     var box = U.el('div', {});
     box.appendChild(U.el('p', { text: 'Every level below is established only by your own clean answers: two correct unhinted attempts at that level; for application and above, in two different study sessions; independent transfer also needs an attempt three days or more after first contact; research competence is only ever your own capstone rubric assessment, marked as self-assessed. A level counts only when every level below it holds.' }));

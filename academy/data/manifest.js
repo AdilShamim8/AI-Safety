@@ -42,6 +42,7 @@ ACADEMY_DEFINE("manifest", {
   "charts"
  ],
  "features": [
+  "capstone",
   "diagnostic",
   "interview",
   "io",
@@ -54,6 +55,7 @@ ACADEMY_DEFINE("manifest", {
   "portfolio",
   "practice",
   "question",
+  "research",
   "review",
   "start"
  ],

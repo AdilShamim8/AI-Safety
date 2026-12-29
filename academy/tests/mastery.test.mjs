@@ -123,3 +123,15 @@ test('day status follows demonstrated performance, never time on page', () => {
   assert.strictEqual(M.dayStatus(state, 'day-05', []), 'complete');
   assert.strictEqual(M.dayStatus({ days: {}, log: [] }, 'day-06', []), 'not-started');
 });
+
+test('the summary carries the capstone option: research shows in the counts only through the learner\'s own rubric', () => {
+  const { mastery: M } = engine();
+  const base = [at(0, 'recognition'), at(0, 'recognition'), at(0, 'recall'), at(0, 'recall'), at(0, 'application'), at(4, 'application'), at(5, 'analysis'), at(9, 'analysis'), at(0, 'transfer'), at(4, 'transfer')];
+  const plain = M.summary(base);
+  assert.strictEqual(plain.counts.transfer, 1);
+  assert.strictEqual(plain.counts.research, 0, 'no capstone, no research level');
+  const withCapstone = M.summary(base, { capstone: { selfAssessedTop: true } });
+  assert.strictEqual(withCapstone.counts.research, 1);
+  assert.strictEqual(withCapstone.concepts[0].researchSelfAssessed, true, 'and it is labelled as self-assessed');
+  assert.strictEqual(withCapstone.meanEstimate, 1);
+});
