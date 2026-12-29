@@ -29,7 +29,8 @@ ACADEMY_DEFINE("manifest", {
   "day-26",
   "day-27",
   "day-28",
-  "day-29"
+  "day-29",
+  "day-30"
  ],
  "banks": [
   "day-01",
@@ -61,6 +62,7 @@ ACADEMY_DEFINE("manifest", {
   "day-27",
   "day-28",
   "day-29",
+  "day-30",
   "diagnostic"
  ],
  "available": [
@@ -92,12 +94,14 @@ ACADEMY_DEFINE("manifest", {
   "day-26",
   "day-27",
   "day-28",
-  "day-29"
+  "day-29",
+  "day-30"
  ],
  "checkpoints": [
   "day-07",
   "day-15",
-  "day-24"
+  "day-24",
+  "day-30"
  ],
  "labs": [
   "assurance-dossier",
