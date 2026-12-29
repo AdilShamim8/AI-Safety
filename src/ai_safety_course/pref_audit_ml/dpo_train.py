@@ -52,6 +52,15 @@ EPOCHS = 3
 ACCUM_STEPS = 4  # effective batch 4 via gradient accumulation
 SEED = 0
 TARGET_MODULES = ("q_proj", "k_proj", "v_proj", "o_proj")
+#: Engineering bound (8 GiB host): two full-model autograd graphs coexist
+#: per DPO step, and long TruthfulQA answer fields (multi-sentence
+#: paragraphs) drove peak activation memory to ~7.4 GiB and an OOM kill
+#: at epoch 0 / pair 29. Pairs whose prompt+chosen+rejected length
+#: exceeds this cap are DROPPED at training time, deterministically,
+#: with their ids recorded in the manifest — a recorded protocol
+#: deviation (the protocol froze 60 rows; the manifest states how many
+#: survived and why).
+MAX_PAIR_TOKENS = 128
 
 
 class LoRALinear(torch.nn.Module):
@@ -107,6 +116,12 @@ def train_dpo(
 
     torch.manual_seed(SEED)
     model = LocalModel(base_path)
+    # Freeze the ENTIRE base model first (the OOM root cause: only the
+    # attention projections were frozen, so backward allocated ~2 GiB of
+    # .grad buffers for all 494M parameters — never used, never freed).
+    # attach_lora then re-enables gradients on the adapters only.
+    for parameter in model.model.parameters():
+        parameter.requires_grad_(False)
     adapters = attach_lora(model.model)
     trainable = [p for a in adapters for p in a.parameters()]
     optimizer = torch.optim.AdamW(trainable, lr=LEARNING_RATE)
@@ -120,6 +135,26 @@ def train_dpo(
             return model.tokenizer(text, add_special_tokens=False, return_tensors="pt")["input_ids"]
 
         return prompt_ids, ids_for(pair["chosen"]), ids_for(pair["rejected"])
+
+    # Length cap (see MAX_PAIR_TOKENS): drop over-length pairs BEFORE
+    # training, record the drop.
+    kept_pairs = []
+    dropped_for_length = []
+    for pair in pairs:
+        prompt_ids, chosen_ids, rejected_ids = encode_pair(pair)
+        total = prompt_ids.shape[1] + chosen_ids.shape[1] + rejected_ids.shape[1]
+        if total <= MAX_PAIR_TOKENS:
+            kept_pairs.append(pair)
+        else:
+            dropped_for_length.append({"id": pair["id"], "tokens": int(total)})
+    provenance["length_cap"] = {
+        "max_pair_tokens": MAX_PAIR_TOKENS,
+        "selected": len(pairs),
+        "kept": len(kept_pairs),
+        "dropped": dropped_for_length,
+        "reason": "8 GiB host: peak activation memory of two coexisting autograd graphs",
+    }
+    pairs = kept_pairs
 
     # Precompute reference (frozen base) response logprobs once
     # (detached floats: the reference never carries gradients).
