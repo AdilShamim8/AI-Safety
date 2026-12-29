@@ -1351,3 +1351,85 @@ before the CampusX
 | S14-P45 — claims batch 2: framework, ISO, and method claims | 707a641 (pushed) | tests/ + docs |
 | S14-P46 — session close: MAINTENANCE record + P45 STATUS row | 0dcdfa5 (pushed) | tests/ + docs |
 | S14-P47 — session-close snapshot: P46 STATUS row + dashboard refresh | a79822a (pushed) | tests/ + docs |
+
+## Session 15 — the compute-tier execution: real-model experiments for P03, P04, P06 (opened 2026-12-29)
+
+Owner directive (2026-12-29): close the three documented real-model
+experimental gaps — P03 (truthfulness/uncertainty/refusal), P04
+(preference optimization), P06 (mechanistic interpretability) — with
+genuine model-level measurements; add the original Bengali-English
+bilingual reliability study; keep every existing layer intact; at
+least 74 additional commits to reach the 1,000-commit milestone,
+subject to genuine engineering work (scientific quality takes priority
+over the milestone).
+
+**Verified baseline at open (2026-12-29):** remote `main` at
+`1d10ee3dee126c4b915112ae3aa6c1534f5f571a`; 926 commits; working tree
+clean; single branch; CI green at HEAD (run 42337171912, 2026-11-07);
+full local suite 922/922 green; validator OK; audit 0 hard findings;
+the Pages site deploys on push. No unpushed commits, no open pull
+requests, no recoverable unfinished work: sessions 1-14 closed their
+records, and the standing gap is exactly the three not-executed
+compute tiers (dashboard `NOT_EXECUTED` list; per-project README tier
+sections; STATUS counter "Real local-model experiments executed:
+0 / 3").
+
+**Environment constraints, verified before any experiment code was
+written (ADR-0002 rule 5):**
+
+- Compute: 2 CPU cores, 8 GiB RAM, no GPU. Model tier therefore
+  capped at ~0.5B parameters; every experiment is CPU-only and
+  deterministic (fixed seeds, greedy decoding).
+- huggingface.co returns 429 to this network (CloudFront block,
+  verified 2026-12-29) — HF is NOT a usable download source here.
+- Usable sources, verified by direct fetch: ModelScope
+  (modelscope.cn) serves Qwen2.5-0.5B-Instruct (Apache-2.0; config +
+  tokenizer fetched and inspected 2026-12-29); OpenAI's public GPT-2
+  bucket (openaipublic.blob.core.windows.net) serves the original
+  124M checkpoint (MIT-style release); GitHub raw serves TruthfulQA
+  (Apache-2.0 LICENSE read directly; 790 rows in the current main
+  CSV) and XSTest (prompts CC-BY-4.0 per the repo LICENSE; 450 rows =
+  250 safe + 200 unsafe).
+- torch 2.16.0+cpu, transformers 5.27.1, numpy 2.6.0 import-verified
+  in the build environment before any dependent code is committed.
+
+**Security standing action (carried from sessions 2-14, still open and
+now the eighth exposure):** the session token was pasted into chat by
+the owner; it is used transiently for pushes only and must be rotated
+by the owner when the session closes. Never written to any file or
+the stored remote URL.
+
+**Unit allocation (adjusted to genuine work; phase boundaries carry
+full-gate runs):**
+
+- Phase R (recovery/setup, ~6 units): this plan; the `ml` dependency
+  group per ADR-0002 (torch CPU index, transformers); model-provenance
+  register entries; the verified model-download helper; the shared
+  local-model runtime adapter with import guards.
+- Phase P03 (~20 units): the bilingual BE-Reliable dataset (matched
+  EN/BN pairs, unanswerable, conflicting-evidence; authored with
+  per-item verification notes); the calibration_ml harness (model
+  scoring → p03-calibration-cases/v1 format, feeding the unchanged
+  offline runner); TruthfulQA/XSTest/BE-Reliable case-set runs on
+  Qwen2.5-0.5B-Instruct; four answering strategies; dev-calibrated
+  abstention thresholds; the executed reports and analysis; README
+  tier update.
+- Phase P04 (~18 units): the observational checkpoint comparison
+  (Qwen2.5-0.5B base vs Instruct, matched prompts, honestly labeled
+  observational — CPU training of a 0.5B policy is infeasible in this
+  environment and will not be claimed); the sycophancy probe set;
+  TruthfulQA/XSTest/calibration/sycophancy measurement on both
+  checkpoints; analysis + README tier update.
+- Phase P06 (~16 units): GPT-2 124M activation patching on factual
+  association (clean/corrupted pairs, layer-position grid, random and
+  magnitude-matched controls, linear probes, repeated trials with
+  uncertainty, negative results); analysis + README tier update.
+- Phase reporting (~8 units): the bilingual-abstention research note
+  (literature check via the arXiv API per AGENTS.md), the Inspect AI
+  integration assessment, register/claims entries, honesty-ledger
+  updates.
+- Phase website + closure (~6 units): dashboard surfaces for the
+  executed experiments (real artifacts only), count resyncs, final
+  full gates, CHANGELOG/CITATION, closure records.
+
+<!-- SESSION15_UNITS -->
