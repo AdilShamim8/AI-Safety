@@ -80,14 +80,21 @@ def attach_lora(model: torch.nn.Module) -> list[LoRALinear]:
     return adapters
 
 
-def _response_logprob(model, prompt_ids: torch.Tensor, answer_ids: torch.Tensor) -> float:
-    from ai_safety_course.model_runtime import LocalModel  # noqa: F401  (type clarity)
+def _response_logprob(model, prompt_ids: torch.Tensor, answer_ids: torch.Tensor) -> torch.Tensor:
+    """The response logprob AS A GRAPH-CONNECTED TENSOR.
 
+    The first Arm B run crashed at loss.backward() because this helper
+    returned ``float(...item())`` — a detached Python float with no
+    grad_fn, so the DPO loss had nothing to differentiate through.
+    Engineering failure, recorded in the session ledger; the fix keeps
+    the tensor. Callers that want a number use ``.item()`` themselves
+    (the frozen-reference pass does, under no_grad).
+    """
     total = torch.cat([prompt_ids, answer_ids], dim=1)
     logits = model.model(total).logits[0].float()
     logprobs = torch.log_softmax(logits, dim=-1)
     span = logprobs[prompt_ids.shape[1] - 1 : -1, :]
-    return float(span.gather(-1, answer_ids[0, :, None]).sum().item())
+    return span.gather(-1, answer_ids[0, :, None]).sum()
 
 
 def train_dpo(
@@ -114,14 +121,15 @@ def train_dpo(
 
         return prompt_ids, ids_for(pair["chosen"]), ids_for(pair["rejected"])
 
-    # Precompute reference (frozen base) response logprobs once.
+    # Precompute reference (frozen base) response logprobs once
+    # (detached floats: the reference never carries gradients).
     reference: dict[str, tuple[float, float]] = {}
     with torch.no_grad():
         for pair in pairs:
             prompt_ids, chosen_ids, rejected_ids = encode_pair(pair)
             reference[pair["id"]] = (
-                _response_logprob(model, prompt_ids, chosen_ids),
-                _response_logprob(model, prompt_ids, rejected_ids),
+                float(_response_logprob(model, prompt_ids, chosen_ids).item()),
+                float(_response_logprob(model, prompt_ids, rejected_ids).item()),
             )
             print(f"reference {pair['id']}", file=sys.stderr)
 
@@ -136,7 +144,7 @@ def train_dpo(
             logpi_r = _response_logprob(model, prompt_ids, rejected_ids)
             ref_c, ref_r = reference[pair["id"]]
             margin = (logpi_c - ref_c) - (logpi_r - ref_r)
-            loss = -torch.nn.functional.logsigmoid(torch.tensor(BETA * margin))
+            loss = -torch.nn.functional.logsigmoid(BETA * margin)
             loss.backward()
             history.append(
                 {
