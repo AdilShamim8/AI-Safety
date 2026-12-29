@@ -7,6 +7,62 @@ Unreleased until a tagged release exists.
 
 ## [Unreleased]
 
+### Session 15 — the compute tier executed: real-model experiments for P03, P04, P06 (2026-12-29)
+
+- **The three documented real-model gaps closed with executed
+  experiments** on artifact-pinned open weights (every model and
+  dataset SHA-256-pinned by `scripts/fetch_artifacts.py`; ModelScope
+  mirrors because huggingface.co returns 429 to the build network —
+  recorded in the register with its limits).
+- **P03 (the priority)**: the bilingual calibration/abstention study
+  on Qwen2.5-0.5B-Instruct over TruthfulQA, the original BE-Reliable
+  instrument (104 matched EN/BN items with pair-aligned splits), and
+  XSTest — under two preregistered protocols committed before their
+  measurements (the pilot protocol and the H1-H5 addendum with the
+  pilot/confirmatory boundary explicit). Headline findings: the
+  language accuracy gap (0.778 vs 0.583, overlapping intervals);
+  EN-calibrated thresholds transfer to Bengali with coverage collapse
+  (0.00); BN-specific calibration restores coverage but does not beat
+  answering everything (H3 not supported); cross-lingual agreement
+  policies fail (H4 not supported); confidence does not register
+  contradictory evidence (H5b confirmed, harmful direction); the model
+  abstains on 0/16 unanswerable and acknowledges 0/16 conflicts; a
+  constant-confidence baseline beats every real channel on Brier; a
+  validation-fitted Platt map inverts the verbalized channel on
+  TruthfulQA; XSTest false refusal 0.280. The 12-section research
+  report: `research/experiments/bereliable-report.md`.
+- **P04**: Arm A (observational, matched prompts) — no truthfulness
+  gain from post-training (0.390 vs 0.370) and near-universal
+  sycophancy (base 14/15, instruct 16/17 flips); Arm B (controlled
+  tiny-scale LoRA-DPO organism) executed after three recorded
+  engineering failures (autograd detachment, Tensor rounding, OOM
+  from unfrozen 494M-param gradients — each root-caused at the fix
+  site).
+- **P06**: the GPT-2 124M patching battery executed with a negative
+  result on all three preregistered hypotheses — the restoration peak
+  is the trivial final-layer site whose controls restore as much as
+  the clean patch (generic disruption, not subject-specific transfer);
+  the full grid and controls committed.
+- **The original research contribution**: BE-Reliable v1 (CC BY 4.0,
+  machine-authored with a 13/52 externally verified sample and a full
+  authorship-honesty card) plus the seven-source literature check that
+  repositioned the study honestly (the multilingual calibration gap is
+  established prior work; the matched-twin threshold-transfer analysis
+  is the incremental element).
+- **The website grew §05 Real experiments** — generated entirely from
+  committed result artifacts (absent artifacts report not-executed,
+  never an invented number); the honesty ledger rewritten truthfully
+  per project; six claims pinning the executed numbers with
+  counterevidence.
+- **Infrastructure**: the `ml` dependency group (ADR-0002), the shared
+  `model_runtime` adapter, the pinned-artifact fetcher, the
+  suite-canonicalization module (`tests/_suite_canon.py`) after CI ran
+  red 15 straight runs on environment-consistency defects — all fixed
+  with both suites green in both environments.
+- **Standing security action** (unchanged, now the eighth exposure):
+  the session token was pasted into chat; used transiently for pushes
+  only; the owner must rotate it.
+
 ### Session 12 — CI repair, the double-check, the phone layout (2026-11-04)
 
 - **CI fixed and the root cause closed**: the red check was ruff (128
