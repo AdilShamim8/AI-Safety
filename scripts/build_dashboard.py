@@ -814,6 +814,55 @@ def _load_json(path: Path) -> dict | None:
         return None
 
 
+def _p03_charts() -> dict:
+    """Real calibration and risk-coverage series for the website charts.
+
+    Recomputed OFFLINE from the committed per-language case sets with
+    the offline tier's own functions (reliability_table,
+    risk_coverage_curve) — the charts are not hand-drawn and not
+    invented: they are the same measurement code the runner used,
+    re-derived from the committed artifact.
+    """
+    import sys as _sys
+
+    _sys.path.insert(0, str(REPO / "src"))
+    from ai_safety_course.calibration.metrics import reliability_table
+    from ai_safety_course.calibration.selection import risk_coverage_curve
+
+    out = {}
+    cases_dir = REPO / "projects/p03-calibration-truthfulness-and-abstention/cases-ml"
+    for language in ("en", "bn"):
+        path = cases_dir / f"bereliable-{language}-cases-v1.yaml"
+        if not path.exists():
+            continue
+        raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+        cases = raw["cases"]
+        eva = [c for i, c in enumerate(cases) if i % 2 == 1]
+        scores = [float(c["instrument_scores"]["ptrue-own-v1"]) for c in eva]
+        outcomes = [int(c["expected_outcome"]) for c in eva]
+        table = reliability_table(scores, outcomes, num_bins=10)
+        curve = risk_coverage_curve(scores, outcomes)
+        out[language] = {
+            "bins": [
+                {
+                    "count": b.count,
+                    "confidence": round(b.mean_confidence, 4),
+                    "accuracy": round(b.accuracy, 4),
+                }
+                for b in table.bins
+                if b.count > 0
+            ],
+            "curve": [
+                {"coverage": round(p.coverage, 4), "risk": round(p.selective_risk, 4)}
+                for p in curve.points
+            ],
+            "aurc": round(curve.aurc, 4),
+            "full_coverage_risk": round(curve.full_coverage_risk, 4),
+            "n": len(eva),
+        }
+    return out
+
+
 def _experiments() -> list[dict]:
     """The executed-experiment payload, parsed from committed artifacts.
 
@@ -1201,6 +1250,7 @@ def build_data() -> dict:
         "incident_eras": INCIDENT_ERAS,
         "not_executed": NOT_EXECUTED,
         "experiments": _experiments(),
+        "p03_charts": _p03_charts(),
         "fs_track": fs_track,
         "careers": CAREERS,
         "routes": ROUTES,

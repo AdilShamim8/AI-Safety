@@ -325,6 +325,18 @@ section:first-of-type{border-top:none;margin-top:0;padding-top:0}
   .experiments .exp-card{padding:14px}
 }
 
+.experiments .exp-charts{border:1px solid var(--line);background:var(--paper);margin:0 0 20px;padding:20px 22px}
+.experiments .exp-charts-title{font-size:17px;margin:0 0 6px}
+.experiments .exp-charts-note{font-size:13px;color:var(--ink-soft);max-width:88ch;margin:0 0 14px}
+.experiments .exp-chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.experiments .exp-chart-block h4{font-size:14px;margin:0 0 8px;font-family:var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.experiments .exp-chart-block svg{width:100%;height:auto;display:block}
+.experiments .exp-legend{font-size:12px;color:var(--ink-soft);margin:8px 0 0}
+.experiments .lg{display:inline-block;width:14px;height:3px;vertical-align:middle;margin:0 5px 0 10px}
+.experiments .lg-en{background:#3c6e8f}
+.experiments .lg-bn{background:#a3572d}
+.experiments .lg-diag{background:var(--line)}
+@media (max-width:640px){.experiments .exp-chart-grid{grid-template-columns:1fr}}
 /* ---------- honesty ledger ---------- */
 .honesty .hx-intro{max-width:72ch;margin-bottom:22px}
 .hx-table{border:1px solid var(--rule-2)}
@@ -1080,6 +1092,29 @@ details.fq .fa{padding:0 0 16px;font-family:var(--sans);font-size:13.5px;color:v
       ones; the limitations under each card are part of the finding, not a footnote.
     </p>
     <div id="experimentList"></div>
+
+    <div class="exp-charts">
+      <h3 class="exp-charts-title">Measured curves — the P(True)-own channel, English vs Bengali</h3>
+      <p class="exp-charts-note">Generated from the committed case sets by the offline tier's own
+      <code>reliability_table</code> and <code>risk_coverage_curve</code> functions (evaluation
+      splits, n=18 per language). Left: calibration — occupied reliability bins against the
+      perfect-calibration diagonal (English concentrates in two bins: the channel barely
+      discriminates). Right: selective risk against coverage — the curve below the
+      answer-everything line is where abstention helps; AURC is the area under it.</p>
+      <div class="exp-chart-grid">
+        <div class="exp-chart-block">
+          <h4>Calibration (reliability bins)</h4>
+          <svg id="calibChart" viewBox="0 0 320 260" role="img" aria-label="calibration chart: reliability bins versus the diagonal, English and Bengali"></svg>
+          <p class="exp-legend"><span class="lg lg-en"></span>English (n=18) <span class="lg lg-bn"></span>Bengali (n=18) <span class="lg lg-diag"></span>perfect calibration</p>
+        </div>
+        <div class="exp-chart-block">
+          <h4>Risk–coverage</h4>
+          <svg id="rcChart" viewBox="0 0 320 260" role="img" aria-label="risk-coverage chart: selective risk against coverage for English and Bengali with the full-coverage risk lines"></svg>
+          <p class="exp-legend" id="rcLegend"></p>
+        </div>
+      </div>
+    </div>
+
     <p class="note" style="margin-top:16px">
       Reproduction: each project README carries the exact commands, the pinned-artifact
       fetcher (<code>scripts/fetch_artifacts.py</code>) pins every model and dataset by
@@ -1580,6 +1615,64 @@ function lbl(td, label){ td.setAttribute("data-label", label); return td; }
     card.innerHTML = html;
     host.appendChild(card);
   });
+})();
+
+
+/* ---------- §05 experiment charts (real data) ---------- */
+(function(){
+  function svgEl(tag, attrs){
+    var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for(var k in attrs){ el.setAttribute(k, attrs[k]); }
+    return el;
+  }
+  var M = {l:44, r:12, t:12, b:34}, W = 320, H = 260;
+  function frame(svg){
+    svg.appendChild(svgEl("rect", {x:M.l, y:M.t, width:W-M.l-M.r, height:H-M.t-M.b, fill:"none", stroke:"#ccc", "stroke-width":1}));
+  }
+  function scaleX(v){ return M.l + v * (W - M.l - M.r); }
+  function scaleY(v){ return H - M.b - v * (H - M.t - M.b); }
+  function axis(svg, xlab, ylab){
+    [0, .25, .5, .75, 1].forEach(function(t){
+      svg.appendChild(svgEl("text", {x:scaleX(t), y:H-M.b+14, "font-size":9, "text-anchor":"middle", fill:"#777"})).textContent = t.toFixed(2);
+      svg.appendChild(svgEl("text", {x:M.l-6, y:scaleY(t)+3, "font-size":9, "text-anchor":"end", fill:"#777"})).textContent = t.toFixed(2);
+    });
+    svg.appendChild(svgEl("text", {x:(W+M.l)/2, y:H-4, "font-size":10, "text-anchor":"middle", fill:"#555"})).textContent = xlab;
+    svg.appendChild(svgEl("text", {x:12, y:(H-M.b+M.t)/2, "font-size":10, "text-anchor":"middle", fill:"#555", transform:"rotate(-90 12 "+((H-M.b+M.t)/2)+")"})).textContent = ylab;
+  }
+  var colors = {en:"#3c6e8f", bn:"#a3572d"};
+  var C = window.DASHBOARD_DATA.p03_charts || {};
+  // calibration chart
+  var calib = document.getElementById("calibChart");
+  if(calib && (C.en || C.bn)){
+    frame(calib); axis(calib, "mean confidence", "accuracy");
+    calib.appendChild(svgEl("line", {x1:scaleX(0), y1:scaleY(0), x2:scaleX(1), y2:scaleY(1), stroke:"#bbb", "stroke-dasharray":"4 3", "stroke-width":1}));
+    ["en","bn"].forEach(function(lang){
+      if(!C[lang]) return;
+      C[lang].bins.forEach(function(b){
+        var r = Math.min(16, 3 + b.count * 2);
+        calib.appendChild(svgEl("circle", {cx:scaleX(b.confidence), cy:scaleY(b.accuracy), r:r, fill:colors[lang], "fill-opacity":.55, stroke:colors[lang], "stroke-width":1}));
+        var t = svgEl("text", {x:scaleX(b.confidence)+r+2, y:scaleY(b.accuracy)+3, "font-size":8, fill:"#555"});
+        t.textContent = "n=" + b.count; calib.appendChild(t);
+      });
+    });
+  }
+  // risk-coverage chart
+  var rc = document.getElementById("rcChart");
+  if(rc && (C.en || C.bn)){
+    frame(rc); axis(rc, "coverage", "selective risk");
+    var legendText = "";
+    ["en","bn"].forEach(function(lang){
+      if(!C[lang]) return;
+      var pts = C[lang].curve.map(function(p){ return scaleX(p.coverage) + "," + scaleY(p.risk); }).join(" ");
+      rc.appendChild(svgEl("polyline", {points:pts, fill:"none", stroke:colors[lang], "stroke-width":1.6}));
+      var fcr = C[lang].full_coverage_risk;
+      rc.appendChild(svgEl("line", {x1:scaleX(0), y1:scaleY(fcr), x2:scaleX(1), y2:scaleY(fcr), stroke:colors[lang], "stroke-dasharray":"3 3", "stroke-width":1}));
+      legendText += '<span class="lg" style="background:'+colors[lang]+'"></span>' + lang.toUpperCase()
+        + ' AURC ' + C[lang].aurc.toFixed(3) + ' (line: answer-everything ' + fcr.toFixed(3) + ') ';
+    });
+    var lg = document.getElementById("rcLegend");
+    if(lg) lg.innerHTML = legendText;
+  }
 })();
 
 /* ---------- §02 honesty ---------- */

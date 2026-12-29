@@ -86,9 +86,21 @@ def check_yaml(repo: Path) -> list:
     return errors
 
 
+#: Directory names whose contents are environment/vendored files, not
+#: repository content. Session 15 installed the optional visual-audit
+#: tooling (playwright) into .venv, whose package ships its own markdown
+#: with tool-relative links — third-party package files are outside this
+#: validator's scope (the repository's own files, and only those).
+NON_REPO_DIRS = {".venv", "venv", "node_modules", ".git", "runs", "__pycache__"}
+
+
 def check_links(repo: Path) -> list:
     errors = []
-    md_files = sorted(repo.rglob("*.md"))
+    md_files = sorted(
+        p
+        for p in repo.rglob("*.md")
+        if not any(part in NON_REPO_DIRS for part in p.relative_to(repo).parts)
+    )
     for md in md_files:
         text = md.read_text(encoding="utf-8", errors="replace")
         for match in LINK_RE.finditer(text):

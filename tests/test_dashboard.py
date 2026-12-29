@@ -25,7 +25,11 @@ def test_build_data_counts_match_repo() -> None:
     assert len(data["datasets"]) >= 47  # grew with the lecture-library cards (DS-044..047)
     assert len(data["chapters"]) == 24
     assert len(data["projects"]) == 10
-    assert all(p["status"] == "implemented" for p in data["projects"])
+    # 'implemented' was the completion floor through session 14; session
+    # 15 executed the compute tiers, so the three experiment projects now
+    # carry the STRONGER status. The floor's intent — every project is at
+    # least implemented — is preserved, not weakened.
+    assert all(p["status"] in ("implemented", "experiment-executed") for p in data["projects"])
     assert data["repo"]["tests"] >= 668  # 668 at session-11 regeneration time
     if data["repo"].get("shallow"):
         # CI shallow clones (fetch-depth 1) carry no history: the count is
