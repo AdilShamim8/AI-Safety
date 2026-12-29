@@ -22,7 +22,8 @@ ACADEMY_DEFINE("manifest", {
   "day-23",
   "day-25",
   "day-26",
-  "day-28"
+  "day-28",
+  "day-29"
  ],
  "banks": [
   "day-01",
@@ -47,6 +48,7 @@ ACADEMY_DEFINE("manifest", {
   "day-25",
   "day-26",
   "day-28",
+  "day-29",
   "diagnostic"
  ],
  "available": [
@@ -71,7 +73,8 @@ ACADEMY_DEFINE("manifest", {
   "day-23",
   "day-25",
   "day-26",
-  "day-28"
+  "day-28",
+  "day-29"
  ],
  "checkpoints": [
   "day-07"
@@ -229,7 +232,13 @@ ACADEMY_DEFINE("manifest", {
   "safety-case-instruments": "day-28",
   "obligation-vs-guidance": "day-28",
   "citation-forensics": "day-28",
-  "standards-map": "day-28"
+  "standards-map": "day-28",
+  "falsifiability-bar": "day-29",
+  "baselines-that-can-win": "day-29",
+  "lottery-arithmetic": "day-29",
+  "preregistration-ablation-grid": "day-29",
+  "negative-results": "day-29",
+  "ethical-release": "day-29"
  },
  "diagnostic": true
 });
