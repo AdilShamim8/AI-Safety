@@ -363,6 +363,7 @@ ACADEMY_DEFINE("path", {
    "projects": [
     "P08"
    ],
+   "lab": "control-protocol",
    "summary": "Design a control protocol with an explicit audit budget and state the conditions under which it fails.",
    "artifact": "AI control protocol with explicit failure conditions",
    "modes": {

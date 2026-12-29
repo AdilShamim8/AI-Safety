@@ -73,6 +73,7 @@ ACADEMY_DEFINE("manifest", {
  "labs": [
   "calibration-honesty",
   "causal-patching",
+  "control-protocol",
   "evaluation-harness",
   "oversight-analogue",
   "preference-objective",
