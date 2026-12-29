@@ -392,6 +392,7 @@ ACADEMY_DEFINE("path", {
    "projects": [
     "P06"
    ],
+   "lab": "causal-patching",
    "summary": "Follow a transformer's data flow and run a small causal intervention with baseline, intervention and control conditions.",
    "artifact": "Controlled causal interpretation claim",
    "modes": {

@@ -51,6 +51,7 @@ ACADEMY_DEFINE("manifest", {
  ],
  "checkpoints": [],
  "labs": [
+  "causal-patching",
   "evaluation-harness",
   "oversight-analogue",
   "preference-objective",
