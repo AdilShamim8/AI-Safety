@@ -1,0 +1,81 @@
+/* academy/js/core/review.js — the spaced-review queue and the practice
+   sessions. The queue is the scheduler's (due items, most overdue first,
+   interleaved by day and concept); this module resolves item ids to their
+   banks (banks load lazily), skips ids whose bank is not on disk (counted,
+   never silently), closes open remediation entries when the assigned item
+   is answered clean, and builds practice sessions from weakest skills. */
+(function (global) {
+  'use strict';
+  var A = (global.Academy = global.Academy || {});
+  var U = A.util;
+  var RV = (A.review = A.review || {});
+
+  // "d05-x-1" → "day-05", "diag-a-1" → "diagnostic"; null when unknown
+  RV.dayOf = function (itemId) {
+    var m = /^d(\d\d)-/.exec(itemId);
+    if (m) return 'day-' + m[1];
+    return /^diag-/.test(itemId) ? 'diagnostic' : null;
+  };
+
+  RV.entries = function (states) {
+    var out = [];
+    Object.keys(states || {}).forEach(function (id) {
+      out.push({ id: id, state: states[id], day: RV.dayOf(id) });
+    });
+    return out;
+  };
+
+  // Due entries (scheduler order), each with its overdue time in days.
+  RV.due = function (states, now) {
+    now = now || Date.now();
+    return A.scheduler.queue(RV.entries(states), now).map(function (e) {
+      return { id: e.id, state: e.state, day: e.day, overdueDays: Math.max(0, Math.round((now - e.state.due) / 86400000)) };
+    });
+  };
+
+  // Resolve a list of ids to items, loading the banks they live in.
+  // Resolves {items: [{item, state, overdueDays}], missing: [ids]}.
+  RV.resolve = function (due) {
+    var keys = {};
+    due.forEach(function (e) { if (e.day) keys['bank.' + e.day] = true; });
+    return A.loadKeys(Object.keys(keys)).then(function () {
+      var idx = A.activity.index(), out = [], missing = [];
+      due.forEach(function (e) {
+        var it = idx.items[e.id];
+        if (it) out.push({ item: it, state: e.state, overdueDays: e.overdueDays }); else missing.push(e.id);
+      });
+      return { items: out, missing: missing };
+    }, function () { return { items: [], missing: due.map(function (e) { return e.id; }) }; });
+  };
+
+  // An assigned remediation item answered clean closes the entries that assigned it.
+  RV.resolveRemediation = function (itemId) {
+    A.store.update(function (s) {
+      s.remediation.forEach(function (r) {
+        if (!r.resolvedAt && (r.assigned || []).indexOf(itemId) >= 0) r.resolvedAt = Date.now();
+      });
+    });
+  };
+
+  RV.open = function () { return A.store.get().remediation.filter(function (r) { return !r.resolvedAt; }); };
+
+  // A practice session over targets [{concept, level}] — least recently
+  // practised first; the caller resolves and renders.
+  RV.practice = function (index, targets, n, states) {
+    var pool = A.select.practiceQueue(index, targets, { states: states || A.store.get().items, perTarget: Math.max(1, Math.ceil((n || 10) / Math.max(1, targets.length))) });
+    return pool.slice(0, n || 10);
+  };
+
+  // Weakest-skill targets from the learner's own log: the lowest estimates first.
+  RV.weakestTargets = function (log, n) {
+    var summary = A.mastery.summary(log);
+    return A.mastery.weakest(summary, n || 5).map(function (c) { return { concept: c.concept, level: 'recall' }; });
+  };
+
+  // Changing the intervals re-validates them; invalid input is refused, never applied.
+  RV.setIntervals = function (list) {
+    if (!A.scheduler.validateIntervals(list)) return false;
+    A.store.update(function (s) { s.settings.intervals = list.slice(); });
+    return true;
+  };
+})(typeof window !== 'undefined' ? window : globalThis);

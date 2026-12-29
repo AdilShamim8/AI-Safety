@@ -36,10 +36,13 @@ ACADEMY_DEFINE("manifest", {
  ],
  "features": [
   "diagnostic",
+  "io",
   "labs",
   "lesson",
   "path",
+  "practice",
   "question",
+  "review",
   "start"
  ],
  "concepts": {
