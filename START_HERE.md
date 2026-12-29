@@ -107,6 +107,14 @@ compute-tier experiments and the human-subject tiers). Where a project marks
 a tier as not-executed, the README says so and the protocol for running it
 is written; nothing is claimed that was not run.
 
+Also under construction, beside the routes: the
+[AI Safety Academy](academy/index.html), a 30-day structured learning
+layer over this repository (lessons with retrieval practice, adaptive
+practice, spaced review, checkpoints, and browser labs parity-tested
+against the projects). It does not replace the routes or the schedules;
+it sequences them, its lessons land day by day, and its Path says plainly
+which days have content. Progress stays in your browser.
+
 ## The questions everyone asks next
 
 Compute expectations, route choice, citing the numbers, where datasets

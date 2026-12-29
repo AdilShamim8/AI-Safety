@@ -9,7 +9,7 @@ or subscription is required for the core path.
 scope and deepened — 24 of 24 chapters, 10 of 10 projects implemented
 (deterministic, offline, stdlib-first), 48 verified dataset cards, 313
 registered sources, 268 registered claims, 74 paper notes + 12 comparisons
-+ 14 incident reviews, and a 1014-test suite green in CI. Every project marks
++ 14 incident reviews, and a 1015-test suite green in CI. Every project marks
 its honest not-executed tiers where compute was out of scope. Live counters
 and per-unit evidence: [`planning/STATUS.md`](planning/STATUS.md). The whole
 build is also navigable as a generated dashboard: **[index.html](index.html)**
@@ -25,17 +25,28 @@ build is also navigable as a generated dashboard: **[index.html](index.html)**
 2. **Read [START_HERE.md](START_HERE.md)** and take the
    [diagnostic](prerequisites/diagnostic.md) — five tasks with worked
    answers place your starting point.
-3. **Pick a route** — [alignment research](roadmaps/alignment-research.md),
+3. **Or take it as a 30-day path** — the
+   [AI Safety Academy](academy/index.html) (Learn, Practice, Research):
+   a structured learning layer over this repository with
+   retrieve-before-explain lessons, adaptive practice, spaced review,
+   cumulative checkpoints, rubric self-assessment, and practical labs
+   re-implemented in the browser and parity-tested against the project
+   packages. Free, offline, no account; progress stays in your browser.
+   **Under construction, and honest about it** — lessons land day by
+   day and the 30-Day Path shows which days have content; the design and
+   its limits are in [academy/PEDAGOGY.md](academy/PEDAGOGY.md) and
+   [academy/README.md](academy/README.md).
+4. **Pick a route** — [alignment research](roadmaps/alignment-research.md),
    [AI security engineering](roadmaps/ai-security-engineering.md),
    [evaluations and assurance](roadmaps/evaluations-and-assurance.md),
    or [audit-only](roadmaps/audit-only.md) — then make the first 90
    days concrete: [roadmaps/first-90-days.md](roadmaps/first-90-days.md).
-4. **Run it**: `uv sync && uv run pytest` — 1014 deterministic tests,
+5. **Run it**: `uv sync && uv run pytest` — 1015 deterministic tests,
    offline, no GPUs, no API keys.
-5. **Wonder about anything**: [FAQ.md](FAQ.md),
+6. **Wonder about anything**: [FAQ.md](FAQ.md),
    [AWESOME.md](AWESOME.md) (the annotated source map),
    [MAINTENANCE.md](MAINTENANCE.md) (how the truth is kept).
-6. **Watch alongside**: the [lecture library](courses/README.md) —
+7. **Watch alongside**: the [lecture library](courses/README.md) —
    six courses (Harvard CS 2881, DeepMind's AGI Safety Course, the
    CAIS Ethics & Society course, Safeshield's governance series, DataCamp's
    AI Security and Risk Management, and CampusX's AI Security & Guardrails),
@@ -99,6 +110,7 @@ arithmetic: [ROADMAP.md](ROADMAP.md).
 |---|---|---|
 | `index.html` | The generated dashboard website (regenerate: `uv run python scripts/build_dashboard.py`) | **exists** — generated from the repo's own data |
 | `prerequisites/` | Diagnostic, targeted refreshers, skip guidance | **complete** — with worked answers |
+| `academy/` | The AI Safety Academy: the 30-day structured learning layer (lessons, banks, labs, engine, views) | **under construction** — see [academy/README.md](academy/README.md) for what has landed |
 | `roadmaps/` | Route pages, study schedules, careers index with the progress ladder | **complete** |
 | `chapters/` | 24 chapter units (the course itself) | **complete** (24/24) — readings verified, solutions with rubrics |
 | `projects/` | 10 runnable research learning units | **implemented** (10/10) — deterministic, pinned numbers, honest tiers |
@@ -107,7 +119,7 @@ arithmetic: [ROADMAP.md](ROADMAP.md).
 | `datasets/` | 48 verified real-world dataset cards + machine-readable catalog | **complete** — queue empty |
 | `planning/` | Build plan, status, content matrix, ADRs | **exists** — the build's durable record |
 | `templates/` | Chapter, paper-note, experiment-report, threat-model, dataset-card, safety-case, research-proposal, incident-review templates | **complete** (8; the DataCamp and CampusX layers add generated crosswalk types: per-lesson chapter maps and course-to-glossary maps) |
-| `src/ai_safety_course/` | Project packages (evaluation, reward_spec, calibration, pref_audit, w2s_audit, patch_audit, agent_guard, control_protocol, shift_audit, assurance) + from_scratch | **implemented** — 1014-test suite (736 package + 176 from-scratch + 102 repo-instrument) |
+| `src/ai_safety_course/` | Project packages (evaluation, reward_spec, calibration, pref_audit, w2s_audit, patch_audit, agent_guard, control_protocol, shift_audit, assurance) + from_scratch | **implemented** — 1015-test suite (736 package + 176 from-scratch + 103 repo-instrument) |
 | `scripts/` | Validator, missing-values audit, link verifier, dashboard generator | **exists** — all run in CI |
 
 ## Getting started
