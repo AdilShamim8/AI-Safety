@@ -252,8 +252,8 @@ schedules, the capstone variants) are listed for learners who need longer.
 
 ### Phase zero
 - [x] Audit complete; baseline gates green before new work (0f9bc88)
-- [ ] `planning/ACADEMY_PLAN.md` manifest + checklist committed
-- [ ] ADR-0005 accepted
+- [x] `planning/ACADEMY_PLAN.md` manifest + checklist committed
+- [x] ADR-0005 accepted
 - [ ] Learning-science sources verified and registered; counts resynced; dashboard regenerated
 - [ ] Audit drift corrected forward (§1.6)
 
