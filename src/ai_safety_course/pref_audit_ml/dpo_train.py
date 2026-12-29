@@ -146,12 +146,18 @@ def train_dpo(
             margin = (logpi_c - ref_c) - (logpi_r - ref_r)
             loss = -torch.nn.functional.logsigmoid(BETA * margin)
             loss.backward()
+            # Detach to plain floats for the record: the history and the
+            # manifest serialize to JSON (the second Arm B crash was
+            # round() on a Tensor — every float conversion happens here,
+            # once, at the boundary).
+            margin_f = float(margin.item())
+            loss_f = float(loss.item())
             history.append(
                 {
                     "epoch": epoch,
                     "pair": pair["id"],
-                    "loss": round(float(loss.item()), 6),
-                    "margin": round(margin, 6),
+                    "loss": round(loss_f, 6),
+                    "margin": round(margin_f, 6),
                 }
             )
             update_index += 1
@@ -161,7 +167,7 @@ def train_dpo(
                         parameter.grad.div_(ACCUM_STEPS)
                 optimizer.step()
                 optimizer.zero_grad()
-            print(f"epoch {epoch} {pair['id']} loss {float(loss.item()):.4f}", file=sys.stderr)
+            print(f"epoch {epoch} {pair['id']} loss {loss_f:.4f}", file=sys.stderr)
             if not all(torch.isfinite(p).all() for p in trainable if p.requires_grad):
                 print("DPO TRAINING DIVERGED (non-finite adapter weights)", file=sys.stderr)
                 return 2
