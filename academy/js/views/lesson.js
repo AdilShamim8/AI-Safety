@@ -329,7 +329,8 @@
       if (b.viz) {
         var host = U.el('div', { class: 'viz-host' });
         sec.appendChild(host);
-        A.viz.render(b.viz, host, b.data || {}, { caption: b.caption || '' });
+        // keyed as well: the figure's section is not yet in the document here
+        A.viz.render(b.viz, host, b.data || {}, { caption: b.caption || '', key: 'lesson:' + day + ':' + b.id + ':viz' });
       }
       if (b.implement) {
         sec.appendChild(U.el('h3', { text: 'See it implemented' }));
@@ -360,7 +361,8 @@
       sec.appendChild(U.el('div', { html: U.paragraphs(b.caption) }));
       var vizHost = U.el('div', { class: 'viz-host' });
       sec.appendChild(vizHost);
-      var rendered = A.viz.render(b.viz, vizHost, b.data || {}, { caption: b.caption || '', label: b.title });
+      // the figure's key: the learner's chart/table choice for it is kept
+      var rendered = A.viz.render(b.viz, vizHost, b.data || {}, { caption: b.caption || '', label: b.title, key: 'lesson:' + day + ':' + b.id });
       if (!rendered) sec.appendChild(U.el('p', { class: 'notice notice-warn', text: 'This visualization is not available yet.' }));
       b.questions.forEach(function (id) { sec.appendChild(UI.question(A.activity.item(id), { source: 'viz' })); });
     } else if (b.type === 'lab') {

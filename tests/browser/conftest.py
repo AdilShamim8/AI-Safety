@@ -14,7 +14,7 @@ from __future__ import annotations
 import http.server
 import threading
 import urllib.parse
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from pathlib import Path
 
 import pytest
@@ -68,12 +68,7 @@ def browser() -> Iterator[Browser]:
         pw.stop()
 
 
-@pytest.fixture
-def page(browser: Browser) -> Iterator[Page]:
-    """A fresh browser profile per test (empty storage). `page.errors` collects
-    every application exception and console error; tests assert it is empty."""
-    ctx = browser.new_context(viewport={"width": 390, "height": 844})
-    pg = ctx.new_page()
+def _watch(pg: Page) -> Page:
     errors: list[str] = []
     pg.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
     pg.on(
@@ -85,8 +80,34 @@ def page(browser: Browser) -> Iterator[Page]:
         ),
     )
     pg.errors = errors
+    return pg
+
+
+@pytest.fixture
+def page(browser: Browser) -> Iterator[Page]:
+    """A fresh browser profile per test (empty storage). `page.errors` collects
+    every application exception and console error; tests assert it is empty."""
+    ctx = browser.new_context(viewport={"width": 390, "height": 844})
+    pg = _watch(ctx.new_page())
     yield pg
     ctx.close()
+
+
+@pytest.fixture
+def open_at(browser: Browser) -> Iterator[Callable[..., Page]]:
+    """open_at(width, height=800, **context options) -> page: a fresh profile at
+    a chosen viewport (a phone landscape, a tablet, reduced motion, a time
+    zone…), watched like `page`. Contexts close at the end of the test."""
+    contexts = []
+
+    def make(width: int, height: int = 800, **options) -> Page:
+        ctx = browser.new_context(viewport={"width": width, "height": height}, **options)
+        contexts.append(ctx)
+        return _watch(ctx.new_page())
+
+    yield make
+    for ctx in contexts:
+        ctx.close()
 
 
 @pytest.fixture(params=["http", "file"])

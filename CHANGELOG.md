@@ -98,6 +98,23 @@ Unreleased until a tagged release exists.
   a repeated import changes nothing. Every applied import keeps the prior
   state as a snapshot: the import page describes what a file would do
   before applying it and offers "Undo the last import" until the next one.
+- **Fixed — chart legibility on phones and desktops** (S17-U07). The chart
+  kit drew every figure in a fixed 640-unit box and scaled it into the
+  column: Day 09's labels printed at 4.6 px on a 390 px phone and were still
+  under 12 px at 1440; every y tick read `0selective risk (fraction)` — the
+  number run into the quantity's name, anchored at the axis and out of the
+  left edge — so 16 texts sat outside their figures at every width. A figure
+  is now drawn at the width it is given, in the browser's own pixels, and
+  never scaled below one drawing unit to one pixel: every label measures
+  exactly 12 px at 320, 360, 390, 430, 640, 768, 1024 and 1440 px, in a
+  phone landscape and at a 200 % zoom, and none leaves its figure. A true
+  unit (at most three characters) is appended to ticks; anything longer in
+  `unit` is the quantity's name, written once above the plot. A figure that
+  cannot fit (a flow diagram, a wide interval chart) keeps its minimum width
+  and scrolls inside its wrapper — a focusable, keyboard-scrollable panel,
+  never the page. Up to 640 px wide the table is the default view; the
+  learner's chart/table choice for a figure is kept in the browser until
+  "Back to the automatic view" clears it; a resized screen redraws.
 - **Known limitations of this entry:** the harness simulates viewports in
   desktop Chromium; physical devices, iOS Safari and Firefox are not
   available in this environment and will be reported as such, not as tested.

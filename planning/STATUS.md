@@ -1995,4 +1995,6 @@ quoted a literal link syntax that the validator read as a broken local
 link); the pytest of that run was otherwise green (1090 passed). Reworded,
 regated, landed.
 
-S17-U06 (the progress import) is the unit that carries this row.
+| S17-U06 — the progress import: each record reconciled by its own timestamp, days and sessions field by field, conflicting writing kept, validated before any mutation, every import previewed and undoable | ef30bf5 (pushed) | `academy/js/core/store.js`, `views/io.js`, `academy.css`, `academy/README.md`, `tests/browser/test_store.py` |
+
+S17-U07 (chart legibility) is the unit that carries this row.

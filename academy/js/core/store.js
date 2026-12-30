@@ -22,6 +22,7 @@
         dailyGoal: 120,               // minutes the learner aims at; used only for pacing hints
         hints: 'on-request',          // never auto-shown; recorded when used
         reduceMotion: false,
+        vizViews: {},      // figure key -> 'chart' | 'table' the learner chose (else the width decides)
       },
       profile: { diagnostic: null, advisedMode: null },
       days: {},        // dayId -> {status, introducedAt, assessedAt, completedAt, assessment:{...}, blocksSeen:{}, minutes:{}}

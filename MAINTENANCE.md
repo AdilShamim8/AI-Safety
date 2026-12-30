@@ -407,6 +407,18 @@ entry points; nothing was padded to reach a number.
   next import) and the import page previews a file before applying it. When
   you add a state field with its own timestamp, give it a rule in `stampOf`
   (or a field reconciler) and a case in `tests/browser/test_store.py`.
+- Figures (`academy/js/viz/charts.js`, session 17): every figure is drawn in
+  CSS px at the width its host has, with `width`/`height` attributes and
+  `box-sizing: content-box` — never a fixed viewBox scaled to the column, and
+  never `max-width: 100%` on the SVG (either scales the text). Text is 12 px
+  or more by measurement; wrap, thin or ellipsize a label to keep it inside
+  the figure; measure text with the kit's `textWidth` (bold for `.viz-head`).
+  `data.unit` holds a true unit (at most three characters, appended to the
+  ticks) or the quantity's name (written once above the plot) — never both
+  roles in one string. The table is the default view up to 640 px of host
+  width; a choice is kept per figure under `settings.vizViews` (give a
+  lesson's figure a `key`). `tests/browser/test_charts.py` measures every
+  label at eight widths; extend it when a kind or a field is added.
 
 ## The Academy (session 16, 2026-12-29) — generated data, validator and gate
 
