@@ -101,6 +101,31 @@ Unreleased until a tagged release exists.
   now carries each lab's title. `datasets/README.md` lost two stale
   statements: every entry is an external benchmark (DS-048 is not) and no
   dataset has been executed (TruthfulQA and XSTest were, over derived subsets).
+- **The tutor protocol, the learner's guide and five verified sessions
+  (S18-U33).** The brief names `LEARN_WITH_AI.md` and
+  `academy/TUTOR_PROTOCOL.md`; neither existed — the tutor had an entry page
+  (a ten-point guide and an 80-entry manifest, session 17) and a handout, and
+  no statement of what a tutor is for, nor any check that one taught from the
+  repository. Now: `academy/TUTOR_PROTOCOL.md` — an AI tutor for this course
+  is an agent with repository access; fourteen binding rules (ask first, cite
+  what you read, never answer an assessment, no progress claims, name the
+  data kind, no learning-improvement claims) and fourteen capabilities (T1
+  explain a concept … T14 close the session), each with what it reads and
+  what it must not do; the session turn by turn; the five personas it is
+  tested with. `LEARN_WITH_AI.md` — the learner's guide: what a tutor needs,
+  the starter prompt, the fourteen things to ask for, what a tutor will not
+  do, five first prompts, how to check a citation, privacy. The manifest is
+  now machine-readable (`academy/tutor/manifest.json`, 80 resources with id,
+  kind, title, URL and repository path) and the page links all three. Five
+  sessions an agent held under the protocol — absolute beginner, Python
+  developer, security practitioner, a Bengali-speaking learner (the session
+  in Bengali, citations verbatim in English) and an advanced researcher — are
+  under `academy/tutor/sessions/` and checked by
+  `scripts/tutor_session_check.py` (a CI step): the first turn asks, every
+  later turn cites a public page with words verbatim in it, no answer file,
+  a closing note of at most eight lines. The learner side of each transcript
+  is a scripted persona; no learner study exists and nothing here measures
+  learning.
 ### Session 17 — the Academy repair (2026-12-30, opened)
 
 - **Baseline.** The repair contract audits `main` at `ac4e42b`. Every release

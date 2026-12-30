@@ -683,3 +683,39 @@ The gate, and why each piece exists:
 Reading the production URL is a separate duty: a file:// audit cannot see
 what the publisher drops, so after a push that adds a served asset, load
 the route on the live site once.
+
+## The tutor — protocol, guide, manifest and verified sessions (session 18, 2026-12-31)
+
+An AI tutor for this course is an agent with repository access. Four artifacts
+say what it should do and show what one did:
+
+- `academy/TUTOR_PROTOCOL.md` — the agent's contract: fourteen binding rules
+  (ask first; read before you teach and cite what you read; never answer an
+  assessment — the answer files are named; no progress claims; name the data
+  kind; no learning-improvement claims) and fourteen capabilities (`T1`–`T14`),
+  each with what it reads and what it must not do. AGENTS.md's *Learner mode*
+  points to it.
+- `LEARN_WITH_AI.md` — the learner's guide, with the same fourteen
+  capabilities and five first prompts. A test holds the two lists equal.
+- `academy/tutor/manifest.json` — the manifest machine-readable (80 resources
+  with id, kind, title, URL and repository path), written by
+  `scripts/build_tutor_page.py` next to the entry page; `--check` holds both
+  to a fresh build. Nothing in it leads to a question, an answer or a
+  checkpoint, and `tests/test_tutor_protocol.py` asserts that against the
+  forbidden set.
+- `academy/tutor/sessions/` — five transcripts, one per persona of the
+  protocol (`absolute-beginner`, `python-developer`, `security-practitioner`,
+  `bilingual-learner`, `advanced-researcher`), checked by
+  `scripts/tutor_session_check.py` (a CI step): the first tutor turn asks (at
+  most sixty words, a question mark, no citation); every later turn cites a
+  public page with words verbatim in it; no answer file; a closing note of at
+  most eight lines; the recorded revision is a commit of this repository.
+
+To add or replace a session: hold one under the protocol with the repository
+in reach, record it in the format of the five (front matter, `## Learner` and
+`## Tutor` turns, citations as `` - [x] `path` — "quoted words" ``), and run
+the check — a quotation that is not in the file, a source that is an answer
+file or an opening turn that teaches fails it. The learner side of every
+transcript is a scripted persona: this repository has run no learner study, and
+nothing in it measures whether anyone learned. Do not describe the sessions as
+a trial, and do not edit a quotation to make it pass — re-read the file.

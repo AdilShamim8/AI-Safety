@@ -186,3 +186,18 @@ def test_nothing_leaves_the_device_and_the_page_fits_a_phone(academy: str, page:
     local = academy.split("/academy/")[0]
     assert requests and all(u.startswith(local) for u in requests), requests[:5]
     assert not page.errors, page.errors[:4]
+
+
+def test_the_tutor_view_links_the_learner_guide_and_the_verified_sessions(
+    academy: str, page: Page
+) -> None:
+    """A learner in the app can reach LEARN_WITH_AI.md (what a tutor can and
+    cannot do, the fourteen capabilities, five first prompts) and the five
+    sessions an agent held under the protocol (session 18)."""
+    open_tutor(page, academy)
+    hrefs = page.evaluate(
+        "() => Array.from(document.querySelectorAll('main a')).map(a => a.getAttribute('href'))"
+    )
+    assert any(h.endswith("LEARN_WITH_AI.md") for h in hrefs), hrefs
+    assert any(h.endswith("sessions/README.md") for h in hrefs), hrefs
+    assert not page.errors, page.errors[:4]

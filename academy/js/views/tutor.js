@@ -49,6 +49,7 @@
 
     node.appendChild(U.el('h2', { text: '1. The address and the starter prompt' }));
     node.appendChild(U.el('p', {}, [U.el('a', { href: U.repoUrl(TU.ENTRY), text: 'Open the entry page' }), ' to read what the assistant is told before you send anything. The address: ']));
+    node.appendChild(U.el('p', { class: 'small' }, ['What a tutor can and cannot do here, the fourteen things to ask it for and five learners\' first prompts are in ', U.el('a', { href: U.repoUrl('LEARN_WITH_AI.md'), text: 'LEARN_WITH_AI.md' }), '; an assistant with no access to the repository cannot tutor this course. Five sessions an agent held under the protocol, every citation checked against the file it names, are under ', U.el('a', { href: U.repoUrl('academy/tutor/sessions/README.md'), text: 'academy/tutor/sessions' }), '.']));
     node.appendChild(U.el('p', { class: 'tutor-url' }, [U.el('code', { text: url })]));
     var prompt = U.el('textarea', { class: 'tutor-text tutor-copy', readonly: 'readonly', 'aria-label': 'Starter prompt', rows: '4', 'data-what': 'the starter prompt' });
     prompt.value = TU.STARTER(url);

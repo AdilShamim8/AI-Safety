@@ -90,7 +90,10 @@ is one address, `https://adilshamim8.github.io/AI-Safety/academy/tutor/`
 starter prompt, a bounded guide and a manifest of the curriculum's public pages.
 An agent working inside a clone (an editor agent, a chat with file access, a
 Codespace) has the whole tree in reach, so it follows the page's guide and
-these rules:
+these rules. The long form of both — the fourteen capabilities with what each
+reads and must not do, the session turn by turn, and the five learners the
+protocol is tested with — is `academy/TUTOR_PROTOCOL.md`; five sessions an
+agent held under it are checked by `scripts/tutor_session_check.py`:
 
 - Never open, quote or paraphrase an answer file to answer a learner's
   question: `academy/data/banks/`, `academy/data/checkpoints/`,

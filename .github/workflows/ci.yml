@@ -71,6 +71,11 @@ jobs:
       # longer carries the words behind its kind fails here.
       - name: Data kinds - every dataset, lab and record classified (ratcheted)
         run: uv run python scripts/build_data_kinds.py --check
+      # The tutor sessions (brief of 2026-12-31, §8): five transcripts, one
+      # per persona, each checked — the first turn asks, every citation is a
+      # public page with the quoted words verbatim in it, no answer file.
+      - name: Tutor sessions - five verified transcripts (ratcheted)
+        run: uv run python scripts/tutor_session_check.py
       - name: Tests
         run: uv run pytest
       - name: Lint (src, scripts, tests)

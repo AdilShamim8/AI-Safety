@@ -9,7 +9,7 @@ or subscription is required for the core path.
 scope and deepened — 24 of 24 chapters, 10 of 10 projects implemented
 (deterministic, offline, stdlib-first), 48 verified dataset cards, 313
 registered sources, 268 registered claims, 74 paper notes + 12 comparisons
-+ 14 incident reviews, and a 1291-test suite green in CI. Every project marks
++ 14 incident reviews, and a 1306-test suite green in CI. Every project marks
 the tiers that remain unexecuted (full-scale controlled runs, human-subject and
 live-agent tiers). Live counters
 and per-unit evidence: [`planning/STATUS.md`](planning/STATUS.md). The whole
@@ -45,11 +45,15 @@ build is also navigable as a generated dashboard: **[index.html](index.html)**
    [evaluations and assurance](roadmaps/evaluations-and-assurance.md),
    or [audit-only](roadmaps/audit-only.md) — then make the first 90
    days concrete: [roadmaps/first-90-days.md](roadmaps/first-90-days.md).
-5. **Run it**: `uv sync && uv run pytest` — 1291 deterministic tests,
+5. **Run it**: `uv sync && uv run pytest` — 1306 deterministic tests,
    offline, no GPUs, no API keys.
 6. **Wonder about anything**: [FAQ.md](FAQ.md),
    [AWESOME.md](AWESOME.md) (the annotated source map),
    [MAINTENANCE.md](MAINTENANCE.md) (how the truth is kept).
+   Want a tutor? [LEARN_WITH_AI.md](LEARN_WITH_AI.md) says what an AI tutor can
+   and cannot do here and how to bring one that can read this repository —
+   the agent's contract is [academy/TUTOR_PROTOCOL.md](academy/TUTOR_PROTOCOL.md),
+   with five sessions an agent held under it, every citation checked.
 7. **Watch alongside**: the [lecture library](courses/README.md) —
    six courses (Harvard CS 2881, DeepMind's AGI Safety Course, the
    CAIS Ethics & Society course, Safeshield's governance series, DataCamp's
@@ -123,7 +127,7 @@ arithmetic: [ROADMAP.md](ROADMAP.md).
 | `datasets/` | 48 verified real-world dataset cards + machine-readable catalog | **complete** — queue empty |
 | `planning/` | Build plan, status, content matrix, ADRs | **exists** — the build's durable record |
 | `templates/` | Chapter, paper-note, experiment-report, threat-model, dataset-card, safety-case, research-proposal, incident-review templates | **complete** (8; the DataCamp and CampusX layers add generated crosswalk types: per-lesson chapter maps and course-to-glossary maps) |
-| `src/ai_safety_course/` | Project packages (evaluation, reward_spec, calibration, pref_audit, w2s_audit, patch_audit, agent_guard, control_protocol, shift_audit, assurance) + from_scratch | **implemented** — 1291-test suite (1000 package + 176 from-scratch + 115 repo-instrument) |
+| `src/ai_safety_course/` | Project packages (evaluation, reward_spec, calibration, pref_audit, w2s_audit, patch_audit, agent_guard, control_protocol, shift_audit, assurance) + from_scratch | **implemented** — 1306-test suite (1015 package + 176 from-scratch + 115 repo-instrument) |
 | `scripts/` | Validator, missing-values audit, link verifier, dashboard generator | **exists** — all run in CI |
 
 ## Getting started
