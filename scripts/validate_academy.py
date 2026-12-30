@@ -227,6 +227,26 @@ def check_item(
         rep.h(f"{where}/{iid}: hint too short")
 
 
+def check_table(where: str, block: dict, rep: Report) -> None:
+    """A `chart-table` block: every row has exactly its headers' cells and no
+    header is empty (Day 14 had three headers over four-cell rows: the fourth
+    column had no name and, on a phone, no width)."""
+    if block.get("viz") != "chart-table":
+        return
+    data = block.get("data") or {}
+    headers, rows = data.get("headers") or [], data.get("rows") or []
+    if not headers or not rows:
+        return
+    if any(not str(h).strip() for h in headers):
+        rep.h(f"{where}: chart-table has an empty header")
+    ragged = [i for i, r in enumerate(rows) if not isinstance(r, list) or len(r) != len(headers)]
+    if ragged:
+        rep.h(
+            f"{where}: chart-table rows {ragged[:3]} have a cell count other than its "
+            f"{len(headers)} headers"
+        )
+
+
 def check_lesson(
     les: dict,
     path_day: dict,
@@ -344,6 +364,7 @@ def check_lesson(
                 for k in need or []:
                     if k not in (b.get("data") or {}):
                         rep.h(f"{w}/{bid}: viz {b['viz']!r} needs data.{k!r}")
+                check_table(f"{w}/{bid}", b, rep)
         elif bt == "worked":
             stages = b.get("stages") or []
             names = [s.get("stage") for s in stages]
@@ -370,6 +391,7 @@ def check_lesson(
             for k in need or []:
                 if k not in (b.get("data") or {}):
                     rep.h(f"{w}/{bid}: viz {b.get('viz')!r} needs data.{k!r}")
+            check_table(f"{w}/{bid}", b, rep)
         elif bt == "lab":
             if b.get("lab") not in lab_ids:
                 rep.h(f"{w}/{bid}: lab {b.get('lab')!r} is not registered in js/labs")

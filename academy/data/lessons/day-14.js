@@ -195,6 +195,7 @@ ACADEMY_DEFINE("lesson.day-14", {
    "viz": "chart-table",
    "data": {
     "headers": [
+     "Id",
      "Assumption",
      "What it licenses",
      "Failure mode"

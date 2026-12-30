@@ -490,7 +490,15 @@ entry points; nothing was padded to reach a number.
   roles in one string. The table is the default view up to 640 px of host
   width; a choice is kept per figure under `settings.vizViews` (give a
   lesson's figure a `key`). `tests/browser/test_charts.py` measures every
-  label at eight widths; extend it when a kind or a field is added.
+  label at eight widths; extend it when a kind or a field is added. The table
+  view wraps its headers and gives every column a `min-width` from its
+  longest text (5–18 rem), so a table wider than its panel scrolls inside
+  it, never the page; add a column and the row stays a few lines tall. A
+  `chart-table` block's `rows` carry exactly their `headers`' cells and no
+  header is empty — the validator refuses a ragged one (Day 14 had three
+  headers over four-cell rows), and `tests/browser/test_tables.py` measures
+  every lesson's rows at 390 px (tallest 145 px at 320 and 390; the desktop's
+  forced-table rows are pinned at their 33–56 px).
 
 ## The Academy (session 16, 2026-12-29) — generated data, validator and gate
 

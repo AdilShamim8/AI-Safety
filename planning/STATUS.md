@@ -2018,4 +2018,6 @@ regated, landed.
 
 | S17-U15 — CI: the Academy validator and the two ratcheted reports as named steps before the suite, pinned by a test | 3e6d32a (pushed) | `.github/workflows/ci.yml`, `tests/test_ci_workflow.py` |
 
-S17-U16 (errata: Chapter 04's KL, P06's sign agreement, P07's test count, P08's branch and 95%, P09's docstrings, P02's alpha, P03's count and intervals) is the unit that carries this row.
+| S17-U16 — errata, the first seven: Chapter 04's KL, P06's sign agreement, P07's test count, P08's branch and 95%, P09's docstrings, P02's alpha, P03's count and intervals | a2778ac (pushed) | `tests/test_errata.py`, `projects/p0(2, 3, 6, 7, 8)/README.md`, `chapters/04-machine-ethics/README.md` and `solutions.md`, `src/ai_safety_course/from_scratch/network.py`, `src/ai_safety_course/control_protocol/__init__.py`, `projects/p03-llm-evaluation/calibration/report.py` |
+
+S17-U17 (the table view on a phone: wrapping headers, per-column minimums, a table that scrolls inside its panel; Day 14's ragged table) is the unit that carries this row.

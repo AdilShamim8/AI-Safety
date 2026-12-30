@@ -257,6 +257,19 @@ Unreleased until a tagged release exists.
   so. `tests/test_errata.py` recomputes each. The remaining errata (P02's
   divergence claim, P10 and chapters 03, 07, 13–16, 18–21, 23) stay listed in
   `planning/REPAIR_ISSUES.md` (D03).
+- **Fixed — the table view of a figure on a phone (S17-U17).** Measured
+  on `a2778ac` at 390 px: a one-line header as wide as its sentence squeezed
+  the text columns to 54–57 px; a 34-character label wrapped into 5–10 lines
+  and every row inherited the height — Day 09's rows 167–346 px (a 2,700 px
+  table), Day 01's glossary 458 px — and Day 14's chart-table had three
+  headers over four-cell rows, so its last column fell to 28 px (a 1,373 px
+  row). Headers now wrap, every column takes a minimum from its longest text,
+  and a table wider than its panel scrolls inside it: the tallest row over all
+  30 lessons is 145 px at 320 and 390 px, no page scrolls sideways, and the
+  desktop's forced-table rows are unchanged (33–56 px). Day 14's table has its
+  fourth header and the validator refuses a ragged or empty-headed
+  chart-table. The browser test (one per mount) is red on the tree before the
+  fix (1,373 px) and so is the validator test (no such check existed).
 - **Known limitations of this entry:** the harness simulates viewports in
   desktop Chromium; physical devices, iOS Safari and Firefox are not
   available in this environment and will be reported as such, not as tested.

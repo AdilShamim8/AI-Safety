@@ -145,7 +145,11 @@ button.nav-link { background: none; border: 0; padding: 10px 0; margin: 0; color
 .viz-node-label { font: 12px var(--sans); fill: #1b1a17; pointer-events: none; }
 .viz-table { font-size: 0.9rem; border-collapse: collapse; min-width: 50%; }
 .viz-table th, .viz-table td { padding: 5px 8px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
-.viz-table thead th { background: var(--paper-2); white-space: nowrap; }
+.viz-table thead th { background: var(--paper-2); }
+/* a header is often a sentence ("coverage (fraction of the 817 items answered)"):
+   kept on one line it took its whole width and squeezed the text columns to
+   54–57 px, wrapping a 34-character label into 5–10 lines (session 17). Headers
+   wrap; the column minimums are set per column in charts.js `table()`. */
 .viz-table caption, .dtable caption { text-align: left; color: var(--ink-3); padding: 4px 0; }
 
 /* labs */
