@@ -126,6 +126,24 @@ Unreleased until a tagged release exists.
   a closing note of at most eight lines. The learner side of each transcript
   is a scripted persona; no learner study exists and nothing here measures
   learning.
+- **The longest-option giveaway, authored down for two days
+  (S18-U34, AUDIT_S18 X12).** The item audit measures, per bank, how many
+  single-choice keys are strictly the longest option; session 17's repair
+  reported it (963 of 1,106, 87%) and ratcheted it but could not fix it by
+  shuffling — only authoring does. The first authored batch rewrote the 32
+  items of Days 01 and 03 whose key was at least 1.5x its median distractor
+  (planning/distractors/day-01.json, day-03.json): every distractor as long
+  and as specific as the key and wrong in a way the item's misconception
+  names, every short key lengthened with a true continuation, so that no key
+  is strictly the longest or strictly the shortest option. Day 01 fell from
+  17 of 22 (77%) to 2 (9%) and Day 03 from 17 (77%) to 1 (5%), with no key
+  becoming the shortest; over all forms 932 of 1,106 (84%). The remaining
+  queue — 882 items across 28 banks — is in `planning/ITEM_AUDIT.md`; the
+  share is still a giveaway and this is the honest state. Instruments:
+  `scripts/apply_distractors.py` (a batch that would leave the key longest,
+  make it shortest or repeat a distractor is refused; `--check-all` is a CI
+  step), the audit's ratchet, `tests/test_item_audit.py` with its pins moved
+  to the figures measured.
 ### Session 17 — the Academy repair (2026-12-30, opened)
 
 - **Baseline.** The repair contract audits `main` at `ac4e42b`. Every release

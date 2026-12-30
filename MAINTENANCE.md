@@ -719,3 +719,34 @@ file or an opening turn that teaches fails it. The learner side of every
 transcript is a scripted persona: this repository has run no learner study, and
 nothing in it measures whether anyone learned. Do not describe the sessions as
 a trial, and do not edit a quotation to make it pass — re-read the file.
+
+## Distractor batches — the longest-option giveaway (session 18, 2026-12-31)
+
+`planning/ITEM_AUDIT.md` reports, per bank, how many single-choice items have
+the key as the longest option. A learner who picks the longest option scores
+that share blind, and shuffling cannot hide it: only authoring does — every
+distractor as long and as specific as the key, each wrong in a way the item's
+`misconception` names. A rewrite that only lengthens distractors trades the cue
+for its opposite (the key becomes the shortest option), so a batch is written
+so that no key is strictly the longest or strictly the shortest option: a
+short key is lengthened with a true continuation, a long one kept, one
+distractor brackets each side.
+
+An authored batch is one file per bank, `planning/distractors/<day>.json`:
+
+```json
+{"d03-ue-ana1": {"key": "a lengthened key, when the short one would become the shortest option",
+                 "distractors": ["...", "...", "..."]},
+ "d03-ue-ana2": ["distractors only, the key kept"]}
+```
+
+`uv run python scripts/apply_distractors.py --day <day> --write` applies it
+and refuses a batch that would leave the key the longest option, make it the
+shortest, repeat a distractor, or shrink one under 80% of the key;
+`--check-all` (a CI step) holds every batch applied. Then regenerate the
+audit (`uv run python scripts/audit_items.py --write`) — its ratchet allows the
+longest and shortest shares to improve only — and move the pins in
+`tests/test_item_audit.py` to the figures you measured, with the unit named.
+The first batch (Days 01 and 03, 32 items) took the longest-option share from
+77% to under 10% on those two days and from 87% to 84% over all forms; the
+queue of items still to author is in the report.

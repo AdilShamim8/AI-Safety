@@ -76,6 +76,10 @@ jobs:
       # public page with the quoted words verbatim in it, no answer file.
       - name: Tutor sessions - five verified transcripts (ratcheted)
         run: uv run python scripts/tutor_session_check.py
+      # The authored distractor batches (planning/distractors/<day>.json): every
+      # key neither strictly the longest nor strictly the shortest option.
+      - name: Distractor batches - every authored batch applied (ratcheted)
+        run: uv run python scripts/apply_distractors.py --check-all
       - name: Tests
         run: uv run pytest
       - name: Lint (src, scripts, tests)

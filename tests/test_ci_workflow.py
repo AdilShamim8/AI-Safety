@@ -27,6 +27,7 @@ PINS = {
     "Provenance manifest": "scripts/provenance_manifest.py --check",
     "Data kinds": "scripts/build_data_kinds.py --check",
     "Tutor sessions": "scripts/tutor_session_check.py",
+    "Distractor batches": "scripts/apply_distractors.py --check-all",
     "Repository validation": "scripts/validate_repo.py",
     "Missing-values audit": "scripts/audit_missing.py",
     "Tests": "uv run pytest",
@@ -59,6 +60,7 @@ def test_the_reports_are_checked_before_the_test_suite() -> None:
     assert at("Provenance manifest") == reports + 2
     assert at("Data kinds") == reports + 3
     assert at("Tutor sessions") == reports + 4
+    assert at("Distractor batches") == reports + 5
     assert reports < at("Tests")
     assert at("JavaScript lint") < at("Tests")
     assert at("Install Chromium for the browser tests") < at("Tests")

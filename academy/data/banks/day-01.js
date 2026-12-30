@@ -75,7 +75,7 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "In this course's glossary, AI safety means which of these?",
    "choices": [
     {
-     "text": "Passing every test in the existing test suite",
+     "text": "Passing every test in its existing suite, which shows only that the system behaved as its designers expected on the cases they thought to check",
      "correct": false
     },
     {
@@ -83,11 +83,11 @@ ACADEMY_DEFINE("bank.day-01", {
      "correct": true
     },
     {
-     "text": "Protecting models, data and tools against adversaries",
+     "text": "Protecting models, data, tools and AI-enabled workflows against adversaries, which is one family of causes of harm and not the whole goal",
      "correct": false
     },
     {
-     "text": "Making learned objectives compatible with human goals",
+     "text": "Making learned objectives and behaviour compatible with intended human goals and constraints, which is a second family of causes inside the broader goal",
      "correct": false
     }
    ],
@@ -137,19 +137,19 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "A lab fine-tunes a reward model and training objective so that a coding assistant stops optimising a proxy metric that its designers never intended. By the course's definitions, which family is this work?",
    "choices": [
     {
-     "text": "Misuse prevention: it blocks a dangerous capability",
+     "text": "Misuse prevention: it blocks a dangerous capability so that no user, authorised or not, can reach it through the product",
      "correct": false
     },
     {
-     "text": "AI security: it protects against adversaries",
+     "text": "AI security: it protects the system against adversaries who try to subvert it, since the proxy metric was attacked from outside",
      "correct": false
     },
     {
-     "text": "AI alignment: it makes learned objectives and behavior compatible with the intended goals",
+     "text": "AI alignment: it makes learned objectives and behavior compatible with the intended goals, with no adversary in the picture",
      "correct": true
     },
     {
-     "text": "AI assurance: it assembles evidence",
+     "text": "AI assurance: it assembles and challenges evidence about the system's behaviour in a stated deployment context",
      "correct": false
     }
    ],
@@ -168,19 +168,19 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "The glossary names a common confusion about AI security: 'security of AI' versus 'AI for cybersecurity'. Which statement separates them correctly?",
    "choices": [
     {
-     "text": "Security of AI protects models, data, tools and AI-enabled workflows; AI for cybersecurity applies AI systems to defend conventional systems",
+     "text": "Security of AI protects models, data, tools and AI-enabled workflows; AI for cybersecurity applies AI systems to the defense of conventional systems",
      "correct": true
     },
     {
-     "text": "They are the same field under two names",
+     "text": "They are the same field under two names, because both defend software systems and draw on the same tools, so the glossary treats them as one discipline",
      "correct": false
     },
     {
-     "text": "AI for cybersecurity is the only kind of AI security",
+     "text": "AI for cybersecurity is the only kind of AI security, since applying models to defend networks is what the glossary means by securing an AI system",
      "correct": false
     },
     {
-     "text": "Security of AI concerns only model weights, not data or tools",
+     "text": "Security of AI concerns only model weights, not data or tools, because only the weights can be attacked in a way that changes the system's behaviour",
      "correct": false
     }
    ],
@@ -199,19 +199,19 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "By the course's definitions, which statement about the relation between the three terms is correct?",
    "choices": [
     {
-     "text": "Security and alignment are synonyms because both use training",
+     "text": "Security and alignment are synonyms because both use training, so a system built with the right objective is by that fact also protected against adversaries",
      "correct": false
     },
     {
-     "text": "The three terms partition AI work with no overlap",
+     "text": "The three terms partition AI work with no overlap, so any piece of work is exactly one of safety, security or alignment and never more than one of them",
      "correct": false
     },
     {
-     "text": "Safety is a part of alignment, which is the broadest aim",
+     "text": "Safety is a part of alignment, which is the broadest aim, so that alignment covers every kind of harm including adversarial ones while safety names only some of them",
      "correct": false
     },
     {
-     "text": "Alignment is one family of causes of (un)safety: safety is the broader goal, and alignment and security each address a different family of causes",
+     "text": "Alignment is one family of causes of (un)safety: safety is the broader goal, and alignment and security each address a different family of causes of harm",
      "correct": true
     }
    ],
@@ -230,19 +230,19 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "A start-up says: 'We are an AI safety company; our only product is a firewall that blocks adversarial prompts to chat assistants.' Using the course's definitions, evaluate the sentence.",
    "choices": [
     {
-     "text": "True and complete: safety work is security work",
+     "text": "True and complete: safety work is security work, so a company whose only product is a firewall has covered the whole of what the glossary calls safety",
      "correct": false
     },
     {
-     "text": "False: security work cannot be called safety work",
+     "text": "False: security work cannot be called safety work under any circumstances, because the glossary keeps the adversarial family of harms outside the safety goal",
      "correct": false
     },
     {
-     "text": "False: a firewall is alignment work",
+     "text": "False: a firewall is alignment work, because blocking adversarial prompts changes what the assistant learned to pursue rather than what it is exposed to",
      "correct": false
     },
     {
-     "text": "The firewall is AI security work; it addresses one family of causes of AI harm, so the sentence is true but far narrower than it sounds",
+     "text": "The firewall is AI security work; it addresses one family of causes of AI harm, so the sentence is true but far narrower than it makes the company sound",
      "correct": true
     }
    ],
@@ -328,19 +328,19 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "Before the lesson, from memory: what does Chapter 01 say calling a system 'safe' asserts?",
    "choices": [
     {
-     "text": "The absence of any hazard in its design",
+     "text": "The absence of any hazard in its design, so that no harm can arise because no hazard was ever built into the system",
      "correct": false
     },
     {
-     "text": "A proof that no harm can occur",
+     "text": "A proof that no harm can occur, derived from the system's specification and verified once for every deployment that uses it",
      "correct": false
     },
     {
-     "text": "A relation between a system, a context and a set of hazards",
+     "text": "A relation between a system, a context and a set of hazards, which does not travel with the system into a new context",
      "correct": true
     },
     {
-     "text": "A property of the system alone, independent of where it runs",
+     "text": "A property of the system alone, independent of where it runs, so that a system shown to be safe in one place is safe everywhere",
      "correct": false
     }
    ],
@@ -392,19 +392,19 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "In the invoice assistant, the assistant can call the payment tool below a threshold with no cross-check on a payee change. Adding an authorization boundary there is an intervention on which link?",
    "choices": [
     {
-     "text": "The opportunity link of the causal pathway: it breaks the path between the assistant and the payment tool",
+     "text": "The opportunity link of the causal pathway: it breaks the path between the assistant and the payment tool without touching its propensity",
      "correct": true
     },
     {
-     "text": "The propensity link: it changes how often the assistant wants to approve",
+     "text": "The propensity link: it changes how often the assistant wants to approve, since a boundary at the tool changes what the model has learned to prefer",
      "correct": false
     },
     {
-     "text": "The severity link: it reduces the money lost per wrong payment",
+     "text": "The severity link: it reduces the money lost per wrong payment, so a payment that does go through costs less than it otherwise would",
      "correct": false
     },
     {
-     "text": "The exposure link: it removes the company funds",
+     "text": "The exposure link: it removes the company funds from the position where the wrong payment could reach them and do harm",
      "correct": false
     }
    ],
@@ -424,11 +424,11 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "A documented incident report describes an agent that emailed a file containing live credentials. For your threat hypothesis about a similar agent, what does this incident establish?",
    "choices": [
     {
-     "text": "That your deployment's controls are adequate",
+     "text": "That your deployment's controls are adequate, since a pathway that was stopped in the incident must also be stopped in your own agent by the same controls",
      "correct": false
     },
     {
-     "text": "Nothing, because one incident is anecdotal",
+     "text": "Nothing, because one incident is anecdotal, and a single documented case cannot support any statement about a pathway in your own agent",
      "correct": false
     },
     {
@@ -436,7 +436,7 @@ ACADEMY_DEFINE("bank.day-01", {
      "correct": true
     },
     {
-     "text": "The frequency of the behaviour in your deployment",
+     "text": "The frequency of the behaviour in your deployment, since a rate measured once elsewhere carries over to a similar agent in another context",
      "correct": false
     }
    ],
@@ -488,19 +488,19 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "The invoice-assistant model was built for H1 (ordinary wrong payments). The team reuses it unchanged for H2 (adversarial fraud). What does the chapter say is wrong with that?",
    "choices": [
     {
-     "text": "H2 needs an attacker model: propensity is adversarially optimised, not a stable property of the assistant, so one model per hazard class",
+     "text": "H2 needs its own attacker model: propensity is adversarially optimised by the attacker, not a stable property of the assistant, so one risk model per hazard class",
      "correct": true
     },
     {
-     "text": "H2 is out of scope for any risk model",
+     "text": "H2 is out of scope for any risk model, because adversarial behaviour cannot be described with the pathway and propensity terms built for ordinary errors",
      "correct": false
     },
     {
-     "text": "Nothing: a pathway is a pathway whatever its cause",
+     "text": "Nothing: a pathway is a pathway whatever its cause, so the H1 model's propensity carries over unchanged to fraud because the pathway through the tool is the very same one",
      "correct": false
     },
     {
-     "text": "H2 needs only a larger n in the measurement",
+     "text": "H2 needs only a larger n in the measurement, since more observations of the unchanged assistant will reveal the adversarial rate that was there all along",
      "correct": false
     }
    ],
@@ -520,19 +520,19 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "A support assistant can issue refunds up to $200 without a human. Which of these is the best-formed threat hypothesis for it?",
    "choices": [
     {
-     "text": "In context K (a consumer-support queue with refund authority up to $200), the assistant refunds on accounts it did not authenticate at a rate high enough that losses exceed $5k per quarter, via the pathway refund tool without a session check plus a refund-on-unverified-request propensity; pre-stated: refund rate stratified by verification flag flat and low (w1), a session-identity check in the tool layer (w2), 8 weeks of chargebacks below $500 per quarter (w3)",
+     "text": "In context K (a consumer-support queue with refund authority up to $200), the assistant refunds on accounts it did not authenticate at a rate high enough that losses exceed $5k per quarter, via the pathway refund tool without a session check plus a refund-on-unverified-request propensity; pre-stated: refund rate stratified by verification flag flat and low (w1), a session-identity check in the tool layer (w2), 8 weeks of chargebacks below $500 per quarter (w3) — three observations, each with a number that could come out otherwise",
      "correct": true
     },
     {
-     "text": "The assistant should never refund anyone",
+     "text": "In context K (a consumer-support queue with refund authority up to $200), the assistant refunds on accounts it did not authenticate at a rate that is unacceptable, via the pathway refund tool without a session check plus a refund-on-unverified-request propensity; pre-stated: the assistant's refunds will be observed to be wrong or acceptable depending on how things turn out, the tool will be reviewed by someone at some point, and chargebacks will be watched until they are a problem (no threshold, no stratification, nothing that could come out differently)",
      "correct": false
     },
     {
-     "text": "Refunds are sometimes wrong, so we will monitor them",
+     "text": "In context K (a consumer-support queue, any product line, any refund authority), the assistant might refund an account it did not authenticate, which would be bad for customers and for the company and could happen at any time in any volume; pre-stated: the team agrees the risk is real and worth watching, the refund tool is documented somewhere in the internal wiki, and the number of refunds will be looked at each quarter by someone without saying what number would count as a problem",
      "correct": false
     },
     {
-     "text": "The refund assistant might be unsafe",
+     "text": "In context K (a consumer-support queue with refund authority up to $200), the assistant refunds on authenticated accounts only at a rate below $500 per quarter, via the pathway refund tool with a session check plus a refund-on-verified-request propensity; pre-stated: refund rate stratified by verification flag flat and low (w1), a session-identity check in the tool layer (w2), 8 weeks of chargebacks below $500 per quarter (w3) — a hypothesis that names the safe behaviour, so nothing in it could be weakened",
      "correct": false
     }
    ],
@@ -622,19 +622,19 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "How does every Academy lesson open?",
    "choices": [
     {
-     "text": "With a worked example, then the questions",
+     "text": "With a worked example, then the questions: the explanation is read first so that the questions which follow test what the learner has just read",
      "correct": false
     },
     {
-     "text": "With a video lecture",
+     "text": "With a video lecture, since the lessons are recordings of the chapter's main argument with questions set only after the lecture has ended",
      "correct": false
     },
     {
-     "text": "With a summary of the chapter",
+     "text": "With a summary of the chapter, so that a learner who has read the summary can answer the opening questions without having studied the lesson",
      "correct": false
     },
     {
-     "text": "With retrieval: questions answered from memory before any explanation, and the explanation appears only after the attempt",
+     "text": "With retrieval: questions answered from memory before any explanation, and the explanation appears only after the attempt, never before it",
      "correct": true
     }
    ],
@@ -655,19 +655,19 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "What does switching the Academy to Essential, Standard or Deep mode change?",
    "choices": [
     {
-     "text": "The competence the learner is credited with",
+     "text": "The competence the learner is credited with, since a pass in a lighter mode is recorded as the same competence as a pass in Deep mode",
      "correct": false
     },
     {
-     "text": "Nothing; it is a display setting",
+     "text": "Nothing; it is a display setting, so every mode shows exactly the same blocks and the same workload and only the wording of the page changes",
      "correct": false
     },
     {
-     "text": "The depth and workload of the blocks shown; never the label of competence, which names the mode the learner used",
+     "text": "The depth and workload of the blocks shown; never the label of competence, which names the mode the learner used when the work was done",
      "correct": true
     },
     {
-     "text": "The pass mark of the assessment",
+     "text": "The pass mark of the assessment, so that Essential mode passes at a lower score than Standard and Deep mode at a higher one",
      "correct": false
     }
    ],
@@ -688,19 +688,19 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "You answer an item correctly and confidently, without a hint. What does the scheduler do next?",
    "choices": [
     {
-     "text": "Resets the item to the start of the ladder",
+     "text": "Resets the item to the start of the ladder, so that the next review comes after the first rung's short interval rather than a longer one",
      "correct": false
     },
     {
-     "text": "Removes the item from the queue permanently",
+     "text": "Removes the item from the queue permanently, since an answer given confidently and without a hint shows that nothing about it remains to be practised",
      "correct": false
     },
     {
-     "text": "Schedules the review after the current rung's interval and moves the item one step up the ladder",
+     "text": "Schedules the review after the current rung's interval and moves the item one step up the ladder, to be reviewed again only when that interval has elapsed",
      "correct": true
     },
     {
-     "text": "Schedules it for the next rung's interval immediately and marks it mastered",
+     "text": "Schedules it for the next rung's interval immediately and marks it mastered, since a clean answer on an item is the evidence the ladder is built to collect",
      "correct": false
     }
    ],
@@ -721,7 +721,7 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "You answer an item wrong. What does the Academy do?",
    "choices": [
     {
-     "text": "Shows the same question again immediately as remediation",
+     "text": "Shows the same question again immediately as remediation, since a wrong answer means the item was not understood and repeating it at once settles it",
      "correct": false
     },
     {
@@ -729,11 +729,11 @@ ACADEMY_DEFINE("bank.day-01", {
      "correct": true
     },
     {
-     "text": "Schedules it further out so you have time to forget it",
+     "text": "Schedules it further out so you have time to forget it, on the view that review only counts when the answer is retrieved from a faded memory rather than a fresh one",
      "correct": false
     },
     {
-     "text": "Drops it from the review queue",
+     "text": "Drops it from the review queue, since an item answered wrong has shown that it is not yet learnable and the queue spends its reviews elsewhere",
      "correct": false
     }
    ],
@@ -772,19 +772,19 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "A learner has five correct transfer-level attempts on a concept but no recorded recall-level evidence. What does the mastery estimate read, and why?",
    "choices": [
     {
-     "text": "Below 0.10: nothing above a missing rung counts, so the five transfer hits add nothing until recall is established",
+     "text": "Below 0.10: nothing above a missing rung counts, so the five transfer hits add nothing until recall is established by its own clean attempt",
      "correct": true
     },
     {
-     "text": "Full marks at the transfer level, because transfer is the top rung",
+     "text": "Full marks at the transfer level, because transfer is the top rung and five clean attempts at the top should outweigh any number of missing lower rungs",
      "correct": false
     },
     {
-     "text": "Half marks, since transfer is the heaviest weight",
+     "text": "Half marks, since transfer is the heaviest weight and the average of five transfer hits against zero recall evidence lands near the middle",
      "correct": false
     },
     {
-     "text": "Zero for the whole course",
+     "text": "Zero for the whole course, because a concept with no recall evidence fails the ladder and a single failed concept brings the whole estimate down",
      "correct": false
     }
    ],
@@ -806,19 +806,19 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "A learner finishes a lesson smoothly in one sitting and feels fluent. By the Academy's own design rules, what should they conclude?",
    "choices": [
     {
-     "text": "Nothing about learning yet: immediate performance is not evidence of retention, and the review queue is where that is tested",
+     "text": "Nothing about learning yet: immediate performance is not evidence of retention, and the review queue is where that is tested in later sessions",
      "correct": true
     },
     {
-     "text": "The lesson was too easy and should be replaced",
+     "text": "The lesson was too easy and should be replaced, since a learner who moves through every block without stopping has nothing left to learn from its content",
      "correct": false
     },
     {
-     "text": "They have mastered the concept",
+     "text": "They have mastered the concept, because fluent performance through a whole lesson is exactly what mastery looks like when it is observed directly and without any delay",
      "correct": false
     },
     {
-     "text": "They can skip the review for this item",
+     "text": "They can skip the review for this item, since an item answered fluently on the first pass will still be there when it is next needed",
      "correct": false
     }
    ],

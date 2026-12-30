@@ -7,24 +7,24 @@ the instruments whose source names the class (separator-insensitively): they sho
 where a change is noticed, not how much of a class is exercised. Classes no instrument
 references are named at the end (manual coverage only).
 
-Paths: 921.
+Paths: 924.
 
 | Class | Files | Bytes | pytest | browser | Node | gates | Generator ↔ output |
 |---|---:|---:|---:|---:|---:|---:|---|
 | courses/ | 153 | 580,670 | 17 | 1 | — | 1 | — |
 | research/ | 117 | 1,339,651 | 19 | 3 | 2 | 4 | — |
-| tests: pytest | 88 | 541,117 | 48 | 1 | 8 | 7 | — |
+| tests: pytest | 88 | 542,951 | 48 | 1 | 8 | 7 | — |
 | src/ | 67 | 660,524 | 21 | 1 | 2 | 4 | `src/ai_safety_course/calibration_ml/build_cases.py` |
 | datasets/ | 52 | 336,257 | 16 | — | — | 2 | — |
 | projects/ | 52 | 452,683 | 21 | 2 | 12 | 6 | — |
 | chapters/ | 49 | 1,092,452 | 26 | 1 | 2 | 5 | — |
-| scripts/ | 47 | 881,708 | 22 | 2 | 14 | 9 | `scripts/build_academy_data.py`, `scripts/build_dashboard.py`, `scripts/build_data_kinds.py` … |
-| academy: data/banks/ | 31 | 2,977,337 | 8 | 7 | 9 | 6 | `academy/data/banks/day-01.js`, `academy/data/banks/day-02.js`, `academy/data/banks/day-03.js` … |
+| scripts/ | 48 | 888,362 | 22 | 2 | 14 | 9 | `scripts/build_academy_data.py`, `scripts/build_dashboard.py`, `scripts/build_data_kinds.py` … |
+| academy: data/banks/ | 31 | 2,988,742 | 8 | 7 | 9 | 6 | `academy/data/banks/day-01.js`, `academy/data/banks/day-02.js`, `academy/data/banks/day-03.js` … |
 | academy: data/lessons/ | 30 | 1,667,418 | 13 | 2 | 6 | 5 | `academy/data/lessons/day-01.js`, `academy/data/lessons/day-02.js`, `academy/data/lessons/day-03.js` … |
 | interviews/ | 30 | 56,701 | 2 | 2 | — | 2 | — |
-| root: docs and config | 27 | 1,476,544 | — | — | — | — | `index.html` |
+| root: docs and config | 27 | 1,479,580 | — | — | — | — | `index.html` |
 | academy: Node tests | 26 | 263,804 | 3 | — | 1 | 2 | — |
-| planning/ | 20 | 500,787 | 7 | 3 | — | 8 | — |
+| planning/ | 22 | 523,164 | 8 | 3 | — | 8 | — |
 | tests: browser | 18 | 142,562 | 2 | — | — | 1 | — |
 | academy: views scripts | 17 | 187,141 | 3 | — | — | 1 | — |
 | academy: shell, styles, docs | 16 | 177,093 | 14 | 18 | 15 | 8 | — |
@@ -34,7 +34,7 @@ Paths: 921.
 | roadmaps/ | 12 | 79,118 | 3 | — | — | 2 | — |
 | templates/ | 8 | 18,229 | 6 | 2 | — | 2 | — |
 | selections/ | 5 | 10,738 | — | — | — | — | — |
-| .github: CI workflows | 4 | 7,739 | 2 | — | — | 1 | — |
+| .github: CI workflows | 4 | 8,039 | 2 | — | — | 1 | — |
 | academy: data/checkpoints/ | 4 | 10,958 | 2 | 2 | 4 | 2 | `academy/data/checkpoints/day-07.js`, `academy/data/checkpoints/day-15.js`, `academy/data/checkpoints/day-24.js` … |
 | prerequisites/ | 3 | 24,959 | 3 | — | — | 2 | — |
 | academy: data/chapters.js | 1 | 1,264 | 26 | 1 | 2 | 5 | `academy/data/chapters.js` |
