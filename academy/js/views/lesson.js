@@ -183,17 +183,22 @@
       var d = st.days[day] || (st.days[day] = {});
       if (!d.introducedAt) d.introducedAt = Date.now();
     });
+    // Time spent on this render of the day is recorded once, when the router
+    // disposes the view (navigation, a same-hash re-render, page close), and
+    // under the mode that was active while it was spent — not under whichever
+    // mode is current at the end. The old listener was registered on every
+    // rebuild and removed only on navigation, so minutes were duplicated and
+    // attributed to the newest mode.
     var started = Date.now();
-    window.addEventListener('hashchange', leaveOnce);
-    function leaveOnce() {
-      window.removeEventListener('hashchange', leaveOnce);
+    var modeAtMount = A.store.get().settings.mode;
+    R.onDispose(function () {
       var mins = Math.round((Date.now() - started) / 60000);
       if (mins > 0) A.store.update(function (st) {
         var d = st.days[day] || (st.days[day] = {});
         d.minutes = d.minutes || {};
-        d.minutes[st.settings.mode] = (d.minutes[st.settings.mode] || 0) + mins;
+        d.minutes[modeAtMount] = (d.minutes[modeAtMount] || 0) + mins;
       });
-    }
+    });
 
     // head
     var head = U.el('div', { class: 'lesson-head' });
@@ -211,7 +216,8 @@
     var seg = U.el('div', { class: 'seg', role: 'group', 'aria-label': 'Mode' });
     [['essential', 'Essential ≈60 min'], ['standard', 'Standard ≈120 min'], ['deep', 'Deep research']].forEach(function (m) {
       var b = U.el('button', { type: 'button', 'aria-pressed': s.settings.mode === m[0] ? 'true' : 'false', text: m[1] });
-      b.addEventListener('click', function () { A.store.update(function (st) { st.settings.mode = m[0]; }); R.go('/lesson/' + day); });
+      b.setAttribute('data-rf', 'mode-' + m[0]);
+      b.addEventListener('click', function () { A.store.update(function (st) { st.settings.mode = m[0]; }); R.go('/lesson/' + day, { focus: 'mode-' + m[0] }); });
       seg.appendChild(b);
     });
     bar.appendChild(seg);
@@ -227,10 +233,18 @@
     var list = U.el('div', { class: 'blocks' });
     blocks.forEach(function (b) {
       var sec = U.el('section', { class: 'block block-' + b.type, id: 'block-' + b.id });
+      sec.setAttribute('tabindex', '-1'); // a contents link moves focus here
       sec.appendChild(U.el('h2', {}, [U.el('span', { text: blockTitle(b) }), U.el('span', { class: 'tag', text: b.type }), (b.minutes || {})[s.settings.mode[0]] ? U.el('span', { class: 'tag', text: b.minutes[s.settings.mode[0]] + ' min' }) : null]));
       renderBlock(sec, b, lesson, bank, meta, results, day);
       list.appendChild(sec);
-      var a = U.el('a', { href: '#block-' + b.id }, blockTitle(b));
+      // A bare "#block-…" anchor is a route to the hash router ("No page at
+      // /block-…"): the contents list scrolls within the lesson instead, and
+      // moves focus to the block so keyboard learners are not sent back to the top.
+      var a = U.el('button', { type: 'button', class: 'nav-link' }, blockTitle(b));
+      a.addEventListener('click', function () {
+        var target = document.getElementById('block-' + b.id);
+        if (target) { target.scrollIntoView({ block: 'start' }); target.focus({ preventScroll: true }); }
+      });
       nav.appendChild(a);
       nav.appendChild(document.createTextNode(' · '));
       A.store.update(function (st) { var d = st.days[day]; d.blocksSeen = d.blocksSeen || {}; d.blocksSeen[b.id] = (d.blocksSeen[b.id] || 0) + 1; });
@@ -274,6 +288,9 @@
 
     // the artifact block refreshes the panel; so does the assessment
     holder._refresh = refresh;
+    // the blocks were built after the router's own restore pass ran
+    R.restoreDrafts(holder);
+    R.restoreFocus(holder);
   }
 
   function statusRow(name, ok, note) {

@@ -1957,4 +1957,14 @@ fresh by `tests/test_repair_coverage.py`. The unit driver now pushes only to
 an explicit branch and refuses `main` without a separate allowance.
 
 **Session-17 unit ledger (branch `academy-repair`; every sha verified on the
-remote after its push):** — the first unit lands with this section.
+remote after its push):**
+
+| Unit | Commit | Paths |
+|---|---|---|
+| S17-U01 — the real-browser harness (`tests/browser/`), the JavaScript lint gate, the first reproduced failure (Interview Preparation's Start), the issue register, the coverage inventory, and three suite-size counters aligned to nested test files | 423f8bb (pushed to `academy-repair`) | `tests/browser/`, `tests/test_js_lint.py`, `tests/test_repair_coverage.py`, `scripts/repair_coverage.py`, `planning/REPAIR_ISSUES.md`, `planning/REPAIR_COVERAGE.md`, `package.json`, `eslint.config.mjs`, `.github/workflows/ci.yml` |
+
+The unit's first three gate runs were red on suite-size pins alone (the
+counters did not see the new nested suite) and its first push was refused by
+git for a short refname (a new branch needs `refs/heads/…`): both fixed
+forward in the instruments, nothing weakened. S17-U02 (same-hash navigation
+and the view lifecycle) is the unit that carries this row.

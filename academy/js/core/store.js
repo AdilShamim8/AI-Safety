@@ -108,15 +108,22 @@
     return state;
   }
 
+  var persistenceListeners = [];
   function save() {
     state.updated = Date.now();
+    var was = persistent;
     try {
       storage.setItem(KEY, JSON.stringify(state));
       persistent = storage.getItem(KEY) !== null;
     } catch (e) { persistent = false; }
+    // a change in whether saves persist is reported at once, not discovered
+    // the next time some page happens to ask
+    if (persistent !== was) persistenceListeners.forEach(function (fn) { try { fn(persistent); } catch (e) { /* ignore */ } });
     listeners.forEach(function (fn) { fn(state); });
     return persistent;
   }
+  // fn(ok) is called whenever saving starts or stops persisting
+  function onPersistence(fn) { persistenceListeners.push(fn); }
   function update(fn) { fn(state); return save(); }
   function get() { return state; }
   function on(fn) { listeners.push(fn); }
@@ -199,7 +206,7 @@
 
   A.store = {
     KEY: KEY, VERSION: VERSION, defaults: defaults, migrate: migrate,
-    init: init, get: get, update: update, save: save, on: on, isPersistent: isPersistent,
+    init: init, get: get, update: update, save: save, on: on, onPersistence: onPersistence, isPersistent: isPersistent,
     exportJSON: exportJSON, importJSON: importJSON, reset: reset, recordAttempt: recordAttempt,
   };
 })(typeof window !== 'undefined' ? window : globalThis);

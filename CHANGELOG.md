@@ -39,6 +39,18 @@ Unreleased until a tagged release exists.
   test, disposition and evidence; every tracked path by class with the
   instruments that reference it. The inventory is generated
   (`scripts/repair_coverage.py`) and held fresh by a test.
+- **Fixed — same-hash navigation and view lifecycle** (S17-U02). `R.go` now
+  re-renders explicitly when the hash is unchanged: the Start mode cards,
+  the lesson mode buttons, the capstone mark/undo and the interview's "Back
+  to the banks" all worked on nothing before (15 browser tests red on the
+  baseline). A view can register what a re-render must release; the lesson
+  records its elapsed time once, under the mode it was spent in (it was
+  duplicated and credited to the newest mode). The lesson's contents links
+  were bare `#block-…` anchors that the hash router resolved to "No page";
+  they now scroll within the lesson and move focus to the block. Unsaved
+  text survives a mode switch; focus is restored to the control used. A save
+  that stops persisting (quota, storage withdrawn) is announced at once on
+  every page, with the export link.
 - **Known limitations of this entry:** the harness simulates viewports in
   desktop Chromium; physical devices, iOS Safari and Firefox are not
   available in this environment and will be reported as such, not as tested.

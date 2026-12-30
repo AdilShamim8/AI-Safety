@@ -17,7 +17,7 @@
     var holder = U.el('div', {});
     node.appendChild(holder);
     holder.appendChild(U.el('p', { class: 'muted', text: 'Loading the question banks…' }));
-    A.loadKey('interviews').then(function (data) { U.clear(holder); holder.appendChild(picker(data, holder)); }, function (err) {
+    A.loadKey('interviews').then(function (data) { U.clear(holder); holder.appendChild(picker(data, holder)); R.restoreFocus(holder); }, function (err) {
       U.clear(holder); holder.appendChild(U.el('p', { class: 'notice notice-warn', text: 'The question banks could not be loaded (' + err.message + ').' }));
     });
     return node;
@@ -37,6 +37,7 @@
     form.appendChild(U.el('label', { class: 'opt' }, [U.el('span', { class: 'lab-param-label', text: 'Practice' }), nsel]));
     box.appendChild(form);
     var go = U.el('button', { type: 'button', class: 'btn', text: 'Start' });
+    go.setAttribute('data-rf', 'start');
     go.addEventListener('click', function () {
       var bank = data.banks.filter(function (b) { return b.id === sel.value; })[0];
       // least recently practised first: never-answered questions before answered ones
@@ -59,7 +60,7 @@
       box.appendChild(U.el('h2', { text: 'Practice finished' }));
       box.appendChild(U.el('p', { text: qs.length + ' question(s) practised. Which of your answers would you give differently now? That is the only score that matters here.' }));
       var again = U.el('button', { type: 'button', class: 'btn', text: 'Back to the banks' });
-      again.addEventListener('click', function () { R.go('/interview'); });
+      again.addEventListener('click', function () { R.go('/interview', { focus: 'start' }); });
       box.appendChild(again);
       return box;
     }

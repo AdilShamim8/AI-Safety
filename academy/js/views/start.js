@@ -106,9 +106,10 @@
     card.appendChild(U.el('ul', { class: 'small' }, bullets.map(function (b) { return U.el('li', { text: b }); })));
     var b = U.el('button', { type: 'button', class: 'btn btn-small ' + (A.store.get().settings.mode === id ? '' : 'btn-secondary'), text: A.store.get().settings.mode === id ? 'Your current mode' : 'Use this mode' });
     if (A.store.get().settings.mode === id) b.setAttribute('disabled', '');
+    b.setAttribute('data-rf', 'mode-' + id);
     b.addEventListener('click', function () {
       A.store.update(function (s) { s.settings.mode = id; });
-      R.go('/start');
+      R.go('/start', { focus: 'mode-' + id }); // same hash: an explicit re-render
     });
     card.appendChild(b);
     return card;
