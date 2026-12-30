@@ -138,7 +138,7 @@ body{
 }
 a{color:var(--link);text-decoration:none;border-bottom:1px solid rgba(49,88,138,.32)}
 a:hover{color:var(--accent);border-bottom-color:var(--accent)}
-code,.mono{font-family:var(--mono);font-size:.84em}
+code,.mono{font-family:var(--mono);font-size:max(.92em,12px)}
 code{background:var(--paper-2);border:1px solid var(--rule);border-radius:2px;padding:.08em .35em}
 ::selection{background:var(--accent);color:var(--paper)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -157,9 +157,9 @@ button,.toc a,.toc-toggle,details.fq summary{touch-action:manipulation}
 .topbar .wordmark{font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:.02em;color:var(--ink);border:none}
 .topbar .wordmark em{font-style:normal;color:var(--accent)}
 .topbar .wordmark:hover{color:var(--accent)}
-.topbar .strap{font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .strap{font-family:var(--sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .topbar .acts{display:flex;gap:14px;align-items:baseline;font-family:var(--sans);font-size:12.5px;white-space:nowrap}
-.topbar .acts a{color:var(--ink-2);border-bottom-color:transparent}
+.topbar .acts a{color:var(--ink-2);border-bottom-color:transparent;display:inline-flex;align-items:center;min-height:24px}
 .topbar .acts a:hover{color:var(--accent);border-bottom-color:var(--accent)}
 .topbar .acts .sep{color:var(--rule-2)}
 
@@ -171,18 +171,18 @@ button,.toc a,.toc-toggle,details.fq summary{touch-action:manipulation}
   font-family:var(--sans);scrollbar-width:thin;
 }
 .toc .toc-title{
-  font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);
+  font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);
   padding-bottom:10px;border-bottom:1px solid var(--rule);margin-bottom:12px;
 }
 .toc a{
   display:flex;gap:9px;align-items:baseline;padding:5.5px 2px 5.5px 10px;color:var(--ink-2);
   font-size:12.5px;line-height:1.3;border:none;border-left:2px solid transparent;
 }
-.toc a .n{font-family:var(--mono);font-size:10px;color:var(--ink-3);min-width:20px}
+.toc a .n{font-family:var(--mono);font-size:12px;color:var(--ink-3);min-width:20px}
 .toc a:hover{color:var(--accent);background:none}
 .toc a.on{color:var(--accent-deep);border-left-color:var(--accent);font-weight:600}
 .toc a.on .n{color:var(--accent)}
-.toc .toc-foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--rule);font-size:10.5px;color:var(--ink-3);line-height:1.6;padding-left:12px}
+.toc .toc-foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--rule);font-size:12px;color:var(--ink-3);line-height:1.6;padding-left:12px}
 .toc .toc-foot .mono{display:block;margin-top:4px;color:var(--ink-2);background:var(--paper-2);border:1px solid var(--rule);border-radius:2px;padding:3px 7px;width:max-content;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 
 main{padding:0 34px 90px 40px;min-width:0}
@@ -192,7 +192,7 @@ section{padding-top:64px;margin-top:26px;border-top:1px solid var(--rule-2)}
 section:first-of-type{border-top:none;margin-top:0;padding-top:0}
 .sechead{margin-bottom:26px}
 .sechead .no{
-  font-family:var(--sans);font-size:11px;letter-spacing:.24em;color:var(--accent);
+  font-family:var(--sans);font-size:12px;letter-spacing:.24em;color:var(--accent);
   text-transform:uppercase;
 }
 .sechead h2{
@@ -212,7 +212,7 @@ section:first-of-type{border-top:none;margin-top:0;padding-top:0}
 /* ---------- masthead ---------- */
 #overview{padding-top:44px}
 .mast .kicker{
-  font-family:var(--sans);font-size:11px;letter-spacing:.3em;text-transform:uppercase;
+  font-family:var(--sans);font-size:12px;letter-spacing:.3em;text-transform:uppercase;
   color:var(--accent);margin-bottom:14px;
 }
 .mast h1{
@@ -230,6 +230,10 @@ section:first-of-type{border-top:none;margin-top:0;padding-top:0}
   display:flex;flex-wrap:wrap;gap:8px 0;align-items:baseline;
 }
 .mast .facts span{white-space:nowrap}
+.mast .facts a{display:inline-flex;align-items:center;min-height:24px}
+/* project and course-entry links measured 20 and 23 px tall (S18) */
+.proj .pm a{display:inline-flex;align-items:center;min-height:24px}
+.ce a{display:flex;align-items:center;min-height:24px}
 .mast .facts .m{color:var(--ink-3);padding:0 10px}
 .mast .facts b{color:var(--ink);font-weight:600}
 .mast .status{
@@ -247,7 +251,7 @@ section:first-of-type{border-top:none;margin-top:0;padding-top:0}
   font-family:var(--serif);font-size:15.5px;line-height:2;max-width:78ch;
 }
 .chain .chain-label{
-  display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.22em;
+  display:block;font-family:var(--sans);font-size:12px;letter-spacing:.22em;
   text-transform:uppercase;color:var(--ink-3);margin-bottom:8px;
 }
 .chain .step{white-space:nowrap}
@@ -268,7 +272,7 @@ section:first-of-type{border-top:none;margin-top:0;padding-top:0}
 }
 .ledger .cell .v small{font-size:16px;color:var(--ink-3);font-weight:400}
 .ledger .cell .l{
-  font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
   color:var(--ink-3);margin-top:7px;
 }
 .ledger .cell.accent .v{color:var(--accent)}
@@ -281,14 +285,14 @@ section:first-of-type{border-top:none;margin-top:0;padding-top:0}
   padding:15px 18px;border-right:1px solid var(--rule);
   font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.02em;
 }
-.rung .rn .lv{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:400;margin-top:3px}
+.rung .rn .lv{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:400;margin-top:3px}
 .rung .rd{padding:15px 18px;font-family:var(--sans);font-size:13px;color:var(--ink-2);line-height:1.55}
 .rung .rd b{color:var(--ink)}
 .rung .rc{
   padding:15px 18px;text-align:right;border-left:1px solid var(--rule);
   font-family:var(--serif);font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;
 }
-.rung .rc small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:400}
+.rung .rc small{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:400}
 .rung .bar{height:3px;background:var(--paper-3)}
 .rung .bar i{display:block;height:3px;background:var(--accent)}
 .rung.hl .rn{color:var(--accent)}
@@ -297,7 +301,7 @@ section:first-of-type{border-top:none;margin-top:0;padding-top:0}
   border:1px solid #ddc4b8;border-left:3px solid var(--accent);max-width:78ch;
 }
 .judgebox .jb-k{
-  font-family:var(--sans);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
+  font-family:var(--sans);font-size:12px;letter-spacing:.22em;text-transform:uppercase;
   color:var(--accent);margin-bottom:8px;
 }
 .judgebox p{font-size:15.5px;color:var(--ink-2)}
@@ -309,7 +313,7 @@ section:first-of-type{border-top:none;margin-top:0;padding-top:0}
 .experiments .exp-card{border:1px solid var(--line);background:var(--paper);margin:0 0 20px;padding:20px 22px}
 .experiments .exp-head{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin-bottom:8px}
 .experiments .exp-id{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--accent)}
-.experiments .exp-status{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--line);padding:2px 8px}
+.experiments .exp-status{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--line);padding:2px 8px}
 .experiments .exp-status.executed{border-color:#3a7d44;color:#3a7d44}
 .experiments .exp-status.negative{border-color:#8a6d3b;color:#8a6d3b}
 .experiments .exp-status.notexec{border-color:#a33;color:#a33}
@@ -347,7 +351,7 @@ section:first-of-type{border-top:none;margin-top:0;padding-top:0}
   border-right:1px solid var(--rule);
 }
 .hx-row .tier{
-  padding:14px 16px;font-family:var(--sans);font-size:11px;letter-spacing:.04em;
+  padding:14px 16px;font-family:var(--sans);font-size:12px;letter-spacing:.04em;
   color:var(--ink-2);border-right:1px solid var(--rule);text-transform:uppercase;line-height:1.5;
 }
 .hx-row .what{padding:14px 18px;font-family:var(--sans);font-size:13px;color:var(--ink-2)}
@@ -356,7 +360,7 @@ section:first-of-type{border-top:none;margin-top:0;padding-top:0}
 /* ---------- chapter catalog ---------- */
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 24px;font-family:var(--sans)}
 .filters .fl{
-  font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);
+  font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);
   margin-right:6px;
 }
 .chip{
@@ -390,15 +394,15 @@ section:first-of-type{border-top:none;margin-top:0;padding-top:0}
 .chap .cb h3 a:hover{color:var(--accent)}
 .chap .cb .cd{font-family:var(--sans);font-size:13px;color:var(--ink-2);margin-top:5px;line-height:1.55;max-width:66ch}
 .chap .cm{
-  font-family:var(--sans);font-size:11.5px;color:var(--ink-2);line-height:1.75;
+  font-family:var(--sans);font-size:12px;color:var(--ink-2);line-height:1.75;
   border-left:1px solid var(--rule);padding-left:16px;
 }
-.chap .cm .k{letter-spacing:.14em;text-transform:uppercase;font-size:9.5px;color:var(--ink-3)}
+.chap .cm .k{letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--ink-3)}
 .chap .cm .v{display:block;color:var(--ink-2);margin-bottom:6px}
-.chap .cm .v.mono{font-size:11px}
+.chap .cm .v.mono{font-size:12px}
 .chap .tags{margin-top:7px;display:flex;gap:5px;flex-wrap:wrap}
 .tagchip{
-  font-family:var(--sans);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
+  font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;
   padding:2px 7px;border:1px solid var(--rule-2);border-radius:2px;color:var(--ink-2);
   white-space:nowrap;
 }
@@ -420,12 +424,12 @@ section:first-of-type{border-top:none;margin-top:0;padding-top:0}
   line-height:1.5;
 }
 .proj .pm{
-  margin-top:10px;font-family:var(--sans);font-size:11.5px;color:var(--ink-3);
+  margin-top:10px;font-family:var(--sans);font-size:12px;color:var(--ink-3);
   display:flex;flex-wrap:wrap;gap:5px 0;align-items:baseline;
 }
 .proj .pm .m{padding:0 8px;color:var(--rule-2)}
 .proj .pm .st{
-  color:var(--ok);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:10.5px;
+  color:var(--ok);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:12px;
 }
 
 /* ---------- notebook (paper + comparison notes) ---------- */
@@ -434,10 +438,10 @@ section:first-of-type{border-top:none;margin-top:0;padding-top:0}
   break-inside:avoid;padding:9px 0 8px;border-bottom:1px solid var(--rule);
   font-family:var(--sans);font-size:13px;line-height:1.5;
 }
-.bib .be .bn{font-family:var(--mono);color:var(--ink-3);font-size:11px;padding-right:7px}
+.bib .be .bn{font-family:var(--mono);color:var(--ink-3);font-size:12px;padding-right:7px}
 .bib .be a{color:var(--ink);border-bottom-color:rgba(33,29,22,.25)}
 .bib .be a:hover{color:var(--accent);border-bottom-color:var(--accent)}
-.bib .be .bs{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);display:block;margin-top:2px}
+.bib .be .bs{font-family:var(--mono);font-size:12px;color:var(--ink-3);display:block;margin-top:2px}
 .lvl{letter-spacing:.06em}
 .lvl.method{color:var(--ok)}
 .lvl.abstract{color:var(--warn)}
@@ -446,7 +450,7 @@ section:first-of-type{border-top:none;margin-top:0;padding-top:0}
   padding:9px 0 8px;border-bottom:1px solid var(--rule);font-family:var(--sans);
   font-size:13.5px;display:flex;gap:10px;align-items:baseline;
 }
-.cmp .ce .cc{font-family:var(--mono);font-size:11px;color:var(--accent);min-width:38px}
+.cmp .ce .cc{font-family:var(--mono);font-size:12px;color:var(--accent);min-width:38px}
 
 /* ---------- incidents ---------- */
 .era{margin-top:34px}
@@ -459,7 +463,7 @@ section:first-of-type{border-top:none;margin-top:0;padding-top:0}
    the baseline row; these reset to the exact visual the div had. */
 h3.eh{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit}
 .era .eh .et{font-family:var(--sans);font-weight:700;font-size:13.5px;letter-spacing:.08em;text-transform:uppercase}
-.era .eh .ey{font-family:var(--mono);font-size:11px;color:var(--accent)}
+.era .eh .ey{font-family:var(--mono);font-size:12px;color:var(--accent)}
 .era .eh .er{flex:1;border-bottom:1px dotted var(--rule-2);transform:translateY(-4px)}
 .era .ed{font-family:var(--sans);font-size:12.5px;color:var(--ink-3);padding:8px 0 4px;max-width:78ch}
 .inc{
@@ -477,7 +481,7 @@ h3.eh{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit}
 .inc .ib h4 a:hover, .inc .ib h3 a:hover{color:var(--accent)}
 .inc .ib .il{font-family:var(--sans);font-size:12.5px;color:var(--ink-2);margin-top:4px;max-width:74ch;line-height:1.5}
 .inc .ib .il b{color:var(--ink)}
-.inc .ib .ic{font-family:var(--sans);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--warn);margin-top:5px}
+.inc .ib .ic{font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--warn);margin-top:5px}
 
 /* ---------- data tables (datasets / sources / claims) ---------- */
 .searchbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 18px;font-family:var(--sans)}
@@ -487,10 +491,10 @@ h3.eh{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit}
   flex:1;max-width:420px;outline:none;
 }
 .searchbar input:focus{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-wash)}
-.searchbar .count{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-left:auto}
+.searchbar .count{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-left:auto}
 .dtab{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:12.8px}
 .dtab th{
-  text-align:left;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);
+  text-align:left;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);
   font-weight:600;padding:9px 12px;border-bottom:2px solid var(--rule-2);white-space:nowrap;
   position:sticky;top:47px;background:var(--paper);z-index:5;
 }
@@ -499,7 +503,7 @@ h3.eh{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit}
 .aday .n{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
 .aday .t{font-weight:600;margin:2px 0 4px}
 .aday .m{font-size:.85rem;color:var(--ink-3)}
-.aday .s{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:999px;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;background:var(--wash);color:var(--ink-2)}
+.aday .s{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:999px;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;background:var(--wash);color:var(--ink-2)}
 .aday .s.ok{background:#e4f1e8;color:#2e7d4f}
 .aday a{color:var(--accent)}
 .dtab td{padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink-2)}
@@ -507,26 +511,26 @@ h3.eh{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit}
 .dtab td .tt{color:var(--ink);font-weight:500}
 .dtab td a{color:var(--ink);border-bottom-color:rgba(33,29,22,.2)}
 .dtab td a:hover{color:var(--accent);border-bottom-color:var(--accent)}
-.dtab .idc{font-family:var(--mono);font-size:11.5px;color:var(--accent);white-space:nowrap}
-.acc-lv{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;white-space:nowrap}
+.dtab .idc{font-family:var(--mono);font-size:12px;color:var(--accent);white-space:nowrap}
+.acc-lv{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;white-space:nowrap}
 .acc-lv.a1{color:var(--ok)}
 .acc-lv.a2{color:#6d8a3f}
 .acc-lv.a3{color:var(--warn)}
 .acc-lv.a4{color:var(--ink-3)}
 .acc-lv.a5{color:var(--accent)}
 .clm{max-width:64ch}
-.clm a{white-space:nowrap;font-family:var(--mono);font-size:11px}
+.clm a{white-space:nowrap;font-family:var(--mono);font-size:12px}
 
 /* ---------- glossary ---------- */
 .gl{columns:2;column-gap:44px;margin-top:6px}
 .gl .ge{break-inside:avoid;padding:12px 0 11px;border-bottom:1px solid var(--rule)}
 .gl .ge h4, .gl .ge h3{font-family:var(--serif);font-size:16px;font-weight:700;display:inline;letter-spacing:-.005em}
 .gl .ge h3, .gl .ge h4{margin:0}
-.gl .ge .ga{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);margin-left:8px}
+.gl .ge .ga{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-left:8px}
 .gl .ge .gd{font-family:var(--sans);font-size:12.8px;color:var(--ink-2);margin-top:4px;line-height:1.55}
-.gl .ge .gc{font-family:var(--sans);font-size:11.8px;color:var(--ink-3);margin-top:5px;line-height:1.5;font-style:italic}
-.gl .ge .gc b{font-style:normal;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--rule-2);font-weight:600}
-.gl .ge .gch{font-family:var(--mono);font-size:10px;color:var(--ink-3);margin-top:4px;letter-spacing:.04em}
+.gl .ge .gc{font-family:var(--sans);font-size:12px;color:var(--ink-3);margin-top:5px;line-height:1.5;font-style:italic}
+.gl .ge .gc b{font-style:normal;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--rule-2);font-weight:600}
+.gl .ge .gch{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-top:4px;letter-spacing:.04em}
 
 /* ---------- careers ---------- */
 .role{
@@ -538,27 +542,27 @@ h3.eh{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit}
 .role .rs{font-family:var(--sans);font-size:13px;color:var(--ink-2);line-height:1.6;max-width:62ch}
 .role .rr{margin-top:10px;font-family:var(--sans);font-size:12px}
 .role .ladderbox{border-left:1px solid var(--rule);padding-left:26px}
-.role .ladderbox .lb-k{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-family:var(--sans)}
+.role .ladderbox .lb-k{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-family:var(--sans)}
 .role .rung2{margin-top:10px;padding:8px 0;border-bottom:1px dotted var(--rule)}
 .role .rung2:last-child{border-bottom:none}
-.role .rung2 .rk{font-family:var(--sans);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.role .rung2 .rk{font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
 .role .rung2 .rv{font-family:var(--sans);font-size:12.5px;color:var(--ink-2);margin-top:2px;line-height:1.5}
 .routegrid{margin-top:30px;border:1px solid var(--rule-2)}
 .routegrid .rt{display:grid;grid-template-columns:200px minmax(0,1fr) 260px;border-bottom:1px solid var(--rule)}
 .routegrid .rt:last-child{border-bottom:none}
 .routegrid .rt>div{padding:13px 16px;font-family:var(--sans)}
 .routegrid .rt .rn2{border-right:1px solid var(--rule);font-weight:700;font-size:13.5px}
-.routegrid .rt .rn2 .vv{display:block;font-weight:400;font-size:11px;color:var(--accent);font-style:italic;margin-top:2px}
+.routegrid .rt .rn2 .vv{display:block;font-weight:400;font-size:12px;color:var(--accent);font-style:italic;margin-top:2px}
 .routegrid .rt .rp{font-size:12.5px;color:var(--ink-2);border-right:1px solid var(--rule);line-height:1.55}
-.routegrid .rt .rp .sq{display:block;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);margin-top:5px}
+.routegrid .rt .rp .sq{display:block;font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-top:5px}
 .routegrid .rt .re{font-size:12px;color:var(--ink-2);line-height:1.55}
-.routegrid .rt .re .rv2{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--rule-2);margin-bottom:3px}
+.routegrid .rt .re .rv2{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--rule-2);margin-bottom:3px}
 
 /* ---------- progress trackers ---------- */
 .tracker{padding:18px 0 16px;border-bottom:1px solid var(--rule)}
 .tracker .tk-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .tracker .tk-h h3{font-family:var(--serif);font-size:18px;font-weight:700}
-.tracker .tk-h .tb{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.tracker .tk-h .tb{font-family:var(--mono);font-size:12px;color:var(--ink-3)}
 .tracker .tk-h .tb b{color:var(--accent);font-weight:600}
 .trackbar{display:flex;gap:2px;margin-top:12px;height:26px}
 .trackbar .seg{
@@ -571,7 +575,7 @@ h3.eh{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit}
 .trackbar .seg.m0 i{background:var(--ink-3)}
 .trackbar .lbl{display:flex;gap:2px;margin-top:5px}
 .trackbar .lbl span{
-  flex:1;font-family:var(--mono);font-size:9.5px;color:var(--ink-3);min-width:20px;
+  flex:1;font-family:var(--mono);font-size:12px;color:var(--ink-3);min-width:20px;
   text-align:center;letter-spacing:.03em;
 }
 
@@ -595,13 +599,13 @@ h3.eh{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit}
 .sched .sc>div{padding:13px 16px;font-family:var(--sans)}
 .sched .sc .sa{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--accent)}
 .sched .sc .sb2{font-size:12.5px;font-weight:600;color:var(--ink)}
-.sched .sc .sb2 .hrs{display:block;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);margin-top:3px;font-weight:400}
+.sched .sc .sb2 .hrs{display:block;font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-top:3px;font-weight:400}
 .sched .sc .sd2{font-size:12.5px;color:var(--ink-2);line-height:1.55}
 
 /* ---------- faq ---------- */
 .faqsec{margin-top:30px}
 .faqsec .fs-h{
-  font-family:var(--sans);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  font-family:var(--sans);font-size:12px;letter-spacing:.22em;text-transform:uppercase;
   color:var(--accent);padding-bottom:8px;border-bottom:1px solid var(--rule-2);
 }
 details.fq{border-bottom:1px solid var(--rule)}
@@ -624,7 +628,7 @@ details.fq .fa{padding:0 0 16px;font-family:var(--sans);font-size:13.5px;color:v
   font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
   padding-bottom:8px;border-bottom:1px solid var(--rule-2);display:flex;align-items:baseline;gap:10px;
 }
-.awsec .as-h .cnt{font-family:var(--mono);font-size:10px;color:var(--ink-3);font-weight:400;letter-spacing:.06em}
+.awsec .as-h .cnt{font-family:var(--mono);font-size:12px;color:var(--ink-3);font-weight:400;letter-spacing:.06em}
 .awsec .an{
   font-family:var(--sans);font-size:12.8px;color:var(--ink-2);margin:10px 0 4px;
   max-width:78ch;line-height:1.6;
@@ -635,7 +639,7 @@ details.fq .fa{padding:0 0 16px;font-family:var(--sans);font-size:13.5px;color:v
 }
 .awe b{font-family:var(--serif);font-size:14.5px}
 .awe .srcid{
-  font-family:var(--mono);font-size:10px;color:var(--accent);letter-spacing:.03em;
+  font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.03em;
   padding:1px 6px;border:1px solid #ddc4b8;border-radius:2px;white-space:nowrap;margin:0 4px;
 }
 .awe .an2{color:var(--ink-2)}
@@ -649,11 +653,11 @@ details.fq .fa{padding:0 0 16px;font-family:var(--sans);font-size:13.5px;color:v
   padding:18px 20px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);
   font-family:var(--sans);
 }
-#colophon .colo .ck{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
+#colophon .colo .ck{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
 #colophon .colo .cv{font-size:12.8px;color:var(--ink-2);margin-top:6px;line-height:1.65}
 #colophon .colo .cv a{color:var(--link)}
 #colophon .genfoot{
-  margin-top:26px;font-family:var(--mono);font-size:11px;color:var(--ink-3);
+  margin-top:26px;font-family:var(--mono);font-size:12px;color:var(--ink-3);
   border-top:1px solid var(--rule-2);padding-top:14px;line-height:1.9;
 }
 #colophon .genfoot b{color:var(--ink-2)}
@@ -708,14 +712,14 @@ details.fq .fa{padding:0 0 16px;font-family:var(--sans);font-size:13.5px;color:v
   section{padding-top:44px;margin-top:18px}
   .sechead{margin-bottom:18px}
   .topbar{padding:9px 14px}
-  .topbar .acts{gap:9px;font-size:11.5px}
+  .topbar .acts{gap:9px;font-size:12px}
   .toc-toggle{padding:11px 16px}
   .toc{padding:10px 12px 14px}
   .toc a{padding:10px 4px 10px 10px;font-size:13.5px;line-height:1.35}
   .toc a .n{min-width:24px}
-  .mast .kicker{letter-spacing:.24em;font-size:10.5px}
+  .mast .kicker{letter-spacing:.24em;font-size:12px}
   .mast .dek{font-size:clamp(17px,5.4vw,20px);max-width:30ch}
-  .mast .facts{font-size:11px;gap:6px 0;margin-top:20px}
+  .mast .facts{font-size:12px;gap:6px 0;margin-top:20px}
   .mast .status{font-size:15.5px;margin-top:22px}
   .mast .status::first-letter{font-size:42px;padding:5px 10px 0 0}
   .chain{padding:16px 14px;font-size:14px;line-height:1.9;margin:26px 0 6px}
@@ -750,17 +754,17 @@ details.fq .fa{padding:0 0 16px;font-family:var(--sans);font-size:13.5px;color:v
   .trackbar .lbl{display:none}
   .trackbar{height:22px}
   .inc{grid-template-columns:40px minmax(0,1fr)}
-  .era .ed{font-size:11.5px}
+  .era .ed{font-size:12px}
   #colophon .colo>div{padding:14px 16px}
-  #colophon .genfoot{font-size:10px;line-height:1.8}
+  #colophon .genfoot{font-size:12px;line-height:1.8}
   details.fq summary{font-size:15px;padding-right:30px}
   details.fq summary::after{top:10px;right:4px}
   .awe{font-size:12.3px}
   .awe .srcid{margin:0 3px}
-  .note{font-size:11.8px}
+  .note{font-size:12px}
   .lede{font-size:15px}
   .sechead h2{font-size:clamp(22px,6.4vw,27px)}
-  .sechead .tag{font-size:11.5px}
+  .sechead .tag{font-size:12px}
   main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
   .topbar{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
   /* end s5-phone */
@@ -797,11 +801,11 @@ details.fq .fa{padding:0 0 16px;font-family:var(--sans);font-size:13.5px;color:v
   .dtab td:not([data-label]):not(.idc):not(.ttl):not(.clm){display:none}
   .dtab td[data-label]::before{
     content:attr(data-label);display:block;
-    font-family:var(--sans);font-size:9.5px;font-weight:600;
+    font-family:var(--sans);font-size:12px;font-weight:600;
     letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);
     margin:5px 0 2px;
   }
-  .dtab td.idc{font-size:10px;padding-bottom:0}
+  .dtab td.idc{font-size:12px;padding-bottom:0}
   .dtab td.ttl{padding-top:3px}
   .dtab td.ttl .tt{font-size:14.5px;line-height:1.35}
   .dtab td.clm{font-size:13.5px;line-height:1.55;color:var(--ink);padding-top:3px}
@@ -814,7 +818,7 @@ details.fq .fa{padding:0 0 16px;font-family:var(--sans);font-size:13.5px;color:v
   .topbar .acts .sep{padding:0 2px}
   /* s6: the standing-facts line becomes a two-column grid — a run of
      seven nowrap facts with dot separators wrapped raggedly at 390px */
-  .mast .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;font-size:11.5px;margin-top:22px}
+  .mast .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;font-size:12px;margin-top:22px}
   .mast .facts .m{display:none}
   /* s7: slash-joined vocabulary runs ("hazard/capability/propensity/
      exposure/severity") are one unbreakable word to the line breaker —
@@ -882,7 +886,7 @@ details.fq .fa{padding:0 0 16px;font-family:var(--sans);font-size:13.5px;color:v
   section{page-break-inside:avoid;padding-top:20px}
   .rv{opacity:1;transform:none}
   #topBtn,.skip{display:none!important}
-  .dtab{font-size:9.5px}
+  .dtab{font-size:12px}
   .dtab th,.dtab td{padding:4px 6px}
   a{border-bottom:none}
 }
@@ -947,7 +951,7 @@ details.fq .fa{padding:0 0 16px;font-family:var(--sans);font-size:13.5px;color:v
       ten <b>runnable projects</b> that work offline on a laptop; an annotated
       <b>resource index</b>; and a maintained open-source project you can navigate, run, cite,
       and contribute to. Free to read, free to run at meaningful small scale — no paid API or
-      subscription on the core path. The compute tier has now <b>run</b>: three real-model
+      subscription on the core path. The compute tier has now <b>run</b>: __N_EXECUTED__ real-model
       experiments with preregistered protocols and committed artifacts (<a href="#experiments">§05</a>),
       reported with their negative results and limitations; whatever remains unexecuted stays
       listed, honestly, in <a href="#honesty">the honesty ledger</a>.
@@ -1025,7 +1029,7 @@ details.fq .fa{padding:0 0 16px;font-family:var(--sans);font-size:13.5px;color:v
       A curriculum that sells verification discipline must display its own gaps. The tiers below
       are the experiments this build <b>has not executed</b>: full-scale controlled runs, the
       human-subject tiers and live agent systems — each project's README carries its protocol
-      written out for whoever runs it. The three required compute-tier experiments <i>were</i> run
+      written out for whoever runs it. The __N_REQUIRED__ required compute-tier experiments <i>were</i> run
       on 2026-12-29, at the scale this repository's compute allows; their results, negative ones
       included, are in §05. Hiding what remains would betray the method this page is selling;
       every number in the ledger above is green <i>because</i> these stayed red.
@@ -1035,7 +1039,7 @@ details.fq .fa{padding:0 0 16px;font-family:var(--sans);font-size:13.5px;color:v
       The standing rule, binding on contributions: project statuses
       (<code>protocol-only</code>, <code>implemented</code>, <code>smoke-tested</code>,
       <code>experiment-executed</code>) match reality on disk; <code>independently-reproduced</code>
-      requires real external reproduction evidence. <b><span id="computeTierDone"></span></b> required course-wide
+      requires real external reproduction evidence. <b><span id="computeTierDone">__COMPUTE_TIER__</span></b> required course-wide
       compute-tier executions are done — the count is read from
       <a href="https://github.com/AdilShamim8/AI-Safety/blob/main/planning/STATUS.md">planning/STATUS.md</a>
       when this page is generated, never typed onto it.
@@ -1096,7 +1100,7 @@ details.fq .fa{padding:0 0 16px;font-family:var(--sans);font-size:13.5px;color:v
       <span class="tag">real models · pinned artifacts · every number generated from committed results</span>
     </div>
     <p class="lede">
-      The compute tier the honesty ledger once marked "not executed" has now run: three
+      The compute tier the honesty ledger once marked "not executed" has now run: __N_EXECUTED__
       real-model experiments on artifact-pinned open weights, executed 2026-12-29 with
       preregistered protocols. Every number on this page is <b>generated from the committed
       result artifacts</b> by the dashboard build — nothing here is hand-maintained, and a

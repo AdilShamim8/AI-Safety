@@ -247,3 +247,49 @@ def test_generation_is_idempotent_and_the_page_carries_the_template() -> None:
     end = template.index("/* ---------- §02 honesty ---------- */")
     assert template[start:end] in first
     assert 'id="computeTierDone"' in first and "§05</span>Real experiments" in first
+
+
+def test_counts_in_the_prose_are_generated_and_the_counter_reads_without_javascript() -> None:
+    """Session 18: the compute-tier count lived only in a script-set span — the
+    sentence read blank without JavaScript — and "three" was typed in three
+    sentences. The count is written into the page at build time and the prose
+    numbers are read from the page's own data."""
+    page = (REPO_ROOT / "index.html").read_text(encoding="utf-8")
+    static = page.split("window.DASHBOARD_DATA")[0]
+    assert not re.search(r"__[A-Z_]+__", static), "an unfilled count placeholder"
+    m = re.search(r'"compute_tier":\{"done":(\d+),"of":(\d+)\}', page)
+    assert m, "the page carries the compute-tier counter"
+    span = re.search(r'<span id="computeTierDone">([^<]*)</span>', static)
+    assert span and span.group(1) == f"{m.group(1)} of {m.group(2)}"
+    data = json.loads(re.search(r"window\.DASHBOARD_DATA = (\{.*?\});?\n", page, re.S).group(1))
+    words = {1: "one", 2: "two", 3: "three", 4: "four"}
+    executed = len(
+        [
+            e
+            for e in data["experiments"]
+            if str(e.get("status", "")).startswith("experiment-executed")
+        ]
+    )
+    assert f"{words[executed]} real-model" in static
+    assert f"The {words[int(m.group(2))]} required compute-tier experiments" in static
+
+
+def test_no_text_in_the_dashboard_is_set_under_12px() -> None:
+    """The session-18 audit measured about 4,100 text elements under 12 px on
+    production at every width: ids at 10-11.5 px, stacked-cell values at
+    10.08 px, access-level labels at 10 px, chapter keys at 9.5 px."""
+    page = (REPO_ROOT / "index.html").read_text(encoding="utf-8")
+    css = page[page.find("<style>") : page.find("window.DASHBOARD_DATA")]
+    small = [
+        m.group(0)
+        for m in re.finditer(r"font-size:\s*([0-9]+(?:\.[0-9]+)?)px", css)
+        if float(m.group(1)) < 12
+    ]
+    assert small == [], small[:6]
+    template = (REPO_ROOT / "scripts" / "dashboard_template.html").read_text(encoding="utf-8")
+    for rule in (
+        ".topbar .acts a{color:var(--ink-2);border-bottom-color:transparent;"
+        "display:inline-flex;align-items:center;min-height:24px}",
+        ".mast .facts a{display:inline-flex;align-items:center;min-height:24px}",
+    ):
+        assert rule in template, rule

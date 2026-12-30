@@ -110,6 +110,15 @@ entry's limitations as the account-wall, not as a failure. The
 catalog-page fetch carried the chapter and lesson structure that
 CLM-0207..0212 pin — those ids were renumbered to CLM-0224..0229 in S13-P07 after a collision audit found the course block duplicated paper claims; the record stands, the ids moved.
 
+The dashboard's own floors (session 18): no text under 12 px and no link under
+24 px — `tests/test_dashboard.py` reads the generated page's CSS and
+`tests/browser/test_dashboard_text.py` measures it at 320, 390 and 1280 px under
+both mounts. `code, .mono` are `max(.92em, 12px)`: a bare `.84em` made 10.08 px
+text out of a 12 px parent. A count is never typed into the template: the
+compute-tier counter is filled at build time (`__COMPUTE_TIER__`), the prose
+numbers too (`__N_EXECUTED__`, `__N_REQUIRED__`), and an unfilled placeholder
+fails the build.
+
 ## CI
 
 `.github/workflows/` runs the quality gates on every push to `main`,

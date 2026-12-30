@@ -45,8 +45,22 @@ Unreleased until a tagged release exists.
   rows in Firefox at 320, 390 and 1280 px, none clipped. WebKit could
   not be launched in the workspace (no administrator for its system
   libraries) and is not verified.
-- **Open from the same audit:** the dashboard's small text and header
-  targets (AUDIT_S18 X07) — the next unit.
+- **The dashboard: a 12 px floor, 24 px links and generated counts
+  (S18-U30).** The same audit measured about 4,100 text elements under 12 px
+  on production at every width (ids at 10–11.5 px, stacked-cell values at
+  10.08 px through `code, .mono` at .84 em, access-level labels at 10 px,
+  chapter keys at 9.5 px) and header, project and course-entry links 20–23 px
+  tall. The template's fifty-eight declarations under 12 px and its relative
+  sizes now have a 12 px floor; the header, facts, project and course-entry
+  links are 24 px tall. The compute-tier count is written into the page at
+  build time — before, the sentence read blank without JavaScript — and the
+  prose counts ("three real-model experiments", "the three required") are read
+  from the page's own data instead of typed; a placeholder that survives is a
+  build failure. Measured on the regenerated page at the fifteen release
+  viewports: no overflow, no text under 12 px, no control under 24 px, chart
+  labels at 12 px, no console error. Held by `tests/test_dashboard.py` and
+  `tests/browser/test_dashboard_text.py` (the counter also read with
+  JavaScript off).
 
 ### Session 17 — the Academy repair (2026-12-30, opened)
 
