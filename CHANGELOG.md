@@ -14,7 +14,7 @@ Unreleased until a tagged release exists.
   patch or ZIP was present, so each fix starts from a failing test written
   here. Work is on the branch `academy-repair`; the session pushed nothing to
   `main` — the owner merged pull request #7 (the first ten units) on
-  2026-12-30, and CI on `main` went red at the Chromium install (below).
+  2026-12-30, and CI for it went red at the Chromium install, twice (below).
 - **Added — the real-browser harness.** `tests/browser/` drives the shipped
   Academy in Chromium (Playwright, pinned in the `dev` group), served under
   the GitHub Pages project subpath `/AI-Safety/` by a local server and also
@@ -371,8 +371,9 @@ Unreleased until a tagged release exists.
   unverified on GitHub (S17-U24).** The owner created and merged pull request
   #7 from `academy-repair` at 07:39Z (U01–U10; merge commit `cfc7456`). The
   Pages build succeeded at 07:40Z and production serves it byte for byte (59
-  of the 59 files the merge changed, compared by hash). The CI run of the same
-  commit (52704794814) failed at "Install Chromium for the browser tests" in
+  of the 59 files the merge changed, compared by hash). Both CI runs of that
+  pull request — its opening (52704769321, on the branch at U10) and its
+  merge (52704794814) — failed at "Install Chromium for the browser tests" in
   under a second — `ubuntu-latest` had moved to Ubuntu 26.04 and the pinned
   Playwright 1.57.0 does not support it — and every later step, the whole
   test suite included, was skipped. The job now pins `runs-on: ubuntu-24.04`;

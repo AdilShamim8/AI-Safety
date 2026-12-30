@@ -2036,20 +2036,24 @@ regated, landed.
 
 | S17-U24 — the CI runner pinned to an LTS the pinned Playwright names: `main`'s CI red after the owner's merge, every gate skipped (register row C01) | eff4a1b (pushed) | `.github/workflows/ci.yml`, `tests/test_ci_workflow.py`, `MAINTENANCE.md`, `AGENTS.md`, `planning/REPAIR_ISSUES.md`, `planning/STATUS.md`, `CHANGELOG.md` |
 
-S17-U25 (the handoff regenerated over the final tree — main moved, CI red, production measured) is the unit that carries this row.
+| S17-U25 — the handoff regenerated over the final tree: main moved, its CI red, production measured | 6c045ba (pushed) | `CHANGELOG.md`, `planning/REPAIR_HANDOFF.md`, `planning/STATUS.md` |
 
-**Standing at the close of session 17 (honest).** 25 units on the branch
-`academy-repair` over `ac4e42b` (U01–U25, one coherent unit each; the
+S17-U26 (the CI evidence corrected — two red runs, the pull request's and its merge's) is the unit that carries this row.
+
+**Standing at the close of session 17 (honest).** 26 units on the branch
+`academy-repair` over `ac4e42b` (U01–U26, one coherent unit each; the
 500-commit target is not reached and nothing was manufactured toward it). The
 session pushed only to that branch and opened no pull request; **the owner
 created and merged pull request #7 from it at 2026-12-30 07:39Z** (U01–U10;
 merge commit `cfc7456`), so `main` holds the first ten units and GitHub Pages
 has served them since 07:40Z — 59 of the 59 files the merge changed are served
-byte for byte. The CI run of that merge (52704794814) **failed** at the
-Chromium install — `ubuntu-latest` had moved to Ubuntu 26.04 — and skipped
-every later step; the runner is pinned in S17-U24, held by `tests/test_ci_workflow.py`; the fix is
-unverified on GitHub until a pull request or a push to `main` runs the workflow, and no pull
-request was opened by the session. The register
+byte for byte. Both CI runs of that pull request — its opening (52704769321,
+on the branch at U10) and its merge (52704794814, on `main`) — **failed**
+at the Chromium install — `ubuntu-latest` had moved to Ubuntu 26.04 — and
+skipped every later step; the runner is pinned in S17-U24, held by `tests/test_ci_workflow.py`;
+the fix is unverified on GitHub until a pull request or a push to `main` runs the workflow, and no
+pull request was opened by the session. The
+register
 holds 42 rows: 39 fixed, one fixed in the workflow but unverified on GitHub
 until CI runs (C01), one partly fixed (D03 — the remaining errata), one open
 (A02 — about 960 keys to re-author). The full gate on this tree: 1,241

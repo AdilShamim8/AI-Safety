@@ -64,7 +64,8 @@ def test_the_runner_is_an_ubuntu_the_pinned_playwright_names() -> None:
     """`ubuntu-latest` moved to Ubuntu 26.04 on 2026-12-30, the day the owner
     merged pull request #7: Playwright 1.57.0 names Ubuntu up to 24.04, so the
     Chromium install failed in one second and every later step was skipped
-    (run 52704794814) — on `main` nothing after the install steps has run.
+    (both runs of 2026-12-30: the pull request's and its merge's) — on `main`
+    nothing after the install steps has run.
     The runner is an explicit LTS label, and Playwright's own registry must
     name it, so the pin and a Playwright upgrade move together or this fails."""
     doc = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))

@@ -445,8 +445,9 @@ entry points; nothing was padded to reach a number.
   step skipped. Move the pin only together with a Playwright that names the
   newer LTS — `test_the_runner_is_an_ubuntu_the_pinned_playwright_names` reads
   Playwright's own registry and holds the two together. Read the CI run after
-  anyone's merge, not only after a push of your own: the owner's merge of pull
-  request #7 was the first time this workflow ran on GitHub, and it ran red.
+  anyone's merge, not only after a push of your own: the owner's pull request
+  #7 and its merge were the first times this workflow ran on GitHub, and both
+  ran red.
 - Checkpoint forms (`academy/js/core/checkpoint.js`): a checkpoint's bank
   holds exactly its items, so a fresh form comes from the covered days' banks
   — `CP.begin` draws it with `A.select.freshForm` when `CP.takenBefore(day)`

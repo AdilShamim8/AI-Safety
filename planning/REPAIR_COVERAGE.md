@@ -13,7 +13,7 @@ Paths: 903.
 |---|---:|---:|---:|---:|---:|---:|---|
 | courses/ | 153 | 580,670 | 17 | 1 | — | 1 | — |
 | research/ | 117 | 1,339,651 | 18 | 2 | 2 | 4 | — |
-| tests: pytest | 86 | 515,626 | 47 | 1 | 8 | 7 | — |
+| tests: pytest | 86 | 515,674 | 47 | 1 | 8 | 7 | — |
 | src/ | 67 | 660,524 | 21 | 1 | 2 | 4 | `src/ai_safety_course/calibration_ml/build_cases.py` |
 | datasets/ | 52 | 335,111 | 15 | — | — | 2 | — |
 | projects/ | 52 | 452,683 | 19 | 2 | 12 | 6 | — |
@@ -22,10 +22,10 @@ Paths: 903.
 | academy: data/banks/ | 31 | 2,977,337 | 7 | 7 | 9 | 6 | `academy/data/banks/day-01.js`, `academy/data/banks/day-02.js`, `academy/data/banks/day-03.js` … |
 | academy: data/lessons/ | 30 | 1,667,418 | 12 | 1 | 6 | 5 | `academy/data/lessons/day-01.js`, `academy/data/lessons/day-02.js`, `academy/data/lessons/day-03.js` … |
 | interviews/ | 30 | 56,701 | 2 | 2 | — | 2 | — |
-| root: docs and config | 28 | 1,455,734 | — | — | — | — | `index.html` |
+| root: docs and config | 28 | 1,455,828 | — | — | — | — | `index.html` |
 | academy: Node tests | 26 | 263,804 | 3 | — | 1 | 2 | — |
 | academy: views scripts | 17 | 182,181 | 3 | — | — | 1 | — |
-| planning/ | 17 | 431,871 | 6 | 2 | — | 6 | — |
+| planning/ | 17 | 432,499 | 6 | 2 | — | 6 | — |
 | tests: browser | 15 | 121,717 | 2 | — | — | 1 | — |
 | academy: core scripts | 13 | 122,920 | 3 | — | 26 | 2 | — |
 | academy: labs scripts | 13 | 345,778 | 2 | — | 12 | 3 | — |
@@ -34,7 +34,7 @@ Paths: 903.
 | academy: shell, styles, docs | 8 | 98,564 | 12 | 15 | 15 | 8 | — |
 | templates/ | 8 | 18,229 | 5 | 1 | — | 2 | — |
 | selections/ | 5 | 10,738 | — | — | — | — | — |
-| .github: CI workflows | 4 | 6,805 | 1 | — | — | 1 | — |
+| .github: CI workflows | 4 | 6,864 | 1 | — | — | 1 | — |
 | academy: data/checkpoints/ | 4 | 10,958 | 1 | 2 | 4 | 2 | `academy/data/checkpoints/day-07.js`, `academy/data/checkpoints/day-15.js`, `academy/data/checkpoints/day-24.js` … |
 | prerequisites/ | 3 | 24,959 | 3 | — | — | 2 | — |
 | academy: data/chapters.js | 1 | 1,264 | 25 | 1 | 2 | 5 | `academy/data/chapters.js` |

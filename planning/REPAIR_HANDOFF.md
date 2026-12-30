@@ -7,31 +7,32 @@ open, and what was and was not verified. The issue register
 inventory is [REPAIR_COVERAGE.md](REPAIR_COVERAGE.md); the unit ledger is the
 session-17 record in [STATUS.md](STATUS.md). This version corrects the
 closing record of S17-U23, which said `main` was untouched and nothing
-verified live; both had changed by the time that unit was read back.
+verified live; both had changed by the time that unit was read back, and
+S17-U25's regeneration named one red CI run where there were two.
 
 ## Where the work is
 
-- Branch `academy-repair`, 25 commits on top of `ac4e42b`, one coherent unit each
+- Branch `academy-repair`, 26 commits on top of `ac4e42b`, one coherent unit each
   (table below). The session pushed only to that branch, opened no pull
   request, merged nothing, published nothing, changed no permission or
   visibility.
 - **`main` moved — by the owner.** The owner created and merged pull request
   #7 from `academy-repair` at 2026-12-30 07:39Z (U01–U10; merge commit
   `cfc7456`, head `028111c`). `main` therefore holds the first ten units; the
-  branch is 15 commits ahead of it and merges cleanly (U01–U10 are the
+  branch is 16 commits ahead of it and merges cleanly (U01–U10 are the
   same objects on both sides). U11 onward are on the branch only. A follow-up
   pull request is the owner's to open or to authorize; the session did not.
-- **CI on `main` ran red at that merge, and every later step was skipped.**
-  Run 52704794814 (event `push`, conclusion
-  `failure`) failed in under a second at "Install Chromium for the
-  browser tests": `ubuntu-latest` had moved to Ubuntu 26.04 and the pinned
-  Playwright 1.57.0 does not name it. Validation, both audits, the three
-  ratcheted reports, `uv run pytest`, ruff and black were skipped. S17-U24
-  pins `runs-on: ubuntu-24.04` and holds the pin with a test; **no run on
-  GitHub has verified the fix** — the workflow triggers on a push to `main`
-  or on a pull request, and the session opened none. The local full gate is
-  the only evidence until a run is green.
-- The owner's commit target (500) is not reached: 25 genuine units this session, no
+- **CI ran red at that pull request — twice — and every later step was
+  skipped.** The owner's pull request produced two runs: 52704769321 (event `pull_request`, failure, on `028111c`) and 52704794814 (event `push`, failure, on `cfc7456`). Both
+  failed in under a second at "Install Chromium for the browser tests":
+  `ubuntu-latest` had moved to Ubuntu 26.04 and the pinned Playwright 1.57.0
+  does not name it. Validation, both audits, the ratcheted reports, `uv run
+  pytest`, ruff and black were skipped in both. No run exists for the
+  branch after U10. S17-U24 pins `runs-on: ubuntu-24.04` and holds the pin
+  with a test; **no run on GitHub has verified the fix** — the workflow
+  triggers on a push to `main` or on a pull request, and the session opened
+  none. The local full gate is the only evidence until a run is green.
+- The owner's commit target (500) is not reached: 26 genuine units this session, no
   filler (AGENTS.md forbids meaningless commits, and session 16 recorded the
   same answer to the same request).
 - Author lines: the first 22 commits carry `Z User <z@container>` as author
@@ -103,7 +104,7 @@ and `npm ci`:
 
 | Command | Result |
 |---|---|
-| `uv run pytest -ra` | 1,241 passed, 3 skipped (the full gate of S17-U24, the last run before this closing unit, which adds no tests) — the three `ml`-group tests need torch, not installed: **unverified** |
+| `uv run pytest -ra` | 1,241 passed, 3 skipped (the full gate of S17-U25, the last run before this closing unit, which adds no tests) — the three `ml`-group tests need torch, not installed: **unverified** |
 | `node --test academy/tests/*.test.mjs` | 136 passed |
 | `npm run lint` | 0 problems |
 | `uv run ruff check .` | All checks passed |
@@ -120,7 +121,7 @@ and `npm ci`:
 
 The suite's pinned size in README is 1,243 tests (the canonical count); the
 gate's full run above is the number that executed. All of this is local. On
-GitHub, the only run for this work is the red one described above.
+GitHub, the only runs for this work are the two red ones described above.
 
 ## Open and blocked
 
@@ -311,4 +312,5 @@ Screenshots delivered (`release/screenshots/`, 30 files): dashboard-1440, dashbo
 | U22 | `79bf8d1` | S17-U22: the interview rounds become banks, every answer opens the corpus, and fragments name re |
 | U23 | `8428fca` | S17-U23: the handoff |
 | U24 | `eff4a1b` | S17-U24: the CI runner pinned |
-| U25 | this commit | the record corrected — main moved by the owner's merge of pull request #7, CI on main red and pinned, production measured; the handoff regenerated |
+| U25 | `6c045ba` | S17-U25: the handoff regenerated over the final tree |
+| U26 | this commit | the CI evidence corrected — two red runs, the pull request's and its merge's, both at the Chromium install; the handoff regenerated |
