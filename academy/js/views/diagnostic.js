@@ -55,9 +55,27 @@
         var bar = U.el('div', { class: 'meter', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': p.of, 'aria-valuenow': p.index, 'aria-label': 'Diagnostic progress' }, [U.el('span', { style: 'width:' + Math.round(100 * p.index / p.of) + '%' })]);
         holder.appendChild(bar);
         holder.appendChild(U.el('p', { class: 'small muted', text: 'Task ' + next.domain.id + ' — ' + next.domain.name + ' · item ' + (p.index + 1) + ' of ' + p.of }));
+        // how long the feedback stays before the next question: the learner's
+        // own setting (the diagnostic used to advance after a fixed 900 ms)
+        var timing = U.el('label', { class: 'opt opt-inline' });
+        timing.appendChild(document.createTextNode(' Feedback stays for '));
+        var tsel = U.el('select', { 'aria-label': 'How long the feedback stays before the next question' });
+        [['900', '0.9 seconds'], ['2500', '2.5 seconds'], ['0', 'until I press Next']].forEach(function (o) {
+          var opt = U.el('option', { value: o[0], text: o[1] });
+          if (String(A.store.get().settings.feedbackMs === undefined ? 900 : A.store.get().settings.feedbackMs) === o[0]) opt.setAttribute('selected', '');
+          tsel.appendChild(opt);
+        });
+        tsel.addEventListener('change', function () { A.store.update(function (st) { st.settings.feedbackMs = Number(tsel.value); }); });
+        timing.appendChild(tsel);
+        holder.appendChild(timing);
         var q = UI.question(next.item, { source: 'diagnostic', onAnswer: function (r) {
           A.diagnostic.answer(next, r);
-          setTimeout(draw, 900);   // long enough to read the feedback, then move on
+          var ms = A.store.get().settings.feedbackMs;
+          if (ms === undefined || ms > 0) { setTimeout(draw, ms || 900); return; } // then move on
+          var nx = U.el('button', { type: 'button', class: 'btn', text: 'Next question' });
+          nx.addEventListener('click', function () { draw(); });
+          holder.appendChild(U.el('div', { class: 'btn-row' }, [nx]));
+          nx.focus();
         } });
         holder.appendChild(q);
         holder.appendChild(U.el('p', { class: 'small muted', text: 'No answers before you try, no hints here — this is a measurement of what you can already do. Difficulty adapts to your answers inside each task.' }));

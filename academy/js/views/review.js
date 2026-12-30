@@ -33,6 +33,7 @@
         stats.appendChild(U.el('div', { class: 'card stat' }, [U.el('b', { text: String(x[1]) }), U.el('span', { text: x[0] })]));
       });
       holder.appendChild(stats);
+      if (A.ui && A.ui.checkpointNotice) A.ui.checkpointNotice(holder); // an untaken checkpoint, one click away
       holder.appendChild(U.el('p', { class: 'muted', text: 'A clean answer schedules the item further out along your interval table; a wrong answer, a hint or a "not sure" brings it back to the next day. The intervals are a default you can change — they are not an optimum, and no learner study has evaluated this Academy (see PEDAGOGY.md).' }));
       if (session) { holder.appendChild(sessionPanel()); return; }
       var row = U.el('div', { class: 'btn-row' });

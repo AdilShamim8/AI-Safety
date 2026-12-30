@@ -166,6 +166,28 @@ Unreleased until a tagged release exists.
   never rotated or shuffled. After: 314 of 1,104 keys first (28 %), no form
   above the ceiling. **Open:** the longest-option share (978) is authoring
   work — the audit pins it and lists the queue per form.
+- **Fixed — what practice may hand out, what a retake draws (S17-U11).**
+  Measured on `ac4e42b`: the Practice Arena over Day 05's concepts returned
+  all 10 of the day's assessment items, with their answers, before any
+  assessment; a retake after a failed Day 05 drew the same 12 questions (and
+  did again after a reload); `#/practice` and `#/review` had no link to a
+  ready checkpoint; the diagnostic advanced 900 ms after an answer with no
+  control. The data sweep found seven more leaks of the same class: five
+  inline practice blocks (Days 01, 05, 08, 12, 21), Day 01's retrieve block
+  and Day 17's interleave block each listed an item of their own assessment;
+  each takes a sibling of the same concept and the validator now refuses any
+  block that lists an item of a form. `A.activity.heldOut()` names what a form
+  owns (a day's assessment items until passed; a checkpoint's and the
+  diagnostic's items always — 494 items on a fresh profile) and is the
+  exclude of the practice queue, the family sets, the cumulative draw and
+  remediation. Every attempt after the first draws a fresh form of the same
+  skills (282 of 282 scored assessment items on 25 days have a sibling; 178 at
+  the same type and level); nothing answered in an assessment or its
+  remediation is drawn again, so a reload is not a rehearsal either. A ready
+  checkpoint is one click from the Practice Arena and the Review Center. The
+  diagnostic takes the learner's feedback duration (0.9 s, 2.5 s, or until
+  Next; `settings.feedbackMs`). The browser tests (14) and the Node tests
+  (4) are red on the untouched tree.
 - **Known limitations of this entry:** the harness simulates viewports in
   desktop Chromium; physical devices, iOS Safari and Firefox are not
   available in this environment and will be reported as such, not as tested.

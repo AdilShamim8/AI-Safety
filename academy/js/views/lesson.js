@@ -422,18 +422,31 @@
     var earlier = earlierDays(meta.number);
     A.loadKeys(earlier.map(function (d) { return 'bank.' + d; })).then(function () {
       if (settings.cumulative !== false && earlier.length) {
-        cumulative = A.select.cumulative(A.activity.index(), earlier, { perDay: 1, states: A.store.get().items, exclude: {}, now: Date.now() }).slice(0, settings.minCumulative || 3);
+        cumulative = A.select.cumulative(A.activity.index(), earlier, { perDay: 1, states: A.store.get().items, exclude: Object.assign({}, A.activity.heldOut(), A.activity.assessmentSeen()), now: Date.now() }).slice(0, settings.minCumulative || 3);
       }
       draw(core.concat(cumulative));
     }).catch(function () { draw(core); });
     var done = false;
     function draw(items) {
       U.clear(holder);
+      // every attempt after the first draws a fresh form: another item of the
+      // same skill wherever the bank has one, never an item of an earlier
+      // form or of the remediation shown with its answer (the day's state
+      // says how many attempts there were, so a reload is not a rehearsal)
+      var dayState = A.store.get().days[day] || {};
+      var attempts = (dayState.assessmentHistory || []).length + (dayState.assessment ? 1 : 0);
+      var form = items, replaced = 0;
+      if (attempts > 0) {
+        var coreForm = items.slice(0, core.length);
+        form = A.select.freshForm(A.activity.index(), items, { states: A.store.get().items, exclude: A.activity.assessmentSeen() });
+        replaced = form.slice(0, core.length).filter(function (it, i) { return it.id !== coreForm[i].id; }).length;
+      }
+      items = form;
       // one result per item: the first counts; a second save or a double click never does
       var seenItem = {};
       items = items.filter(function (it) { return !seenItem[it.id] && (seenItem[it.id] = true); });
       var scored = items.filter(function (it) { return it.type !== 'free'; }).length;
-      holder.appendChild(U.el('p', { class: 'small muted', text: items.length + ' questions: ' + scored + ' scored (objective)' + (items.length > scored ? ' and ' + (items.length - scored) + ' free-text (required, self-checked, never scored)' : '') + (cumulative.length ? ' — ' + cumulative.length + ' from earlier days, delayed retrieval' : '') + '. Every one needs your answer. Pass at ' + Math.round((settings.passFraction || 0.8) * 100) + '% clean: correct without a hint and without "not sure". A retake asks the day\'s own questions again and draws the earlier-day ones anew.' }));
+      holder.appendChild(U.el('p', { class: 'small muted', text: (attempts ? 'Attempt ' + (attempts + 1) + ', a fresh form: ' + replaced + ' of ' + core.length + ' of the day\u2019s questions are other items of the same skills, none answered in an assessment or remediation before. ' : '') + items.length + ' questions: ' + scored + ' scored (objective)' + (items.length > scored ? ' and ' + (items.length - scored) + ' free-text (required, self-checked, never scored)' : '') + (cumulative.length ? ' — ' + cumulative.length + ' from earlier days, delayed retrieval' : '') + '. Every one needs your answer. Pass at ' + Math.round((settings.passFraction || 0.8) * 100) + '% clean: correct without a hint and without "not sure". After a first attempt every form is fresh.' }));
       var local = [];
       var byId = {};
       var expected = items.map(function (it) { return it.id; });
@@ -462,7 +475,7 @@
             outcome.appendChild(U.el('p', { class: 'small', text: 'Remediation — new questions, same skills:' }));
             rem.forEach(function (it) { outcome.appendChild(UI.question(it, { source: 'remediation' })); });
           }
-          outcome.appendChild(U.el('p', { class: 'small muted', text: 'When you are ready, retake the assessment below with a different draw.' }));
+          outcome.appendChild(U.el('p', { class: 'small muted', text: 'When you are ready, retake: a fresh form of the same skills, never the questions you have just seen answered.' }));
           var retake = U.el('button', { type: 'button', class: 'btn btn-secondary', text: 'Retake (different questions)' });
           retake.addEventListener('click', function () { done = false; runAssessment(holder, b, lesson, bank, meta, results, day); });
           outcome.appendChild(U.el('div', { class: 'btn-row' }, [retake, R.link('/practice', 'Open the Practice Arena', 'btn btn-secondary')]));

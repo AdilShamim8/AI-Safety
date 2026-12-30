@@ -95,6 +95,16 @@ from the learner's actual review, so two learners on the same Day 05 have
 different queues. The table is editable in Settings. Cepeda et al.'s
 meta-analysis (CLM-0267) is the reason it is not called optimal.
 
+**Forms and practice.** Practice draws from the banks but never from a form
+the learner has not met: a day's assessment items stay out of the Practice
+Arena until that assessment is passed, and a checkpoint's items stay out
+always, so a pass measures the form, not a rehearsed item. Every attempt at
+an assessment after the first draws a fresh form of the same skills —
+another item of the same concept for each question wherever the bank has
+one — and nothing answered in an assessment or its remediation is drawn
+again. The evidence here is the structure (a fixed form shown with its
+answers measures recall of the answers, not the skill), not a learner study.
+
 ## 4. What is deliberately not claimed
 
 - That the Academy makes anyone an expert, job-ready, or a researcher.

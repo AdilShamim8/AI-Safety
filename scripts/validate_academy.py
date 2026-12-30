@@ -239,6 +239,7 @@ def check_lesson(
     lab_ids: set[str],
     rep: Report,
     is_checkpoint: bool,
+    form_ids: set[str] | None = None,
 ) -> None:
     lid = les.get("id", "?")
     w = f"lesson.{lid}"
@@ -298,6 +299,16 @@ def check_lesson(
         for k in BLOCK_TYPES[bt]:
             if k not in b:
                 rep.h(f"{w}/{bid}: block type {bt} needs {k!r}")
+        if bt != "assess":
+            # a form owns its items: a block shows its items with their
+            # answers, so an item of any assessment, checkpoint or the
+            # diagnostic listed here would be rehearsed before its form
+            for iid in b.get("items") or []:
+                if iid in (form_ids or ()):
+                    rep.h(
+                        f"{w}/{bid}: a {bt} block lists {iid}, an item of an assessment, "
+                        "a checkpoint or the diagnostic"
+                    )
         modes = set(b.get("modes") or [])
         if not modes or not modes <= {"e", "s", "d"}:
             rep.h(f"{w}/{bid}: modes must be a non-empty subset of e,s,d")
@@ -751,6 +762,16 @@ def validate() -> Report:
     for bank in banks.values():
         check_bank(bank, lessons, concepts_all, srcs, chapters, all_items, rep)
     items_by_id = {k: v[1] for k, v in all_items.items()}
+    # the items a form owns: every assessment's, every checkpoint's, the diagnostic's
+    form_ids: set[str] = set()
+    for les in lessons.values():
+        for b in les.get("blocks") or []:
+            if b.get("type") == "assess":
+                form_ids.update(b.get("items") or [])
+    for cp in checkpoints.values():
+        for sec in cp.get("sections") or []:
+            form_ids.update(sec.get("items") or [])
+    form_ids.update(i.get("id") for i in (banks.get("diagnostic") or {}).get("items") or [])
     for lid, les in lessons.items():
         check_lesson(
             les,
@@ -764,6 +785,7 @@ def validate() -> Report:
             lab_ids,
             rep,
             lid in CHECKPOINT_DAYS,
+            form_ids,
         )
     for cp in checkpoints.values():
         check_checkpoint(cp, items_by_id, lessons, rep)

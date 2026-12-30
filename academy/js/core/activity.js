@@ -19,6 +19,42 @@
   };
   ACT.item = function (id) { return ACT.index().items[id]; };
 
+  // Items a form owns: a day's assessment items until that assessment is
+  // passed, and a checkpoint's items always. Practice, family sets, the
+  // cumulative draw and remediation never hand them out, so a pass means the
+  // form was met, not a rehearsed item (before the repair, Days 01, 05, 08, 12
+  // and 21 practised their own assessment items with their answers).
+  ACT.heldOut = function () {
+    var s = A.store.get(), out = {};
+    Object.keys(A.data).forEach(function (k) {
+      if (k.indexOf('lesson.') === 0) {
+        var day = k.slice(7), d = s.days[day];
+        if (d && d.assessment && d.assessment.passed) return;
+        (A.data[k].blocks || []).forEach(function (b) {
+          if (b.type === 'assess') (b.items || []).forEach(function (id) { out[id] = true; });
+        });
+      } else if (k.indexOf('checkpoint.') === 0) {
+        // a checkpoint's items are never practised, before or after it is
+        // taken: a retaken checkpoint has to stay a fair instrument too
+        (A.data[k].sections || []).forEach(function (sec) { (sec.items || []).forEach(function (id) { out[id] = true; }); });
+      } else if (k === 'bank.diagnostic') {
+        // the diagnostic routes learners; its items never become practice
+        (A.data[k].items || []).forEach(function (it) { if (it && it.id) out[it.id] = true; });
+      }
+    });
+    return out;
+  };
+
+  // Items the learner has met in an assessment or in the remediation that
+  // follows one (their answers were shown): a fresh form never draws these.
+  ACT.assessmentSeen = function () {
+    var out = {};
+    (A.store.get().log || []).forEach(function (a) {
+      if (a && (a.source === 'assess' || a.source === 'remediation')) out[a.itemId] = true;
+    });
+    return out;
+  };
+
   /* Answer an item.
      opts: {source, hinted, uncertain, mode, now, markIntroduces: dayId}
      returns {grade, outcome, state, remediation} — never throws on a bad answer. */
@@ -152,7 +188,7 @@
   ACT.remediationFor = function (failedItems) {
     var idx = ACT.index(), st = A.store.get(), out = [], used = {};
     failedItems.forEach(function (it) {
-      var other = A.select.remediation(idx, it, { states: st.items, exclude: used });
+      var other = A.select.remediation(idx, it, { states: st.items, exclude: Object.assign({}, used, ACT.heldOut()) });
       if (other) { used[other.id] = true; out.push(other); }
     });
     return out;

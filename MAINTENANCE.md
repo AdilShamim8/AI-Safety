@@ -417,6 +417,21 @@ entry points; nothing was padded to reach a number.
   next import) and the import page previews a file before applying it. When
   you add a state field with its own timestamp, give it a rule in `stampOf`
   (or a field reconciler) and a case in `tests/browser/test_store.py`.
+- Pools and forms (`academy/js/core/activity.js` `heldOut` /
+  `assessmentSeen`, `select.js` `freshForm`): a form owns its items — a
+  day's assessment items until that assessment is passed, a checkpoint's and
+  the diagnostic's always (494 items on a fresh profile). The practice queue,
+  the family sets, the cumulative draw and remediation take `heldOut()` as
+  their exclude; a new draw over the banks must too (`tests/browser/
+  test_pools.py` and `academy/tests/pools.test.mjs` check every one). No
+  lesson block may list an item of any assessment, checkpoint or the
+  diagnostic (`scripts/validate_academy.py` refuses it; session 17 found
+  seven such blocks). Every attempt after the first draws a fresh form with
+  `freshForm`: a scored assessment item needs a sibling of its concept
+  outside the form, or it stays — when a bank is edited, keep at least one.
+  Free text never replaces a scored item. A helper shared by two views goes
+  on `A.ui`, never on `A.views`: the boot loop calls every `A.views` function
+  as a registration.
 - Item keys and option ids (`scripts/audit_items.py`,
   `scripts/rebalance_keys.py`, `academy/js/core/grading.js`): a bank's keys
   must not sit in the first slot above 45 % of its single-choice items, and its

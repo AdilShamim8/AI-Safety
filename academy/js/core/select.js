@@ -182,6 +182,31 @@
     return pool.sort(leastSeen)[0] || null;
   };
 
+  // A fresh form of the same skills for a retake: for each item of the first
+  // form, another item of the same concept and level (any level when none
+  // exists, never free text in place of a scored item), never one of the
+  // first form or of the remediation the learner has just seen with its
+  // answer. An item with no sibling stays.
+  X.freshForm = function (index, form, opts) {
+    opts = opts || {};
+    var states = opts.states || {}, exclude = Object.assign({}, opts.exclude || {}), used = {};
+    form.forEach(function (it) { exclude[it.id] = true; });
+    function leastSeen(a, b) { return seenCount(states, a.id) - seenCount(states, b.id) || (a.id < b.id ? -1 : 1); }
+    return form.map(function (it) {
+      // a scored item is never replaced by free text (a free response is
+      // self-checked, so it would lower what the form measures)
+      var pool = (index.byConcept[it.concept] || []).filter(function (x) {
+        return !exclude[x.id] && !used[x.id] && (it.type === 'free' || x.type !== 'free');
+      });
+      var same = pool.filter(function (x) { return x.type === it.type && x.level === it.level; });
+      var level = pool.filter(function (x) { return x.level === it.level; });
+      var pick = (same.length ? same : level.length ? level : pool).sort(leastSeen)[0];
+      if (!pick) return it;
+      used[pick.id] = true;
+      return pick;
+    });
+  };
+
   // Practice Arena queue for targets: [{concept, level}] → n items total, least
   // recently practised first, unseen first.
   X.practiceQueue = function (index, targets, opts) {
@@ -189,12 +214,13 @@
     var states = opts.states || {};
     var rng = opts.rng || U.mulberry32(4);
     var perTarget = opts.perTarget || 2;
+    var exclude = opts.exclude || {};
     var out = [];
     targets.forEach(function (t) {
-      var pool = (index.byConcept[t.concept] || []).filter(function (it) { return it.level === t.level; });
+      var pool = (index.byConcept[t.concept] || []).filter(function (it) { return it.level === t.level && !exclude[it.id]; });
       // anyLevel: take the least-seen items whatever their level (a mixed
       // set is about discrimination, and a two-item recall pool is soon spent)
-      if (!pool.length || opts.anyLevel) pool = (index.byConcept[t.concept] || []);
+      if (!pool.length || opts.anyLevel) pool = (index.byConcept[t.concept] || []).filter(function (it) { return !exclude[it.id]; });
       pool = pool.slice().sort(function (a, b) { return seenCount(states, a.id) - seenCount(states, b.id) || (a.id < b.id ? -1 : 1); });
       out = out.concat(pool.slice(0, perTarget));
     });

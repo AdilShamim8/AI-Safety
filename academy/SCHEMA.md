@@ -125,6 +125,18 @@ block per declared concept; one `worked`; one `viz`; one `elaborate` with
 on days whose path entry names a `lab`, one `lab` block. A checkpoint day
 has a `checkpoint` file (§6) instead of the lesson minimums.
 
+**Forms own their items.** A form — a lesson's `assess` block, a checkpoint,
+the diagnostic — owns its items: no other block of any lesson may list one
+(the validator refuses it; session 17 found seven such blocks), and the
+Practice Arena, the family sets, the cumulative draw and remediation never
+hand out a day's assessment items before that assessment is passed, or a
+checkpoint's or the diagnostic's items at all. Every attempt at an
+assessment after the first draws a fresh form: another item of the same
+concept for each question wherever the bank has one (a scored item only by a
+scored item), so a scored assessment item needs a sibling of its concept
+outside its form. Nothing answered in an assessment or its remediation is
+drawn again.
+
 ### 4.2 Mode semantics
 
 Blocks carry their own `modes`, so Essential shows the core path and Deep
@@ -205,7 +217,9 @@ domain (a correct answer asks for a harder item, a wrong one for an easier;
 never the same item twice); the profile reports each domain's score with a
 Wilson interval and a level from `thresholds` (`secure`, `shaky`,
 `refresher`), routes to the domain's refreshers, and gives mode advice that
-is advice only — the mode is never switched automatically. It measures the
+is advice only — the mode is never switched automatically. How long the
+feedback stays before the next question is the learner's setting
+(`settings.feedbackMs`: 900, 2500, or 0 for "until I press Next"). It measures the
 five prerequisite skills and says so (`scope`).
 
 ## 8. Labs (`academy/data/labs/<id>.js`, key `labs.<id>`)

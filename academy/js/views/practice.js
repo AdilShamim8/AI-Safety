@@ -12,6 +12,33 @@
 
   V.practice = function () { R.add('/practice', function () { return 'Practice Arena'; }, render, { nav: false }); };
 
+  // An untaken checkpoint whose covered days the learner has all met is one
+  // click away from the Practice Arena and the Review Center (before session 17
+  // no page led to a checkpoint). Its data loads on demand, so the notice may
+  // arrive a moment after the page; a container that has been drawn again
+  // since (a later call for the same box) is left alone. (It lives on A.ui,
+  // not A.views: the boot loop calls every A.views function as a registration.)
+  UI.checkpointNotice = function (box) {
+    var manifest = A.get('manifest') || {};
+    var missing = (manifest.checkpoints || []).filter(function (d) { return !A.get('checkpoint.' + d); }).map(function (d) { return 'checkpoint.' + d; });
+    var token = (box._noticeToken = (box._noticeToken || 0) + 1);
+    function draw() {
+      if (box._noticeToken !== token) return; // a later call owns the box now
+      var ready = A.checkpoint.ready();
+      if (!ready.length) return;
+      var n = U.el('p', { class: 'notice', 'aria-label': 'A checkpoint is ready to take' });
+      n.appendChild(document.createTextNode('A checkpoint is ready and not yet taken: '));
+      ready.forEach(function (day, i) {
+        if (i) n.appendChild(document.createTextNode(' · '));
+        var data = A.get('checkpoint.' + day);
+        n.appendChild(R.link('/lesson/' + day, 'Day ' + day.slice(4) + ' — ' + (data ? data.title : 'checkpoint')));
+      });
+      n.appendChild(document.createTextNode('. Practice never shows a checkpoint\u2019s own items, before or after it is taken.'));
+      box.appendChild(n);
+    }
+    if (missing.length) A.loadKeys(missing).then(draw, draw); else draw();
+  };
+
   function render() {
     var node = U.el('section', { class: 'practice' });
     node.appendChild(U.el('h1', { text: 'Practice Arena' }));
@@ -38,6 +65,7 @@
       var open = A.review.open();
       var weakest = A.review.weakestTargets(s.log, 5);
       box.appendChild(U.el('p', { text: 'Deliberate practice: a short session on one skill family at a time. Pick what to practise.' }));
+      UI.checkpointNotice(box);
       var form = U.el('div', { class: 'lab-form' });
       var sel = U.el('select', { 'aria-label': 'What to practise' });
       var optW = U.el('option', { value: 'weakest', text: weakest.length ? 'My weakest skills (' + weakest.map(function (t) { return lab[t.concept] ? lab[t.concept].label : t.concept; }).join(', ') + ')' : 'My weakest skills (nothing answered yet — answer a lesson first)' });

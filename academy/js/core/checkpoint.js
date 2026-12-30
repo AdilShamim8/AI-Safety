@@ -29,6 +29,17 @@
   function state(day) { var d = A.store.get().days[day] || {}; return d.checkpoint || null; }
   CP.state = state;
   CP.status = function (day) { var s = state(day); return s ? s.status : 'new'; };
+  // Checkpoints not yet taken whose covered days the learner has all met:
+  // these are offered from the Practice Arena and the Review Center (before
+  // the repair neither page led to a checkpoint).
+  CP.ready = function () {
+    var s = A.store.get(), manifest = A.get('manifest') || {};
+    return (manifest.checkpoints || []).filter(function (day) {
+      if (CP.status(day) !== 'new') return false;
+      var data = A.get(key(day));
+      return !!data && (data.covers || []).every(function (d) { return s.days[d] && s.days[d].introducedAt; });
+    });
+  };
 
   CP.begin = function (day) {
     var sections = CP.sections(day);

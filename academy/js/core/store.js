@@ -22,6 +22,7 @@
         dailyGoal: 120,               // minutes the learner aims at; used only for pacing hints
         hints: 'on-request',          // never auto-shown; recorded when used
         reduceMotion: false,
+        feedbackMs: 900,   // how long the diagnostic's feedback stays before the next question (0 = until Next)
         vizViews: {},      // figure key -> 'chart' | 'table' the learner chose (else the width decides)
       },
       profile: { diagnostic: null, advisedMode: null },

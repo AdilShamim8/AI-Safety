@@ -243,6 +243,78 @@ def test_instrument_catches_broken_lessons() -> None:
     assert any("broken file reference" in m for m in rep.hard)
 
 
+def test_instrument_catches_a_block_that_lists_a_form_item() -> None:
+    """A block that lists an item of an assessment, a checkpoint or the
+    diagnostic shows it with its answer before its form (session 17 found
+    seven such blocks: five practice blocks, a retrieve block, an interleave
+    block): refused."""
+    srcs, chapters = va.load_sources(), va.load_chapters()
+    items = {"d99-i1": {"id": "d99-i1"}, "d99-i2": {"id": "d99-i2"}, "d99-a1": {"id": "d99-a1"}}
+    concept = {"id": "some-concept", "label": "x", "oneLine": "y", "prereqs": []}
+    path_day = {"id": "day-99", "title": "T", "phase": 1, "lab": None}
+    retrieve = {
+        "id": "b1",
+        "type": "retrieve",
+        "modes": ["e", "s", "d"],
+        "minutes": {"e": 10, "s": 15, "d": 15},
+        "title": "r",
+        "prompt": "p",
+        "items": ["d99-i1", "d99-i2"],
+        "reveal": "x",
+    }
+    practice = {
+        "id": "b2",
+        "type": "practice",
+        "modes": ["e", "s", "d"],
+        "minutes": {"e": 10, "s": 15, "d": 15},
+        "title": "p",
+        "items": ["d99-a1"],
+    }
+    les = {
+        "schema": 1,
+        "id": "day-99",
+        "title": "T",
+        "phase": 1,
+        "objectives": ["a"] * 4,
+        "concepts": [concept],
+        "nonClaims": ["n"] * 2,
+        "readings": [{"href": "../README.md", "label": "l", "why": "w", "modes": ["e"]}] * 2,
+        "blocks": [retrieve, practice],
+    }
+    rep = va.Report()
+    va.check_lesson(
+        les,
+        path_day,
+        items,
+        {"some-concept"},
+        srcs,
+        chapters,
+        set(),
+        {},
+        set(),
+        rep,
+        False,
+        {"d99-a1"},
+    )
+    assert any("a practice block lists d99-a1, an item of an assessment" in m for m in rep.hard)
+    rep = va.Report()
+    va.check_lesson(
+        les,
+        path_day,
+        items,
+        {"some-concept"},
+        srcs,
+        chapters,
+        set(),
+        {},
+        set(),
+        rep,
+        False,
+        {"d99-i1"},
+    )
+    assert any("a retrieve block lists d99-i1, an item of an assessment" in m for m in rep.hard)
+
+
 def test_registered_viz_kinds_and_their_required_keys_are_discovered_from_code() -> None:
     ids, required = va.registered("viz")
     assert {"chart-bar", "chart-line", "chart-interval", "chart-matrix"} <= ids

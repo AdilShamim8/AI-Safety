@@ -694,7 +694,7 @@ ACADEMY_DEFINE("lesson.day-05", {
     "d05-gm-app1",
     "d05-sl-app1",
     "d05-ca-app2",
-    "d05-gg-ana1",
+    "d05-gg-ana2",
     "d05-po-tf1"
    ],
    "settings": {

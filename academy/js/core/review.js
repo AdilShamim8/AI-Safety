@@ -61,8 +61,8 @@
 
   // A practice session over targets [{concept, level}] — least recently
   // practised first; the caller resolves and renders.
-  RV.practice = function (index, targets, n, states) {
-    var pool = A.select.practiceQueue(index, targets, { states: states || A.store.get().items, perTarget: Math.max(1, Math.ceil((n || 10) / Math.max(1, targets.length))) });
+  RV.practice = function (index, targets, n, states, exclude) {
+    var pool = A.select.practiceQueue(index, targets, { exclude: exclude || A.activity.heldOut(), states: states || A.store.get().items, perTarget: Math.max(1, Math.ceil((n || 10) / Math.max(1, targets.length))) });
     return pool.slice(0, n || 10);
   };
 
@@ -92,15 +92,16 @@
   ];
   RV.family = function (id) { for (var i = 0; i < RV.FAMILIES.length; i++) if (RV.FAMILIES[i].id === id) return RV.FAMILIES[i]; return null; };
   // A mixed set for one family: at most n items, alternating its two sides.
-  RV.familyQueue = function (index, family, n, states, rng) {
+  RV.familyQueue = function (index, family, n, states, rng, exclude) {
     var f = typeof family === 'string' ? RV.family(family) : family;
     if (!f) return [];
+    exclude = exclude || A.activity.heldOut(); // a form's own items stay out of a mixed set
     n = n === undefined || n === null ? 10 : n; // n = 0 is a request for nothing, not unset
     if (n <= 0) return [];
     var half = Math.max(1, Math.ceil(n / 2));
     function side(concepts) {
       var per = Math.max(1, Math.ceil(half / Math.max(1, concepts.length)));
-      return A.select.practiceQueue(index, concepts.map(function (c) { return { concept: c, level: 'recall' }; }), { states: states, perTarget: per, rng: rng, anyLevel: true });
+      return A.select.practiceQueue(index, concepts.map(function (c) { return { concept: c, level: 'recall' }; }), { exclude: exclude, states: states, perTarget: per, rng: rng, anyLevel: true });
     }
     var qa = side(f.a), qb = side(f.b), out = [], i;
     for (i = 0; i < Math.max(qa.length, qb.length); i++) {

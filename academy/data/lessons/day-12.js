@@ -738,7 +738,7 @@ ACADEMY_DEFINE("lesson.day-12", {
     "d12-fl-mc1",
     "d12-mf-mc1",
     "d12-pm-num1",
-    "d12-ap-mc1",
+    "d12-ap-mc2",
     "d12-rs-code1",
     "d12-am-ana1",
     "d12-fl-num2",

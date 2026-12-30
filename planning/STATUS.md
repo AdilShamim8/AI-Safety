@@ -2003,4 +2003,6 @@ regated, landed.
 
 | S17-U09 — P10's deployability gate needs both preregistered floors, utility and safety, in the package, the lab and its port; the lab takes the safety floor as a knob | a560aaf (pushed) | `src/ai_safety_course/assurance/dossier.py`, `scripts/academy_labs/assurance-dossier.py`, `academy/js/labs/assurance-dossier.js`, P10 `configs/`, `example-dossier.md`, `README.md`, `GLOSSARY.md`, `tests/test_assurance.py`, `academy/tests/assurance-dossier.test.mjs` |
 
-S17-U10 (keys, option ids, per-attempt layouts, the item audit) is the unit that carries this row.
+| S17-U10 — keys spread over the slots, option ids, per-attempt layouts, and the item audit that measures every form | 028111c (pushed) | `scripts/audit_items.py`, `scripts/rebalance_keys.py`, `planning/ITEM_AUDIT.md`, `academy/js/core/grading.js`, `views/question.js`, 31 `academy/data/banks/*.js`, `academy/tests/items.test.mjs`, `grading.test.mjs`, `tests/test_item_audit.py`, `tests/browser/test_permutation.py`, `test_assessment.py` |
+
+S17-U11 (held-out pools, fresh forms on every attempt after the first, a ready checkpoint reachable, the feedback-duration control) is the unit that carries this row.

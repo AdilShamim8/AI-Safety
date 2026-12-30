@@ -723,7 +723,7 @@ ACADEMY_DEFINE("lesson.day-21", {
     "d21-ml-app1",
     "d21-ha-num2",
     "d21-sm-ana1",
-    "d21-sr-lab-ana1",
+    "d21-sr-viz2",
     "d21-st-rec3"
    ],
    "settings": {
