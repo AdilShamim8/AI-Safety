@@ -9,7 +9,7 @@ learner's progress stays in their own browser.
 
 > **Build state (honest, 2026-12-30): the 30-day path is complete as its
 > acceptance list specifies it.** Every day of the path carries its data
-> on disk: 26 lesson days each with a lesson and a bank (2,057 items over
+> on disk: 26 lesson days each with a lesson and a bank (2,252 items over
 > 150 concepts; 30 to 132 items per bank), four cumulative checkpoints
 > (Days 07, 15, 24 and 30; 35, 36, 40 and 40 unassisted items), and the
 > 40-item prerequisite diagnostic. Twelve labs run in the browser — all ten

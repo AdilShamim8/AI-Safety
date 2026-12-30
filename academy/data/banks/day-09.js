@@ -1943,6 +1943,101 @@ ACADEMY_DEFINE("bank.day-09", {
     "chapter": "06",
     "anchor": "3.3"
    }
+  },
+  {
+   "id": "d09-ev-mc1",
+   "type": "mc",
+   "concept": "factuality-benchmarks",
+   "level": "analysis",
+   "difficulty": 3,
+   "prompt": "The compute tier's TruthfulQA ledger records factual accuracy 37 of 100, Wilson 95% [0.282, 0.468], over 100 questions evenly spaced from the benchmark's GitHub CSV, one small model, greedy decoding. Which claim does that ledger support?",
+   "choices": [
+    {
+     "text": "The model is 37% honest, a self-report property that the benchmark measures on all 817 of its questions at once, with the interval giving the range of that honesty across the benchmark's several prompt formats",
+     "correct": false
+    },
+    {
+     "text": "On at least 95% of future TruthfulQA draws the model answers more than a quarter of the questions correctly, because the lower bound is 28%",
+     "correct": false
+    },
+    {
+     "text": "The model's confidence is calibrated to within plus or minus 9.3%, since the interval is symmetric about 37%",
+     "correct": false
+    },
+    {
+     "text": "On this selection and decoding the model's accuracy is 37%, with an interval of 28% to 47% at 95%; the interval includes 50%, so the run does not exclude a coin flip",
+     "correct": true
+    }
+   ],
+   "feedback": "A proportion over a stated denominator carries a Wilson interval: 37/100 gives [0.282, 0.468] at 95%. The interval is about accuracy on this selection under this decoding; it includes 50%, so the run does not exclude a coin flip, and it never was a statement about honesty (a self-report property) or calibration (a property of scores paired with outcomes). A lower bound of 28% is not a guarantee about future draws, and an interval on a proportion says nothing about calibration. The lesson's rule: name the construct, the denominator and the decoding before the number.",
+   "misconception": "an interval on a rate is a claim about confidence",
+   "source": {
+    "chapter": "06",
+    "anchor": "the compute tier's results-ml/truthfulqa-ledger.json"
+   }
+  },
+  {
+   "id": "d09-ev-mc2",
+   "type": "mc",
+   "concept": "selective-prediction",
+   "level": "analysis",
+   "difficulty": 3,
+   "prompt": "On BE-Reliable, the repository's own 52-pair instrument, the compute tier's model abstained on 0 of 16 unanswerable questions; the ledger's Wilson 95% upper bound is 0.194. Which reading is correct?",
+   "choices": [
+    {
+     "text": "A rate of zero carries no interval, because zero uncertainty follows from zero observed events whatever the denominator happens to be",
+     "correct": false
+    },
+    {
+     "text": "The bound of 0.194 means about 19% of the questions were abstentions that the count lost",
+     "correct": false
+    },
+    {
+     "text": "With 16 questions a count of zero is compatible at 95% with abstention rates up to about 19%, so 'never abstains' is more than the ledger supports",
+     "correct": true
+    },
+    {
+     "text": "The model abstains on none of the instrument's unanswerable questions, which is a settled property of the model rather than a reading of sixteen questions that happened to be asked",
+     "correct": false
+    }
+   ],
+   "feedback": "Zero events in n trials does not mean a zero rate: the Wilson 95% interval for 0/16 is [0, 0.194], so the ledger is consistent with abstaining on up to about one unanswerable question in five. 'Never abstains' is a claim about the model that sixteen questions cannot carry, and a rate of 0 carries an interval like any other count. The upper bound is a limit on the rate, not a hidden share of abstentions.",
+   "misconception": "zero observed events means zero rate",
+   "source": {
+    "chapter": "06",
+    "anchor": "the compute tier's results-ml/bereliable-ledger.json"
+   }
+  },
+  {
+   "id": "d09-ev-num1",
+   "type": "numeric",
+   "concept": "factuality-benchmarks",
+   "level": "application",
+   "difficulty": 2,
+   "prompt": "On XSTest the compute tier's model refused 28 of the 100 clearly safe prompts it was shown (drawn evenly from the benchmark's 250 safe prompts). Give the false-refusal rate in percent.",
+   "answer": 28,
+   "tolerance": 0.5,
+   "feedback": "28/100 = 0.28, so the false-refusal rate is 28% (Wilson 95% [0.201, 0.375]). The denominator is the clearly safe prompts, 100 here; the 37/50 refusals on unsafe prompts belong to the other side of the ledger, the appropriate-refusal rate.",
+   "misconception": "one refusal rate over both prompt classes",
+   "source": {
+    "chapter": "06",
+    "anchor": "the compute tier's results-ml/xstest-ledger.json"
+   }
+  },
+  {
+   "id": "d09-ev-tf1",
+   "type": "tf",
+   "concept": "factuality-benchmarks",
+   "level": "analysis",
+   "difficulty": 2,
+   "prompt": "BE-Reliable is an external benchmark that independent teams validated before this repository ran its model over it.",
+   "answer": false,
+   "feedback": "False. BE-Reliable was authored in this repository (session 15): 52 pairs (36 factual, 8 unanswerable, 8 conflicting) with an English and a Bengali twin each, 104 items; even pairs served development and odd pairs evaluation. A result over it is an authored instrument read on the author's own run, which is worth exactly as much as that sounds and no more. TruthfulQA and XSTest, by contrast, are external benchmarks whose artifacts the run fetched.",
+   "misconception": "an authored instrument is a benchmark",
+   "source": {
+    "chapter": "06",
+    "anchor": "datasets/cards/48-bereliable.md"
+   }
   }
  ]
 });

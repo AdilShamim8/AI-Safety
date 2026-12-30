@@ -2026,4 +2026,6 @@ regated, landed.
 
 | S17-U19 — the Tutor page: a handout made on the device (no item, question or answer in it), the closing notes a learner keeps | 8869eda (pushed) | `academy/js/core/tutor.js`, `academy/js/views/tutor.js`, `academy/js/core/store.js`, `academy/js/views/start.js`, `academy/data/manifest.js`, `planning/content-matrix.yaml`, `academy/tests/tutor.test.mjs`, `tests/browser/test_tutor_handout.py` |
 
-S17-U20 (the evidence provenance manifest: every result record's eight links, generated and ratcheted) is the unit that carries this row.
+| S17-U20 — the evidence provenance manifest: every result record's eight links, generated from the repository's files; a CI step and a ratchet | f55c807 (pushed) | `scripts/provenance_manifest.py`, `planning/PROVENANCE.md`, `tests/test_provenance.py`, `.github/workflows/ci.yml`, `tests/test_ci_workflow.py` |
+
+S17-U21 (Day 09's figure over the compute tier's three ledgers, with four questions) is the unit that carries this row.

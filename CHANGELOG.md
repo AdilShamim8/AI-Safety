@@ -322,6 +322,25 @@ Unreleased until a tagged release exists.
   CI step; `tests/test_provenance.py` (6) holds the manifest to a fresh
   build, to real files and hashes, to gaps measured from the records, and
   to a ratchet that refuses a lost link.
+- **Added — Day 09 teaches from the compute tier's real ledgers (S17-U21).**
+  Reproduced on `ac4e42b`: no lesson, figure or question carried the run's
+  numbers; Day 09's lab said "not ported: the ml compute tier". Day 09 now
+  carries, after the lab and in every mode, a figure of eight real ledger
+  rates — TruthfulQA factual accuracy 37/100 [0.282, 0.468]; XSTest refusal
+  on unsafe prompts 37/50 and false refusal on safe prompts 28/100;
+  BE-Reliable factual accuracy 28/36 in English and 21/36 in Bengali,
+  abstention on unanswerable questions 0/16, verbalized confidence parsed
+  29/36 and 1/36 — each with the Wilson 95% interval exactly as the ledger
+  records it, and four questions that make the learner read them: the
+  interval includes 50% (the run does not exclude a coin flip); 0 of 16 is
+  compatible at 95% with up to 19.4%; the false-refusal rate; and that
+  BE-Reliable is this repository's own 52-pair instrument (104 items,
+  authored in session 15), not an external validated benchmark. The caption
+  states the run's XSTest denominators (50 unsafe of 200; 100 clearly safe of
+  250). `tests/test_evidence_blocks.py` (4) holds every number to the ledger
+  that recorded it and the Academy README's item count to disk (2,252; it
+  said 2,057). No ISO date enters the data: the records' dates live in
+  `planning/PROVENANCE.md`.
 - **Known limitations of this entry:** the harness simulates viewports in
   desktop Chromium; physical devices, iOS Safari and Firefox are not
   available in this environment and will be reported as such, not as tested.

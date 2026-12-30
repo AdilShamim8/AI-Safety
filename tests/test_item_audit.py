@@ -22,6 +22,8 @@ PRE_REPAIR = {"choice": 1104, "first": 728, "longest": 978, "tied": 23}  # measu
 # keys strictly the longest, none became the shortest; the diagnostic's own
 # queue is empty. An improvement must move these pins; a regression fails here.
 AFTER_DIAGNOSTIC = {"longest": 963, "shortest": 16}
+# rotatable choice items added since the baseline, with the unit that added them
+CHOICE_ADDED_SINCE = 2  # d09-ev-mc1, d09-ev-mc2 (S17-U21)
 
 
 def test_the_audit_passes_and_holds_its_ratchet() -> None:
@@ -34,7 +36,9 @@ def test_the_key_spread_and_the_measured_figures() -> None:
         k: sum(r[k] for _name, r in rows if isinstance(r[k], int))
         for k in ("items", "choice", "first", "longest", "tied", "shortest")
     }
-    assert totals["choice"] == PRE_REPAIR["choice"], totals
+    # the set grows only with items: the evidence items of S17-U21 added two
+    # rotatable single-choice questions to Day 09's bank (outside every form)
+    assert totals["choice"] == PRE_REPAIR["choice"] + CHOICE_ADDED_SINCE, totals
     assert totals["first"] / totals["choice"] < 0.35, totals  # was 728 of 1,104 (66%)
     for name, r in rows:
         if r["choice"] >= audit_items.MIN_CHOICE_ITEMS:

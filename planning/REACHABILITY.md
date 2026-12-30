@@ -16,7 +16,7 @@ per concept.
 |---|---:|
 | declared concepts | 150 |
 | concept–rung pairs with ≥1 objective item | 575 of 750 |
-| concept–rung pairs with ≥2 objective items | 404 of 750 |
+| concept–rung pairs with ≥2 objective items | 405 of 750 |
 | concepts with an item at all five rungs (≥1 each) | 27 |
 | concepts with two items at all five rungs | 2 |
 | concepts with ≥1 recognition item | 80 of 150 |
@@ -24,7 +24,7 @@ per concept.
 | concepts with ≥1 application item | 147 of 150 |
 | concepts with ≥1 analysis item | 150 of 150 |
 | concepts with ≥1 transfer item | 50 of 150 |
-| concepts with ≥2 items at a rung | recognition 13 · recall 125 · application 114 · analysis 144 · transfer 8 |
+| concepts with ≥2 items at a rung | recognition 13 · recall 125 · application 115 · analysis 144 · transfer 8 |
 | ceiling (highest rung with an item) | recognition 0 · recall 0 · application 0 · analysis 100 · transfer 50 · none 0 |
 
 | Concept | Day | Recognition | Recall | Application | Analysis | Transfer | Ceiling |
@@ -68,10 +68,10 @@ per concept.
 | `committee-correlated-error` | 08 | 1 | 2 | 5 | 5 | 0 | analysis |
 | `honesty-calibration-distinction` | 09 | 2 | 2 | 0 | 3 | 0 | analysis |
 | `calibration-metrics` | 09 | 2 | 1 | 8 | 3 | 0 | analysis |
-| `selective-prediction` | 09 | 1 | 1 | 11 | 6 | 0 | analysis |
+| `selective-prediction` | 09 | 1 | 1 | 11 | 7 | 0 | analysis |
 | `confidence-source` | 09 | 4 | 1 | 1 | 2 | 0 | analysis |
 | `sycophancy-pressure` | 09 | 1 | 2 | 2 | 2 | 0 | analysis |
-| `factuality-benchmarks` | 09 | 2 | 1 | 1 | 4 | 0 | analysis |
+| `factuality-benchmarks` | 09 | 2 | 1 | 2 | 6 | 0 | analysis |
 | `deception-evidence-standards` | 10 | 1 | 2 | 2 | 2 | 0 | analysis |
 | `evidence-ladder` | 10 | 1 | 3 | 2 | 1 | 0 | analysis |
 | `sleeper-agents-backdoors` | 10 | 1 | 4 | 8 | 5 | 0 | analysis |

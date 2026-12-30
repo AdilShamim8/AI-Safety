@@ -531,6 +531,14 @@ entry points; nothing was padded to reach a number.
   lost a link. A new provenance field in a record is picked up only if the
   generator reads that key (see `link_record`): add the key there, never a
   special case for one record.
+- An evidence figure (`academy/data/lessons/day-09.js` `d09-b10b`, session 17):
+  its points are the committed ledgers' own rates and intervals, and
+  `tests/test_evidence_blocks.py` holds each one to the record that wrote it
+  (and the README's item count to the banks on disk). A re-run that changes a
+  ledger under `projects/*/results*/` must update the figure, its caption and
+  its questions in the same unit; the test names the row that moved. Academy
+  data carries no ISO date — a record's date belongs in
+  `planning/PROVENANCE.md`, which the figure's caption names.
 
 ## The Academy (session 16, 2026-12-29) — generated data, validator and gate
 

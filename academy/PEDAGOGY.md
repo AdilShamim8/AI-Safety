@@ -122,6 +122,18 @@ closing notes as text. The evidence is the pedagogy the guide restates, not a
 study of a tutor: none exists, and an assistant's behaviour cannot be
 verified from here. Nothing is sent; the learner copies.
 
+**Teach from the evidence the repository has.** Day 09's figure after the lab
+is the compute tier's three ledgers, read rather than re-run: eight real
+rates, each a count over a stated denominator with its Wilson 95% interval,
+and four questions whose work is to read them — what 37 of 100 supports (the
+interval includes a coin flip), what 0 of 16 supports (up to about 19%, not
+"never"), which denominator a false refusal belongs to, and what BE-Reliable
+is (an instrument authored in this repository, 52 pairs, not a validated
+benchmark). The numbers are held to the committed ledgers by a test, so the
+figure cannot drift from the evidence; the evidence for the design is the
+same as for the labs — a learner who reads a real record meets its real
+caveats — and no learner study of this figure exists.
+
 ## 4. What is deliberately not claimed
 
 - That the Academy makes anyone an expert, job-ready, or a researcher.
