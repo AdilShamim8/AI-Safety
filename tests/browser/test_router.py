@@ -156,7 +156,7 @@ def test_back_forward_refresh_and_deep_links(academy: str, page: Page) -> None:
     page.go_back()
     page.wait_for_selector("h1:text('The 30-day path')")
     page.go_forward()
-    page.wait_for_function(f"document.querySelector('h1').textContent === {diagnostic!r}")
+    page.wait_for_function(f"() => document.querySelector('h1').textContent === {diagnostic!r}")
     page.goto(academy + "#/lesson/day-12")
     page.reload()
     page.wait_for_selector(".blocks > section.block")
@@ -198,7 +198,7 @@ def test_quota_exhaustion_after_a_good_start_warns_immediately(academy: str, pag
         "DOMException('quota', 'QuotaExceededError'); }; 0"
     )
     page.evaluate("Academy.store.update(function () {})")
-    page.wait_for_function("!!Academy.storageWarning")
+    page.wait_for_function("() => !!Academy.storageWarning")
     expect(page.locator(".storage-banner")).to_be_visible()
     assert page.locator("a[href='#/import']", has_text="Export").first.is_visible()
 

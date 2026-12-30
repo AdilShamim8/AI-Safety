@@ -62,6 +62,9 @@ synthetic settings:
 - host credentials and the Docker socket are never mounted into untrusted
   execution;
 - remote code execution in dataset/model loaders is disabled by default, with
-  documented exceptions only.
+  documented exceptions only;
+- the published Academy and tutor pages carry a content security policy that
+  allows no inline script and no foreign origin (the review:
+  [planning/SECURITY_S18.md](planning/SECURITY_S18.md)).
 
 See `RESPONSIBLE_RESEARCH.md` for the full responsible-research rules.

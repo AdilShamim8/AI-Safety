@@ -750,3 +750,32 @@ longest and shortest shares to improve only — and move the pins in
 The first batch (Days 01 and 03, 32 items) took the longest-option share from
 77% to under 10% on those two days and from 87% to 84% over all forms; the
 queue of items still to author is in the report.
+
+## The traceability map (session 18, 2026-12-31)
+
+`planning/TRACEABILITY.md` renders, for every concept, the chain from
+prerequisite to evidence from the Academy's own data: the lesson that declares
+the concept and the prerequisites it names, the chapters the day reads, the
+sources its items and lesson cite, the questions of its bank by level, the
+day's lab, the cumulative unassisted checkpoint items that test it, and the
+levels the bank can evidence. Regenerate with
+`uv run python scripts/build_traceability.py --write` after any lesson, bank,
+checkpoint or path change; `--check` is a CI step and fails when the map is
+stale, when the chain is broken, or when `academy/PEDAGOGY.md`, `academy/README.md`,
+`README.md` or `LEARN_WITH_AI.md` carries a sentence that claims an improvement
+in learning without a stated limit or attribution. When you author the
+checkpoint items or application items the map shows missing, move the pins in
+`tests/test_traceability.py` (the bank and checkpoint counts) to what you
+measured.
+
+## Security (session 18, 2026-12-31)
+
+`planning/SECURITY_S18.md` is the review. The rules it leaves behind: markup
+only through `U.paragraphs()` / `U.inline()` (escape first) and never another
+`innerHTML`; no inline event handler and no inline `<script>` —
+`academy/index.html` sends a content security policy that refuses both (the
+bootstrap is `academy/js/boot.js`); a link in authored data may be an absolute
+http(s) URL, `mailto:`, an in-app route or a repository path, nothing else;
+`tests/test_security_s18.py` and `tests/browser/test_security.py` hold all of
+it in CI. The dashboard keeps inline scripts and therefore no policy — a
+decision, recorded in a test.

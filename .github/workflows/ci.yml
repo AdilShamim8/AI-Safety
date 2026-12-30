@@ -80,6 +80,11 @@ jobs:
       # key neither strictly the longest nor strictly the shortest option.
       - name: Distractor batches - every authored batch applied (ratcheted)
         run: uv run python scripts/apply_distractors.py --check-all
+      # The traceability map (brief of 2026-12-31, §9): every concept's chain
+      # from prerequisite to evidence, read from the Academy's own data; the
+      # build refuses a broken chain and a learning-improvement claim.
+      - name: Traceability map - every concept's chain (ratcheted)
+        run: uv run python scripts/build_traceability.py --check
       - name: Tests
         run: uv run pytest
       - name: Lint (src, scripts, tests)

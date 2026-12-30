@@ -132,7 +132,9 @@
     var wrap = U.el('div', {});
     var params = lab.params || [];
     var inputs = {};
-    var form = U.el('form', { class: 'lab-form', onsubmit: 'return false' });
+    var form = U.el('form', { class: 'lab-form' });
+    // never an inline handler: the page's content security policy allows no inline script
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
     // the heading level follows where the panel sits: h2 on a lab page (under
     // the page's h1), h3 inside a lesson block (under the block's h2)
     var H = opts.headingLevel || 'h2';

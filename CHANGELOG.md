@@ -144,6 +144,42 @@ Unreleased until a tagged release exists.
   make it shortest or repeat a distractor is refused; `--check-all` is a CI
   step), the audit's ratchet, `tests/test_item_audit.py` with its pins moved
   to the figures measured.
+- **The traceability map (S18-U35, AUDIT_S18 X13).** For every one of the
+  150 concepts, the chain the brief names — prerequisites, sources, the
+  lesson and its chapters, the questions by level, the day's lab, the
+  unassisted checkpoint items and the mastery evidence the bank can show — is
+  now rendered from the Academy's own data into `planning/TRACEABILITY.md`
+  by `scripts/build_traceability.py`, which refuses to run on a broken chain
+  (a concept no lesson declares, an item with no concept, a chapter or lab a
+  day names that does not exist) and when a learner-facing document claims
+  an improvement in learning without a stated limit (no learner study
+  exists). Measured: every concept has a lesson, a cited source and
+  questions; 147 of 150 have an application-level item; 95 of 150 are tested
+  by a cumulative checkpoint and 55 are not (Days 25–28 five each; the
+  checkpoints hold one item for most covered concepts, none for the rest).
+  That last number is an open finding, reported rather than fixed: the
+  checkpoints' coverage of concepts is an authoring job of about 55 items.
+  `tests/test_traceability.py` (7) and a CI step hold the map current.
+- **Security review and a content security policy (S18-U36).** Reviewed
+  in `planning/SECURITY_S18.md`: the Academy's scripts have exactly one
+  `innerHTML` sink, fed only by the escape-first builders `U.paragraphs` and
+  `U.inline` (27 sites); learner-entered text is never sent through them;
+  imports are parsed, migrated and validated; storage is local only; the
+  runtime has no dependency. Two things were repaired: `U.inline` let any
+  scheme but `javascript:` through as a "relative path" (now only http, https
+  and mailto link), and the pages had no content security policy —
+  `academy/index.html` carried an inline bootstrap script and one view set an
+  inline handler. The Academy page now sends `default-src 'self'; script-src
+  'self'; …; object-src 'none'` (no inline script; `'unsafe-inline'` for
+  styles only), the bootstrap is `academy/js/boot.js`, the handler an
+  `addEventListener`; the tutor entry page, which has no script, carries
+  `default-src 'none'`. Verified in Chromium under both mounts: no violation
+  on any view, lesson or lab, and every browser fixture fails on a console
+  error. The dashboard keeps inline scripts and no policy, stated in a test. The
+  policy then refused two habits of the browser suite (an injected axe-core
+  script; a bare string polled by `wait_for_function`, which the driver
+  evaluates); the suite was repaired, not the policy.
+
 ### Session 17 — the Academy repair (2026-12-30, opened)
 
 - **Baseline.** The repair contract audits `main` at `ac4e42b`. Every release

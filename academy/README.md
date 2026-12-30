@@ -20,6 +20,9 @@ learner's progress stays in their own browser.
 > page, in the Labs list and in every lesson's lab block; the five data kinds
 > behind every number in the repository are in
 > [planning/DATA_PROVENANCE.md](../planning/DATA_PROVENANCE.md). The
+> For every concept, the chain from its prerequisites and sources to its
+> questions, lab, checkpoint items and mastery evidence is in
+> [planning/TRACEABILITY.md](../planning/TRACEABILITY.md). The
 > sixteen views (the Tutor page among them) and the question component are
 > in `js/views/`, the engine in
 > `js/core/` (136 headless Node tests through the pytest wrapper); the data

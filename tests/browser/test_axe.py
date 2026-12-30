@@ -76,7 +76,9 @@ def _audit(pg: Page, base: str, route: str) -> tuple[list[str], list[str]]:
     pg.wait_for_selector("main", timeout=15000)
     pg.wait_for_timeout(500)  # late data and late builds
     if "axe" not in pg.evaluate("() => typeof window.axe"):
-        pg.add_script_tag(path=str(AXE))
+        # evaluated, not injected as an inline script: the page's content security
+        # policy refuses one (S18-U36), and the evaluation runs in the main world
+        pg.evaluate(AXE.read_text(encoding="utf-8"))
     return pg.evaluate(AXE_RUN), pg.evaluate(SMALL)
 
 

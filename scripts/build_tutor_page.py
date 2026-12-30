@@ -46,6 +46,10 @@ APP_PATH = "academy/index.html"
 PROTOCOL = "academy/TUTOR_PROTOCOL.md"  # the agent's contract (the fourteen capabilities)
 LEARNER_GUIDE = "LEARN_WITH_AI.md"  # the learner's guide
 SESSIONS = "academy/tutor/sessions"  # five verified transcripts and their README
+# the page has no script and loads nothing: the policy allows no default source
+# (styles only, for its inline stylesheet); nothing but 'self' may be a base or
+# a form target — the brief's §10, reviewed in planning/SECURITY_S18.md (S3)
+TUTOR_CSP = "default-src 'none'; style-src 'unsafe-inline'; base-uri 'self'; form-action 'none'"
 _WRAPPER = re.compile(r'^ACADEMY_DEFINE\("[^"]+",\s*(.*)\);\s*$', re.S)
 
 # id, title, repository path, what it is (the manifest's standing resources)
@@ -327,6 +331,7 @@ def render() -> str:
 <meta name="description" content="Paste this address into your own AI assistant to make it a"
       " tutor for the AI Safety Academy: a bounded guide and a manifest of the curriculum's"
       " public pages.">
+<meta http-equiv="Content-Security-Policy" content="{TUTOR_CSP}">
 <link rel="license" href="{GH_BASE}/blob/main/LICENSE">
 <style>{CSS}</style>
 </head>

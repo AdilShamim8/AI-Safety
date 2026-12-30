@@ -181,7 +181,10 @@
     t = t.replace(/`([^`]+)`/g, function (_, c) { return '<code>' + c + '</code>'; });
     t = t.replace(/\*\*([^*]+)\*\*/g, function (_, b) { return '<strong>' + b + '</strong>'; });
     t = t.replace(U.LINK, function (whole, label, href) {
-      var safe = /^(https?:\/\/|mailto:|#[\/]|[A-Za-z0-9_.\/-]+)/.test(href) && !/^javascript:/i.test(href);
+      // a repository-relative path, an in-app route, mail or an absolute http(s) URL:
+      // any other scheme (javascript:, data:, vbscript:, …) is shown as plain text
+      var scheme = /^[a-z][a-z0-9+.-]*:/i.exec(href);
+      var safe = /^(https?:\/\/|mailto:|#[\/]|[A-Za-z0-9_.\/-]+)/.test(href) && (!scheme || /^https?:$|^mailto:$/i.test(scheme[0]));
       if (!safe) return label; // shown as plain text, never as a link
       return '<a href="' + U.repoUrl(href) + '">' + label + '</a>';
     });

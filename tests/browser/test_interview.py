@@ -246,10 +246,12 @@ def test_answer_rating_and_progress_survive_a_reload(academy: str, page: Page) -
 def test_session_position_survives_a_reload_and_focus_follows(academy: str, page: Page) -> None:
     goto_interview(page, academy)
     start(page, "behavioral", 3)
-    focused = "document.activeElement.getAttribute('aria-label') === 'Your answer'"
+    # a function expression, never a bare string: the page's content security policy
+    # refuses the eval a bare expression is polled with (S18-U36)
+    focused = "() => document.activeElement.getAttribute('aria-label') === 'Your answer'"
     page.wait_for_function(focused)
     answer(page)
-    page.wait_for_function("document.activeElement.textContent === 'Next question'")
+    page.wait_for_function("() => document.activeElement.textContent === 'Next question'")
     page.click("button:text-is('Next question')")
     page.wait_for_function(focused)
     page.reload()
@@ -259,7 +261,9 @@ def test_session_position_survives_a_reload_and_focus_follows(academy: str, page
     )
     page.click("button:text-is('Resume the session')")
     expect(page.locator("section.interview p.small.muted").first).to_contain_text("question 2 of 3")
-    page.wait_for_function("document.activeElement.getAttribute('aria-label') === 'Your answer'")
+    page.wait_for_function(
+        "() => document.activeElement.getAttribute('aria-label') === 'Your answer'"
+    )
     assert not page.errors, page.errors[:4]
 
 
