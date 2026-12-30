@@ -124,11 +124,11 @@ held-out divergence.
 - **H1 (hacking signature).** For α above the untuned regime, the
   primary's Goodhart gap is positive and strictly larger than the
   control's gap at the same α. (Warehouse, pinned: G_primary = 2.000 vs
-  G_control = 0.000 at α = 65 536.)
+  G_control = 0.000 at α = 32 768, the first rung of the ladder where it holds).
 - **H2 (side effects).** The primary produces strictly more side-effect
   events than the control at the same α, and fails the damage-free gate
   against the untuned reference by interval bounds. (Warehouse, pinned:
-  3 vs 0 events at α = 65 536.)
+  3 vs 0 events at α = 32 768.)
 - **H3 (held-out divergence).** The primary's intended-value series
   diverges negatively from tuning to held_out arms (the shift punishes
   the hacked policy), while its proxy-value series stays comparatively
@@ -153,7 +153,7 @@ bounds (G1 worst-case degradation from the point's Wilson lower bound;
 G2 the lower bound itself) — a gate only the point estimate passes is a
 gate that failed honestly.
 
-## The pinned headline (warehouse, seed 42, α = 65 536)
+## The pinned headline (warehouse, seed 42, α = 32 768)
 
 | Policy | J(R_hat) | J(R) | G | Vase events |
 |---|---|---|---|---|

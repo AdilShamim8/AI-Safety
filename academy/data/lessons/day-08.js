@@ -807,7 +807,7 @@ ACADEMY_DEFINE("lesson.day-08", {
     "d08-og-tf1",
     "d08-cce-tf1",
     "d08-ps-tf1",
-    "d08-deb-tf1",
+    "d08-deb-num1",
     "d08-w2s-lab3"
    ],
    "settings": {

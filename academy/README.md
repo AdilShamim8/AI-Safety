@@ -9,14 +9,15 @@ learner's progress stays in their own browser.
 
 > **Build state (honest, 2026-12-30): the 30-day path is complete as its
 > acceptance list specifies it.** Every day of the path carries its data
-> on disk: 26 lesson days each with a lesson and a bank (2,057 items over
+> on disk: 26 lesson days each with a lesson and a bank (2,252 items over
 > 150 concepts; 30 to 132 items per bank), four cumulative checkpoints
 > (Days 07, 15, 24 and 30; 35, 36, 40 and 40 unassisted items), and the
 > 40-item prerequisite diagnostic. Twelve labs run in the browser — all ten
 > projects and two further ports of P06's organism for Days 13 and 14 — each
 > held by the test suite to the values its Python package computes. The
-> fifteen views and the question component are in `js/views/`, the engine in
-> `js/core/` (118 headless Node tests through the pytest wrapper); the data
+> sixteen views (the Tutor page among them) and the question component are
+> in `js/views/`, the engine in
+> `js/core/` (136 headless Node tests through the pytest wrapper); the data
 > contract ([SCHEMA.md](SCHEMA.md)) is enforced by
 > `scripts/validate_academy.py`, and the generated manifest
 > (`data/manifest.js`) still tells the truth about which days have content
@@ -30,10 +31,11 @@ learner's progress stays in their own browser.
 > mastery estimate is a transparent heuristic, not a calibrated score; the
 > labs port the deterministic tiers of the projects, not their torch tiers;
 > the accessibility checks are instrument audits (names, heading order,
-> focus, overflow at four widths), not a WCAG certification; charts are drawn
-> in a fixed 640-unit box and scale down on narrow phones, so the labels
-> inside a chart are small there (every chart has a table view with the same
-> values); and the chapters carry inconsistencies the authoring runs recorded
+> focus, overflow at four widths), not a WCAG certification; charts
+> are drawn in CSS pixels at the width of their host and every label measures
+> 12 px or more from 320 to 1440 px (measured in desktop Chromium only: no
+> physical phone, iOS Safari or Firefox has been available to the build);
+> and the chapters carry inconsistencies the authoring runs recorded
 > for their owners (the ledger lists them by chapter). This paragraph is
 > rewritten at each milestone.
 
@@ -63,6 +65,13 @@ project it practices, and never restates them.
 - **Modes:** Essential (~60 min/day), Standard (~120), Deep research
   (~180–240). Modes change depth and workload, never the label of
   competence; all 30 days are reachable in every mode.
+- **A tutor, optional:** [tutor/index.html](tutor/index.html)
+  (`https://adilshamim8.github.io/AI-Safety/academy/tutor/`) is one address
+  to paste, with its starter prompt, into your own AI assistant. The page
+  gives the assistant a bounded guide and a manifest of the curriculum's
+  public pages — never a question, an answer key or a checkpoint. Nothing in
+  the Academy talks to it, and nothing you do here reaches it; what you
+  paste is your choice.
 
 ## Design and limits
 
@@ -70,7 +79,9 @@ project it practices, and never restates them.
   — static, dependency-free, classic-script data files, generated indexes.
 - Learning science and its limits: [PEDAGOGY.md](PEDAGOGY.md). The mastery
   estimate and the interval table are transparent heuristics, labelled as
-  such; no learner study has evaluated the Academy.
+  such; no learner study has evaluated the Academy. The tutor page's guide
+  restates those rules for an assistant chosen by the learner; which model
+  reads it is theirs to know, and no study of a tutor exists here.
 - Data contract for lessons, item banks and labs: [SCHEMA.md](SCHEMA.md),
   enforced by `scripts/validate_academy.py` and `tests/test_academy_data.py`.
 

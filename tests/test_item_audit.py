@@ -18,6 +18,12 @@ import audit_items  # noqa: E402
 import rebalance_keys  # noqa: E402
 
 PRE_REPAIR = {"choice": 1104, "first": 728, "longest": 978, "tied": 23}  # measured on ac4e42b
+# after the diagnostic's 15 longest-key items were rewritten (S17-U13): 15 fewer
+# keys strictly the longest, none became the shortest; the diagnostic's own
+# queue is empty. An improvement must move these pins; a regression fails here.
+AFTER_DIAGNOSTIC = {"longest": 963, "shortest": 16}
+# rotatable choice items added since the baseline, with the unit that added them
+CHOICE_ADDED_SINCE = 2  # d09-ev-mc1, d09-ev-mc2 (S17-U21)
 
 
 def test_the_audit_passes_and_holds_its_ratchet() -> None:
@@ -28,17 +34,50 @@ def test_the_key_spread_and_the_measured_figures() -> None:
     _text, rows = audit_items.build()
     totals = {
         k: sum(r[k] for _name, r in rows if isinstance(r[k], int))
-        for k in ("items", "choice", "first", "longest", "tied")
+        for k in ("items", "choice", "first", "longest", "tied", "shortest")
     }
-    assert totals["choice"] == PRE_REPAIR["choice"], totals
+    # the set grows only with items: the evidence items of S17-U21 added two
+    # rotatable single-choice questions to Day 09's bank (outside every form)
+    assert totals["choice"] == PRE_REPAIR["choice"] + CHOICE_ADDED_SINCE, totals
     assert totals["first"] / totals["choice"] < 0.35, totals  # was 728 of 1,104 (66%)
     for name, r in rows:
         if r["choice"] >= audit_items.MIN_CHOICE_ITEMS:
             assert r["first"] / r["choice"] <= audit_items.FIRST_KEY_CEILING, (name, r)
-    # the longest-option share is authoring work, untouched by a rotation: the
-    # audit pins it where the contract measured it, and may only go down
-    assert totals["longest"] == PRE_REPAIR["longest"], totals
+    # the longest-option share is authoring work: pinned where it measured after
+    # the diagnostic's rewrite, and the shortest-option share with it (a rewrite
+    # that only lengthens distractors trades one cue for the other)
+    assert totals["longest"] == AFTER_DIAGNOSTIC["longest"], totals
+    assert totals["shortest"] == AFTER_DIAGNOSTIC["shortest"], totals
     assert totals["tied"] == PRE_REPAIR["tied"], totals
+
+
+def test_the_diagnostic_no_longer_gives_its_keys_away_by_length() -> None:
+    """The 15 items whose key was at least 1.5× the median distractor length were
+    rewritten (S17-U13): no key is the shortest option, none is far longer than
+    its distractors, and the diagnostic's queue is empty."""
+    text, rows = audit_items.build()
+    diag = dict(rows)["diagnostic"]
+    assert diag["longest"] < 16, "16 of 21 were strictly longest before the rewrite"
+    assert diag["shortest"] == 0, diag
+    assert "- `diagnostic`: 0 item(s)" in text
+    for _name, _path, items in audit_items.banks():
+        if _name != "diagnostic":
+            continue
+        for item in items:
+            if item.get("type") not in rebalance_keys.SINGLE or audit_items.key_index(item) is None:
+                continue
+            assert not audit_items.shortest_kind(item), item["id"]
+            if audit_items.longest_ratio(item) >= 1.5:
+                assert audit_items.longest_kind(item) != "strict", item["id"]
+
+
+def test_the_report_records_both_shares_for_every_form() -> None:
+    committed = audit_items.parse_shares(audit_items.REPORT.read_text(encoding="utf-8"))
+    assert len(committed) == 31, len(committed)
+    assert all(
+        set(v) == {"longest", "shortest"} and 0 <= v["longest"] <= 1 for v in committed.values()
+    )
+    assert committed["diagnostic"] == {"longest": 1 / 21, "shortest": 0.0}
 
 
 def test_every_rotatable_key_sits_in_its_slot() -> None:

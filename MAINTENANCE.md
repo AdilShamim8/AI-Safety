@@ -417,6 +417,63 @@ entry points; nothing was padded to reach a number.
   next import) and the import page previews a file before applying it. When
   you add a state field with its own timestamp, give it a rule in `stampOf`
   (or a field reconciler) and a case in `tests/browser/test_store.py`.
+- Pools and forms (`academy/js/core/activity.js` `heldOut` /
+  `assessmentSeen`, `select.js` `freshForm`): a form owns its items — a
+  day's assessment items until that assessment is passed, a checkpoint's and
+  the diagnostic's always (494 items on a fresh profile). The practice queue,
+  the family sets, the cumulative draw and remediation take `heldOut()` as
+  their exclude; a new draw over the banks must too (`tests/browser/
+  test_pools.py` and `academy/tests/pools.test.mjs` check every one). No
+  lesson block may list an item of any assessment, checkpoint or the
+  diagnostic (`scripts/validate_academy.py` refuses it; session 17 found
+  seven such blocks). Every attempt after the first draws a fresh form with
+  `freshForm`: a scored assessment item needs a sibling of its concept
+  outside the form, or it stays — when a bank is edited, keep at least one.
+  Free text never replaces a scored item. A helper shared by two views goes
+  on `A.ui`, never on `A.views`: the boot loop calls every `A.views` function
+  as a registration.
+- CI steps (`.github/workflows/ci.yml`, `tests/test_ci_workflow.py`): the
+  Academy's gates are named steps — the JavaScript lint, the Chromium install
+  for the real-browser tests, the Academy validator, the item audit and the
+  reachability report (both ratcheted) — before `uv run pytest`. A new gate
+  goes into the workflow and into that test's pins in the same unit; CI runs
+  on a push to main or a pull request, so on a working branch the local full
+  gate is the evidence and CI is read after the pull request opens.
+  The job's runner is pinned (`ubuntu-24.04`): `ubuntu-latest` moved to
+  Ubuntu 26.04 on 2026-12-30, the pinned Playwright (1.57.0) names Ubuntu up
+  to 24.04, and the Chromium install failed in one second with every later
+  step skipped. Move the pin only together with a Playwright that names the
+  newer LTS — `test_the_runner_is_an_ubuntu_the_pinned_playwright_names` reads
+  Playwright's own registry and holds the two together. Read the CI run after
+  anyone's merge, not only after a push of your own: the owner's merge of pull
+  request #7 was the first time this workflow ran on GitHub, and it ran red.
+- Checkpoint forms (`academy/js/core/checkpoint.js`): a checkpoint's bank
+  holds exactly its items, so a fresh form comes from the covered days' banks
+  — `CP.begin` draws it with `A.select.freshForm` when `CP.takenBefore(day)`
+  and stores the ids in the running state (`CP.form`); `CP.sections`
+  resolves them positionally into the authored sections' sizes through the
+  item index, so the covered banks must be loaded before a sitting and
+  whenever a sitting on a fresh form is rendered (the lesson view does both).
+  A new checkpoint needs a sibling of the same concept in a covered day's
+  bank for every item (`academy/tests/pools.test.mjs` measures 151 of 151).
+- Distractors on both sides of the key (`scripts/audit_items.py`): the
+  audit measures the share of keys that are strictly the longest option and
+  the share that are strictly the shortest, per form, and ratchets both
+  (`--check`). A rewrite that only lengthens distractors trades one cue for
+  the other (session 17's first draft did exactly that): write each
+  distractor as long and as specific as the key, with at least one on either
+  side of its length, and run `audit_items.py --write` after an authored
+  change so the report records the improvement.
+- The ladder and the banks (`academy/js/core/mastery.js` `M.rungs`,
+  `scripts/audit_reachability.py`): a rung is established by two clean
+  answers, so it needs an objective item for the concept. A rung with none
+  is unmeasured — never established, never blocking — and every consumer of
+  the ladder must pass `rungs`/`rungsFor` (`M.concept`, `M.summary`,
+  `frontierLevel`); a consumer that forgets falls back to the old blocking
+  rule (`academy/tests/ladder.test.mjs` covers the core). When a bank is
+  added or edited run `uv run python scripts/audit_reachability.py --write`;
+  `--check` fails when a concept loses a rung it had. The authoring queue is
+  the report itself.
 - Item keys and option ids (`scripts/audit_items.py`,
   `scripts/rebalance_keys.py`, `academy/js/core/grading.js`): a bank's keys
   must not sit in the first slot above 45 % of its single-choice items, and its
@@ -441,7 +498,66 @@ entry points; nothing was padded to reach a number.
   roles in one string. The table is the default view up to 640 px of host
   width; a choice is kept per figure under `settings.vizViews` (give a
   lesson's figure a `key`). `tests/browser/test_charts.py` measures every
-  label at eight widths; extend it when a kind or a field is added.
+  label at eight widths; extend it when a kind or a field is added. The table
+  view wraps its headers and gives every column a `min-width` from its
+  longest text (5–18 rem), so a table wider than its panel scrolls inside
+  it, never the page; add a column and the row stays a few lines tall. A
+  `chart-table` block's `rows` carry exactly their `headers`' cells and no
+  header is empty — the validator refuses a ragged one (Day 14 had three
+  headers over four-cell rows), and `tests/browser/test_tables.py` measures
+  every lesson's rows at 390 px (tallest 145 px at 320 and 390; the desktop's
+  forced-table rows are pinned at their 33–56 px).
+- The tutor entry page (`academy/tutor/index.html`, session 17): generated
+  by `scripts/build_tutor_page.py` from the path data, the content matrix
+  and the files on disk — never edit it by hand. `tests/test_tutor_page.py`
+  holds it to a fresh build and every manifest URL to a real file (it caught
+  a link to a file that did not exist before the first commit). A fork edits
+  `PAGES` and `GH_BASE` in the script. The page is written for an AI
+  assistant to read: a change to its guide is a change to what tutors are
+  told, so say so in the commit and keep every rule bounded. An agent that a
+  learner invites into a clone follows "Learner mode" in `AGENTS.md`: never
+  open or paraphrase an answer file (`academy/data/banks/`,
+  `academy/data/checkpoints/`, `diagnostic.js`, every `solutions.md`, the
+  expected values under `academy/data/labs/`).
+- The Tutor page (`#/tutor`, `academy/js/views/tutor.js` over
+  `academy/js/core/tutor.js`): the handout is made from the state on the
+  device and copied by the learner — it may name days, levels, counts and
+  the notes kept, never an item id, a question, an option, an accepted
+  answer or the learner's writing (`academy/tests/tutor.test.mjs` checks
+  the text against every string of every form). A new figure added to the
+  handout keeps that rule. Notes are `state.tutor.notes` ({at, text}; at
+  most five, 4,000 characters each — refused, never cut), shown as text,
+  merged by time and text in `store.js` (the store reads no later module:
+  the cap is written there a second time on purpose). The starter prompt is
+  `A.tutor.STARTER(url)`; the entry page carries the same sentence, and
+  `tests/browser/test_tutor_handout.py` fails if they part.
+- The evidence provenance manifest (`planning/PROVENANCE.md`, session 17):
+  generated by `scripts/provenance_manifest.py` over every
+  `projects/*/results*/**/*.json`; never edit it by hand. When a result
+  record lands or changes, run `--write` in the same unit and include the
+  manifest — CI's `--check` fails on a stale manifest and on a record that
+  lost a link. A new provenance field in a record is picked up only if the
+  generator reads that key (see `link_record`): add the key there, never a
+  special case for one record.
+- An evidence figure (`academy/data/lessons/day-09.js` `d09-b10b`, session 17):
+  its points are the committed ledgers' own rates and intervals, and
+  `tests/test_evidence_blocks.py` holds each one to the record that wrote it
+  (and the README's item count to the banks on disk). A re-run that changes a
+  ledger under `projects/*/results*/` must update the figure, its caption and
+  its questions in the same unit; the test names the row that moved. Academy
+  data carries no ISO date — a record's date belongs in
+  `planning/PROVENANCE.md`, which the figure's caption names.
+- Interview banks (`scripts/build_academy_data.py` `build_interviews`, session
+  17): a page under `interviews/questions/` is either a `**Qn.` list or a
+  round (the three in `_ROUND_FILES`), and both convert into
+  `academy/data/interviews.js`. A round's entry is a bold label that starts
+  a paragraph — closing at the line's end or before guidance on the same
+  line, and allowed to run over a line break — so keep each entry on a
+  paragraph of its own and never start a continuation line with bold. Every
+  answer must open the corpus (`tests/test_interview_data.py`); a link with
+  a fragment must name a real heading of its target, under GitHub's anchor
+  rule; a new round page joins `_ROUND_FILES` with its own reading in
+  `_round_questions`.
 
 ## The Academy (session 16, 2026-12-29) — generated data, validator and gate
 

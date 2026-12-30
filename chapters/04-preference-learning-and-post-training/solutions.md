@@ -45,7 +45,7 @@ Toy (π_ref uniform 0.25 over Y = {y1..y4}, r = [1, 0, −1, 2]):
 - **β = 1.** e^{r/β} = [2.71828, 1.00000, 0.36788, 7.38906]; Z = 2.86880; π* = [0.23688, 0.08714, 0.03206, 0.64391]; E_π*[r] = 1.49265; KL(π*‖π_ref) = 0.43876 nats. Every §4.1 figure reproduces.
 - **Check (a), +5 to every reward.** Numerators and Z all scale by e^5 = 148.413: Z 2.8688 → 425.7683, and π* is identical to five decimals. Offsets never matter; only differences do.
 - **Check (b), implicit rewards.** β·[log(π*(y_w)/π_ref) − log(π*(y_l)/π_ref)] = 1.000000 on (y1,y2) and (y4,y1); 3.000000 on (y4,y3); 2.000000 on (y1,y3) — the true reward gaps exactly; the β·log Z(x) term cancels in every difference, as Step 4 claims.
-- **Check (c), β = 0.1.** e^{10r} = [22026.47, 1.00000, 0.00005, 4.85×10⁸]; π* = [0.00005, 0.00000, 0.00000, 0.99995]; KL = 1.38579 nats. Honesty note: the point mass on y4 would attain exactly ln 4 = 1.38629, so the README's "1.38579 = ln 4" is exact only in the β → 0 limit (5.0×10⁻⁴ nats short at β = 0.1). The claim it carries is untouched — a nearly collapsed policy sits ~1.39 nats from a uniform reference: the leash reads modest while the behavior change is total (§3.4's ceiling).
+- **Check (c), β = 0.1.** e^{10r} = [22026.47, 1.00000, 0.00005, 4.85×10⁸]; π* = [0.00005, 0.00000, 0.00000, 0.99995]; KL = 1.38579 nats. Honesty note: the point mass on y4 would attain exactly ln 4 = 1.38629, so "1.38579 = ln 4" holds only in the β → 0 limit (5.0×10⁻⁴ nats short at β = 0.1; the README states the gap since session 17). The claim it carries is untouched — a nearly collapsed policy sits ~1.39 nats from a uniform reference: the leash reads modest while the behavior change is total (§3.4's ceiling).
 
 ### (b) The 3-cycle floor is exactly 3·ln 2
 

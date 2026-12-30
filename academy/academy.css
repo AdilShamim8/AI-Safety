@@ -145,7 +145,11 @@ button.nav-link { background: none; border: 0; padding: 10px 0; margin: 0; color
 .viz-node-label { font: 12px var(--sans); fill: #1b1a17; pointer-events: none; }
 .viz-table { font-size: 0.9rem; border-collapse: collapse; min-width: 50%; }
 .viz-table th, .viz-table td { padding: 5px 8px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
-.viz-table thead th { background: var(--paper-2); white-space: nowrap; }
+.viz-table thead th { background: var(--paper-2); }
+/* a header is often a sentence ("coverage (fraction of the 817 items answered)"):
+   kept on one line it took its whole width and squeezed the text columns to
+   54–57 px, wrapping a 34-character label into 5–10 lines (session 17). Headers
+   wrap; the column minimums are set per column in charts.js `table()`. */
 .viz-table caption, .dtable caption { text-align: left; color: var(--ink-3); padding: 4px 0; }
 
 /* labs */
@@ -167,6 +171,13 @@ label.opt-inline input[type=text] { min-width: 0; }
 .lab-param-label { font-size: 0.95rem; }
 .lab-out { margin-top: 8px; }
 pre.commands { white-space: pre-wrap; word-break: break-word; }
+/* The Tutor page: the starter prompt, the handout and a kept note are text the
+   learner copies or pastes. They take the column's width and wrap (a wide
+   textarea widens a phone page by itself); a long address breaks anywhere. */
+.tutor-text { width: 100%; max-width: 100%; box-sizing: border-box; font: inherit; }
+.tutor-url { overflow-wrap: anywhere; }
+.tutor-notes { list-style: none; padding-left: 0; }
+pre.tutor-note { white-space: pre-wrap; overflow-wrap: anywhere; }
 /* a long identifier in prose (a repository path, a snake_case name) has no
    break opportunity and widens a phone page by its text run alone — Day 12's
    lab steps pushed 60px past a 360px viewport with no element box out of

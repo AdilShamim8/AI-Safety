@@ -108,7 +108,7 @@ each mode the block is shown in.
 | `retrieve` | `title`, `prompt`, `items` (≥2 ids), `reveal` | comes first in every lesson; no answer shown before the attempt |
 | `concept` | `concept` (id), `activate`, `idea`, `example`, `apply` (item id); optional `notation`, `viz` (registered id, with its required `data`), `implement` `{language, code, explain}` | `idea` ≥ 200 chars; one essential idea only |
 | `worked` | `title`, `stages[]` each `{stage, title, prompt, modes}` plus `solution` (for `full`) or `item` (others); optional `hint` | stages in the order `full → partial → guided → independent → transfer`; ≥3 stages; ≥1 `full` |
-| `viz` | `viz` (registered id), `title`, `caption`, `questions` (≥1 item ids), and `data` when the kind declares required keys | the interactive visualization block; the generic kinds `chart-bar`, `chart-line`, `chart-interval`, `chart-matrix`, `chart-scatter`, `chart-flow`, `chart-table` declare their required `data` keys in `js/viz/charts.js` and the validator reads that declaration. In chart `data`, `unit` is a true unit (at most three characters, appended to each tick) or the quantity's name (written once above the plot) — never a sentence; the figure is drawn at the width it is given and every label is 12 px or more |
+| `viz` | `viz` (registered id), `title`, `caption`, `questions` (≥1 item ids), and `data` when the kind declares required keys | the interactive visualization block; the generic kinds `chart-bar`, `chart-line`, `chart-interval`, `chart-matrix`, `chart-scatter`, `chart-flow`, `chart-table` declare their required `data` keys in `js/viz/charts.js` and the validator reads that declaration. In chart `data`, `unit` is a true unit (at most three characters, appended to each tick) or the quantity's name (written once above the plot) — never a sentence; the figure is drawn at the width it is given and every label is 12 px or more. A `chart-table`'s `rows` carry exactly their `headers`' cells and no header is empty (the validator refuses a ragged table) |
 | `lab` | `lab` (registered id), `title`, `intro`, `steps` (≥3), `commands` (≥1), `checkItem` | `commands` are the project's real README commands; any repo path they name must exist |
 | `elaborate` | `title`, `prompts[]` each `{q, model, essentials[] (≥2), misconceptions[]}` | self-assessed; `model` revealed only after an attempt |
 | `practice` | `title`, `items` (≥4), `settings` `{n, interleave}` | deliberate practice set |
@@ -124,6 +124,24 @@ block per declared concept; one `worked`; one `viz`; one `elaborate` with
 ≥2 prompts; one `practice`; one `assess`; one `artifact`; one `deep`; and
 on days whose path entry names a `lab`, one `lab` block. A checkpoint day
 has a `checkpoint` file (§6) instead of the lesson minimums.
+
+**Rungs.** Every item carries a `level`; a concept's bank should hold
+objective items at every rung it is taught at — a rung with no objective
+item is unmeasured for that concept (never established, never blocking;
+`planning/REACHABILITY.md` lists them, `scripts/audit_reachability.py
+--check` fails when a concept loses a rung it had).
+
+**Forms own their items.** A form — a lesson's `assess` block, a checkpoint,
+the diagnostic — owns its items: no other block of any lesson may list one
+(the validator refuses it; session 17 found seven such blocks), and the
+Practice Arena, the family sets, the cumulative draw and remediation never
+hand out a day's assessment items before that assessment is passed, or a
+checkpoint's or the diagnostic's items at all. Every attempt at an
+assessment after the first draws a fresh form: another item of the same
+concept for each question wherever the bank has one (a scored item only by a
+scored item), so a scored assessment item needs a sibling of its concept
+outside its form. Nothing answered in an assessment or its remediation is
+drawn again.
 
 ### 4.2 Mode semantics
 
@@ -150,7 +168,7 @@ Fields: `id`, `type`, `concept` (declared by some lesson), `level`, `difficulty`
 
 | `type` | Grading | Extra required fields |
 |---|---|---|
-| `mc` | one correct | `choices` (3–5), exactly one `"correct": true`; the option texts must differ (an option's id is a digest of its text); never refer to an option by position — options are shuffled on every attempt and shown by id |
+| `mc` | one correct | `choices` (3–5), exactly one `"correct": true`; the option texts must differ (an option's id is a digest of its text); never refer to an option by position — options are shuffled on every attempt and shown by id; distractors as long and as specific as the key, on both sides of its length (`scripts/audit_items.py --check` ratchets the longest-key and shortest-key shares) |
 | `multi` | all correct ones | `choices` (3–5), ≥2 correct |
 | `tf` | boolean | `answer`: true/false |
 | `numeric` | tolerance | `answer` (number), `tolerance` (number ≥ 0), optional `unit` |
@@ -183,7 +201,10 @@ Five sections are required: `retrieval`, `compare`, `debug`, `design`,
 `practical`. Items live in `bank.day-NN` (≥30). The engine samples
 `cumulative.perDay` items from each covered day's bank for delayed
 retrieval; remediation assigns a different item for every concept with
-≥2 errors.
+≥2 errors. A sitting after the first draws a fresh form: another item of the
+same concept from the covered days' banks (never an item answered in a
+checkpoint before), resolved positionally into the authored sections' sizes —
+so every checkpoint item needs such a sibling.
 
 ## 7. Diagnostic (`academy/data/diagnostic.js` + `bank.diagnostic`)
 
@@ -205,7 +226,9 @@ domain (a correct answer asks for a harder item, a wrong one for an easier;
 never the same item twice); the profile reports each domain's score with a
 Wilson interval and a level from `thresholds` (`secure`, `shaky`,
 `refresher`), routes to the domain's refreshers, and gives mode advice that
-is advice only — the mode is never switched automatically. It measures the
+is advice only — the mode is never switched automatically. How long the
+feedback stays before the next question is the learner's setting
+(`settings.feedbackMs`: 900, 2500, or 0 for "until I press Next"). It measures the
 five prerequisite skills and says so (`scope`).
 
 ## 8. Labs (`academy/data/labs/<id>.js`, key `labs.<id>`)

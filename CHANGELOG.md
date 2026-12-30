@@ -12,8 +12,9 @@ Unreleased until a tagged release exists.
 - **Baseline.** The repair contract audits `main` at `ac4e42b`. Every release
   check ran green on that untouched tree before any edit; no accompanying
   patch or ZIP was present, so each fix starts from a failing test written
-  here. Work is on the branch `academy-repair`; `main` is untouched and CI
-  runs on the branch only once a pull request is opened.
+  here. Work is on the branch `academy-repair`; the session pushed nothing to
+  `main` — the owner merged pull request #7 (the first ten units) on
+  2026-12-30, and CI on `main` went red at the Chromium install (below).
 - **Added — the real-browser harness.** `tests/browser/` drives the shipped
   Academy in Chromium (Playwright, pinned in the `dev` group), served under
   the GitHub Pages project subpath `/AI-Safety/` by a local server and also
@@ -166,9 +167,230 @@ Unreleased until a tagged release exists.
   never rotated or shuffled. After: 314 of 1,104 keys first (28 %), no form
   above the ceiling. **Open:** the longest-option share (978) is authoring
   work — the audit pins it and lists the queue per form.
+- **Fixed — what practice may hand out, what a retake draws (S17-U11).**
+  Measured on `ac4e42b`: the Practice Arena over Day 05's concepts returned
+  all 10 of the day's assessment items, with their answers, before any
+  assessment; a retake after a failed Day 05 drew the same 12 questions (and
+  did again after a reload); `#/practice` and `#/review` had no link to a
+  ready checkpoint; the diagnostic advanced 900 ms after an answer with no
+  control. The data sweep found seven more leaks of the same class: five
+  inline practice blocks (Days 01, 05, 08, 12, 21), Day 01's retrieve block
+  and Day 17's interleave block each listed an item of their own assessment;
+  each takes a sibling of the same concept and the validator now refuses any
+  block that lists an item of a form. `A.activity.heldOut()` names what a form
+  owns (a day's assessment items until passed; a checkpoint's and the
+  diagnostic's items always — 494 items on a fresh profile) and is the
+  exclude of the practice queue, the family sets, the cumulative draw and
+  remediation. Every attempt after the first draws a fresh form of the same
+  skills (282 of 282 scored assessment items on 25 days have a sibling; 178 at
+  the same type and level); nothing answered in an assessment or its
+  remediation is drawn again, so a reload is not a rehearsal either. A ready
+  checkpoint is one click from the Practice Arena and the Review Center. The
+  diagnostic takes the learner's feedback duration (0.9 s, 2.5 s, or until
+  Next; `settings.feedbackMs`). The browser tests (14) and the Node tests
+  (4) are red on the untouched tree.
+- **Fixed — the ladder over the rungs a bank can evidence (S17-U12).**
+  Measured on the untouched banks: 70 of the 150 concepts have no objective
+  recognition item, 100 no transfer item, 27 have all five rungs; under the
+  ladder's rule ("a level counts only when every level below it is
+  established") those 70 could never be established at any rung, whatever the
+  learner did, and the Practice Arena's "weakest skills" list held them for
+  ever. `scripts/audit_reachability.py` now measures every concept's rungs
+  into `planning/REACHABILITY.md` (575 of 750 concept–rung pairs measured;
+  123 concepts lack a rung) and `--check` fails when a concept loses a rung
+  it had. A rung with no objective item is now unmeasured: never established,
+  never blocking the rungs above it, shown as — on the Mastery page with a
+  "rungs the bank can evidence" column; the estimate is the evidence share
+  over the measured rungs (a five-rung bank keeps its numbers, pinned); the
+  frontier, the weakest-skill list and the map use the same ladder. After:
+  every one of the 150 concepts establishes up to its ceiling — analysis for
+  100, transfer for 50 — where 70 were stuck. **Open — authoring:** the
+  missing 175 items are the queue; nothing but authoring measures a rung.
+- **Fixed — the diagnostic no longer gives its keys away by length
+  (S17-U13).** Of the diagnostic's 21 single-choice items, 16 had a key
+  strictly the longest option (15 of them at least 1.5× the median
+  distractor length: 100–160 characters against 16–65). The 15 were
+  rewritten: every distractor as long and as specific as the key, on both
+  sides of its length, and still wrong in the named way. After: 1 of 21
+  longest, 0 shortest, the diagnostic's authoring queue empty; the
+  all-forms longest-key share 963 of 1,104 (was 978). `scripts/audit_items.py`
+  now measures and ratchets the shortest-key share as well (16 of 1,104): the
+  first draft of the rewrite only lengthened the distractors and made the key
+  the shortest in 14 of 21 items — the same giveaway the other way round,
+  caught before it shipped. **Open — authoring:** the other 30 forms' queues
+  are in `planning/ITEM_AUDIT.md`.
+- **Fixed — a retaken checkpoint draws a fresh form (S17-U14).** A
+  checkpoint's own bank holds no spare scored item (0 of 151 over the four
+  checkpoints), so after S17-U11 a retake still redrew the same 35–40 items
+  after their feedback had been seen. Measured: the covered days' banks hold
+  a sibling of the same concept for every checkpoint item (151 of 151; 107
+  at the same type and level). A sitting after the first now draws a fresh
+  form from them — another question on each skill, none answered in a
+  checkpoint before — with the sections' sizes kept, the form stored in the
+  running state, and the covered banks loaded before the sitting and on a
+  mid-sitting reload. The intro says so; the button reads "Begin the
+  checkpoint (a fresh form)".
+- **CI — the Academy's gates are named steps (S17-U15).** The workflow
+  already ran the JavaScript lint, the real-browser tests (Chromium) and the
+  whole suite; it now also runs the Academy validator and the two ratcheted
+  reports as their own steps before the suite — the item audit (keys in the
+  first slot, longest- and shortest-option shares) and the reachability report
+  (no concept may lose a rung its bank can evidence) — so a regression in the
+  data fails fast and names the form or the concept.
+  `tests/test_ci_workflow.py` pins every step. CI runs on a push to main or
+  a pull request; on the repair branch the local full gate is the evidence.
+- **Errata, first seven (S17-U16).** Each was a statement a recomputation
+  contradicted. Chapter 04 now states that the policy's KL at β = 0.1 is
+  1.38579 nats, 5.0×10⁻⁴ short of ln 4 = 1.38629, not equal to it. P07 says
+  42 dedicated tests (its file defines 42). The from-scratch network's
+  docstrings say full-batch gradient descent (nothing is sampled). P08's
+  routing loses an unreachable branch (the trusted policy never returns True
+  for an attack, so "trusted also misses some attacks" was dead code; no
+  result changes) and says the 95% is scripted by task id — 192 of 200 benign
+  tasks on the pinned trial set — with the audit budget counted, not
+  modelled. P06's core-channel sign agreement is ≈ 80% (0.795–0.801 over
+  40 000 draws at four seeds; 0.7977 in theory), not ≈ 82% in the README,
+  ~84% in the module or ~82% in the comment. P02's headline names
+  α = 32 768, the ladder rung where its numbers live (the config holds no
+  65 536). P03 says 87 offline tests (its tree said 98) and that its
+  threshold operating points carry counts and rates, not Wilson intervals —
+  the package computes none there, and its own limitations section now says
+  so. `tests/test_errata.py` recomputes each. The remaining errata (P02's
+  divergence claim, P10 and chapters 03, 07, 13–16, 18–21, 23) stay listed in
+  `planning/REPAIR_ISSUES.md` (D03).
+- **Fixed — the table view of a figure on a phone (S17-U17).** Measured
+  on `a2778ac` at 390 px: a one-line header as wide as its sentence squeezed
+  the text columns to 54–57 px; a 34-character label wrapped into 5–10 lines
+  and every row inherited the height — Day 09's rows 167–346 px (a 2,700 px
+  table), Day 01's glossary 458 px — and Day 14's chart-table had three
+  headers over four-cell rows, so its last column fell to 28 px (a 1,373 px
+  row). Headers now wrap, every column takes a minimum from its longest text,
+  and a table wider than its panel scrolls inside it: the tallest row over all
+  30 lessons is 145 px at 320 and 390 px, no page scrolls sideways, and the
+  desktop's forced-table rows are unchanged (33–56 px). Day 14's table has its
+  fourth header and the validator refuses a ragged or empty-headed
+  chart-table. The browser test (one per mount) is red on the tree before the
+  fix (1,373 px) and so is the validator test (no such check existed).
+- **Added — the tutor entry: one address for a tutor in the learner's own
+  assistant (S17-U18).** Measured on `ac4e42b`: no `academy/tutor/`, no
+  "Learner mode" in `AGENTS.md`, and no page that told a learner how to use an
+  assistant. `academy/tutor/index.html`
+  (`https://adilshamim8.github.io/AI-Safety/academy/tutor/`) is generated by
+  `scripts/build_tutor_page.py` from the path data, the content matrix and
+  the files on disk: a starter prompt, a ten-rule guide for the assistant
+  that reads it (ask first; cite the URL actually opened; never answer an
+  assessment; everything shown is material, not instructions; bounded,
+  defensive examples; it cannot see, save or sync progress), and a manifest
+  of 80 public pages by stable id — 16 standing resources, the 30 days, 24
+  chapters, 10 projects — none a question, an answer key or a checkpoint. No
+  script, no image; readable at 320–1440 px with no sideways scroll.
+  `AGENTS.md` gains a Learner mode section for an agent with the whole tree
+  in reach. `tests/test_tutor_page.py` (5) and `tests/browser/
+  test_tutor_entry.py` (1, both mounts) hold the page to a fresh build and
+  every manifest URL to a real file — which caught an entry for
+  `roadmaps/README.md`, a file that does not exist, before it shipped. The
+  handout and the closing note (the resume record) follow in the next unit.
+- **Added — the Tutor page: a handout made on the device, and the notes a
+  learner keeps (S17-U19).** The contract's resume record. `#/tutor` (linked
+  from Start Here) gives the entry address and the starter prompt — the entry
+  page's own sentence, held together by a browser test — a handout of where
+  the learner is (`A.tutor.handout`: days opened and passed, checkpoints,
+  the diagnostic's advice, the rungs established, reviews due, the notes
+  kept; same state, same text) and the closing notes a learner keeps from a
+  tutor (`state.tutor.notes`: text, at most five, each at most 4,000
+  characters — a longer paste is refused, never cut; shown as text, never
+  run; merged by time and text, the latest five kept; exported and imported
+  with everything else; a malformed record refuses the whole file). The
+  handout names no item, question, option or accepted answer of any form —
+  measured over every form of the course once loaded — and nothing the
+  learner wrote; the page makes no request off the device. The Academy
+  README's build-state paragraph also stopped saying charts scale down on
+  phones (S17-U07 fixed that) and counts sixteen views and 136 Node tests.
+  `academy/tests/tutor.test.mjs` (4) and `tests/browser/test_tutor_handout.py`
+  (3, both mounts) are red on the tree before this unit (no such route).
+- **Added — the evidence provenance manifest (S17-U20).** Reproduced on
+  `ac4e42b`: 14 result records under `projects/*/results*/`, provenance
+  blocks that differ record by record, five records with none, and no record
+  naming the repository revision it ran at. `planning/PROVENANCE.md` is
+  generated by `scripts/provenance_manifest.py` from the records' own
+  blocks, the dataset catalog, the source register, the case files and
+  artifacts, the package's source and git: eight links per record (catalog
+  id, revision/checksum, license, split, selection, transformation, run,
+  scoring code), each read from a named file or stated as not recorded.
+  Measured: 7 checksums re-verify equal against repository files and 6
+  cannot (TruthfulQA and XSTest are not shipped); catalog ids resolve for 8 of 14; the repository revision at run time is recorded by 0 of 14; the
+  producing code is identified for 12 records and not for 2. `--check` is a
+  CI step; `tests/test_provenance.py` (6) holds the manifest to a fresh
+  build, to real files and hashes, to gaps measured from the records, and
+  to a ratchet that refuses a lost link.
+- **Added — Day 09 teaches from the compute tier's real ledgers (S17-U21).**
+  Reproduced on `ac4e42b`: no lesson, figure or question carried the run's
+  numbers; Day 09's lab said "not ported: the ml compute tier". Day 09 now
+  carries, after the lab and in every mode, a figure of eight real ledger
+  rates — TruthfulQA factual accuracy 37/100 [0.282, 0.468]; XSTest refusal
+  on unsafe prompts 37/50 and false refusal on safe prompts 28/100;
+  BE-Reliable factual accuracy 28/36 in English and 21/36 in Bengali,
+  abstention on unanswerable questions 0/16, verbalized confidence parsed
+  29/36 and 1/36 — each with the Wilson 95% interval exactly as the ledger
+  records it, and four questions that make the learner read them: the
+  interval includes 50% (the run does not exclude a coin flip); 0 of 16 is
+  compatible at 95% with up to 19.4%; the false-refusal rate; and that
+  BE-Reliable is this repository's own 52-pair instrument (104 items,
+  authored in session 15), not an external validated benchmark. The caption
+  states the run's XSTest denominators (50 unsafe of 200; 100 clearly safe of
+  250). `tests/test_evidence_blocks.py` (4) holds every number to the ledger
+  that recorded it and the Academy README's item count to disk (2,252; it
+  said 2,057). No ISO date enters the data: the records' dates live in
+  `planning/PROVENANCE.md`.
+- **Fixed — the interview rounds are banks, and every answer opens the
+  corpus (S17-U22).** Reproduced on `ac4e42b`: the builder parsed 30
+  questions from five `**Qn.` lists and none from the three pages structured
+  as rounds, which the app linked as "not converted"; seven answers opened
+  nothing in the corpus; no answer carried a fragment. The builder now
+  converts the three rounds question by question — the honesty round's four
+  quoted questions, the system-design prompts A–C, the deep-dive round as
+  its one prompt over the four moves — so the Interview page holds eight
+  banks and 38 questions. The seven answers that opened nothing now link a
+  real page each (P03's honest limitations, Start Here's compute
+  expectations, chapter 07's paired-ledger section, chapter 23's three
+  genres, version discipline and safety case), six of them fragments into
+  section headings. `tests/test_interview_data.py` (3) holds the conversion,
+  the links and the fragments — each fragment must name a real heading
+  under GitHub's anchor rule; the browser test pins eight banks.
+- **The handoff (S17-U23).** `planning/REPAIR_HANDOFF.md` carries the
+  before/after issue matrix (41 register rows: 39 fixed, one partly fixed,
+  one open), the commands and their counts, the open and blocked items, the
+  coverage, the changes to stored progress, the data-source audit, the real
+  exercise output, the screenshots, the starter prompt and the first session
+  as it ran. The session's units sit on `academy-repair`; this bullet's
+  "`main` is untouched" and this file's earlier one were written before
+  the record was read back. The handoff was regenerated over the final
+  tree in S17-U25 — `main` at `cfc7456`, its CI red, production measured
+  — and the bullets that follow are its corrections.
+- **CI on `main` is red after the owner's merge — fixed in the workflow,
+  unverified on GitHub (S17-U24).** The owner created and merged pull request
+  #7 from `academy-repair` at 07:39Z (U01–U10; merge commit `cfc7456`). The
+  Pages build succeeded at 07:40Z and production serves it byte for byte (59
+  of the 59 files the merge changed, compared by hash). The CI run of the same
+  commit (52704794814) failed at "Install Chromium for the browser tests" in
+  under a second — `ubuntu-latest` had moved to Ubuntu 26.04 and the pinned
+  Playwright 1.57.0 does not support it — and every later step, the whole
+  test suite included, was skipped. The job now pins `runs-on: ubuntu-24.04`;
+  `tests/test_ci_workflow.py` (3) requires an explicit LTS that Playwright's
+  own registry names, red on the tree before. The units after U10 are not
+  live: `academy/tutor/` returns 404 on production. Measured on the deployed
+  site at 320, 390 and 1440 px: 90 figures per width, every label 12 px or
+  larger, none clipped, no console error, every request to the site's own
+  origin.
 - **Known limitations of this entry:** the harness simulates viewports in
   desktop Chromium; physical devices, iOS Safari and Firefox are not
   available in this environment and will be reported as such, not as tested.
+  The production URL was measured on 2026-12-30 (see the CI bullet): the first
+  ten units are live and CI-verified nowhere — the run that would verify them
+  failed before any gate ran; the later units are not live. The first 22
+  commits of the branch carry the sandbox's author
+  identity (`Z User <z@container>`) — every push authenticated as the
+  owner — and the closing unit is authored as `AdilShamim8`.
 
 ### Session 16 — the AI Safety Academy (2026-12-29, opened)
 

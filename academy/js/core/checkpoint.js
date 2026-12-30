@@ -16,26 +16,78 @@
   CP.data = function (day) { return A.get(key(day)); };
   CP.items = function (day) { var b = A.get('bank.' + day); return (b && b.items) || []; };
 
-  // The sections with their resolved items, in the data's order.
+  // The sections with their resolved items, in the data's order. A sitting
+  // that runs on a fresh form (a retake: see CP.begin) resolves the stored
+  // form positionally into the authored sections' sizes.
   CP.sections = function (day) {
     var cp = CP.data(day);
     var byId = {};
     CP.items(day).forEach(function (i) { byId[i.id] = i; });
-    return (cp && cp.sections || []).map(function (s) {
+    var sections = (cp && cp.sections || []).map(function (s) {
       return { id: s.id, title: s.title, items: (s.items || []).map(function (id) { return byId[id]; }).filter(Boolean) };
     });
+    var form = CP.form(day);
+    if (!form) return sections;
+    var index = A.activity.index(), k = 0;
+    return sections.map(function (s) {
+      var items = [];
+      for (var i = 0; i < s.items.length && k < form.length; i++, k++) {
+        var it = index.items[form[k]];
+        if (it) items.push(it);
+      }
+      return { id: s.id, title: s.title, items: items };
+    });
+  };
+
+  // The form a running or finished sitting was drawn on (item ids in the
+  // sections' order), or null when it ran on the authored form.
+  CP.form = function (day) {
+    var st = state(day);
+    return st && st.form && st.form.length ? st.form : null;
+  };
+
+  // Has this checkpoint been sat before? Every answer in a checkpoint sitting
+  // is logged with source 'checkpoint'; once a sitting's items were answered,
+  // their feedback was seen, and the next sitting draws a fresh form.
+  CP.takenBefore = function (day) {
+    var authored = {};
+    CP.items(day).forEach(function (i) { authored[i.id] = true; });
+    return (A.store.get().log || []).some(function (a) { return a && a.source === 'checkpoint' && authored[a.itemId]; });
   };
 
   function state(day) { var d = A.store.get().days[day] || {}; return d.checkpoint || null; }
   CP.state = state;
   CP.status = function (day) { var s = state(day); return s ? s.status : 'new'; };
+  // Checkpoints not yet taken whose covered days the learner has all met:
+  // these are offered from the Practice Arena and the Review Center (before
+  // the repair neither page led to a checkpoint).
+  CP.ready = function () {
+    var s = A.store.get(), manifest = A.get('manifest') || {};
+    return (manifest.checkpoints || []).filter(function (day) {
+      if (CP.status(day) !== 'new') return false;
+      var data = A.get(key(day));
+      return !!data && (data.covers || []).every(function (d) { return s.days[d] && s.days[d].introducedAt; });
+    });
+  };
 
   CP.begin = function (day) {
     var sections = CP.sections(day);
+    var form = null;
+    if (CP.takenBefore(day)) {
+      // a retake draws a fresh form: another item of the same concept from the
+      // covered days' banks, never one of the authored items or of any item
+      // answered in a checkpoint before (the authored banks hold no spare
+      // item: 0 of 151; the covered days' banks hold a sibling for every one)
+      var flat = [];
+      sections.forEach(function (s) { flat = flat.concat(s.items); });
+      var seen = {};
+      (A.store.get().log || []).forEach(function (a) { if (a && a.source === 'checkpoint') seen[a.itemId] = true; });
+      form = A.select.freshForm(A.activity.index(), flat, { states: A.store.get().items, exclude: seen }).map(function (it) { return it.id; });
+    }
     A.store.update(function (s) {
       var d = s.days[day] || (s.days[day] = {});
       d.introducedAt = d.introducedAt || Date.now();
-      d.checkpoint = { status: 'running', startedAt: Date.now(), section: 0, index: 0, results: [], finishedAt: null, report: null };
+      d.checkpoint = { status: 'running', startedAt: Date.now(), section: 0, index: 0, results: [], finishedAt: null, report: null, form: form };
     });
     return CP.current(day);
   };

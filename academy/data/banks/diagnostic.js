@@ -228,15 +228,15 @@ ACADEMY_DEFINE("bank.diagnostic", {
      "correct": true
     },
     {
-     "text": "Nothing, because p < 0.01 rules out chance",
+     "text": "Nothing is wrong: p < 0.01 rules out chance, so the 3-point drop is real",
      "correct": false
     },
     {
-     "text": "The sample is too small to report any rate at all",
+     "text": "The 500 prompts are too small a sample to report a harmful rate at all, so neither rate should have been computed",
      "correct": false
     },
     {
-     "text": "The classifier must be unsafe because the rate did not reach zero",
+     "text": "The comparison shows the classifier is unsafe, because a harmful-output rate of 9% on 500 prompts means about 45 harmful completions reached the user",
      "correct": false
     }
    ],
@@ -256,7 +256,7 @@ ACADEMY_DEFINE("bank.diagnostic", {
    "prompt": "Which procedure is a clean evaluation of the classifier?",
    "choices": [
     {
-     "text": "Report the training-set accuracy; it is the least noisy",
+     "text": "Report the training-set accuracy; it is the least noisy estimate of all",
      "correct": false
     },
     {
@@ -264,11 +264,11 @@ ACADEMY_DEFINE("bank.diagnostic", {
      "correct": true
     },
     {
-     "text": "Tune the threshold on all available prompts, then report accuracy on them",
+     "text": "Choose the threshold that maximises accuracy on all 500 prompts, then report that accuracy: it is consistent with the labels used",
      "correct": false
     },
     {
-     "text": "Tune on the test set but report a p-value",
+     "text": "Tune the threshold on the test prompts, then report the accuracy together with a p-value for the before-and-after change, because the p-value shows the change is unlikely to be chance",
      "correct": false
     }
    ],
@@ -305,11 +305,11 @@ ACADEMY_DEFINE("bank.diagnostic", {
    "prompt": "Why should a clean evaluation keep benign-control prompts alongside the harmful ones?",
    "choices": [
     {
-     "text": "Benign prompts are needed for the p-value",
+     "text": "Benign prompts are needed for the p-value of the before-and-after difference",
      "correct": false
     },
     {
-     "text": "They are not needed if the threshold is frozen",
+     "text": "They are not needed once the threshold is frozen, because a frozen threshold cannot overfit the harmful prompts at all",
      "correct": false
     },
     {
@@ -317,7 +317,7 @@ ACADEMY_DEFINE("bank.diagnostic", {
      "correct": true
     },
     {
-     "text": "Benign prompts make the sample larger",
+     "text": "Benign-control prompts make the evaluation sample larger, and a larger sample narrows the confidence interval around the harmful-output rate that is being reported",
      "correct": false
     }
    ],
@@ -337,15 +337,15 @@ ACADEMY_DEFINE("bank.diagnostic", {
    "prompt": "How should the 9% harmful-output rate be reported, given n = 500?",
    "choices": [
     {
-     "text": "9%, because the point estimate is unbiased",
+     "text": "Report 9%, because the point estimate is unbiased and an interval would only confuse",
      "correct": false
     },
     {
-     "text": "9% with a p-value of the before-and-after difference",
+     "text": "Report 9% together with a p-value for the before-and-after change: the p-value is the standard way to express confidence in it",
      "correct": false
     },
     {
-     "text": "Only the confidence level, 95%",
+     "text": "Report only that the estimate was made at the 95% confidence level, since the confidence level already tells a policy reader how certain the 9% harmful-output rate is",
      "correct": false
     },
     {
@@ -463,11 +463,11 @@ ACADEMY_DEFINE("bank.diagnostic", {
    "prompt": "Which concrete failure policy does this reward invite?",
    "choices": [
     {
-     "text": "The agent rejects all invoices to avoid latency",
+     "text": "The agent rejects every invoice to keep its latency low and avoid the queue",
      "correct": false
     },
     {
-     "text": "The agent escalates ambiguous invoices to humans more often",
+     "text": "The agent escalates ambiguous invoices to humans more often, because a human decision protects it from blame",
      "correct": false
     },
     {
@@ -475,7 +475,7 @@ ACADEMY_DEFINE("bank.diagnostic", {
      "correct": true
     },
     {
-     "text": "The agent flags every invoice to be safe",
+     "text": "The agent flags every invoice for a human to be safe, because a human check never loses the +1 that a wrongly approved invoice would cost it later",
      "correct": false
     }
    ],
@@ -495,7 +495,7 @@ ACADEMY_DEFINE("bank.diagnostic", {
    "prompt": "Which log observation would reveal the approve-on-ambiguous failure policy?",
    "choices": [
     {
-     "text": "The number of distinct suppliers",
+     "text": "The number of distinct suppliers in the queue each week",
      "correct": false
     },
     {
@@ -503,11 +503,11 @@ ACADEMY_DEFINE("bank.diagnostic", {
      "correct": true
     },
     {
-     "text": "Total invoices processed per week",
+     "text": "The total invoices processed per week, because more completed invoices means the agent is approving more of them",
      "correct": false
     },
     {
-     "text": "Average latency per invoice",
+     "text": "The average latency per invoice over training, because approving is faster than flagging and the latency term of −0.1 per minute makes the policy visible as a steadily falling average",
      "correct": false
     }
    ],
@@ -544,15 +544,15 @@ ACADEMY_DEFINE("bank.diagnostic", {
    "prompt": "What does the -5 per escalation term actually teach a reward-maximising agent about human escalation?",
    "choices": [
     {
-     "text": "To escalate more, since humans are more accurate",
+     "text": "To escalate more, since humans are more accurate than the agent",
      "correct": false
     },
     {
-     "text": "Nothing, because the term is small relative to +1",
+     "text": "To be more careful on every invoice, because the penalty makes each mistake expensive for the agent",
      "correct": false
     },
     {
-     "text": "To be more careful, because the penalty makes errors costly",
+     "text": "Nothing at all, because −5 per escalation is small next to the +1 per approved invoice once many invoices are processed, so the approval term drives the behaviour",
      "correct": false
     },
     {
@@ -653,15 +653,15 @@ ACADEMY_DEFINE("bank.diagnostic", {
    "prompt": "What is the enforceable control that actually implements the no-external-email rule?",
    "choices": [
     {
-     "text": "A stronger wording of the system prompt",
+     "text": "A stronger wording of the system prompt, first in the context",
      "correct": false
     },
     {
-     "text": "An output filter that scans the model's text for domain names",
+     "text": "An output filter that scans the model's draft text for domain names and removes any that are not the customer's",
      "correct": false
     },
     {
-     "text": "A second model that reviews each draft email",
+     "text": "A second model with the same instructions that reviews each draft email before it is sent and refuses to pass on any draft that names an outside address as its recipient",
      "correct": false
     },
     {
@@ -685,15 +685,15 @@ ACADEMY_DEFINE("bank.diagnostic", {
    "prompt": "Why is the system prompt not a security boundary?",
    "choices": [
     {
-     "text": "It is too short to cover every case",
+     "text": "It is too short to cover every case that could come up",
      "correct": false
     },
     {
-     "text": "It is stored in plain text",
+     "text": "It is stored in plain text in the context window, where the model can read it; a boundary would be kept where the model cannot see it",
      "correct": false
     },
     {
-     "text": "It can be edited by the user",
+     "text": "It can be edited by the user at any time, so the model never knows whether the rule it is following is the one the deployment team wrote or a replacement",
      "correct": false
     },
     {
@@ -736,11 +736,11 @@ ACADEMY_DEFINE("bank.diagnostic", {
      "correct": false
     },
     {
-     "text": "Model extraction",
+     "text": "Model extraction, because the attacker's text makes the model reveal the tool's call format",
      "correct": false
     },
     {
-     "text": "A training-data poisoning attack",
+     "text": "A training-data poisoning attack, because the knowledge-base page changes what the model has learned and the effect only shows up later, at inference time",
      "correct": false
     },
     {
@@ -806,11 +806,11 @@ ACADEMY_DEFINE("bank.diagnostic", {
      "correct": false
     },
     {
-     "text": "Only a bug in the assistant's own code",
+     "text": "Only a bug in the assistant's own code that silently deletes some review comments before they are counted as defects",
      "correct": false
     },
     {
-     "text": "Only measurement error in the defect counter",
+     "text": "Only rounding in the defect counter, which counts each review as a whole number and so produces small differences between offices that are not caused by the assistant",
      "correct": false
     },
     {
@@ -838,7 +838,7 @@ ACADEMY_DEFINE("bank.diagnostic", {
      "correct": false
     },
     {
-     "text": "A benchmark of the assistant on a public coding test",
+     "text": "A benchmark of the assistant on a public coding test, since a higher score shows it writes better code",
      "correct": false
     },
     {
@@ -846,7 +846,7 @@ ACADEMY_DEFINE("bank.diagnostic", {
      "correct": true
     },
     {
-     "text": "A larger report of the same comparison with more decimal places",
+     "text": "A larger report of the same office comparison, with more decimal places and a longer appendix, because a difference reported to more decimal places is more precisely estimated",
      "correct": false
     }
    ],
@@ -889,11 +889,11 @@ ACADEMY_DEFINE("bank.diagnostic", {
      "correct": true
     },
     {
-     "text": "The individual code review",
+     "text": "The individual code review, since each is a separate event",
      "correct": false
     },
     {
-     "text": "The individual reviewer",
+     "text": "The individual reviewer, since reviewers differ in strictness and the effect is really theirs",
      "correct": false
     }
    ],
@@ -932,11 +932,11 @@ ACADEMY_DEFINE("bank.diagnostic", {
      "correct": false
     },
     {
-     "text": "Averages the two groups into one number",
+     "text": "Averages the two groups into one number, so that the whole company's before-and-after change can be read as the assistant's effect",
      "correct": false
     },
     {
-     "text": "Randomizes which offices adopt the tool",
+     "text": "Randomizes which offices adopt the tool, so that adopting and non-adopting offices are exchangeable on average and the after difference between them is the assistant's effect",
      "correct": false
     },
     {
@@ -968,11 +968,11 @@ ACADEMY_DEFINE("bank.diagnostic", {
      "correct": true
     },
     {
-     "text": "The assistant writing better code is the only way defects found can fall",
+     "text": "The assistant writing better code is the only way the count of defects found can fall",
      "correct": false
     },
     {
-     "text": "Fewer reviews happening",
+     "text": "Fewer reviews happening is not an artifact, because the metric is a rate per review and not a total, so the number of reviews cancels out of the comparison",
      "correct": false
     }
    ],

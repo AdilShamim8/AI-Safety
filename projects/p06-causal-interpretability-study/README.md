@@ -32,7 +32,8 @@ code on a deterministic two-branch "model organism" with known ground
 truth:
 
 - three input channels — a noisy **core** signal (sign agreement with the
-  label ≈ 82%), a clean **spurious** signal (90% agreement
+  label ≈ 80%: 0.795–0.801 measured over 40 000 draws at four seeds, 0.7977
+  in theory for its N(0, 1.2) observation noise), a clean **spurious** signal (90% agreement
   in-distribution), and a label-independent **topic** nuisance;
 - four sites — `s0` embedding, parallel branches `s1` (core path) and
   `s2` (spurious path, with a 3% cross-leak), and `s3` mixer;

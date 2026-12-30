@@ -243,6 +243,78 @@ def test_instrument_catches_broken_lessons() -> None:
     assert any("broken file reference" in m for m in rep.hard)
 
 
+def test_instrument_catches_a_block_that_lists_a_form_item() -> None:
+    """A block that lists an item of an assessment, a checkpoint or the
+    diagnostic shows it with its answer before its form (session 17 found
+    seven such blocks: five practice blocks, a retrieve block, an interleave
+    block): refused."""
+    srcs, chapters = va.load_sources(), va.load_chapters()
+    items = {"d99-i1": {"id": "d99-i1"}, "d99-i2": {"id": "d99-i2"}, "d99-a1": {"id": "d99-a1"}}
+    concept = {"id": "some-concept", "label": "x", "oneLine": "y", "prereqs": []}
+    path_day = {"id": "day-99", "title": "T", "phase": 1, "lab": None}
+    retrieve = {
+        "id": "b1",
+        "type": "retrieve",
+        "modes": ["e", "s", "d"],
+        "minutes": {"e": 10, "s": 15, "d": 15},
+        "title": "r",
+        "prompt": "p",
+        "items": ["d99-i1", "d99-i2"],
+        "reveal": "x",
+    }
+    practice = {
+        "id": "b2",
+        "type": "practice",
+        "modes": ["e", "s", "d"],
+        "minutes": {"e": 10, "s": 15, "d": 15},
+        "title": "p",
+        "items": ["d99-a1"],
+    }
+    les = {
+        "schema": 1,
+        "id": "day-99",
+        "title": "T",
+        "phase": 1,
+        "objectives": ["a"] * 4,
+        "concepts": [concept],
+        "nonClaims": ["n"] * 2,
+        "readings": [{"href": "../README.md", "label": "l", "why": "w", "modes": ["e"]}] * 2,
+        "blocks": [retrieve, practice],
+    }
+    rep = va.Report()
+    va.check_lesson(
+        les,
+        path_day,
+        items,
+        {"some-concept"},
+        srcs,
+        chapters,
+        set(),
+        {},
+        set(),
+        rep,
+        False,
+        {"d99-a1"},
+    )
+    assert any("a practice block lists d99-a1, an item of an assessment" in m for m in rep.hard)
+    rep = va.Report()
+    va.check_lesson(
+        les,
+        path_day,
+        items,
+        {"some-concept"},
+        srcs,
+        chapters,
+        set(),
+        {},
+        set(),
+        rep,
+        False,
+        {"d99-i1"},
+    )
+    assert any("a retrieve block lists d99-i1, an item of an assessment" in m for m in rep.hard)
+
+
 def test_registered_viz_kinds_and_their_required_keys_are_discovered_from_code() -> None:
     ids, required = va.registered("viz")
     assert {"chart-bar", "chart-line", "chart-interval", "chart-matrix"} <= ids
@@ -424,3 +496,40 @@ def test_checkpoint_intro_states_the_rule_the_component_enforces() -> None:
     assert "G.isAnswered = function (item, response)" in grading
     # and the flag rides on the answer that was given
     assert "uncertain: ub.checked" in question
+
+
+def test_instrument_catches_a_ragged_chart_table() -> None:
+    """Day 14's `chart-table` had three headers over four-cell rows: the fourth
+    column had no name and, on a phone, collapsed to 28 px (a 1,373 px row)."""
+    block = {
+        "id": "d99-b02",
+        "type": "concept",
+        "concept": "some-concept",
+        "viz": "chart-table",
+        "data": {"headers": ["Assumption", "What it licenses"], "rows": [["A1", "text", "extra"]]},
+        "modes": ["e", "s", "d"],
+        "minutes": {"e": 10, "s": 15, "d": 15},
+        "idea": "i" * 200,
+        "example": "e" * 120,
+        "activate": "a",
+        "apply": "d99-i1",
+    }
+    rep = va.Report()
+    va.check_table("lesson.day-99/d99-b02", block, rep)
+    assert any(
+        "rows [0] have a cell count other than its 2 headers" in m for m in rep.hard
+    ), rep.hard
+    good = dict(
+        block,
+        data={
+            "headers": ["Id", "Assumption", "What it licenses"],
+            "rows": [["A1", "text", "extra"]],
+        },
+    )
+    rep = va.Report()
+    va.check_table("lesson.day-99/d99-b02", good, rep)
+    assert rep.hard == []
+    empty = dict(block, data={"headers": ["Assumption", ""], "rows": [["a", "b"]]})
+    rep = va.Report()
+    va.check_table("lesson.day-99/d99-b02", empty, rep)
+    assert any("empty header" in m for m in rep.hard)

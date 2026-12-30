@@ -841,5 +841,5 @@ academy:
   labs_ported: [assurance-dossier, calibration-honesty, causal-patching, control-protocol, evaluation-harness, feature-probe, injection-defense, oversight-analogue, preference-objective, reward-spec, shift-audit, steering-clamp]
   projects_unported: []
   engine_modules: [util, data, store, scheduler, mastery, grading, select, activity, diagnostic, checkpoint, review]
-  views: [start, path, lesson, labs, diagnostic, review, practice, io, mastery, map, interview, portfolio, library, research, capstone]
+  views: [start, path, lesson, labs, diagnostic, review, practice, io, mastery, map, interview, portfolio, library, research, capstone, tutor]
   engine_tests: headless Node tests through tests/test_academy_engine.py

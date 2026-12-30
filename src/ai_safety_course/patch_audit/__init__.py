@@ -7,7 +7,7 @@ interpretability study on a deterministic two-branch "model organism" with
 known ground truth, so that every number in the audit is explainable and
 byte-stable:
 
-    channels: a = noisy core signal   (sign agreement with label ~84%)
+    channels: a = noisy core signal   (sign agreement with label ~80%)
               b = clean spurious signal (90% agreement in-distribution)
               t = topic nuisance       (label-independent)
     sites:    s0 embedding -> s1 (a-branch) and s2 (b-branch) -> s3 mixer
@@ -77,7 +77,7 @@ _MIX_B = (  # slot 1 = b mass
     (0.0, 0.0, 0.0, 0.5),
 )
 
-SIGMA_A = 1.2  # observation noise on the core channel (~82% sign agreement)
+SIGMA_A = 1.2  # observation noise on the core channel (~80% sign agreement: 0.7977 in theory)
 
 
 def _matvec(m: tuple[tuple[float, ...], ...], v: tuple[float, ...]) -> list[float]:

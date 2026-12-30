@@ -723,7 +723,7 @@ ACADEMY_DEFINE("lesson.day-17", {
    ],
    "items": [
     "d17-pi-recall-grid",
-    "d17-pi-analyze-contrast",
+    "d17-pi-analyze-channels",
     "d17-ow-analyze-poison",
     "d17-ob-analyze-depth"
    ]

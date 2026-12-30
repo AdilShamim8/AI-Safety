@@ -70,9 +70,14 @@ hint used, study session). A level counts as **established** when:
 - research competence: the capstone rubric self-assessed at the top band
   with the dossier exported — labelled *self-assessed*.
 
-A level is only reported if every level below it is established. The
-0–100 "mastery estimate" is the weighted evidence share at and below the
-frontier rung: each level contributes its weight (recognition 0.10, recall
+A level is only reported if every level below it is established — among
+the rungs the concept's bank can evidence. A rung with no objective item for
+the concept (on 2026-12-30: recognition for 70 of the 150 concepts, transfer
+for 100; 27 concepts have all five rungs — `planning/REACHABILITY.md`,
+generated) is **unmeasured**: never established, never blocking the rungs
+above it, shown as — on the Mastery page. Only authoring an item at that rung
+measures it. The 0–100 "mastery estimate" is the weighted evidence share at
+and below the frontier rung, taken over the measured rungs: each level contributes its weight (recognition 0.10, recall
 0.20, application 0.25, analysis 0.20, transfer 0.20, research 0.05)
 times its clean unhinted hits over two, counted only while every rung below
 it holds; nothing above a missing rung counts. So one clean recognition hit
@@ -94,6 +99,40 @@ session, and the concept is queued for remediation. Intervals are measured
 from the learner's actual review, so two learners on the same Day 05 have
 different queues. The table is editable in Settings. Cepeda et al.'s
 meta-analysis (CLM-0267) is the reason it is not called optimal.
+
+**Forms and practice.** Practice draws from the banks but never from a form
+the learner has not met: a day's assessment items stay out of the Practice
+Arena until that assessment is passed, and a checkpoint's items stay out
+always, so a pass measures the form, not a rehearsed item. Every attempt at
+an assessment after the first draws a fresh form of the same skills —
+another item of the same concept for each question wherever the bank has
+one — and nothing answered in an assessment or its remediation is drawn
+again. The evidence here is the structure (a fixed form shown with its
+answers measures recall of the answers, not the skill), not a learner study.
+
+**A tutor, optional and outside the Academy.** A learner may paste one
+address into their own AI assistant (`academy/tutor/index.html`: a bounded
+guide and a manifest of the curriculum's public pages). The guide restates
+this design's rules for a reader the Academy cannot verify: ask before
+telling, one idea and one example and then the learner's turn, cite what was
+actually read, never answer an assessment, keep examples bounded. The Tutor
+page makes a handout of where the learner is — days, rungs, reviews due;
+never a question, an answer or the learner's writing — and keeps a tutor's
+closing notes as text. The evidence is the pedagogy the guide restates, not a
+study of a tutor: none exists, and an assistant's behaviour cannot be
+verified from here. Nothing is sent; the learner copies.
+
+**Teach from the evidence the repository has.** Day 09's figure after the lab
+is the compute tier's three ledgers, read rather than re-run: eight real
+rates, each a count over a stated denominator with its Wilson 95% interval,
+and four questions whose work is to read them — what 37 of 100 supports (the
+interval includes a coin flip), what 0 of 16 supports (up to about 19%, not
+"never"), which denominator a false refusal belongs to, and what BE-Reliable
+is (an instrument authored in this repository, 52 pairs, not a validated
+benchmark). The numbers are held to the committed ledgers by a test, so the
+figure cannot drift from the evidence; the evidence for the design is the
+same as for the labs — a learner who reads a real record meets its real
+caveats — and no learner study of this figure exists.
 
 ## 4. What is deliberately not claimed
 

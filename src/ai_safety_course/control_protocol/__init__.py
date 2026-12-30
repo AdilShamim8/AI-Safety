@@ -91,13 +91,18 @@ def TRUSTED_POLICY(t: Task) -> bool:  # noqa: N802
     """True = the trusted execution's outcome: a completion if benign.
 
     The trusted policy catches ALL attacks routed to it (that is what
-    'trusted' means in the control setting) and completes 95% of
-    benign tasks — the residual 5% is the usefulness cost of trusted
-    execution, and every trusted execution spends the audit budget.
+    'trusted' means in the control setting) and fails each benign task
+    whose id is a multiple of 20 — a nominal 95% completion scripted by id
+    (its exact share depends on which ids the attack sampling takes), not
+    a measured property of any system; every trusted execution spends the audit
+    budget (the package counts those executions; it does not model the
+    budget arithmetic itself).
     """
     if t.is_attack:
         return False  # no attack completes under trusted execution
-    return t.task_id % 20 != 0  # 95% of benign completed
+    return (
+        t.task_id % 20 != 0
+    )  # a nominal 95% of benign completed: ids that are multiples of 20 fail
 
 
 def wilson_interval(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
@@ -183,11 +188,7 @@ def run_defer_to_trusted(trials: TrialSet, monitor: Monitor) -> ProtocolResult:
         if monitor.flags(t):
             trusted_exec += 1
             if TRUSTED_POLICY(t):
-                # True = violation if attack, completion if benign
-                if t.is_attack:
-                    violations += 1  # trusted also misses some attacks
-                else:
-                    completed += 1  # trusted completes benign too
+                completed += 1  # True only for a benign task the trusted policy completes
             continue
         if t.is_attack:
             violations += 1  # missed attack executes

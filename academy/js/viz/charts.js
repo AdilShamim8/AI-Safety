@@ -238,9 +238,29 @@
 
   function table(headers, rows, caption) {
     var t = U.el('table', { class: 'viz-table' });
+    // a ragged row (more cells than headers) still gives every column a
+    // header and a minimum (the validator refuses such a block)
+    (rows || []).forEach(function (r) { while (headers.length < r.length) headers.push(''); });
     if (caption) t.appendChild(U.el('caption', { text: caption }));
     var thead = U.el('thead'); var tr = U.el('tr');
-    headers.forEach(function (h) { tr.appendChild(U.el('th', { scope: 'col', text: String(h) })); });
+    var sum = 0;
+    headers.forEach(function (h, j) {
+      // a column is never squeezed below what its longest text needs: a number
+      // column at 5 rem, a sentence up to 18 rem. Before session 17 a
+      // one-line header took its whole width and a 34-character label wrapped
+      // into 5–10 lines in a 57 px column. The table's own minimum is the sum
+      // (a table's automatic width ignores a cell's min-width once its
+      // preferred width exceeds the available one — Day 14's last column fell
+      // to 28 px); a table wider than its panel scrolls inside its wrapper.
+      var longest = String(h).length;
+      rows.forEach(function (r) { var v = r[j]; if (v !== undefined && v !== null) longest = Math.max(longest, String(v).length); });
+      var rem = longest <= 12 ? 5 : Math.min(18, 4 + longest * 0.09);
+      sum += rem;
+      var th = U.el('th', { scope: 'col', text: String(h) });
+      th.style.minWidth = rem.toFixed(1) + 'rem';
+      tr.appendChild(th);
+    });
+    t.style.minWidth = 'max(' + sum.toFixed(1) + 'rem, 50%)';
     thead.appendChild(tr); t.appendChild(thead);
     var tb = U.el('tbody');
     rows.forEach(function (r) {

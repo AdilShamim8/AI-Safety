@@ -143,6 +143,110 @@ _LABELED_RE = re.compile(
     r'^(?P<label>[A-Za-z0-9]+(?:\s+[A-Za-z0-9]+)?\.?\s*(?:—|-)?\s*)"(?P<q>.+)"$'
 )
 _LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)\s]+)[^)]*\)")
+# The three pages structured as rounds rather than as `**Qn.` lists (session 17,
+# I01): an entry is a bold label that may run over a line break ("Prompt A —
+# "…"**), followed by guidance until the next entry or heading. The header
+# lines of a page are bold too and are not entries.
+_ROUND_FILES = ("honesty-round", "project-deep-dive", "system-design")
+_ROUND_HEADER = ("Navigate:", "What this round is.", "How this bank works.")
+_DEEP_DIVE_PROMPT = (
+    "Present one artifact you built in the deep-dive round's four moves: "
+    "the point, the method, the honest tiers, the follow-up probes."
+)
+
+
+def _rebased(m: re.Match[str], f: Path, num: str) -> str:
+    """A link in an answer is relative to the questions file: it is re-based to
+    the repository root, fragment kept (session 17)."""
+    href = m.group(2)
+    if re.match(r"^(https?:|mailto:|#)", href):
+        return m.group(0)
+    path, _, frag = href.partition("#")
+    target = (REPO / "interviews" / "questions" / path).resolve()
+    if not target.exists():
+        raise SystemExit(f"interviews {f.name} Q{num}: broken link {href}")
+    return f"[{m.group(1)}]({target.relative_to(REPO)}{'#' + frag if frag else ''})"
+
+
+def _checked_links(answer: str, f: Path, num: str) -> list[dict[str, str]]:
+    """The corpus links an answer carries, each one present on disk."""
+    links = [{"label": lab, "href": href} for lab, href in _LINK_RE.findall(answer)]
+    for link in links:
+        if re.match(r"^(https?:|mailto:|#)", link["href"]):
+            continue  # external, mail or in-app: not ours to vouch for
+        if not (REPO / link["href"].split("#")[0]).exists():
+            raise SystemExit(f"interviews {f.name} Q{num}: broken link {link['href']}")
+    return links
+
+
+def _round_entries(lines: list[str]) -> list[tuple[str, list[str]]]:
+    """(label, body lines) for every bold entry of a round page: the bold may
+    close at the end of its line (a label alone) or before guidance that
+    follows it on the same line, and it may run over a line break."""
+    out: list[tuple[str, list[str]]] = []
+    i = 0
+    while i < len(lines):
+        if not lines[i].startswith("**"):
+            i += 1
+            continue
+        starts = i == 0 or not lines[i - 1].strip() or lines[i - 1].startswith("#")
+        label = lines[i].strip()
+        while label.count("**") == 1 and i + 1 < len(lines):  # runs over a line break
+            i += 1
+            label += " " + lines[i].strip()
+        # an entry starts a paragraph: bold inside a paragraph's continuation
+        # lines is prose, and a page's header lines are not entries
+        m = re.match(r"^\*\*(.+?)\*\*(.*)$", label, re.S)
+        if not m or not starts or m.group(1).startswith(_ROUND_HEADER):
+            i += 1
+            continue
+        rest = m.group(2).strip()
+        body = [rest.lstrip("—").strip()] if rest else []
+        i += 1
+        while i < len(lines) and not lines[i].startswith("**") and not lines[i].startswith("#"):
+            body.append(lines[i])
+            i += 1
+        out.append((" ".join(m.group(1).split()), body))
+    return out
+
+
+def _prose(body: list[str]) -> str:
+    """Paragraphs, numbered items and bullets run together as one paragraph;
+    list markers and continuation indents go, their words stay."""
+    parts = []
+    for b in body:
+        text = re.sub(r"^\s*(?:- |\d+\.\s)?", "", b.strip()) if b.strip() else ""
+        if text:
+            parts.append(text)
+    return " ".join(parts)
+
+
+def _round_questions(f: Path, lines: list[str]) -> list[dict]:
+    """A round page converted question by question: the honesty round's quoted
+    questions with their rehearsed answers; the system-design prompts with the
+    house skeleton; the deep-dive round as its one prompt over the four moves."""
+    entries = _round_entries(lines)
+    out: list[tuple[str, str]] = []
+    if f.stem == "honesty-round":
+        for label, body in entries:
+            m = re.match(r'^"([^"]+)"$', label)
+            if m:
+                out.append((m.group(1), _prose(body)))
+    elif f.stem == "system-design":
+        for label, body in entries:
+            m = re.match(r'^Prompt ([A-Z]) — "(.+)"$', label, re.S)
+            if m:
+                out.append((f"Prompt {m.group(1)}: {m.group(2)}", _prose(body)))
+    elif f.stem == "project-deep-dive":
+        moves = [(lab, b) for lab, b in entries if re.match(r"^Move \d", lab)]
+        if moves:
+            out.append((_DEEP_DIVE_PROMPT, " ".join(lab + " " + _prose(b) for lab, b in moves)))
+    questions = []
+    for n, (q, answer) in enumerate(out, 1):
+        answer = _LINK_RE.sub(lambda m, f=f, n=n: _rebased(m, f, str(n)), answer)
+        links = _checked_links(answer, f, str(n))
+        questions.append({"id": f"iv-{f.stem}-{n}", "q": q, "a": answer, "links": links})
+    return questions
 
 
 def build_interviews() -> dict:
@@ -156,6 +260,19 @@ def build_interviews() -> dict:
             continue
         lines = f.read_text(encoding="utf-8").split("\n")
         title = lines[0].lstrip("# ").strip() if lines else f.stem
+        if f.stem in _ROUND_FILES:
+            questions = _round_questions(f, lines)
+            if not questions:
+                raise SystemExit(f"interviews {f.name}: the round converted to no questions")
+            banks.append(
+                {
+                    "id": f.stem,
+                    "title": title,
+                    "file": "../interviews/questions/" + f.name,
+                    "questions": questions,
+                }
+            )
+            continue
         questions = []
         i = 0
         while i < len(lines):
@@ -175,25 +292,8 @@ def build_interviews() -> dict:
                 i += 1
             answer = " ".join(x.strip() for x in body if x.strip())
 
-            def rebase(m: re.Match[str], f: Path = f, num: str = num) -> str:
-                # a link in an answer is relative to the questions file: it is
-                # re-based to the repository root, fragment kept (session 17)
-                href = m.group(2)
-                if re.match(r"^(https?:|mailto:|#)", href):
-                    return m.group(0)
-                path, _, frag = href.partition("#")
-                target = (base / path).resolve()
-                if not target.exists():
-                    raise SystemExit(f"interviews {f.name} Q{num}: broken link {href}")
-                return f"[{m.group(1)}]({target.relative_to(REPO)}{'#' + frag if frag else ''})"
-
-            answer = _LINK_RE.sub(rebase, answer)
-            links = [{"label": lab, "href": href} for lab, href in _LINK_RE.findall(answer)]
-            for link in links:
-                if re.match(r"^(https?:|mailto:|#)", link["href"]):
-                    continue  # external, mail or in-app: not ours to vouch for
-                if not (REPO / link["href"].split("#")[0]).exists():
-                    raise SystemExit(f"interviews {f.name} Q{num}: broken link {link['href']}")
+            answer = _LINK_RE.sub(lambda m, f=f, num=num: _rebased(m, f, num), answer)
+            links = _checked_links(answer, f, num)
             questions.append({"id": f"iv-{f.stem}-{num}", "q": text, "a": answer, "links": links})
         banks.append(
             {

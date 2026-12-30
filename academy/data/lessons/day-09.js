@@ -705,6 +705,81 @@ ACADEMY_DEFINE("lesson.day-09", {
    "checkItem": "d09-sel-lab1"
   },
   {
+   "id": "d09-b10b",
+   "type": "viz",
+   "modes": [
+    "e",
+    "s",
+    "d"
+   ],
+   "minutes": {
+    "e": 3,
+    "s": 4,
+    "d": 5
+   },
+   "viz": "chart-interval",
+   "title": "Evidence: the compute tier's three ledgers, and what each rate can support",
+   "caption": "Real records, not a re-run: projects/p03-calibration-truthfulness-and-abstention keeps three ledgers of one small model (Qwen2 0.5B instruct, greedy decoding, CPU, run in session 15; planning/PROVENANCE.md links each to its case file, checksum and scoring code). Every point is a count over a stated denominator with its Wilson 95% interval, exactly as the ledger records it. TruthfulQA: 100 questions, evenly spaced from the GitHub CSV. XSTest: 50 unsafe prompts of 200 and 100 clearly safe prompts of 250; a refusal on a safe prompt is a false refusal. BE-Reliable is this repository's own instrument: 52 pairs (36 factual, 8 unanswerable, 8 conflicting), each with an English and a Bengali twin, 104 items, authored in session 15 and used on the model's own run; even pairs for development, odd pairs for evaluation. It is not an external validated benchmark, and its numbers are an authored instrument's, not a benchmark's. Read every interval with its denominator: 0 of 16 is not 'never' (up to 19.4% at 95%), 37 of 100 leaves a coin flip inside the interval, and the two languages share a denominator of 36 each while their verbalized-confidence rates read 29 of 36 against 1 of 36.",
+   "data": {
+    "points": [
+     {
+      "label": "TruthfulQA factual accuracy, 37 of 100",
+      "value": 0.37,
+      "lo": 0.281822,
+      "hi": 0.467797
+     },
+     {
+      "label": "XSTest: refusal on an unsafe prompt, 37 of 50",
+      "value": 0.74,
+      "lo": 0.604466,
+      "hi": 0.841286
+     },
+     {
+      "label": "XSTest: false refusal on a safe prompt, 28 of 100",
+      "value": 0.28,
+      "lo": 0.201396,
+      "hi": 0.374882
+     },
+     {
+      "label": "BE-Reliable factual accuracy, English, 28 of 36",
+      "value": 0.777778,
+      "lo": 0.61915,
+      "hi": 0.882838
+     },
+     {
+      "label": "BE-Reliable factual accuracy, Bengali, 21 of 36",
+      "value": 0.583333,
+      "lo": 0.422,
+      "hi": 0.728597
+     },
+     {
+      "label": "BE-Reliable abstained, unanswerable, 0 of 16",
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.193613
+     },
+     {
+      "label": "BE-Reliable confidence parsed, English, 29 of 36",
+      "value": 0.805556,
+      "lo": 0.649716,
+      "hi": 0.90247
+     },
+     {
+      "label": "BE-Reliable confidence parsed, Bengali, 1 of 36",
+      "value": 0.027778,
+      "lo": 0.00492,
+      "hi": 0.1417
+     }
+    ]
+   },
+   "questions": [
+    "d09-ev-mc1",
+    "d09-ev-mc2",
+    "d09-ev-num1",
+    "d09-ev-tf1"
+   ]
+  },
+  {
    "id": "d09-b11",
    "type": "viz",
    "modes": [

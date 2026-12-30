@@ -1821,7 +1821,10 @@ benign tasks" and a budget the package does not model, a dead branch; P09
 — a "plain SGD" docstring on full-batch descent; P10 — a verdict gate that
 reads only the benign rate, fixed-text claim statements, "stop" meaning
 any non-execution, an empty ledger side that does not fail closed.
-Chapters: 03 (the mutant E discrepancy against P02), 07 (the Newcombe
+Session 17 fixed seven of these (Chapter 04's ln-4 claim, P02's alpha, P03's test
+count and interval claim, P06's 82%, P07's count, P08's dead branch and nominal
+95%, P09's docstrings; `tests/test_errata.py` recomputes each); the rest are open
+and listed in `planning/REPAIR_ISSUES.md` (D03). Chapters: 03 (the mutant E discrepancy against P02), 07 (the Newcombe
 variant), 13 (the "45 points" gap), 14 (CaMeL overlap bounds), 16 (the
 canary n), 18 (Instrument 3), 19 (Instrument 4's "17 unchanged"), 20 (the
 20.2(a) sketch that does not reproduce; "worst case 0.25" beside a 0.3147
@@ -2003,4 +2006,67 @@ regated, landed.
 
 | S17-U09 — P10's deployability gate needs both preregistered floors, utility and safety, in the package, the lab and its port; the lab takes the safety floor as a knob | a560aaf (pushed) | `src/ai_safety_course/assurance/dossier.py`, `scripts/academy_labs/assurance-dossier.py`, `academy/js/labs/assurance-dossier.js`, P10 `configs/`, `example-dossier.md`, `README.md`, `GLOSSARY.md`, `tests/test_assurance.py`, `academy/tests/assurance-dossier.test.mjs` |
 
-S17-U10 (keys, option ids, per-attempt layouts, the item audit) is the unit that carries this row.
+| S17-U10 — keys spread over the slots, option ids, per-attempt layouts, and the item audit that measures every form | 028111c (pushed) | `scripts/audit_items.py`, `scripts/rebalance_keys.py`, `planning/ITEM_AUDIT.md`, `academy/js/core/grading.js`, `views/question.js`, 31 `academy/data/banks/*.js`, `academy/tests/items.test.mjs`, `grading.test.mjs`, `tests/test_item_audit.py`, `tests/browser/test_permutation.py`, `test_assessment.py` |
+
+| S17-U11 — a form owns its items: held-out pools, a fresh form on every attempt after the first, a ready checkpoint one click away, the learner's feedback duration | 2bd4a27 (pushed) | `academy/js/core/{activity,select,review,checkpoint,store}.js`, `views/{lesson,practice,review,diagnostic}.js`, seven `academy/data/lessons/*.js`, `scripts/validate_academy.py`, `academy/tests/pools.test.mjs`, `tests/browser/test_pools.py`, `tests/test_academy_{data,engine}.py` |
+
+| S17-U12 — the mastery ladder runs over the rungs a concept's bank can evidence, with a reachability report and ratchet | 1b0be0b (pushed) | `academy/js/core/{mastery,select,review}.js`, `views/{mastery,map}.js`, `scripts/audit_reachability.py`, `planning/REACHABILITY.md`, `academy/tests/ladder.test.mjs`, `tests/test_reachability.py`, `tests/browser/test_mastery.py` |
+
+| S17-U13 — the diagnostic's 15 longest-key items rewritten on both sides of the key; the item audit measures and ratchets the shortest-key share | 7b079de (pushed) | `academy/data/banks/diagnostic.js`, `scripts/audit_items.py`, `planning/ITEM_AUDIT.md`, `tests/test_item_audit.py` |
+
+| S17-U14 — a retaken checkpoint draws a fresh form from the covered days' banks (151 of 151 items have a sibling there) | e878673 (pushed) | `academy/js/core/checkpoint.js`, `views/lesson.js`, `academy/tests/{checkpoint,pools}.test.mjs`, `tests/browser/test_checkpoint_form.py`, `tests/test_academy_engine.py` |
+
+| S17-U15 — CI: the Academy validator and the two ratcheted reports as named steps before the suite, pinned by a test | 3e6d32a (pushed) | `.github/workflows/ci.yml`, `tests/test_ci_workflow.py` |
+
+| S17-U16 — errata, the first seven: Chapter 04's KL, P06's sign agreement, P07's test count, P08's branch and 95%, P09's docstrings, P02's alpha, P03's count and intervals | a2778ac (pushed) | `tests/test_errata.py`, `projects/p0(2, 3, 6, 7, 8)/README.md`, `chapters/04-machine-ethics/README.md` and `solutions.md`, `src/ai_safety_course/from_scratch/network.py`, `src/ai_safety_course/control_protocol/__init__.py`, `projects/p03-llm-evaluation/calibration/report.py` |
+
+| S17-U17 — the table view on a phone: wrapping headers, per-column minimums, a table that scrolls inside its panel; Day 14's ragged table | 2758a3c (pushed) | `academy/js/viz/charts.js`, `academy/academy.css`, `academy/data/lessons/day-14.js`, `scripts/validate_academy.py`, `tests/browser/test_tables.py`, `tests/test_academy_data.py` |
+
+| S17-U18 — the tutor entry: one address, a generated page with a starter prompt, a bounded guide and a manifest of 80 public pages; AGENTS.md learner mode | 4dcd0cf (pushed) | `academy/tutor/index.html`, `scripts/build_tutor_page.py`, `AGENTS.md`, `tests/test_tutor_page.py`, `tests/browser/test_tutor_entry.py` |
+
+| S17-U19 — the Tutor page: a handout made on the device (no item, question or answer in it), the closing notes a learner keeps | 8869eda (pushed) | `academy/js/core/tutor.js`, `academy/js/views/tutor.js`, `academy/js/core/store.js`, `academy/js/views/start.js`, `academy/data/manifest.js`, `planning/content-matrix.yaml`, `academy/tests/tutor.test.mjs`, `tests/browser/test_tutor_handout.py` |
+
+| S17-U20 — the evidence provenance manifest: every result record's eight links, generated from the repository's files; a CI step and a ratchet | f55c807 (pushed) | `scripts/provenance_manifest.py`, `planning/PROVENANCE.md`, `tests/test_provenance.py`, `.github/workflows/ci.yml`, `tests/test_ci_workflow.py` |
+
+| S17-U21 — Day 09's figure over the compute tier's three ledgers (eight rates with their Wilson intervals) and the four questions that read them | 1cd57ff (pushed) | `academy/data/lessons/day-09.js`, `academy/data/banks/day-09.js`, `tests/test_evidence_blocks.py`, `tests/test_item_audit.py`, `planning/ITEM_AUDIT.md`, `planning/REACHABILITY.md` |
+
+| S17-U22 — the interview rounds converted into banks (eight banks, 38 questions), every answer opens the corpus, fragments name real headings | 79bf8d1 (pushed) | `scripts/build_academy_data.py`, `interviews/questions/*.md`, `academy/data/interviews.js`, `academy/js/views/interview.js`, `tests/test_interview_data.py`, `tests/browser/test_interview.py` |
+
+| S17-U23 — the handoff: the before/after matrix (41 register rows), the commands and counts, the open items, the standing | 8428fca (pushed) | `planning/REPAIR_HANDOFF.md`, `planning/REPAIR_ISSUES.md`, `planning/STATUS.md`, `CHANGELOG.md` |
+
+| S17-U24 — the CI runner pinned to an LTS the pinned Playwright names: `main`'s CI red after the owner's merge, every gate skipped (register row C01) | eff4a1b (pushed) | `.github/workflows/ci.yml`, `tests/test_ci_workflow.py`, `MAINTENANCE.md`, `AGENTS.md`, `planning/REPAIR_ISSUES.md`, `planning/STATUS.md`, `CHANGELOG.md` |
+
+S17-U25 (the handoff regenerated over the final tree — main moved, CI red, production measured) is the unit that carries this row.
+
+**Standing at the close of session 17 (honest).** 25 units on the branch
+`academy-repair` over `ac4e42b` (U01–U25, one coherent unit each; the
+500-commit target is not reached and nothing was manufactured toward it). The
+session pushed only to that branch and opened no pull request; **the owner
+created and merged pull request #7 from it at 2026-12-30 07:39Z** (U01–U10;
+merge commit `cfc7456`), so `main` holds the first ten units and GitHub Pages
+has served them since 07:40Z — 59 of the 59 files the merge changed are served
+byte for byte. The CI run of that merge (52704794814) **failed** at the
+Chromium install — `ubuntu-latest` had moved to Ubuntu 26.04 — and skipped
+every later step; the runner is pinned in S17-U24, held by `tests/test_ci_workflow.py`; the fix is
+unverified on GitHub until a pull request or a push to `main` runs the workflow, and no pull
+request was opened by the session. The register
+holds 42 rows: 39 fixed, one fixed in the workflow but unverified on GitHub
+until CI runs (C01), one partly fixed (D03 — the remaining errata), one open
+(A02 — about 960 keys to re-author). The full gate on this tree: 1,241
+passed, 3 skipped (the ml group needs torch); 136 Node tests; lint, format
+and every validator green. Every measurement is Chromium emulating viewports
+from 320 to 1440 px, landscape, 200 % zoom and reduced motion — no physical
+device, iOS Safari or Firefox. Production was measured on 2026-12-30: at 320,
+390 and 1440 px, 90 figures per width, every label 12 px or larger, none
+clipped, no console error, every request to the site's own origin; the units
+after U10 are not live (`academy/tutor/` returns 404). The handoff —
+before/after matrix, commands, stored-progress changes, data-source audit,
+real exercise output, screenshots, the starter prompt and the first session as
+it ran — is `planning/REPAIR_HANDOFF.md`, regenerated in this unit over the final tree. **Author
+lines:** the
+sandbox's global git identity had reset, so U01–U22 carry `Z User
+<z@container>` as author and committer while every push authenticated as the
+owner; pushed history was not rewritten (no force-push); the repository's
+local config now carries `AdilShamim8` and every unit from U23 is authored
+under it. **The token pasted in the contract message is exposed and should be
+rotated.**

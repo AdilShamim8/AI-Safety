@@ -10,7 +10,14 @@ permissions:
 
 jobs:
   checks:
-    runs-on: ubuntu-latest
+    # Pinned on purpose — never `ubuntu-latest`. That label moved to Ubuntu 26.04
+    # on the day the owner merged pull request #7 (2026-12-30); the pinned
+    # Playwright (1.57.0) names Ubuntu up to 24.04, so "Install Chromium" failed
+    # in one second and every later step — validation, audits, the suite, lint,
+    # format — was skipped (run 52704794814). Move this pin only together with a
+    # Playwright that names the newer LTS; tests/test_ci_workflow.py reads
+    # Playwright's own registry and holds the two together.
+    runs-on: ubuntu-24.04
     steps:
       # Full history — the planning-layer test verifies STATUS rows
       # against git objects, which a shallow clone lacks.
@@ -39,6 +46,23 @@ jobs:
         run: uv run python scripts/validate_repo.py .
       - name: Missing-values audit (registers, cards, cross-references)
         run: uv run python scripts/audit_missing.py
+      # The Academy's validity reports (session 17). Both are ratchets: a
+      # form's keys must not sit in the first slot or be the longest or the
+      # shortest option beyond the committed shares, and no concept may lose a
+      # rung its bank could evidence. They fail when the data gets worse or
+      # when the committed report is stale.
+      - name: Academy data validation (blocks, items, labs, checkpoints)
+        run: uv run python scripts/validate_academy.py
+      - name: Item audit - key positions and give-away lengths (ratcheted)
+        run: uv run python scripts/audit_items.py --check
+      - name: Reachability - the rungs each concept's bank can evidence (ratcheted)
+        run: uv run python scripts/audit_reachability.py --check
+      # The evidence provenance manifest (session 17, the repair's §4 E01):
+      # every result record's eight links, recomputed from the repository's own
+      # files. A ratchet: a record may not lose a link it had, and a stale
+      # manifest fails.
+      - name: Provenance manifest - every result record's links (ratcheted)
+        run: uv run python scripts/provenance_manifest.py --check
       - name: Tests
         run: uv run pytest
       - name: Lint (src, scripts, tests)

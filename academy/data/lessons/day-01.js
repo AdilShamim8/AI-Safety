@@ -64,7 +64,7 @@ ACADEMY_DEFINE("lesson.day-01", {
    "prompt": "Answer from memory, before any explanation. They ask what 'safe' attaches to, what a claim without a counter-observation is, and what switching mode changes. Getting them wrong costs nothing: the point is to surface your current intuitions so the lesson can reshape them.",
    "items": [
     "d01-ssa-rec3",
-    "d01-fh-rec2",
+    "d01-fh-rec4",
     "d01-haw-rec4"
    ],
    "reveal": "Here is what your answers were probing. If 'a safe model' felt natural, you met Chapter 01 section 3.1: calling a system safe asserts a relation between a system, a context and a set of hazards, never a property of the system alone, and the most common safety-argument error is re-using a claim from one context in another. If a claim that nothing could count against still felt like a hypothesis, the chapter's line is that it is a position, and pre-stating weakening observations is the habit that turns it back into one (section 3.2). And a mode switch changes depth and workload, never the label of competence: the report names the mode you used. The rest of the day builds on these three: the vocabulary, the first threat hypothesis, and the method you are studying under."
@@ -436,7 +436,7 @@ ACADEMY_DEFINE("lesson.day-01", {
     "d01-fh-rec1",
     "d01-haw-rec1",
     "d01-fh-app1",
-    "d01-haw-app1",
+    "d01-haw-app2",
     "d01-ssa-app1"
    ],
    "settings": {

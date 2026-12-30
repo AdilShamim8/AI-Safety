@@ -22,6 +22,7 @@
         dailyGoal: 120,               // minutes the learner aims at; used only for pacing hints
         hints: 'on-request',          // never auto-shown; recorded when used
         reduceMotion: false,
+        feedbackMs: 900,   // how long the diagnostic's feedback stays before the next question (0 = until Next)
         vizViews: {},      // figure key -> 'chart' | 'table' the learner chose (else the width decides)
       },
       profile: { diagnostic: null, advisedMode: null },
@@ -37,6 +38,7 @@
       sessions: {},     // localDate -> {minutes, items}
       streak: { lastDay: null, count: 0 },
       dismissed: {},
+      tutor: { notes: [] }, // closing notes kept from a tutor, as text ({at, text}); the handout's source
     };
   }
 
@@ -101,6 +103,16 @@
     s.log.forEach(function (a) {
       if (!isObj(a) || typeof a.itemId !== 'string' || typeof a.at !== 'number') throw new Error('every attempt needs an itemId and a time');
     });
+    if (s.tutor !== undefined) {
+      // a tutor's closing note is text, never markup; a malformed record
+      // refuses the whole file, like every other field
+      if (!isObj(s.tutor) || !Array.isArray(s.tutor.notes)) throw new Error('"tutor" must hold a list of notes');
+      s.tutor.notes.forEach(function (n) {
+        if (!isObj(n) || typeof n.at !== 'number' || typeof n.text !== 'string' || !n.text.trim()) throw new Error('every tutor note needs a time and a text');
+        // the limit lives in tutor.js (MAX_NOTE_CHARS); the store reads no later module
+        if (n.text.length > 4000) throw new Error('a tutor note is at most 4,000 characters');
+      });
+    }
     return true;
   }
 
@@ -371,6 +383,19 @@
       });
     });
     Object.keys(incoming.dismissed || {}).forEach(function (id) { state.dismissed[id] = state.dismissed[id] || incoming.dismissed[id]; });
+    // tutor notes: the union by time and text, the latest five kept (the cap
+    // and the length limit live in tutor.js; the store reads no later module)
+    if (incoming.tutor && Array.isArray(incoming.tutor.notes)) {
+      var kept = state.tutor && Array.isArray(state.tutor.notes) ? state.tutor.notes : [];
+      var held = {};
+      kept.forEach(function (n) { held[n.at + '|' + n.text] = true; });
+      incoming.tutor.notes.forEach(function (n) {
+        var k = n.at + '|' + n.text;
+        if (!held[k]) { held[k] = true; kept.push(n); }
+      });
+      kept.sort(function (a, b) { return a.at - b.at; });
+      state.tutor = { notes: kept.slice(-5) };
+    }
     // remediation: the union; resolved as soon as either copy is resolved
     var seen = {};
     state.remediation.forEach(function (r) { seen[remediationKey(r)] = true; });

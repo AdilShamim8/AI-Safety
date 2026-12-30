@@ -22,13 +22,14 @@ repository's own corrections the same way.
 **"What did you not test?"** — Always answer with the list, never
 with a hedge. "The suite covers direct injection and the spotlighting
 family; it does not cover indirect vectors via retrieved content —
-the Greshake note defines that gap." A named gap is a credential; a
+the [Greshake note](../../research/notes/06-greshake-indirect-injection.md)
+defines that gap." A named gap is a credential; a
 fog is a rejection.
 
 **"What would falsify your conclusion?"** — Every project carries a
 preregistration or an explicit expectation; quote yours. "If the
-subgroup gap vanished under decomposition, P09's claim would be
-wrong. It didn't; the paired ledger is the evidence."
+subgroup gap vanished under decomposition, [P09's claim](../../projects/p09-shift-subgroup-reliability/README.md)
+would be wrong. It didn't; the paired ledger is the evidence."
 
 **"How confident are you, numerically?"** — The Wilson interval
 answer, with the interval, from the [example report
