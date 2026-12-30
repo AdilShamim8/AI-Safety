@@ -63,6 +63,13 @@ project it practices, and never restates them.
 - **Modes:** Essential (~60 min/day), Standard (~120), Deep research
   (~180–240). Modes change depth and workload, never the label of
   competence; all 30 days are reachable in every mode.
+- **A tutor, optional:** [tutor/index.html](tutor/index.html)
+  (`https://adilshamim8.github.io/AI-Safety/academy/tutor/`) is one address
+  to paste, with its starter prompt, into your own AI assistant. The page
+  gives the assistant a bounded guide and a manifest of the curriculum's
+  public pages — never a question, an answer key or a checkpoint. Nothing in
+  the Academy talks to it, and nothing you do here reaches it; what you
+  paste is your choice.
 
 ## Design and limits
 
@@ -70,7 +77,9 @@ project it practices, and never restates them.
   — static, dependency-free, classic-script data files, generated indexes.
 - Learning science and its limits: [PEDAGOGY.md](PEDAGOGY.md). The mastery
   estimate and the interval table are transparent heuristics, labelled as
-  such; no learner study has evaluated the Academy.
+  such; no learner study has evaluated the Academy. The tutor page's guide
+  restates those rules for an assistant chosen by the learner; which model
+  reads it is theirs to know, and no study of a tutor exists here.
 - Data contract for lessons, item banks and labs: [SCHEMA.md](SCHEMA.md),
   enforced by `scripts/validate_academy.py` and `tests/test_academy_data.py`.
 

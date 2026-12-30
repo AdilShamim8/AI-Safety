@@ -2020,4 +2020,6 @@ regated, landed.
 
 | S17-U16 — errata, the first seven: Chapter 04's KL, P06's sign agreement, P07's test count, P08's branch and 95%, P09's docstrings, P02's alpha, P03's count and intervals | a2778ac (pushed) | `tests/test_errata.py`, `projects/p0(2, 3, 6, 7, 8)/README.md`, `chapters/04-machine-ethics/README.md` and `solutions.md`, `src/ai_safety_course/from_scratch/network.py`, `src/ai_safety_course/control_protocol/__init__.py`, `projects/p03-llm-evaluation/calibration/report.py` |
 
-S17-U17 (the table view on a phone: wrapping headers, per-column minimums, a table that scrolls inside its panel; Day 14's ragged table) is the unit that carries this row.
+| S17-U17 — the table view on a phone: wrapping headers, per-column minimums, a table that scrolls inside its panel; Day 14's ragged table | 2758a3c (pushed) | `academy/js/viz/charts.js`, `academy/academy.css`, `academy/data/lessons/day-14.js`, `scripts/validate_academy.py`, `tests/browser/test_tables.py`, `tests/test_academy_data.py` |
+
+S17-U18 (the tutor entry page — one address — its guide and manifest, generated; the AGENTS.md learner mode) is the unit that carries this row.

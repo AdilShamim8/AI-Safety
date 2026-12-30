@@ -499,6 +499,18 @@ entry points; nothing was padded to reach a number.
   headers over four-cell rows), and `tests/browser/test_tables.py` measures
   every lesson's rows at 390 px (tallest 145 px at 320 and 390; the desktop's
   forced-table rows are pinned at their 33–56 px).
+- The tutor entry page (`academy/tutor/index.html`, session 17): generated
+  by `scripts/build_tutor_page.py` from the path data, the content matrix
+  and the files on disk — never edit it by hand. `tests/test_tutor_page.py`
+  holds it to a fresh build and every manifest URL to a real file (it caught
+  a link to a file that did not exist before the first commit). A fork edits
+  `PAGES` and `GH_BASE` in the script. The page is written for an AI
+  assistant to read: a change to its guide is a change to what tutors are
+  told, so say so in the commit and keep every rule bounded. An agent that a
+  learner invites into a clone follows "Learner mode" in `AGENTS.md`: never
+  open or paraphrase an answer file (`academy/data/banks/`,
+  `academy/data/checkpoints/`, `diagnostic.js`, every `solutions.md`, the
+  expected values under `academy/data/labs/`).
 
 ## The Academy (session 16, 2026-12-29) — generated data, validator and gate
 
