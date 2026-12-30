@@ -398,6 +398,15 @@ entry points; nothing was padded to reach a number.
   A fork with its own domain edits `academy/js/config.js` once. Never write a
   raw `../chapters/…` href in a view; `tests/browser/test_links.py` walks every
   anchor on the main routes under both mounts and resolves it.
+- Progress import (`academy/js/core/store.js`): a merge reconciles each
+  record by its own timestamp, never by the length of its JSON; days and
+  sessions reconcile field by field; conflicting learner writing is kept in
+  the standing copy's `superseded`. A file is validated on a private copy
+  before any mutation; a newer file version is refused. Every applied import
+  keeps the prior state as a snapshot (`undoImport`, one level, until the
+  next import) and the import page previews a file before applying it. When
+  you add a state field with its own timestamp, give it a rule in `stampOf`
+  (or a field reconciler) and a case in `tests/browser/test_store.py`.
 
 ## The Academy (session 16, 2026-12-29) — generated data, validator and gate
 

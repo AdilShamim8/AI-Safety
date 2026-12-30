@@ -56,7 +56,10 @@ project it practices, and never restates them.
 - **Offline:** clone or download the repository and open
   `academy/index.html` in a browser — no server, no build step, no
   network. Progress is stored in the browser (`localStorage`) and can be
-  exported to a JSON file and imported elsewhere.
+  exported to a JSON file and imported elsewhere. A merge keeps the newer
+  copy of each record and every attempt from both browsers; nothing you
+  wrote is dropped; the import page shows what a file would do before it is
+  applied and can be undone until the next import.
 - **Modes:** Essential (~60 min/day), Standard (~120), Deep research
   (~180–240). Modes change depth and workload, never the label of
   competence; all 30 days are reachable in every mode.

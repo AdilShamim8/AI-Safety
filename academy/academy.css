@@ -159,6 +159,7 @@ label.opt-inline select { max-width: 100%; min-width: 0; text-overflow: ellipsis
 label.opt-inline input[type=text] { min-width: 0; }
 .lab-form select { width: 100%; max-width: 100%; text-overflow: ellipsis; }
 .io-json { max-width: 100%; overflow-x: auto; font-size: 0.8em; }
+.io-preview { margin: 0.5rem 0 0; padding: 0.5rem 0.75rem; border: 1px solid var(--rule); border-radius: var(--radius); }
 .lab-param-label { font-size: 0.95rem; }
 .lab-out { margin-top: 8px; }
 pre.commands { white-space: pre-wrap; word-break: break-word; }

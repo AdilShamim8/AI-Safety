@@ -83,6 +83,21 @@ Unreleased until a tagged release exists.
   other files stay on the site. The data builder re-bases an interview
   answer's links to the repository root and keeps fragments. A browser test
   walks every anchor on fifteen routes under both mounts and resolves it.
+- **Fixed — the progress import** (S17-U06). The merge kept whichever entry
+  serialised to the longer JSON, so a newer, shorter record lost (22 of 24
+  browser tests red on the baseline); it concatenated the remediation list,
+  ignored a newer diagnostic, and mutated the state before a malformed
+  nested field threw. Each record now reconciles by its own timestamp — a tie
+  keeps this browser's copy — days and sessions field by field (a completion
+  survives a newer assessment unless a later failed retake revoked it),
+  scheduler state by the latest review, the newer diagnostic; the learner's
+  conflicting writing is kept inside the standing copy (`superseded`, the
+  last few), never dropped; identical remediation entries and lab runs are
+  one. A file is validated on a private copy before anything is touched and
+  a newer file version is refused as a whole; attempts carry stable ids and
+  a repeated import changes nothing. Every applied import keeps the prior
+  state as a snapshot: the import page describes what a file would do
+  before applying it and offers "Undo the last import" until the next one.
 - **Known limitations of this entry:** the harness simulates viewports in
   desktop Chromium; physical devices, iOS Safari and Firefox are not
   available in this environment and will be reported as such, not as tested.

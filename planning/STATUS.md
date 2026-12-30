@@ -1988,4 +1988,11 @@ variable declared twice in one function).
 |---|---|---|
 | S17-U04 — the assessment gate: every required response, the full objective denominator, free text apart, a failed retake revokes completion, numeric input as one number, a free answer kept | 89a7ddb (pushed) | `academy/js/core/{activity,grading}.js`, `views/{lesson,question}.js`, `tests/browser/test_assessment.py` |
 
-S17-U05 (repository links) is the unit that carries this row.
+| S17-U05 — repository links: one helper for every view, the library's chapter and project prefixes, a fork's own files, interview answers rendered as links | 6d84cbd (pushed) | `academy/js/core/util.js`, `academy/js/config.js`, `views/{capstone,diagnostic,interview,labs,library,research}.js`, `scripts/build_academy_data.py`, `tests/browser/test_links.py` |
+
+Its first gate run was red on one line of the register itself (the I02 row
+quoted a literal link syntax that the validator read as a broken local
+link); the pytest of that run was otherwise green (1090 passed). Reworded,
+regated, landed.
+
+S17-U06 (the progress import) is the unit that carries this row.
