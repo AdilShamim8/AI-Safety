@@ -104,3 +104,46 @@ test('reset clears the run and the assessment record', () => {
   assert.strictEqual(A.store.get().days['day-07'].assessment, undefined);
   assert.strictEqual(A.checkpoint.current('day-07'), null);
 });
+
+// Continue the sitting that is running; decide(item, n) gives the response.
+function finish(A, decide) {
+  let cur = A.checkpoint.current('day-07');
+  const seen = [];
+  let report = null, guard = 0;
+  while (cur && guard++ < 50) {
+    seen.push(cur.item.id);
+    const r = A.activity.answer(cur.item.id, cur.item, decide(cur.item, seen.length), { source: 'checkpoint' });
+    report = A.checkpoint.answer('day-07', r);
+    cur = A.checkpoint.current('day-07');
+  }
+  assert.ok(guard < 50, 'the sitting terminates');
+  return { seen, report };
+}
+
+test('a retake draws a fresh form: another item of the same concept from the covered banks, never an answered item', () => {
+  const A = engine();
+  run(A, () => 0); // the first sitting runs on the authored form
+  assert.strictEqual(A.store.get().days['day-07'].checkpoint.form, null);
+  assert.strictEqual(A.checkpoint.takenBefore('day-07'), true);
+  A.checkpoint.reset('day-07');
+  const first = A.checkpoint.begin('day-07');
+  const st = A.store.get().days['day-07'].checkpoint;
+  assert.strictEqual(st.form.length, 15);
+  const authored = new Set(ITEMS.map((i) => i.id));
+  const fresh = st.form.filter((id) => !authored.has(id));
+  eq(fresh.slice().sort(), D02.map((i) => i.id).sort(), 'every spare item of the covered bank, once');
+  const idx = A.activity.index();
+  st.form.forEach((id, i) => assert.strictEqual(idx.items[id].concept, ITEMS[i].concept, `position ${i}: the same skill`));
+  // sections keep their sizes and resolve the fresh form positionally
+  const secs = A.checkpoint.sections('day-07');
+  eq(secs.map((s) => s.items.length), SECTIONS.map(() => 3));
+  eq(secs.flatMap((s) => s.items.map((i) => i.id)), st.form);
+  assert.strictEqual(first.item.id, st.form[0]);
+  // the sitting is answered and reported on the fresh items; a third sitting avoids them too
+  const { report } = finish(A, () => 0);
+  assert.strictEqual(report.of, 15);
+  A.checkpoint.reset('day-07');
+  A.checkpoint.begin('day-07');
+  const third = A.store.get().days['day-07'].checkpoint.form;
+  eq(third, ITEMS.map((i) => i.id), 'the spares are spent: every covered-bank item was answered, so the authored items return');
+});

@@ -40,8 +40,13 @@
     if (meta.kind === 'checkpoint') {
       holder.appendChild(U.el('p', { class: 'muted', text: 'Loading the checkpoint…' }));
       A.loadKeys(['checkpoint.' + day, 'bank.' + day, 'lesson.' + day]).then(function () {
-        U.clear(holder);
-        holder.appendChild(checkpointPanel(day, meta, { heading: true }));
+        // a sitting on a fresh form resolves its items from the covered days' banks
+        var cp = A.get('checkpoint.' + day);
+        var need = A.checkpoint.form(day) ? (cp && cp.covers || []).map(function (d) { return 'bank.' + d; }).filter(function (k) { return !A.get(k); }) : [];
+        return (need.length ? A.loadKeys(need) : Promise.resolve()).then(function () {
+          U.clear(holder);
+          holder.appendChild(checkpointPanel(day, meta, { heading: true }));
+        });
       }, function (err) {
         U.clear(holder);
         holder.appendChild(landing(meta, 'The checkpoint for this day is landing (' + err.message + ').'));
@@ -90,8 +95,16 @@
         cp.sections.forEach(function (s) { secs.appendChild(U.el('li', {}, [U.el('strong', { text: s.title + '. ' }), document.createTextNode(s.items.length + ' items')])); });
         holder.appendChild(secs);
         holder.appendChild(U.el('p', { class: 'small muted', text: 'Unassisted: no hints, and there is no skip — answer every item. An answer marked "not sure" does not count toward the pass. The pass needs ' + pct(cp.passFraction) + ' of answers clean. Five to fifteen items per section cannot resolve a rate finely — the report carries intervals, not just scores.' }));
-        var go = U.el('button', { type: 'button', class: 'btn', text: 'Begin the checkpoint' });
-        go.addEventListener('click', function () { CP.begin(day); draw(); });
+        var again = CP.takenBefore(day);
+        if (again) holder.appendChild(U.el('p', { class: 'small muted', text: 'You have sat this checkpoint before. This sitting draws a fresh form: another question on each of its skills from the days it covers, none you answered in a checkpoint before.' }));
+        var go = U.el('button', { type: 'button', class: 'btn', text: again ? 'Begin the checkpoint (a fresh form)' : 'Begin the checkpoint' });
+        go.addEventListener('click', function () {
+          // the fresh form draws on the covered days' banks: load them first
+          var banks = (cp.covers || []).map(function (d) { return 'bank.' + d; }).filter(function (k) { return !A.get(k); });
+          (banks.length ? A.loadKeys(banks) : Promise.resolve()).then(function () { CP.begin(day); draw(); }, function (err) {
+            holder.appendChild(U.el('p', { class: 'notice notice-warn', text: 'The covered days\u2019 banks could not be loaded (' + err.message + '). The checkpoint keeps its first form.' }));
+          });
+        });
         holder.appendChild(U.el('div', { class: 'btn-row' }, [go]));
         return;
       }
@@ -159,7 +172,7 @@
       holder.appendChild(U.el('div', { class: 'btn-row' }, [save]));
       holder.appendChild(fb);
       var retake = U.el('button', { type: 'button', class: 'btn btn-secondary', text: 'Retake the checkpoint' });
-      retake.addEventListener('click', function () { if (window.confirm('Retake? The previous report is replaced (answers already recorded stay in your review queue).')) { CP.reset(day); draw(); } });
+      retake.addEventListener('click', function () { if (window.confirm('Retake? The previous report is replaced (answers already recorded stay in your review queue). The next sitting draws a fresh form.')) { CP.reset(day); draw(); } });
       holder.appendChild(U.el('div', { class: 'btn-row' }, [retake]));
       holder.appendChild(R.link('/path', 'Back to the 30-day path', 'link'));
     }

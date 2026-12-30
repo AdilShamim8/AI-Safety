@@ -16,7 +16,7 @@ learner's progress stays in their own browser.
 > projects and two further ports of P06's organism for Days 13 and 14 — each
 > held by the test suite to the values its Python package computes. The
 > fifteen views and the question component are in `js/views/`, the engine in
-> `js/core/` (130 headless Node tests through the pytest wrapper); the data
+> `js/core/` (132 headless Node tests through the pytest wrapper); the data
 > contract ([SCHEMA.md](SCHEMA.md)) is enforced by
 > `scripts/validate_academy.py`, and the generated manifest
 > (`data/manifest.js`) still tells the truth about which days have content

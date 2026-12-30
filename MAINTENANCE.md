@@ -432,6 +432,15 @@ entry points; nothing was padded to reach a number.
   Free text never replaces a scored item. A helper shared by two views goes
   on `A.ui`, never on `A.views`: the boot loop calls every `A.views` function
   as a registration.
+- Checkpoint forms (`academy/js/core/checkpoint.js`): a checkpoint's bank
+  holds exactly its items, so a fresh form comes from the covered days' banks
+  — `CP.begin` draws it with `A.select.freshForm` when `CP.takenBefore(day)`
+  and stores the ids in the running state (`CP.form`); `CP.sections`
+  resolves them positionally into the authored sections' sizes through the
+  item index, so the covered banks must be loaded before a sitting and
+  whenever a sitting on a fresh form is rendered (the lesson view does both).
+  A new checkpoint needs a sibling of the same concept in a covered day's
+  bank for every item (`academy/tests/pools.test.mjs` measures 151 of 151).
 - Distractors on both sides of the key (`scripts/audit_items.py`): the
   audit measures the share of keys that are strictly the longest option and
   the share that are strictly the shortest, per form, and ratchets both

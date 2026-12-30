@@ -201,7 +201,10 @@ Five sections are required: `retrieval`, `compare`, `debug`, `design`,
 `practical`. Items live in `bank.day-NN` (≥30). The engine samples
 `cumulative.perDay` items from each covered day's bank for delayed
 retrieval; remediation assigns a different item for every concept with
-≥2 errors.
+≥2 errors. A sitting after the first draws a fresh form: another item of the
+same concept from the covered days' banks (never an item answered in a
+checkpoint before), resolved positionally into the authored sections' sizes —
+so every checkpoint item needs such a sibling.
 
 ## 7. Diagnostic (`academy/data/diagnostic.js` + `bank.diagnostic`)
 

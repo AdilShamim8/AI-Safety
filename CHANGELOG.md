@@ -218,6 +218,17 @@ Unreleased until a tagged release exists.
   the shortest in 14 of 21 items — the same giveaway the other way round,
   caught before it shipped. **Open — authoring:** the other 30 forms' queues
   are in `planning/ITEM_AUDIT.md`.
+- **Fixed — a retaken checkpoint draws a fresh form (S17-U14).** A
+  checkpoint's own bank holds no spare scored item (0 of 151 over the four
+  checkpoints), so after S17-U11 a retake still redrew the same 35–40 items
+  after their feedback had been seen. Measured: the covered days' banks hold
+  a sibling of the same concept for every checkpoint item (151 of 151; 107
+  at the same type and level). A sitting after the first now draws a fresh
+  form from them — another question on each skill, none answered in a
+  checkpoint before — with the sections' sizes kept, the form stored in the
+  running state, and the covered banks loaded before the sitting and on a
+  mid-sitting reload. The intro says so; the button reads "Begin the
+  checkpoint (a fresh form)".
 - **Known limitations of this entry:** the harness simulates viewports in
   desktop Chromium; physical devices, iOS Safari and Firefox are not
   available in this environment and will be reported as such, not as tested.

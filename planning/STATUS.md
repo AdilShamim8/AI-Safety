@@ -2009,4 +2009,6 @@ regated, landed.
 
 | S17-U12 — the mastery ladder runs over the rungs a concept's bank can evidence, with a reachability report and ratchet | 1b0be0b (pushed) | `academy/js/core/{mastery,select,review}.js`, `views/{mastery,map}.js`, `scripts/audit_reachability.py`, `planning/REACHABILITY.md`, `academy/tests/ladder.test.mjs`, `tests/test_reachability.py`, `tests/browser/test_mastery.py` |
 
-S17-U13 (the diagnostic's longest-key items rewritten; the item audit measures and ratchets the shortest-key share) is the unit that carries this row.
+| S17-U13 — the diagnostic's 15 longest-key items rewritten on both sides of the key; the item audit measures and ratchets the shortest-key share | 7b079de (pushed) | `academy/data/banks/diagnostic.js`, `scripts/audit_items.py`, `planning/ITEM_AUDIT.md`, `tests/test_item_audit.py` |
+
+S17-U14 (a retaken checkpoint draws a fresh form from the covered days' banks) is the unit that carries this row.
