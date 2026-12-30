@@ -51,8 +51,8 @@
       // A trailing percent sign is honoured: "7 %" is 0.07, the same quantity
       // expressed the way a person says it. Any other stray character is stripped.
       var n = typeof response === 'number' ? response : parseNumeric(response);
-      var ok = typeof n === 'number' && !isNaN(n) && Math.abs(n - item.answer) <= (item.tolerance || 0);
-      return { correct: ok, selfAssessed: false, expected: item.answer };
+      var within = typeof n === 'number' && !isNaN(n) && Math.abs(n - item.answer) <= (item.tolerance || 0);
+      return { correct: within, selfAssessed: false, expected: item.answer };
     }
     if (t === 'short') {
       var m = G.shortMatch(response, item.accept || []);

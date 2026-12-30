@@ -7,6 +7,42 @@ Unreleased until a tagged release exists.
 
 ## [Unreleased]
 
+### Session 17 — the Academy repair (2026-12-30, opened)
+
+- **Baseline.** The repair contract audits `main` at `ac4e42b`. Every release
+  check ran green on that untouched tree before any edit; no accompanying
+  patch or ZIP was present, so each fix starts from a failing test written
+  here. Work is on the branch `academy-repair`; `main` is untouched and CI
+  runs on the branch only once a pull request is opened.
+- **Added — the real-browser harness.** `tests/browser/` drives the shipped
+  Academy in Chromium (Playwright, pinned in the `dev` group), served under
+  the GitHub Pages project subpath `/AI-Safety/` by a local server and also
+  opened from `file://`; most tests run under both mounts, each with a fresh
+  browser profile, and assert that no application exception or console error
+  reached the learner. A missing browser fails with instructions, never
+  skips. CI installs Chromium and runs it.
+- **Added — the JavaScript lint gate.** ESLint with exact pins
+  (`package.json`, lockfile committed; `npm ci`; `eslint.config.mjs`), rules
+  `no-undef`, `no-redeclare`, `no-dupe-keys`, `no-unreachable`,
+  `no-unexpected-multiline`, run by `tests/test_js_lint.py` and in CI. The
+  app ships as classic scripts with no build step, so an undeclared identifier
+  is a ReferenceError waiting for a click. On the baseline it found four:
+  interview.js:46 (`holder`), where Start did nothing in Interview
+  Preparation, and two redeclared variables (grading.js, lesson.js).
+- **Fixed — Interview Preparation's Start button** raised a ReferenceError
+  (`holder` is not defined in `picker`), reproduced in the browser under both
+  mounts before the fix; the container is now passed explicitly. The rest of
+  the interview flow is tracked in `planning/REPAIR_ISSUES.md` (R02, R11).
+- **Added — the issue register and the coverage inventory**
+  (`planning/REPAIR_ISSUES.md`, `planning/REPAIR_COVERAGE.md`): every finding
+  with its symbol, reproduction, expected versus actual, impact, regression
+  test, disposition and evidence; every tracked path by class with the
+  instruments that reference it. The inventory is generated
+  (`scripts/repair_coverage.py`) and held fresh by a test.
+- **Known limitations of this entry:** the harness simulates viewports in
+  desktop Chromium; physical devices, iOS Safari and Firefox are not
+  available in this environment and will be reported as such, not as tested.
+
 ### Session 16 — the AI Safety Academy (2026-12-29, opened)
 
 - **Added — the structured-learning layer.** `academy/`: a dependency-free,

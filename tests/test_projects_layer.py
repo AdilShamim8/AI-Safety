@@ -35,7 +35,9 @@ def _counts() -> dict[str, int]:
         text=True,
         cwd=REPO,
     )
-    counts = {k: int(v) for k, v in re.findall(r"(tests/test_[a-z0-9_]+\.py): (\d+)", proc.stdout)}
+    # a test file at any depth under tests/ (tests/browser/ is a real suite)
+    pat = r"(tests/(?:[A-Za-z0-9_]+/)*test_[a-z0-9_]+\.py): (\d+)"
+    counts = {k: int(v) for k, v in re.findall(pat, proc.stdout)}
     # the canonical suite size is the offline core (see _suite_canon):
     # ml-gated files collect zero in CI and N with the ml group — the
     # pins must not depend on which environment runs the instrument.

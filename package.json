@@ -1,0 +1,13 @@
+{
+  "name": "ai-safety-repo-tools",
+  "private": true,
+  "description": "Development-only JavaScript tooling for the AI Safety repository (the shipped Academy stays dependency-free). Exact pins; see MAINTENANCE.md.",
+  "type": "module",
+  "scripts": {
+    "lint": "eslint --max-warnings 0"
+  },
+  "devDependencies": {
+    "eslint": "10.17.0",
+    "globals": "17.15.1"
+  }
+}

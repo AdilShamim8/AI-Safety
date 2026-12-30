@@ -1919,3 +1919,42 @@ verdict, interval, chart, tables and the saved artifact; Path, Mastery,
 Practice, Review and Portfolio re-rendered with that state). FIX-09 is the
 85th unit of the session by git; the 150-commit target remains NOT reached,
 and nothing was manufactured toward it.
+
+## Session 17 — the Academy repair (2026-12-30, opened)
+
+**Contract.** The repair contract of 2026-12-30 audits `main` at `ac4e42b`
+(the audit reference; HEAD when the session opened, with a clean tree). Its
+findings are treated as claims to revalidate against HEAD before anything is
+changed; each is recorded in `planning/REPAIR_ISSUES.md` with its symbol,
+minimal reproduction, expected versus actual, impact, regression test,
+disposition and evidence, and unresolved work stays listed there.
+
+**Baseline (every release check, on the untouched reference).** `git status`
+clean; `uv sync --frozen`; `validate_repo.py`, `audit_missing.py`,
+`validate_academy.py` clean; `uv run pytest -ra` 1028 passed and 3 skipped;
+`ruff check .` and `black --check .` clean; `node --test` 118 passed;
+`git diff --check` clean. Environmental, reported separately: the three
+skips are the ml group not installed (`test_model_runtime.py`) and two
+ml-gated tests whose artifacts were not downloaded
+(`test_p03ml_thresholds_analyze.py`, `test_p04ml.py`). **No accompanying ZIP
+or combined patch was present** in the workspace, so there was nothing to
+`git apply --check`; every fix is written from a failing test.
+
+**Where the work lives.** Branch `academy-repair` from `ac4e42b`; `main` is
+untouched and nothing is published, merged or pushed to it. CI triggers are
+push-to-`main` and `pull_request`, so on this branch the local full gate is
+the evidence until the owner opens a pull request. The brief's target of 500
+or more commits is not reachable with genuine units; nothing is manufactured
+toward it, and the real count is kept in the ledger below.
+
+**Instruments added in the first unit.** `tests/browser/` (Playwright, pinned
+in the `dev` group; Chromium; served under the Pages subpath `/AI-Safety/`
+and opened from `file://`; a missing browser is a failure with instructions,
+never a skip); `tests/test_js_lint.py` (ESLint, exact pins, `no-undef` first);
+`scripts/repair_coverage.py` → `planning/REPAIR_COVERAGE.md` (every tracked
+path by class, the instruments that reference it, manual-only classes), held
+fresh by `tests/test_repair_coverage.py`. The unit driver now pushes only to
+an explicit branch and refuses `main` without a separate allowance.
+
+**Session-17 unit ledger (branch `academy-repair`; every sha verified on the
+remote after its push):** — the first unit lands with this section.

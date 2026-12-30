@@ -20,6 +20,12 @@ All five run in CI on every push. A commit whose fifth command was not
 run is a commit whose dashboard lies — the page is generated, never
 hand-maintained.
 
+Two development-only prerequisites (session 17): the Academy's real-browser
+tests need Chromium once per machine (`uv run playwright install chromium`)
+and its JavaScript lint gate needs the pinned tools (`npm ci`). Without them
+those suites fail with instructions rather than skip — a skipped suite is an
+unverified one.
+
 ## What to do when you change X
 
 | You changed | You must also |
@@ -366,6 +372,25 @@ dashboard rendering for the two new layers, integrity tests for them,
 the beginner README rewrite, and selections cross-links from
 START_HERE. Recorded in download/session-14-delivery-record.md with
 entry points; nothing was padded to reach a number.
+
+## The Academy's browser suite and JavaScript lint (session 17, the repair)
+
+- `tests/browser/` — Playwright (pinned in the `dev` group) drives the real
+  files in Chromium, served the way GitHub Pages serves them, under the
+  project subpath `/AI-Safety/` (`conftest.py` starts the local server), and
+  also opened from `file://`; most tests run under both mounts. Each test
+  gets a fresh browser profile; `page.errors` collects every application
+  exception and console error, and tests assert it is empty. Run:
+  `uv run pytest tests/browser`. Write the failing browser test before the
+  fix and record the failure in the issue register
+  (`planning/REPAIR_ISSUES.md`).
+- `tests/test_js_lint.py` — the lint gate: ESLint, exact pins in
+  `package.json` (lockfile committed; `npm ci`), config `eslint.config.mjs`.
+  The app ships as classic scripts with no build step, so `no-undef` is the
+  rule that matters: on the baseline it found interview.js:46, where Start
+  did nothing. A missing install fails the gate with instructions.
+- Neither is part of the shipped app: `node_modules/` is ignored, and the
+  Academy loads no third-party code (THIRD_PARTY_NOTICES.md).
 
 ## The Academy (session 16, 2026-12-29) — generated data, validator and gate
 

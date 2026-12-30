@@ -136,18 +136,22 @@ def test_readme_suite_breakdown_agrees() -> None:
     )
     counts: dict[str, int] = {}
     for line in proc.stdout.splitlines():
-        m = re.match(r"tests/(test_[a-z0-9_]+\.py): (\d+)$", line.strip())
+        # a test file at any depth under tests/ (session 17: tests/browser/ is a
+        # real suite; the dashboard's counter always counted it)
+        m = re.match(r"(tests/(?:[A-Za-z0-9_]+/)*test_[a-z0-9_]+\.py): (\d+)$", line.strip())
         if m:
-            counts[m.group(1)] = counts.get(m.group(1), 0) + int(m.group(2))
+            name = m.group(1).removeprefix("tests/")  # test_x.py or browser/test_x.py
+            counts[name] = counts.get(name, 0) + int(m.group(2))
     # canonical suite size = the offline core; ml-gated files excluded
     # (they collect N with the ml group and zero in CI — see _suite_canon)
     for gated in ML_GATED_TESTS:
-        counts.pop(gated.replace("tests/", ""), None)
+        counts.pop(gated.removeprefix("tests/"), None)
     assert counts, f"collection parse failed:\n{proc.stdout[-500:]}\n{proc.stderr[-500:]}"
-    fs = sum(v for k, v in counts.items() if k.startswith("test_fs_"))
-    inst = sum(v for k, v in counts.items() if k in INSTRUMENT_FILES)
+    base = {k.split("/")[-1]: v for k, v in counts.items()}
+    fs = sum(v for k, v in base.items() if k.startswith("test_fs_"))
+    inst = sum(v for k, v in base.items() if k in INSTRUMENT_FILES)
     pkg = sum(
-        v for k, v in counts.items() if not k.startswith("test_fs_") and k not in INSTRUMENT_FILES
+        v for k, v in base.items() if not k.startswith("test_fs_") and k not in INSTRUMENT_FILES
     )
     m = re.search(
         r"(\d+)-test suite \((\d+) package \+ (\d+) from-scratch \+ (\d+) repo-instrument\)",

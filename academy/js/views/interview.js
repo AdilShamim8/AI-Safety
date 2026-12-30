@@ -17,13 +17,14 @@
     var holder = U.el('div', {});
     node.appendChild(holder);
     holder.appendChild(U.el('p', { class: 'muted', text: 'Loading the question banks…' }));
-    A.loadKey('interviews').then(function (data) { U.clear(holder); holder.appendChild(picker(data)); }, function (err) {
+    A.loadKey('interviews').then(function (data) { U.clear(holder); holder.appendChild(picker(data, holder)); }, function (err) {
       U.clear(holder); holder.appendChild(U.el('p', { class: 'notice notice-warn', text: 'The question banks could not be loaded (' + err.message + ').' }));
     });
     return node;
   }
 
-  function picker(data) {
+  // the container is passed explicitly: it belongs to render(), not to this scope
+  function picker(data, holder) {
     var s = A.store.get();
     var box = U.el('div', {});
     box.appendChild(U.el('p', { text: 'Say or write your answer before you open the corpus answer — the link is the check, not the shortcut. Nothing here is graded: you judge the comparison yourself, and your judgement is recorded as yours.' }));

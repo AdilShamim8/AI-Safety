@@ -30,6 +30,11 @@ dev = [
     "ruff==0.17.1",
     "black==26.10.1",
     "mypy==2.4.0",
+    # Browser test harness for the Academy (session 17, the repair): the
+    # learner flows are tested in real Chromium, mounted under /AI-Safety/
+    # and opened from file://. Dev-only: the shipped app stays
+    # dependency-free. Version import-verified in the build environment.
+    "playwright==1.57.0",
 ]
 # The ml group landed 2026-12-29 (session 15, the compute-tier execution;
 # ADR-0002 rule 5 satisfied: every version below was import-verified in

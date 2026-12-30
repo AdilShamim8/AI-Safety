@@ -22,6 +22,19 @@ jobs:
         uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
       - name: Install dependencies (core + dev, from lockfile)
         run: uv sync --frozen
+      # The Academy's JavaScript lint gate and its real-browser tests are
+      # development-only tooling (package.json, exact pins); the shipped app
+      # stays dependency-free.
+      - name: Install Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.0.0
+        with:
+          node-version: "22"
+      - name: Install JavaScript lint tooling (exact pins)
+        run: npm ci
+      - name: Install Chromium for the browser tests
+        run: uv run playwright install --with-deps chromium
+      - name: JavaScript lint (no-undef and friends; the pytest gate runs it too)
+        run: npm run lint
       - name: Repository validation (register schemas, local links, sizes)
         run: uv run python scripts/validate_repo.py .
       - name: Missing-values audit (registers, cards, cross-references)

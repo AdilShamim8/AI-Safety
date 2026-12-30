@@ -341,10 +341,10 @@
       });
     } else if (b.type === 'viz') {
       sec.appendChild(U.el('div', { html: U.paragraphs(b.caption) }));
-      var host = U.el('div', { class: 'viz-host' });
-      sec.appendChild(host);
-      var ok = A.viz.render(b.viz, host, b.data || {}, { caption: b.caption || '', label: b.title });
-      if (!ok) sec.appendChild(U.el('p', { class: 'notice notice-warn', text: 'This visualization is not available yet.' }));
+      var vizHost = U.el('div', { class: 'viz-host' });
+      sec.appendChild(vizHost);
+      var rendered = A.viz.render(b.viz, vizHost, b.data || {}, { caption: b.caption || '', label: b.title });
+      if (!rendered) sec.appendChild(U.el('p', { class: 'notice notice-warn', text: 'This visualization is not available yet.' }));
       b.questions.forEach(function (id) { sec.appendChild(UI.question(A.activity.item(id), { source: 'viz' })); });
     } else if (b.type === 'lab') {
       sec.appendChild(U.el('div', { html: U.paragraphs(b.intro) }));

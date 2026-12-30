@@ -50,3 +50,6 @@ secrets/
 .DS_Store
 Thumbs.db
 projects/p07-injection-defense/runs/
+
+# --- Node (dev-only JavaScript lint tooling) ---
+node_modules/
