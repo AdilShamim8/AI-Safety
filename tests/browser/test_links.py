@@ -25,6 +25,7 @@ ROUTES = [
     "#/research",
     "#/capstone",
     "#/portfolio",
+    "#/tutor",
     "#/lesson/day-04",
     "#/lesson/day-09",
     "#/lesson/day-29",

@@ -511,6 +511,18 @@ entry points; nothing was padded to reach a number.
   open or paraphrase an answer file (`academy/data/banks/`,
   `academy/data/checkpoints/`, `diagnostic.js`, every `solutions.md`, the
   expected values under `academy/data/labs/`).
+- The Tutor page (`#/tutor`, `academy/js/views/tutor.js` over
+  `academy/js/core/tutor.js`): the handout is made from the state on the
+  device and copied by the learner — it may name days, levels, counts and
+  the notes kept, never an item id, a question, an option, an accepted
+  answer or the learner's writing (`academy/tests/tutor.test.mjs` checks
+  the text against every string of every form). A new figure added to the
+  handout keeps that rule. Notes are `state.tutor.notes` ({at, text}; at
+  most five, 4,000 characters each — refused, never cut), shown as text,
+  merged by time and text in `store.js` (the store reads no later module:
+  the cap is written there a second time on purpose). The starter prompt is
+  `A.tutor.STARTER(url)`; the entry page carries the same sentence, and
+  `tests/browser/test_tutor_handout.py` fails if they part.
 
 ## The Academy (session 16, 2026-12-29) — generated data, validator and gate
 

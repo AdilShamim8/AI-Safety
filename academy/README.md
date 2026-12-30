@@ -15,8 +15,9 @@ learner's progress stays in their own browser.
 > 40-item prerequisite diagnostic. Twelve labs run in the browser — all ten
 > projects and two further ports of P06's organism for Days 13 and 14 — each
 > held by the test suite to the values its Python package computes. The
-> fifteen views and the question component are in `js/views/`, the engine in
-> `js/core/` (132 headless Node tests through the pytest wrapper); the data
+> sixteen views (the Tutor page among them) and the question component are
+> in `js/views/`, the engine in
+> `js/core/` (136 headless Node tests through the pytest wrapper); the data
 > contract ([SCHEMA.md](SCHEMA.md)) is enforced by
 > `scripts/validate_academy.py`, and the generated manifest
 > (`data/manifest.js`) still tells the truth about which days have content
@@ -30,10 +31,11 @@ learner's progress stays in their own browser.
 > mastery estimate is a transparent heuristic, not a calibrated score; the
 > labs port the deterministic tiers of the projects, not their torch tiers;
 > the accessibility checks are instrument audits (names, heading order,
-> focus, overflow at four widths), not a WCAG certification; charts are drawn
-> in a fixed 640-unit box and scale down on narrow phones, so the labels
-> inside a chart are small there (every chart has a table view with the same
-> values); and the chapters carry inconsistencies the authoring runs recorded
+> focus, overflow at four widths), not a WCAG certification; charts
+> are drawn in CSS pixels at the width of their host and every label measures
+> 12 px or more from 320 to 1440 px (measured in desktop Chromium only: no
+> physical phone, iOS Safari or Firefox has been available to the build);
+> and the chapters carry inconsistencies the authoring runs recorded
 > for their owners (the ledger lists them by chapter). This paragraph is
 > rewritten at each milestone.
 

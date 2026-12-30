@@ -110,6 +110,18 @@ one — and nothing answered in an assessment or its remediation is drawn
 again. The evidence here is the structure (a fixed form shown with its
 answers measures recall of the answers, not the skill), not a learner study.
 
+**A tutor, optional and outside the Academy.** A learner may paste one
+address into their own AI assistant (`academy/tutor/index.html`: a bounded
+guide and a manifest of the curriculum's public pages). The guide restates
+this design's rules for a reader the Academy cannot verify: ask before
+telling, one idea and one example and then the learner's turn, cite what was
+actually read, never answer an assessment, keep examples bounded. The Tutor
+page makes a handout of where the learner is — days, rungs, reviews due;
+never a question, an answer or the learner's writing — and keeps a tutor's
+closing notes as text. The evidence is the pedagogy the guide restates, not a
+study of a tutor: none exists, and an assistant's behaviour cannot be
+verified from here. Nothing is sent; the learner copies.
+
 ## 4. What is deliberately not claimed
 
 - That the Academy makes anyone an expert, job-ready, or a researcher.

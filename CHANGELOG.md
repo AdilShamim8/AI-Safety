@@ -289,6 +289,24 @@ Unreleased until a tagged release exists.
   every manifest URL to a real file — which caught an entry for
   `roadmaps/README.md`, a file that does not exist, before it shipped. The
   handout and the closing note (the resume record) follow in the next unit.
+- **Added — the Tutor page: a handout made on the device, and the notes a
+  learner keeps (S17-U19).** The contract's resume record. `#/tutor` (linked
+  from Start Here) gives the entry address and the starter prompt — the entry
+  page's own sentence, held together by a browser test — a handout of where
+  the learner is (`A.tutor.handout`: days opened and passed, checkpoints,
+  the diagnostic's advice, the rungs established, reviews due, the notes
+  kept; same state, same text) and the closing notes a learner keeps from a
+  tutor (`state.tutor.notes`: text, at most five, each at most 4,000
+  characters — a longer paste is refused, never cut; shown as text, never
+  run; merged by time and text, the latest five kept; exported and imported
+  with everything else; a malformed record refuses the whole file). The
+  handout names no item, question, option or accepted answer of any form —
+  measured over every form of the course once loaded — and nothing the
+  learner wrote; the page makes no request off the device. The Academy
+  README's build-state paragraph also stopped saying charts scale down on
+  phones (S17-U07 fixed that) and counts sixteen views and 136 Node tests.
+  `academy/tests/tutor.test.mjs` (4) and `tests/browser/test_tutor_handout.py`
+  (3, both mounts) are red on the tree before this unit (no such route).
 - **Known limitations of this entry:** the harness simulates viewports in
   desktop Chromium; physical devices, iOS Safari and Firefox are not
   available in this environment and will be reported as such, not as tested.

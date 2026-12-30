@@ -136,7 +136,8 @@ ACADEMY_DEFINE("manifest", {
   "question",
   "research",
   "review",
-  "start"
+  "start",
+  "tutor"
  ],
  "concepts": {
   "safety-security-alignment": "day-01",

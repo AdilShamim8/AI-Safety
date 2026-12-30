@@ -23,6 +23,7 @@
     { id: 'portfolio', title: 'Portfolio Builder', route: '/portfolio', text: 'Every artifact you write, collected and exported.' },
     { id: 'library', title: 'Resource Library', route: '/library', text: 'Chapters, companion notes, paper notes, datasets and refreshers, indexed by day.' },
     { id: 'io', title: 'Progress Import and Export', route: '/import', text: 'Your progress as one JSON file you own.' },
+    { id: 'tutor', title: 'A tutor in your own assistant', route: '/tutor', text: 'One address to paste into your own AI assistant, a handout of where you are that you copy yourself, and the closing notes you keep.' },
   ];
 
   V.start = function () {

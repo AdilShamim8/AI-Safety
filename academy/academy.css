@@ -171,6 +171,13 @@ label.opt-inline input[type=text] { min-width: 0; }
 .lab-param-label { font-size: 0.95rem; }
 .lab-out { margin-top: 8px; }
 pre.commands { white-space: pre-wrap; word-break: break-word; }
+/* The Tutor page: the starter prompt, the handout and a kept note are text the
+   learner copies or pastes. They take the column's width and wrap (a wide
+   textarea widens a phone page by itself); a long address breaks anywhere. */
+.tutor-text { width: 100%; max-width: 100%; box-sizing: border-box; font: inherit; }
+.tutor-url { overflow-wrap: anywhere; }
+.tutor-notes { list-style: none; padding-left: 0; }
+pre.tutor-note { white-space: pre-wrap; overflow-wrap: anywhere; }
 /* a long identifier in prose (a repository path, a snake_case name) has no
    break opportunity and widens a phone page by its text run alone — Day 12's
    lab steps pushed 60px past a 360px viewport with no element box out of

@@ -2022,4 +2022,6 @@ regated, landed.
 
 | S17-U17 — the table view on a phone: wrapping headers, per-column minimums, a table that scrolls inside its panel; Day 14's ragged table | 2758a3c (pushed) | `academy/js/viz/charts.js`, `academy/academy.css`, `academy/data/lessons/day-14.js`, `scripts/validate_academy.py`, `tests/browser/test_tables.py`, `tests/test_academy_data.py` |
 
-S17-U18 (the tutor entry page — one address — its guide and manifest, generated; the AGENTS.md learner mode) is the unit that carries this row.
+| S17-U18 — the tutor entry: one address, a generated page with a starter prompt, a bounded guide and a manifest of 80 public pages; AGENTS.md learner mode | 4dcd0cf (pushed) | `academy/tutor/index.html`, `scripts/build_tutor_page.py`, `AGENTS.md`, `tests/test_tutor_page.py`, `tests/browser/test_tutor_entry.py` |
+
+S17-U19 (the Tutor page: the handout made on the device, the closing notes a learner keeps) is the unit that carries this row.
