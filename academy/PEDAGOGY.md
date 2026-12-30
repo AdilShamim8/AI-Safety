@@ -70,9 +70,14 @@ hint used, study session). A level counts as **established** when:
 - research competence: the capstone rubric self-assessed at the top band
   with the dossier exported — labelled *self-assessed*.
 
-A level is only reported if every level below it is established. The
-0–100 "mastery estimate" is the weighted evidence share at and below the
-frontier rung: each level contributes its weight (recognition 0.10, recall
+A level is only reported if every level below it is established — among
+the rungs the concept's bank can evidence. A rung with no objective item for
+the concept (on 2026-12-30: recognition for 70 of the 150 concepts, transfer
+for 100; 27 concepts have all five rungs — `planning/REACHABILITY.md`,
+generated) is **unmeasured**: never established, never blocking the rungs
+above it, shown as — on the Mastery page. Only authoring an item at that rung
+measures it. The 0–100 "mastery estimate" is the weighted evidence share at
+and below the frontier rung, taken over the measured rungs: each level contributes its weight (recognition 0.10, recall
 0.20, application 0.25, analysis 0.20, transfer 0.20, research 0.05)
 times its clean unhinted hits over two, counted only while every rung below
 it holds; nothing above a missing rung counts. So one clean recognition hit

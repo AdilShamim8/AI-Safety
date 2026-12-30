@@ -432,6 +432,16 @@ entry points; nothing was padded to reach a number.
   Free text never replaces a scored item. A helper shared by two views goes
   on `A.ui`, never on `A.views`: the boot loop calls every `A.views` function
   as a registration.
+- The ladder and the banks (`academy/js/core/mastery.js` `M.rungs`,
+  `scripts/audit_reachability.py`): a rung is established by two clean
+  answers, so it needs an objective item for the concept. A rung with none
+  is unmeasured — never established, never blocking — and every consumer of
+  the ladder must pass `rungs`/`rungsFor` (`M.concept`, `M.summary`,
+  `frontierLevel`); a consumer that forgets falls back to the old blocking
+  rule (`academy/tests/ladder.test.mjs` covers the core). When a bank is
+  added or edited run `uv run python scripts/audit_reachability.py --write`;
+  `--check` fails when a concept loses a rung it had. The authoring queue is
+  the report itself.
 - Item keys and option ids (`scripts/audit_items.py`,
   `scripts/rebalance_keys.py`, `academy/js/core/grading.js`): a bank's keys
   must not sit in the first slot above 45 % of its single-choice items, and its

@@ -2005,4 +2005,6 @@ regated, landed.
 
 | S17-U10 — keys spread over the slots, option ids, per-attempt layouts, and the item audit that measures every form | 028111c (pushed) | `scripts/audit_items.py`, `scripts/rebalance_keys.py`, `planning/ITEM_AUDIT.md`, `academy/js/core/grading.js`, `views/question.js`, 31 `academy/data/banks/*.js`, `academy/tests/items.test.mjs`, `grading.test.mjs`, `tests/test_item_audit.py`, `tests/browser/test_permutation.py`, `test_assessment.py` |
 
-S17-U11 (held-out pools, fresh forms on every attempt after the first, a ready checkpoint reachable, the feedback-duration control) is the unit that carries this row.
+| S17-U11 — a form owns its items: held-out pools, a fresh form on every attempt after the first, a ready checkpoint one click away, the learner's feedback duration | 2bd4a27 (pushed) | `academy/js/core/{activity,select,review,checkpoint,store}.js`, `views/{lesson,practice,review,diagnostic}.js`, seven `academy/data/lessons/*.js`, `scripts/validate_academy.py`, `academy/tests/pools.test.mjs`, `tests/browser/test_pools.py`, `tests/test_academy_{data,engine}.py` |
+
+S17-U12 (the ladder over the rungs a bank can evidence, the reachability report) is the unit that carries this row.

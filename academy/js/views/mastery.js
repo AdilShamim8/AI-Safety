@@ -31,10 +31,22 @@
   function content() {
     var M2 = A.mastery;
     var s = A.store.get();
-    var summ = M2.summary(s.log, { capstone: s.days['day-29'] });
+    // the ladder over the rungs each concept's bank can evidence
+    var rungsFor = function (c) { return M2.rungs(A.activity.index(), c); };
+    var summ = M2.summary(s.log, { capstone: s.days['day-29'], rungsFor: rungsFor });
     var manifest = A.get('manifest') || { lessons: [], concepts: {} };
+    var labels0 = {};
+    manifest.lessons.forEach(function (d) { var l = A.get('lesson.' + d); (l && l.concepts || []).forEach(function (c) { labels0[c.id] = d; }); });
+    var allIds = Object.keys(labels0);
+    var missingRung = { recognition: 0, recall: 0, application: 0, analysis: 0, transfer: 0 };
+    var partial = 0;
+    allIds.forEach(function (c) {
+      var r = rungsFor(c), any = false;
+      M2.LEVELS.forEach(function (L) { if (L !== 'research' && r[L] === 0) { missingRung[L] += 1; any = true; } });
+      if (any) partial += 1;
+    });
     var box = U.el('div', {});
-    box.appendChild(U.el('p', { text: 'Every level below is established only by your own clean answers: two correct unhinted attempts at that level; for application and above, in two different study sessions; independent transfer also needs an attempt three days or more after first contact; research competence is only ever your own capstone rubric assessment, marked as self-assessed. A level counts only when every level below it holds.' }));
+    box.appendChild(U.el('p', { text: 'Every level below is established only by your own clean answers: two correct unhinted attempts at that level; for application and above, in two different study sessions; independent transfer also needs an attempt three days or more after first contact; research competence is only ever your own capstone rubric assessment, marked as self-assessed. A level counts only when every level below it that this concept’s bank can evidence holds.' }));
     box.appendChild(U.el('p', { class: 'small muted', text: 'The 0–1 estimate is the weighted share of that evidence — a heuristic with fixed weights (0.1, 0.2, 0.25, 0.2, 0.2, 0.05), not a calibrated score; no learner study has evaluated it. Modes change depth and workload, never what this page says.' }));
     var stats = U.el('div', { class: 'grid' });
     [['recorded attempts', summ.attempts], ['concepts practised', summ.concepts.length], ['mean estimate', summ.meanEstimate.toFixed(2)], ['concepts with a level', summ.concepts.length - summ.counts.none]].forEach(function (x) {
@@ -47,13 +59,15 @@
     // per concept, weakest first
     var labels = {};
     manifest.lessons.forEach(function (d) { var l = A.get('lesson.' + d); (l && l.concepts || []).forEach(function (c) { labels[c.id] = { label: c.label, day: d }; }); });
+    var lack = Object.keys(missingRung).filter(function (L) { return missingRung[L]; }).map(function (L) { return missingRung[L] + ' at ' + L; }).join(', ');
+    box.appendChild(U.el('p', { text: 'A rung your concept’s bank has no objective item for is not measured: it is never established, it does not block the rungs above it, and it shows as — below. Of the ' + allIds.length + ' concepts, ' + partial + ' lack an item at some rung (' + lack + '). The estimate is the evidence share over the rungs the bank can evidence. The authoring queue is planning/REACHABILITY.md.' }));
     var rows = summ.concepts.slice().sort(function (a, b) { return a.estimate - b.estimate || a.concept < b.concept ? -1 : 1; });
     var t = U.el('table', { class: 'dtable nowrap-first wide-last' });
     t.appendChild(U.el('caption', { text: 'Per concept, lowest estimate first. The clean counts are correct unhinted attempts at each level; "needs" is what the next rung is waiting for.' }));
-    var thead = U.el('tr'); ['concept', 'day', 'attempts', 'clean by level (rec · recall · app · analys · transfer)', 'top level', 'estimate', 'the next rung needs'].forEach(function (h) { thead.appendChild(U.el('th', { scope: 'col', text: h })); });
+    var thead = U.el('tr'); ['concept', 'day', 'attempts', 'clean by level (rec · recall · app · analys · transfer)', 'rungs the bank can evidence', 'top level', 'estimate', 'the next rung needs'].forEach(function (h) { thead.appendChild(U.el('th', { scope: 'col', text: h })); });
     var th = U.el('thead'); th.appendChild(thead); t.appendChild(th);
     var tb = U.el('tbody');
-    if (!rows.length) tb.appendChild(U.el('tr', {}, [U.el('td', { colspan: 7, text: 'Nothing attempted yet — open a lesson and answer its first retrieval questions.' })]));
+    if (!rows.length) tb.appendChild(U.el('tr', {}, [U.el('td', { colspan: 8, text: 'Nothing attempted yet — open a lesson and answer its first retrieval questions.' })]));
     rows.forEach(function (c) {
       var tr = U.el('tr');
       var lab = labels[c.concept] || { label: c.concept, day: manifest.concepts[c.concept] };
@@ -62,7 +76,8 @@
       tr.appendChild(name);
       tr.appendChild(U.el('td', { text: lab.day || '—' }));
       tr.appendChild(U.el('td', { text: String(c.attempts) }));
-      tr.appendChild(U.el('td', { text: M2.LEVELS.map(function (L) { return L === 'research' ? (c.researchSelfAssessed ? 'self' : '—') : c.perLevel[L].correctUnhinted + (c.established[L] ? '✓' : ''); }).join(' · ') }));
+      tr.appendChild(U.el('td', { text: M2.LEVELS.map(function (L) { return L === 'research' ? (c.researchSelfAssessed ? 'self' : '—') : c.perLevel[L].unmeasured ? '—' : c.perLevel[L].correctUnhinted + (c.established[L] ? '✓' : ''); }).join(' · ') }));
+      tr.appendChild(U.el('td', { text: c.measured + ' of 5' + (c.unmeasured.length ? ' (no ' + c.unmeasured.join(', ') + ' item)' : '') }));
       tr.appendChild(U.el('td', {}, [U.el('span', { class: 'tag ' + (c.top === 'none' ? 'tag-introduced' : 'tag-done'), text: c.topLabel })]));
       tr.appendChild(U.el('td', { text: pct(c.estimate) }));
       tr.appendChild(U.el('td', { text: nextRung(c) }));
@@ -104,6 +119,7 @@
     for (var i = 0; i < A.mastery.LEVELS.length; i++) {
       var L = A.mastery.LEVELS[i];
       if (c.established[L]) continue;
+      if (c.unmeasured && c.unmeasured.indexOf(L) >= 0) continue; // the bank has no item here
       if (L === 'research') return 'your own capstone rubric assessment';
       var p = c.perLevel[L];
       var missing = Math.max(0, need - p.correctUnhinted);

@@ -38,9 +38,17 @@
   }
 
   /* attempts: the learner's attempt records for ONE concept
-     ({at, correct, hinted, level}). opts: {capstone: {selfAssessedTop}} */
+     ({at, correct, hinted, level}). opts: {capstone: {selfAssessedTop}, rungs}
+     rungs: {level → objective item count} for this concept (M.rungs); a rung
+     with none is UNMEASURED: never established, never blocking the ladder. */
   M.concept = function (attempts, opts) {
     opts = opts || {};
+    var rungs = opts.rungs || null;
+    var W_SUM = 0; // the weight of the rungs this concept's bank can evidence
+    M.LEVELS.forEach(function (L) {
+      if (L !== 'research' && !(rungs && rungs[L] === 0)) W_SUM += M.WEIGHTS[L];
+    });
+    var SCALE = 0.95 / W_SUM; // the estimate stays the share of the evidence that is reachable
     attempts = (attempts || []).filter(function (a) { return M.LEVELS.indexOf(a.level) >= 0; })
       .slice().sort(function (a, b) { return a.at - b.at; });
     var firstContact = attempts.length ? attempts[0].at : undefined;
@@ -48,23 +56,31 @@
     var established = {};
     var brokenBelow = false; // once a rung is missing, nothing above it counts
     var estimate = 0;
+    var unmeasured = [];
     M.LEVELS.forEach(function (L) {
       var hits = attempts.filter(function (a) { return a.correct && !a.hinted && a.level === L; });
       var sessions = {};
       hits.forEach(function (a) { sessions[a.session || U.localDate(a.at)] = true; });
       var el = eligible(attempts, L, firstContact, opts.capstone);
-      perLevel[L] = { correctUnhinted: hits.length, sessions: Object.keys(sessions).length, eligible: el };
-      established[L] = el && !brokenBelow;
+      // a rung the concept's bank has no objective item for is not measured:
+      // it never establishes and it does not block the rungs above it
+      var none = L !== 'research' && !!(rungs && rungs[L] === 0);
+      if (none) unmeasured.push(L);
+      perLevel[L] = { correctUnhinted: hits.length, sessions: Object.keys(sessions).length, eligible: el, unmeasured: none };
+      established[L] = el && !brokenBelow && !none;
+      if (none) return;
       // The estimate is the weighted evidence share at and below the frontier:
       // a level contributes its weight × (clean hits / 2) while every rung below
-      // it holds; above a missing rung it contributes nothing.
+      // it holds; above a missing rung it contributes nothing. Unmeasured rungs
+      // take no weight, so the share is taken over the rungs the bank measures.
       if (!brokenBelow && L !== 'research') {
-        estimate += M.WEIGHTS[L] * Math.min(1, hits.length / M.NEEDED);
+        estimate += M.WEIGHTS[L] * SCALE * Math.min(1, hits.length / M.NEEDED);
       } else if (!brokenBelow && L === 'research' && established[L]) {
         estimate += M.WEIGHTS[L];
       }
       if (!established[L]) brokenBelow = true;
     });
+    var measured = M.LEVELS.filter(function (L) { return L === 'research' || unmeasured.indexOf(L) < 0; });
     var top = 'none';
     M.LEVELS.forEach(function (L) { if (established[L]) top = L; });
     var retained = top !== 'none' && attempts.some(function (a) {
@@ -77,8 +93,20 @@
       firstContact: firstContact, last: attempts.length ? attempts[attempts.length - 1].at : undefined,
       perLevel: perLevel, established: established, top: top, topLabel: top === 'none' ? 'Not yet established' : M.LABELS[top],
       estimate: U.round(estimate, 3), retained: retained,
+      unmeasured: unmeasured, measured: measured.length - 1, // objective rungs the bank can evidence (0–5)
       researchSelfAssessed: !!(opts.capstone && opts.capstone.selfAssessedTop),
     };
+  };
+
+  // The rungs a concept's bank can evidence: {level → objective item count}
+  // over the index (free text is self-checked and establishes nothing).
+  M.rungs = function (index, concept) {
+    var out = {};
+    M.LEVELS.forEach(function (L) { out[L] = 0; });
+    (((index && index.byConcept) || {})[concept] || []).forEach(function (it) {
+      if (it.type !== 'free' && M.LEVELS.indexOf(it.level) >= 0 && it.level !== 'research') out[it.level] += 1;
+    });
+    return out;
   };
 
   // Aggregate the learner's log by concept.
@@ -91,10 +119,16 @@
   };
 
   M.summary = function (log, opts) {
-    // opts.capstone: {selfAssessedTop} — the only source of the research level
+    // opts.capstone: {selfAssessedTop} — the only source of the research level;
+    // opts.rungsFor(concept) → the concept's rungs (M.rungs), so the ladder runs
+    // over the rungs the bank can evidence
+    opts = opts || {};
     var grouped = M.byConcept(log);
     var concepts = Object.keys(grouped).map(function (c) {
-      var r = M.concept(grouped[c], opts);
+      var o = {};
+      Object.keys(opts).forEach(function (k) { o[k] = opts[k]; });
+      if (opts.rungsFor) o.rungs = opts.rungsFor(c);
+      var r = M.concept(grouped[c], o);
       r.concept = c;
       return r;
     });

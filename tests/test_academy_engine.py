@@ -45,10 +45,10 @@ def test_engine_suite_green() -> None:
     ok = sum(1 for line in lines if line.startswith("ok "))
     not_ok = sum(1 for line in lines if line.startswith("not ok "))
     assert not_ok == 0, f"{not_ok} failing Node tests"
-    assert ok >= 126, (
+    assert ok >= 130, (
         f"only {ok} Node tests ran (15 core + 7 scheduler + 6 grading + 9 mastery "
         "+ 8 select + 7 activity + 56 lab parity + 3 diagnostic + 4 checkpoint "
-        "+ 3 families + 4 items + 4 pools)"
+        "+ 3 families + 4 items + 4 pools + 4 ladder)"
     )
     # the README's count is the runner's count: a pinned phrase no instrument
     # read went stale once (session 17, four tests landed, the phrase did not move)

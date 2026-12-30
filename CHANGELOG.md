@@ -188,6 +188,23 @@ Unreleased until a tagged release exists.
   diagnostic takes the learner's feedback duration (0.9 s, 2.5 s, or until
   Next; `settings.feedbackMs`). The browser tests (14) and the Node tests
   (4) are red on the untouched tree.
+- **Fixed — the ladder over the rungs a bank can evidence (S17-U12).**
+  Measured on the untouched banks: 70 of the 150 concepts have no objective
+  recognition item, 100 no transfer item, 27 have all five rungs; under the
+  ladder's rule ("a level counts only when every level below it is
+  established") those 70 could never be established at any rung, whatever the
+  learner did, and the Practice Arena's "weakest skills" list held them for
+  ever. `scripts/audit_reachability.py` now measures every concept's rungs
+  into `planning/REACHABILITY.md` (575 of 750 concept–rung pairs measured;
+  123 concepts lack a rung) and `--check` fails when a concept loses a rung
+  it had. A rung with no objective item is now unmeasured: never established,
+  never blocking the rungs above it, shown as — on the Mastery page with a
+  "rungs the bank can evidence" column; the estimate is the evidence share
+  over the measured rungs (a five-rung bank keeps its numbers, pinned); the
+  frontier, the weakest-skill list and the map use the same ladder. After:
+  every one of the 150 concepts establishes up to its ceiling — analysis for
+  100, transfer for 50 — where 70 were stuck. **Open — authoring:** the
+  missing 175 items are the queue; nothing but authoring measures a rung.
 - **Known limitations of this entry:** the harness simulates viewports in
   desktop Chromium; physical devices, iOS Safari and Firefox are not
   available in this environment and will be reported as such, not as tested.

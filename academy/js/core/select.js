@@ -27,9 +27,12 @@
   };
 
   X.frontierLevel = function (summaryFor) {
-    // the lowest level not yet established; transfer once everything below holds
+    // the lowest measured level not yet established; transfer once everything
+    // below holds. A rung the concept's bank has no item for is stepped over.
     for (var i = 0; i < M.LEVELS.length - 1; i++) {
-      if (!summaryFor.established[M.LEVELS[i]]) return M.LEVELS[i];
+      var L = M.LEVELS[i];
+      if (summaryFor.perLevel && summaryFor.perLevel[L] && summaryFor.perLevel[L].unmeasured) continue;
+      if (!summaryFor.established[L]) return L;
     }
     return 'transfer';
   };
@@ -138,7 +141,7 @@
     // (mastery.byConcept) — never from reconstructed counts.
     var logBy = opts.logByConcept || {};
     Object.keys(grouped).forEach(function (c) {
-      var s = M.concept(logBy[c] || []);
+      var s = M.concept(logBy[c] || [], { rungs: M.rungs(index, c) });
       var frontier = X.frontierLevel(s);
       var order = [frontier, 'application', 'recall', 'analysis', 'recognition', 'transfer'];
       var pick = X.stratified(grouped[c], order, 1, rng);

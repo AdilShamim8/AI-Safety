@@ -68,7 +68,9 @@
 
   // Weakest-skill targets from the learner's own log: the lowest estimates first.
   RV.weakestTargets = function (log, n) {
-    var summary = A.mastery.summary(log);
+    // the ladder over the rungs each bank can evidence, so a concept with no
+    // recognition item is not "weakest" for ever (before: 70 concepts were)
+    var summary = A.mastery.summary(log, { rungsFor: function (c) { return A.mastery.rungs(A.activity.index(), c); } });
     return A.mastery.weakest(summary, n || 5).map(function (c) { return { concept: c.concept, level: 'recall' }; });
   };
 

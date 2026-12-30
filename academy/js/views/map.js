@@ -38,7 +38,9 @@
       });
     });
     nodes.forEach(function (n) { n.prereqs.forEach(function (p) { if (byId[p]) edges.push({ from: byId[p], to: n, known: true }); else edges.push({ from: null, to: n, id: p, known: false }); }); });
-    var summ = A.mastery.summary(A.store.get().log);
+    var summ = A.mastery.summary(A.store.get().log, {
+      rungsFor: function (c) { return A.mastery.rungs(A.activity.index(), c); },
+    });
     var tops = {}; summ.concepts.forEach(function (c) { tops[c.concept] = c.top; });
     var perDay = {};
     nodes.forEach(function (n) { perDay[n.day] = Math.max(perDay[n.day] || 0, n.row + 1); });

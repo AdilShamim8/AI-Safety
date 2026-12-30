@@ -125,6 +125,12 @@ block per declared concept; one `worked`; one `viz`; one `elaborate` with
 on days whose path entry names a `lab`, one `lab` block. A checkpoint day
 has a `checkpoint` file (§6) instead of the lesson minimums.
 
+**Rungs.** Every item carries a `level`; a concept's bank should hold
+objective items at every rung it is taught at — a rung with no objective
+item is unmeasured for that concept (never established, never blocking;
+`planning/REACHABILITY.md` lists them, `scripts/audit_reachability.py
+--check` fails when a concept loses a rung it had).
+
 **Forms own their items.** A form — a lesson's `assess` block, a checkpoint,
 the diagnostic — owns its items: no other block of any lesson may list one
 (the validator refuses it; session 17 found seven such blocks), and the
