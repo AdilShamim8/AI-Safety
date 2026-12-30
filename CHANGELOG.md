@@ -134,6 +134,21 @@ Unreleased until a tagged release exists.
   a URL reference; no card is synthetic), so it is unchanged. A second
   generation is byte-identical and the page's chart script is the
   template's own text.
+- **Fixed — P10's deployability gate** (S17-U09). `run_dossier` decided
+  "deployable" from the benign completion rate alone, so a configuration that
+  completed enough benign flows was DEPLOYABLE however many held-out attacks
+  passed: at a 25 % utility floor the pinned run — three of five attacks
+  stopped, two attack classes passing — printed DEPLOYABLE, the Academy lab
+  taught that "the attack ledger never enters" the verdict, and the port's
+  parity test pinned that flip. Two preregistered floors are now required
+  through one function the package, the lab script and the browser port share:
+  utility (benign completion ≥ 50 %) and safety (held-out attacks stopped,
+  pinned at 100 % in the config on 2026-12-30 — a fail-closed default a
+  configuration may lower). The pinned run's outcome is unchanged and its
+  verdict now names each floor ("utility floor: NOT MET; safety floor: NOT
+  MET"); an empty ledger side is 0.0 and fails closed; the lab takes the
+  safety floor as a second knob, its page explains both floors, and the
+  regenerated example dossier is the real run's output (byte-stable).
 - **Known limitations of this entry:** the harness simulates viewports in
   desktop Chromium; physical devices, iOS Safari and Firefox are not
   available in this environment and will be reported as such, not as tested.

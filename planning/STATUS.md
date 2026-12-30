@@ -1999,4 +1999,6 @@ regated, landed.
 
 | S17-U07 — figures drawn in the browser's own pixels: every label 12 px at eight widths, the table by default up to 640 px, a choice kept per figure, a redraw on resize | (see `git log` for the sha; recorded by the next ledger line) | `academy/js/viz/charts.js`, `views/lesson.js`, `core/store.js`, `academy.css`, `academy/SCHEMA.md`, `tests/browser/test_charts.py` |
 
-S17-U08 (the dashboard's charts and its stale honesty) is the unit that carries this row.
+| S17-U08 — the dashboard's two figures drawn at their card's width, and its stale honesty corrected from one counter read from STATUS | 477d62f (pushed) | `scripts/dashboard_template.html`, `scripts/build_dashboard.py`, `index.html`, `tests/test_dashboard.py`, `tests/browser/test_dashboard_charts.py` |
+
+S17-U09 (the P10 deployability gate) is the unit that carries this row.
