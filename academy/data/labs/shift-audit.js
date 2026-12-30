@@ -11688,5 +11688,12 @@ ACADEMY_DEFINE("labs.shift-audit", {
    },
    "tests_named": 6
   }
+ },
+ "dataKind": {
+  "kind": 4,
+  "label": "synthetic teaching data",
+  "note": "1,500 synthetic examples drawn from a seeded generator with two groups and a spurious flip; no real population is sampled.",
+  "entry": "lab:shift-audit",
+  "provenance": "planning/DATA_PROVENANCE.md"
  }
 });

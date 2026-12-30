@@ -946,5 +946,12 @@ ACADEMY_DEFINE("labs.evaluation-harness", {
     }
    }
   }
+ },
+ "dataKind": {
+  "kind": 4,
+  "label": "synthetic teaching data",
+  "note": "24 authored refusal cases, three deterministic rule-based systems under test and the repository's rule-based scorer.",
+  "entry": "lab:evaluation-harness",
+  "provenance": "planning/DATA_PROVENANCE.md"
  }
 });

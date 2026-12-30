@@ -9238,5 +9238,12 @@ ACADEMY_DEFINE("labs.calibration-honesty", {
     ]
    }
   }
+ },
+ "dataKind": {
+  "kind": 4,
+  "label": "synthetic teaching data",
+  "note": "three scripted instruments' scores over 60 authored items; the lab's own intro says the instruments are authored numbers over authored items, not a deployed model. The real-model tier is not in this lab.",
+  "entry": "lab:calibration-honesty",
+  "provenance": "planning/DATA_PROVENANCE.md"
  }
 });

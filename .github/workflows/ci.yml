@@ -64,6 +64,13 @@ jobs:
       # manifest fails.
       - name: Provenance manifest - every result record's links (ratcheted)
         run: uv run python scripts/provenance_manifest.py --check
+      # The data-kind matrix (brief of 2026-12-31, §6): every dataset, lab, case
+      # set, record and open protocol in one of five kinds, declared in
+      # planning/data_kinds.yaml and rendered into planning/DATA_PROVENANCE.md.
+      # A ratchet: an unclassified file, a path that is gone, or a file that no
+      # longer carries the words behind its kind fails here.
+      - name: Data kinds - every dataset, lab and record classified (ratcheted)
+        run: uv run python scripts/build_data_kinds.py --check
       - name: Tests
         run: uv run pytest
       - name: Lint (src, scripts, tests)

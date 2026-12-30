@@ -10649,5 +10649,12 @@ ACADEMY_DEFINE("labs.control-protocol", {
     }
    ]
   }
+ },
+ "dataKind": {
+  "kind": 4,
+  "label": "synthetic teaching data",
+  "note": "260 simulated tasks drawn from a seeded generator with a simulated monitor at stated rates; no deployment and no human subjects.",
+  "entry": "lab:control-protocol",
+  "provenance": "planning/DATA_PROVENANCE.md"
  }
 });

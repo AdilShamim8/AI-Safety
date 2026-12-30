@@ -644,6 +644,41 @@ def check_lab(lab: dict, projects: dict, rep: Report) -> None:
             rep.h(f"{w}/{p.get('key')}: select param needs options")
     if "data" not in lab:
         rep.h(f"{w}: needs a data object (may be empty: {{}})")
+    # the brief's five data kinds, visible to the learner: the data file carries the
+    # kind the declaration in planning/data_kinds.yaml gives this lab (session 18)
+    declared = _data_kinds()
+    entry = declared["entries"].get(f"lab:{lid}")
+    kind = lab.get("dataKind") or {}
+    if entry is None:
+        rep.h(f"{w}: no lab:{lid} entry in planning/data_kinds.yaml")
+    else:
+        label = declared["labels"].get(kind.get("kind"))
+        if (
+            kind.get("kind") != entry.get("kind")
+            or kind.get("note") != entry.get("note")
+            or kind.get("label") != label
+            or kind.get("entry") != f"lab:{lid}"
+            or kind.get("provenance") != "planning/DATA_PROVENANCE.md"
+        ):
+            rep.h(f"{w}: dataKind {kind!r} does not match planning/data_kinds.yaml — rebuild")
+
+
+_DATA_KINDS: dict[str, object] | None = None
+
+
+def _data_kinds() -> dict[str, object]:
+    """planning/data_kinds.yaml for one validation run: entries by id, the kinds'
+    learner labels by number."""
+    global _DATA_KINDS
+    if _DATA_KINDS is None:
+        doc = yaml.safe_load((REPO / "planning" / "data_kinds.yaml").read_text(encoding="utf-8"))
+        assert isinstance(doc, dict)
+        _DATA_KINDS = {
+            "entries": {e["id"]: e for e in doc["entries"]},
+            "labels": {n: k["short"] for n, k in doc["kinds"].items()},
+        }
+    assert _DATA_KINDS is not None
+    return _DATA_KINDS
 
 
 def check_jekyll_safety(rep: Report) -> None:

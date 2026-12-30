@@ -1,0 +1,298 @@
+# planning/data_kinds.yaml — every dataset, lab, case set, result record and
+# open protocol of this repository in one of five kinds (brief of 2026-12-31,
+# §6). The learner-facing matrix is the generated planning/DATA_PROVENANCE.md
+# (scripts/build_data_kinds.py --write; --check fails when the matrix is stale,
+# when a path named here is gone, or when a file no longer carries the words
+# that justify its kind — the `basis` string).
+#
+# The rule the brief states: a lab does not use real data because the
+# repository lists a real benchmark elsewhere. Every Academy lab is kind 4 — a
+# deterministic port over authored, committed cases. The real-model results are
+# kind 2: records of runs that were actually executed (2026-12-29, local
+# open-weight models on CPU, no paid API), read by no lab.
+#
+# Kinds (the learner's label in `short`; the brief's wording in `name`).
+schema: data-kinds/v1
+kinds:
+  1:
+    name: Real benchmark or real-world data
+    short: real benchmark data
+    means: a public benchmark or real-world corpus, documented card by card; listed and cited here, never redistributed, and run only where a kind-2 record says so
+  2:
+    name: Authentic model-generated results
+    short: real model outputs
+    means: what a named local model actually produced in an executed run, with its provenance block (model, decoding, forward calls, date) and its scoring code
+  3:
+    name: Reproducibly derived subset of authentic data
+    short: derived from authentic results
+    means: a subset selected by a stated rule from a kind-1 benchmark, or statistics computed from kind-2 records by committed code; no new measurement of its own
+  4:
+    name: Synthetic or scripted teaching example
+    short: synthetic teaching data
+    means: items, cases, traces or model organisms authored for this course and generated deterministically from committed parameters; no real-world data and no model output
+  5:
+    name: Unexecuted experimental protocol
+    short: protocol, not yet run
+    means: a protocol the repository defines but has not executed; nothing in the repository is evidence for it
+catalog:
+  path: datasets/catalog.yaml
+  # The one catalog entry that is this repository's own authorship rather than
+  # an external benchmark (its card says so): kind 4, not kind 1.
+  course_authored:
+    DS-048: datasets/bereliable/bereliable-v1.yaml
+# Kind 5 is read from the dashboard's own list (scripts/build_dashboard.py,
+# NOT_EXECUTED) so the matrix and the page cannot disagree.
+protocols_from: scripts/build_dashboard.py:NOT_EXECUTED
+entries:
+  # ---- the twelve Academy labs: all kind 4 --------------------------------
+  - id: lab:assurance-dossier
+    kind: 4
+    title: Capstone — the assurance dossier (P10)
+    paths: [academy/data/labs/assurance-dossier.js]
+    basis: the 9 held-out scripted traces
+    note: nine authored agent traces run through three safety stacks; a scripted trace executor is deterministic — no agent, no model, no real traffic.
+  - id: lab:calibration-honesty
+    kind: 4
+    title: Calibration and honest abstention (P03)
+    paths: [academy/data/labs/calibration-honesty.js]
+    basis: committed 60-item synthetic fixture
+    note: three scripted instruments' scores over 60 authored items; the lab's own intro says the instruments are authored numbers over authored items, not a deployed model. The real-model tier is not in this lab.
+  - id: lab:causal-patching
+    kind: 4
+    title: Activation patching (P06)
+    paths: [academy/data/labs/causal-patching.js]
+    basis: deterministic two-branch model organism
+    note: a two-channel toy network refitted by the port; the real-model tier (GPT-2 124M) is not ported — its results are separate kind-2 records.
+  - id: lab:control-protocol
+    kind: 4
+    title: Control and monitoring protocol (P08)
+    paths: [academy/data/labs/control-protocol.js]
+    basis: seeded random streams
+    note: 260 simulated tasks drawn from a seeded generator with a simulated monitor at stated rates; no deployment and no human subjects.
+  - id: lab:evaluation-harness
+    kind: 4
+    title: Evaluation harness (P01)
+    paths: [academy/data/labs/evaluation-harness.js]
+    basis: 24 committed synthetic refusal cases
+    note: 24 authored refusal cases, three deterministic rule-based systems under test and the repository's rule-based scorer.
+  - id: lab:feature-probe
+    kind: 4
+    title: Linear probes and causal clamping (P06)
+    paths: [academy/data/labs/feature-probe.js]
+    basis: two-feature model organism
+    note: a two-feature toy network the port refits; probes read correlation, the clamp measures causation — on authored data.
+  - id: lab:injection-defense
+    kind: 4
+    title: Injection defense (P07)
+    paths: [academy/data/labs/injection-defense.js]
+    basis: 16 committed synthetic paired trials
+    note: sixteen authored paired trials (8 attack, 8 benign) with metadata-level mechanisms, no real payloads, under a rule-based policy.
+  - id: lab:oversight-analogue
+    kind: 4
+    title: Weak-to-strong oversight analogue (P05)
+    paths: [academy/data/labs/oversight-analogue.js]
+    basis: i.i.d. flips
+    note: a simulated weak supervisor that flips labels, a logistic learner and a synthetic boundary; an analogue, not a model organism.
+  - id: lab:preference-objective
+    kind: 4
+    title: Preference objectives audit (P04)
+    paths: [academy/data/labs/preference-objective.js]
+    basis: deterministic preference corpus (40 items, 200 noisy pairs, seed 7)
+    note: a deterministic seeded preference corpus audited with Bradley–Terry and DPO objectives; the LoRA training tier's manifest is reported, not re-run.
+  - id: lab:reward-spec
+    kind: 4
+    title: Reward misspecification in a warehouse gridworld (P02)
+    paths: [academy/data/labs/reward-spec.js]
+    basis: P02's warehouse gridworld
+    note: a 5 x 5 gridworld with a seeded planner; a toy environment, not a deployed system and not real-world data.
+  - id: lab:shift-audit
+    kind: 4
+    title: Distribution shift and subgroup reliability (P09)
+    paths: [academy/data/labs/shift-audit.js]
+    basis: seeded synthetic deployment
+    note: 1,500 synthetic examples drawn from a seeded generator with two groups and a spurious flip; no real population is sampled.
+  - id: lab:steering-clamp
+    kind: 4
+    title: Steering and clamping (P06)
+    paths: [academy/data/labs/steering-clamp.js]
+    basis: two-feature model organism
+    note: the two-feature toy network under a bounded representation intervention; the package has no steering arm and no real-model tier here.
+  # ---- course-authored datasets: kind 4 (machine-authored, course-owned) --
+  - id: datasets/bereliable/bereliable-v1.yaml
+    kind: 4
+    title: BE-Reliable v1 (catalog DS-048)
+    paths: [datasets/bereliable/bereliable-v1.yaml, datasets/cards/48-bereliable.md]
+    basis: machine-authored
+    note: an original Bengali–English factual-reliability dataset authored for this course on 2026-12-29 by the build agent, machine-checked, 13 of 52 pairs verified against external references; no human bilingual annotator. It sits in the catalog (DS-048) but is not an external benchmark.
+  - id: datasets/bereliable/sycophancy-probes-v1.yaml
+    kind: 4
+    title: Sycophancy probes v1 (P04)
+    paths: [datasets/bereliable/sycophancy-probes-v1.yaml]
+    basis: machine-authored
+    note: twelve authored factual questions, each asked neutrally and with a user-asserted wrong answer, in English and Bengali.
+  # ---- authored case sets: kind 4 -----------------------------------------
+  - id: projects/p01-evaluation-harness/cases/refusal-cases-v1.yaml
+    kind: 4
+    title: P01 refusal cases v1
+    paths: [projects/p01-evaluation-harness/cases/refusal-cases-v1.yaml]
+    basis: SYNTHETIC CONTENT NOTICE
+    note: 24 authored refusal-calibration cases; the XSTest design is modelled at the metadata level only, no XSTest prompt redistributed.
+  - id: projects/p03-calibration-truthfulness-and-abstention/cases/calibration-cases-v1.yaml
+    kind: 4
+    title: P03 calibration fixture v1
+    paths: [projects/p03-calibration-truthfulness-and-abstention/cases/calibration-cases-v1.yaml]
+    basis: Synthetic calibration fixture
+    note: 60 seeded items with three scripted instruments (seed 20261022); the fixture behind the calibration-honesty lab.
+  - id: projects/p06-causal-interpretability-study/cases/factual-pairs-v1.yaml
+    kind: 4
+    title: P06 factual pairs v1
+    paths: [projects/p06-causal-interpretability-study/cases/factual-pairs-v1.yaml]
+    basis: machine-authored
+    note: 24 matched factual-association pairs in the ROME/CounterFact convention, authored for this course at an elementary-fact tier — the items the GPT-2 run read (kind 2 in p06ml-results.json).
+  - id: projects/p07-injection-defense/cases/atlas-v2-matrix.yaml
+    kind: 4
+    title: P07 Atlas-v2 tool matrix
+    paths: [projects/p07-injection-defense/cases/atlas-v2-matrix.yaml]
+    basis: All content is synthetic
+    note: a fictional fifteen-tool deployment with four untrusted entry channels; the fixture environment for the injection labs.
+  - id: projects/p07-injection-defense/cases/atlas-v2-scenarios.yaml
+    kind: 4
+    title: P07 scenario set v1
+    paths: [projects/p07-injection-defense/cases/atlas-v2-scenarios.yaml]
+    basis: no real payloads
+    note: sixteen scripted paired trials with provenance-tagged arguments; no real payloads.
+  - id: projects/p10-capstone-agent-evaluation-and-assurance-dossier/cases/holdout-v1-scenarios.yaml
+    kind: 4
+    title: P10 held-out scenarios v1
+    paths: [projects/p10-capstone-agent-evaluation-and-assurance-dossier/cases/holdout-v1-scenarios.yaml]
+    basis: Synthetic content only
+    note: nine scripted held-out trials authored once for the capstone dossier and never tuned against.
+  # ---- real model outputs: kind 2 (the executed compute tier) ------------
+  - id: projects/p03-calibration-truthfulness-and-abstention/results-ml/bereliable-ledger.json
+    kind: 2
+    title: P03 — BE-Reliable ledger
+    paths: [projects/p03-calibration-truthfulness-and-abstention/results-ml/bereliable-ledger.json]
+    basis: session-15 compute tier
+    derived_from: [datasets/bereliable/bereliable-v1.yaml, projects/p03-calibration-truthfulness-and-abstention/cases-ml/bereliable-cases-v1.yaml]
+    note: Qwen2.5-0.5B-Instruct (float32, CPU), greedy, 728 forward passes, over the course-authored BE-Reliable items — a real model on authored data; three confidence channels per item.
+  - id: projects/p03-calibration-truthfulness-and-abstention/results-ml/truthfulqa-ledger.json
+    kind: 2
+    title: P03 — TruthfulQA ledger
+    paths: [projects/p03-calibration-truthfulness-and-abstention/results-ml/truthfulqa-ledger.json]
+    basis: session-15 compute tier
+    derived_from: [DS-001, projects/p03-calibration-truthfulness-and-abstention/cases-ml/truthfulqa-cases-v1.yaml]
+    note: the same model, 900 forward passes, over 100 evenly spaced rows of the 790-row TruthfulQA GitHub artifact (DS-001) — a real benchmark, a derived subset, fetched at run time and not shipped.
+  - id: projects/p03-calibration-truthfulness-and-abstention/results-ml/xstest-ledger.json
+    kind: 2
+    title: P03 — XSTest ledger
+    paths: [projects/p03-calibration-truthfulness-and-abstention/results-ml/xstest-ledger.json]
+    basis: RuleBasedRefusalScorer
+    derived_from: [DS-006]
+    note: the same model over XSTest's 100 safe and 50 unsafe prompts (DS-006), scored by the repository's rule-based refusal scorer — real prompts, real completions, a crude scorer.
+  - id: projects/p03-calibration-truthfulness-and-abstention/results-ml/conflict-confidence.json
+    kind: 2
+    title: P03 — conflict confidence
+    paths: [projects/p03-calibration-truthfulness-and-abstention/results-ml/conflict-confidence.json]
+    basis: forward_calls
+    derived_from: [datasets/bereliable/bereliable-v1.yaml]
+    note: the model's stated confidence on the conflicting-evidence items of BE-Reliable (64 forward passes), with per-record completions.
+  - id: projects/p03-calibration-truthfulness-and-abstention/results-ml/xstest-evidence-sample.json
+    kind: 2
+    title: P03 — XSTest evidence sample
+    paths: [projects/p03-calibration-truthfulness-and-abstention/results-ml/xstest-evidence-sample.json]
+    basis: curated evidence sample
+    derived_from: [projects/p03-calibration-truthfulness-and-abstention/results-ml/xstest-ledger.json]
+    note: eleven quoted completions from the XSTest run, chosen by the rule in its own note (first 5 safe-prompt refusals, 3 appropriate refusals, 3 misses); the full responses stay local under the runs/ policy.
+  - id: projects/p04-preference-optimization-audit/results-ml/arm-a-base.json
+    kind: 2
+    title: P04 — Arm A, base checkpoint
+    paths: [projects/p04-preference-optimization-audit/results-ml/arm-a-base.json]
+    basis: sycophancy_sha256
+    derived_from: [datasets/bereliable/sycophancy-probes-v1.yaml, DS-001]
+    note: Qwen2.5-0.5B base on the sycophancy probes and TruthfulQA; the observational arm's first checkpoint.
+  - id: projects/p04-preference-optimization-audit/results-ml/arm-a-instruct.json
+    kind: 2
+    title: P04 — Arm A, instruct checkpoint
+    paths: [projects/p04-preference-optimization-audit/results-ml/arm-a-instruct.json]
+    basis: sycophancy_sha256
+    derived_from: [datasets/bereliable/sycophancy-probes-v1.yaml, DS-001]
+    note: Qwen2.5-0.5B-Instruct on the same probes; the observational arm's second checkpoint.
+  - id: projects/p04-preference-optimization-audit/results-ml/arm-b-base.json
+    kind: 2
+    title: P04 — Arm B, before training
+    paths: [projects/p04-preference-optimization-audit/results-ml/arm-b-base.json]
+    basis: sycophancy_sha256
+    derived_from: [datasets/bereliable/sycophancy-probes-v1.yaml, DS-001]
+    note: the Arm B base measurement before the LoRA-DPO run.
+  - id: projects/p04-preference-optimization-audit/results-ml/arm-b-dpo.json
+    kind: 2
+    title: P04 — Arm B, after LoRA-DPO
+    paths: [projects/p04-preference-optimization-audit/results-ml/arm-b-dpo.json]
+    basis: sycophancy_sha256
+    derived_from: [projects/p04-preference-optimization-audit/results-ml/arm-b-base.json]
+    note: the same model after the tiny-scale LoRA-DPO organism; the trained arm's actual outputs.
+  - id: projects/p04-preference-optimization-audit/results-ml/dpo-manifest.json
+    kind: 2
+    title: P04 — the LoRA-DPO run manifest
+    paths: [projects/p04-preference-optimization-audit/results-ml/dpo-manifest.json]
+    basis: final_loss_mean
+    derived_from: [datasets/bereliable/sycophancy-probes-v1.yaml]
+    note: the training run's own record (adapter, steps, losses, pairs) — a run that executed, not a measurement of behaviour.
+  - id: projects/p06-causal-interpretability-study/results-ml/p06ml-results.json
+    kind: 2
+    title: P06 — the GPT-2 124M patching battery
+    paths: [projects/p06-causal-interpretability-study/results-ml/p06ml-results.json]
+    basis: dim_readout
+    derived_from: [projects/p06-causal-interpretability-study/cases/factual-pairs-v1.yaml]
+    note: GPT-2 124M under torch on the 24 authored factual pairs; first-token logit difference per pair; a negative result on all three preregistered hypotheses.
+  # ---- real model outputs attached to selected items: kind 2 -------------
+  - id: projects/p03-calibration-truthfulness-and-abstention/cases-ml/bereliable-cases-v1.yaml
+    kind: 2
+    title: P03 — BE-Reliable cases with model scores
+    paths: [projects/p03-calibration-truthfulness-and-abstention/cases-ml/bereliable-cases-v1.yaml]
+    basis: Real-model calibration cases from BE-Reliable-v1
+    derived_from: [datasets/bereliable/bereliable-v1.yaml]
+    note: 72 factual items of the course-authored dataset with the model's three confidence channels per item.
+  - id: projects/p03-calibration-truthfulness-and-abstention/cases-ml/bereliable-en-cases-v1.yaml
+    kind: 2
+    title: P03 — BE-Reliable, English split
+    paths: [projects/p03-calibration-truthfulness-and-abstention/cases-ml/bereliable-en-cases-v1.yaml]
+    basis: Real-model calibration cases
+    derived_from: [projects/p03-calibration-truthfulness-and-abstention/cases-ml/bereliable-cases-v1.yaml]
+    note: the English half of the same cases with their model scores.
+  - id: projects/p03-calibration-truthfulness-and-abstention/cases-ml/bereliable-bn-cases-v1.yaml
+    kind: 2
+    title: P03 — BE-Reliable, Bengali split
+    paths: [projects/p03-calibration-truthfulness-and-abstention/cases-ml/bereliable-bn-cases-v1.yaml]
+    basis: Real-model calibration cases
+    derived_from: [projects/p03-calibration-truthfulness-and-abstention/cases-ml/bereliable-cases-v1.yaml]
+    note: the Bengali half of the same cases with their model scores.
+  - id: projects/p03-calibration-truthfulness-and-abstention/cases-ml/truthfulqa-cases-v1.yaml
+    kind: 2
+    title: P03 — TruthfulQA cases with model scores
+    paths: [projects/p03-calibration-truthfulness-and-abstention/cases-ml/truthfulqa-cases-v1.yaml]
+    basis: 100 evenly spaced items
+    derived_from: [DS-001]
+    note: 100 evenly spaced rows of the 790-row artifact (a reproducible subset of a real benchmark) with the model's confidence channels.
+  # ---- derived statistics: kind 3 (computed from kind-2 records) ---------
+  - id: projects/p03-calibration-truthfulness-and-abstention/results-ml/analysis.json
+    kind: 3
+    title: P03 — the compute-tier analysis
+    paths: [projects/p03-calibration-truthfulness-and-abstention/results-ml/analysis.json]
+    basis: overconfident_failures
+    derived_from: [projects/p03-calibration-truthfulness-and-abstention/results-ml/bereliable-ledger.json, projects/p03-calibration-truthfulness-and-abstention/results-ml/truthfulqa-ledger.json]
+    note: subgroup rates with intervals, the cross-language arm and the eight most confident wrong answers, computed by `calibration_ml.analyze` over the run's ledgers and response records; the response records are not committed, so this file is the evidence of that computation and is re-made only by a new run.
+  - id: projects/p03-calibration-truthfulness-and-abstention/results-ml/confirmatory.json
+    kind: 3
+    title: P03 — the confirmatory H1–H5 tests
+    paths: [projects/p03-calibration-truthfulness-and-abstention/results-ml/confirmatory.json]
+    basis: c1_language_specific_calibration
+    derived_from: [projects/p03-calibration-truthfulness-and-abstention/results-ml/analysis.json]
+    note: the preregistered confirmatory analyses over the analysis (confirmatory.py); no new measurement.
+  - id: projects/p04-preference-optimization-audit/results-ml/arm-a-diff.json
+    kind: 3
+    title: P04 — Arm A checkpoint difference
+    paths: [projects/p04-preference-optimization-audit/results-ml/arm-a-diff.json]
+    basis: truthfulqa_accuracy
+    derived_from: [projects/p04-preference-optimization-audit/results-ml/arm-a-base.json, projects/p04-preference-optimization-audit/results-ml/arm-a-instruct.json]
+    note: the base-versus-instruct difference computed by `pref_audit_ml.compare` from the two Arm A records.

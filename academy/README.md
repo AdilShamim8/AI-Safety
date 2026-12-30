@@ -14,7 +14,12 @@ learner's progress stays in their own browser.
 > (Days 07, 15, 24 and 30; 35, 36, 40 and 40 unassisted items), and the
 > 40-item prerequisite diagnostic. Twelve labs run in the browser — all ten
 > projects and two further ports of P06's organism for Days 13 and 14 — each
-> held by the test suite to the values its Python package computes. The
+> held by the test suite to the values its Python package computes. Every lab
+> runs on synthetic or scripted teaching data (authored cases, seeded
+> generators: no real-world data, no model output) and says so on its own
+> page, in the Labs list and in every lesson's lab block; the five data kinds
+> behind every number in the repository are in
+> [planning/DATA_PROVENANCE.md](../planning/DATA_PROVENANCE.md). The
 > sixteen views (the Tutor page among them) and the question component are
 > in `js/views/`, the engine in
 > `js/core/` (136 headless Node tests through the pytest wrapper); the data

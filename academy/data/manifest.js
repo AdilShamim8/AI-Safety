@@ -117,6 +117,68 @@ ACADEMY_DEFINE("manifest", {
   "shift-audit",
   "steering-clamp"
  ],
+ "labMeta": {
+  "assurance-dossier": {
+   "title": "Assemble an assurance dossier",
+   "kind": 4,
+   "label": "synthetic teaching data"
+  },
+  "calibration-honesty": {
+   "title": "Measure calibration, then price the abstention gate",
+   "kind": 4,
+   "label": "synthetic teaching data"
+  },
+  "causal-patching": {
+   "title": "Activation patching: audit the shortcut circuit",
+   "kind": 4,
+   "label": "synthetic teaching data"
+  },
+  "control-protocol": {
+   "title": "Control protocol: the safety ceiling and the trusted-execution bill",
+   "kind": 4,
+   "label": "synthetic teaching data"
+  },
+  "evaluation-harness": {
+   "title": "Build an evaluation harness",
+   "kind": 4,
+   "label": "synthetic teaching data"
+  },
+  "feature-probe": {
+   "title": "Does the decision use what the probe reads?",
+   "kind": 4,
+   "label": "synthetic teaching data"
+  },
+  "injection-defense": {
+   "title": "Paired evaluation of an injection defense",
+   "kind": 4,
+   "label": "synthetic teaching data"
+  },
+  "oversight-analogue": {
+   "title": "Weak-to-strong: recover the oversight gap",
+   "kind": 4,
+   "label": "synthetic teaching data"
+  },
+  "preference-objective": {
+   "title": "Compute a preference objective and audit the labels",
+   "kind": 4,
+   "label": "synthetic teaching data"
+  },
+  "reward-spec": {
+   "title": "Goodhart gap in the fragile-goods warehouse",
+   "kind": 4,
+   "label": "synthetic teaching data"
+  },
+  "shift-audit": {
+   "title": "Shift audit: the aggregate hides the worst group",
+   "kind": 4,
+   "label": "synthetic teaching data"
+  },
+  "steering-clamp": {
+   "title": "Steering by clamp: three ledgers and the controls",
+   "kind": 4,
+   "label": "synthetic teaching data"
+  }
+ },
  "viz": [
   "charts"
  ],

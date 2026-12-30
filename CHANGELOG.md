@@ -78,6 +78,29 @@ Unreleased until a tagged release exists.
   production after any deploy: on 2026-12-31 it passed the interview and tutor flows
   on production and failed the assessment flow on exactly this defect, which is
   live until the owner merges.
+- **The five data kinds, declared and shown to learners (S18-U32, AUDIT_S18
+  X10).** Every dataset, lab, case set, result record and open protocol is
+  now one of five kinds — real benchmark data, real model outputs, data
+  derived from authentic results, synthetic teaching data, or a protocol not
+  yet run — declared once in `planning/data_kinds.yaml` with the words in each
+  file that justify the kind, and rendered by `scripts/build_data_kinds.py`
+  into `planning/DATA_PROVENANCE.md` (a ratcheted CI step: an unclassified
+  record, a missing path or a lost basis fails). The matrix: 38 entries — the
+  twelve labs, eight authored case sets and datasets, fifteen kind-2 records of
+  the 2026-12-29 compute tier (local open-weight models, no paid API), three
+  derived statistics — 47 catalog rows of kind 1, DS-048 (BE-Reliable,
+  course-authored) as kind 4, six open protocols read from the dashboard's own
+  list, and the seven-stage learner pipeline with the file behind each stage.
+  Before this unit a learner was told nothing about the labs' data: the Labs
+  page now states the rule (no lab uses real data because the repository lists
+  a real benchmark), every lab page, the list and all twelve lesson lab blocks
+  carry "Data in this lab: synthetic teaching data" written from the lab's own
+  data (`dataKind`, and `labMeta` in the manifest), and the dashboard's §05
+  links the matrix. The Labs list had shown internal ids instead of titles
+  (the registry holds a title only after a lab's code loads) — the manifest
+  now carries each lab's title. `datasets/README.md` lost two stale
+  statements: every entry is an external benchmark (DS-048 is not) and no
+  dataset has been executed (TruthfulQA and XSTest were, over derived subsets).
 ### Session 17 — the Academy repair (2026-12-30, opened)
 
 - **Baseline.** The repair contract audits `main` at `ac4e42b`. Every release

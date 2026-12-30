@@ -263,6 +263,15 @@ A lab is **generated data plus a checked port**:
 - `run` is pure: it never throws to the caller (an error comes back as
   `{error}`), and every number the panel shows is computed by `run` from the
   parameters — never a canned animation.
+- `dataKind` is written by the build, never by hand: `{kind, label, note,
+  entry, provenance}` copied from the lab's `lab:<id>` entry in
+  `planning/data_kinds.yaml` (one of the five kinds — see
+  [DATA_PROVENANCE.md](../planning/DATA_PROVENANCE.md)). Every Academy lab is
+  kind 4, synthetic or scripted teaching data; the validator fails when the
+  data file and the declaration disagree, and a lab without an entry is not
+  built. The manifest carries each lab's title, kind and label as `labMeta`
+  (`{<id>: {title, kind, label}}`), read from the lab's data file, so the Labs
+  list and a lesson's lab block state them without loading the lab's code.
 
 ## 9. Visualizations
 

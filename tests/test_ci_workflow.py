@@ -25,6 +25,7 @@ PINS = {
     "Item audit": "scripts/audit_items.py --check",
     "Reachability": "scripts/audit_reachability.py --check",
     "Provenance manifest": "scripts/provenance_manifest.py --check",
+    "Data kinds": "scripts/build_data_kinds.py --check",
     "Repository validation": "scripts/validate_repo.py",
     "Missing-values audit": "scripts/audit_missing.py",
     "Tests": "uv run pytest",
@@ -55,6 +56,7 @@ def test_the_reports_are_checked_before_the_test_suite() -> None:
     reports = at("Item audit")
     assert at("Reachability") == reports + 1
     assert at("Provenance manifest") == reports + 2
+    assert at("Data kinds") == reports + 3
     assert reports < at("Tests")
     assert at("JavaScript lint") < at("Tests")
     assert at("Install Chromium for the browser tests") < at("Tests")

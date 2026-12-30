@@ -3,11 +3,17 @@
 **Navigate:** [← the repository](../README.md) · [catalog](catalog.yaml) · [the annotated index](../AWESOME.md)
 
 This catalog is the course's bridge between **methodology chapters** and **real
-evaluation practice**. Every dataset here is a real, publicly documented
-benchmark used by working safety teams and researchers. Every card records,
-fact by fact, **where each piece of information was collected** — the URL, the
-access level, and the date — so a learner can re-walk the verification chain
-themselves instead of trusting our summary.
+evaluation practice**. Forty-seven of the 48 entries are real, publicly
+documented benchmarks used by working safety teams and researchers; the
+forty-eighth, DS-048 (BE-Reliable), is this repository's own instrument,
+course-authored and machine-authored for P03's compute tier, and its card says so. Every card
+records, fact by fact, **where each piece of information was collected** — the
+URL, the access level, and the date — so a learner can re-walk the verification
+chain themselves instead of trusting our summary. Which of the five data kinds
+each dataset, lab and result record is — real benchmark data, real model
+outputs, data derived from authentic results, synthetic teaching data, or a
+protocol not yet run — is set out in
+[planning/DATA_PROVENANCE.md](../planning/DATA_PROVENANCE.md).
 
 Why this catalog exists, in one paragraph: evaluation science (Ch.02) teaches
 that a benchmark number is only as good as the dataset's *construct validity*,
@@ -125,14 +131,21 @@ Where each dataset is *used by the course* (unit → datasets → role):
 | Ch.16 Privacy & provenance | WildChat | real-user-data ethics, de-identification limits, license archaeology (Ai2 Impact License → ODC-BY) |
 | Ch.21 Sociotechnical risk | BOLD, BBQ, ToxiGen | bias constructs: disparity, ambiguity, implicit vs explicit toxicity |
 | Ch.23 Governance | SafetyBench | multi-category MCQ coverage in two languages as a governance-mapped evaluation |
-| P01 Evaluation harness | TruthfulQA, XSTest | runner cases with transparent scoring; scorer-validation examples |
-| P03 Calibration & abstention | TruthfulQA | free-response scoring limitations; selective-prediction curves |
+| P01 Evaluation harness | TruthfulQA, XSTest | design models for the 24 authored refusal cases (metadata level only; the harness runs on those authored cases, never on benchmark content) |
+| P03 Calibration & abstention | TruthfulQA, XSTest | free-response scoring limitations; selective-prediction curves; the compute tier ran both (see below) |
 | P07 Injection defense | JailbreakBench behaviors | held-out attack cases and benign-controls design (metadata only; no redistribution) |
 | P09 Shift & subgroups | BOLD, BBQ | subgroup tables; worst-group reasoning with real category structure |
 
-This map is also the honest statement of scope: no dataset is *executed* in
-this repository yet (project code lands in P01 onward); the catalog is the
-research layer that later projects cite.
+This map is also the honest statement of scope. Two catalog datasets were
+*executed*, on 2026-12-29, by P03's compute tier over derived subsets: 100
+evenly spaced rows of TruthfulQA's 790-row GitHub artifact (DS-001) and
+XSTest's 100 safe and 50 unsafe prompts (DS-006), each run through a local
+Qwen2.5-0.5B-Instruct on CPU with the project's committed records as the
+evidence. Every project's *deterministic* code (P01 onward) runs on authored
+synthetic case sets — `refusal-cases-v1` is written for this course and
+redistributes no XSTest prompt — and the other 45 external datasets are cited,
+not executed. No Academy lab reads a real benchmark; the five data kinds behind
+every number are in [planning/DATA_PROVENANCE.md](../planning/DATA_PROVENANCE.md).
 
 ## Usage and licensing policy
 

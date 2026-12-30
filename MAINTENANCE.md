@@ -36,7 +36,50 @@ unverified one.
 | `planning/content-matrix.yaml` (a unit's status) | regenerate (5) — the chapter map and project cards read from it |
 | `chapters/`, `projects/`, `roadmaps/` prose | the validator (3) catches broken local links; new SRC-*/CLM-* mentions are audit-checked for existence |
 | `tests/` or `src/` | `uv run ruff check . && uv run black .` then the suite (2) — the same quality gate every commit here passed |
+| a dataset, a lab, a result record, a case set or a run artifact | classify it in `planning/data_kinds.yaml` (one of the five kinds, with the words in the file that justify it), then `uv run python scripts/build_data_kinds.py --write`; a new Academy lab also needs its `lab:` entry before `build_academy_data.py` will build it |
 | anything the dashboard shows | **regenerate (5) and commit the updated `index.html` in the same commit** |
+
+## Data kinds — what every number is made of (session 18, 2026-12-31)
+
+Every dataset, lab, case set, result record and open protocol is one of five
+kinds, declared once in `planning/data_kinds.yaml` and rendered into
+`planning/DATA_PROVENANCE.md` by `scripts/build_data_kinds.py`:
+
+1. real benchmark or real-world data (the 47 external catalog entries);
+2. authentic model-generated results (the compute tier's ledgers, arms and case
+   sets with the model's scores — executed 2026-12-29 on local open-weight
+   models, no paid API);
+3. reproducibly derived from authentic data (a stated selection of a benchmark,
+   or statistics computed from kind-2 records);
+4. synthetic or scripted teaching data (all twelve Academy labs, the authored
+   case sets, BE-Reliable and the sycophancy probes — course-authored);
+5. an unexecuted protocol (the dashboard's own `NOT_EXECUTED` list).
+
+The rule the brief states: **a lab does not use real data because the
+repository lists a real benchmark elsewhere.** Every Academy lab is kind 4, and
+the learner sees it: the Labs list and every lesson's lab block state each
+lab's kind from the manifest (`data/manifest.js` → `labMeta`, read from the
+lab's data file by the build), and every lab page carries the line
+"Data in this lab: synthetic teaching data" with its note and a link to the
+matrix. The dashboard's §05 links the matrix too.
+
+Three instruments hold it:
+
+- `uv run python scripts/build_data_kinds.py --check` (a CI step) fails when the
+  matrix is stale, when a declared path is gone, when a file no longer carries
+  its `basis` words, or when a tracked file under `projects/*/results*/`,
+  `cases*/` or `runs/` has no entry — a new record nobody classified is a
+  failure, not a blank row;
+- `scripts/validate_academy.py` fails when a lab's data file disagrees with the
+  declaration (rebuild with `build_academy_data.py`);
+- `tests/test_data_kinds.py` and `tests/browser/test_labs.py` pin the rule, the
+  five labels, the twelve labs' kind and the learner-visible lines.
+
+When a result record lands, classify it in the same unit that commits it; the
+eight links behind each record (catalog id, revision, license, split, selection,
+transformation, run, scoring code) are the provenance manifest's business
+(`scripts/provenance_manifest.py --check`), and the two instruments are run
+side by side in CI.
 
 ## How to add a source (the honest way)
 

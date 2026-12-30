@@ -2109,5 +2109,6 @@ of it with a failing test first.
 
 | S18-U30 — the dashboard's 12 px text floor, 24 px links and generated counts (X07) | f78e0e4 (pushed) | `scripts/dashboard_template.html`, `scripts/build_dashboard.py`, `index.html`, `tests/test_dashboard.py`, `tests/browser/test_dashboard_text.py` |
 
-S18-U31 (the brief's regression targets verified; the assessment gate after a reload —
-X08, X09; `scripts/live_flows.py`) is the unit that carries this row.
+| S18-U31 — the brief's regression targets verified; the assessment gate that never fired after a reload (X08, X09); `scripts/live_flows.py`, the published site exercised | eb26903 (pushed) | `academy/js/views/lesson.js`, `tests/browser/test_interview.py`, `tests/browser/test_assessment.py`, `scripts/live_flows.py`, `planning/AUDIT_S18.md` |
+
+| S18-U32 — the five data kinds: declared, rendered into a matrix, shown to learners; the Labs list shows titles (X10) | this unit carries this row | `planning/data_kinds.yaml`, `scripts/build_data_kinds.py`, `planning/DATA_PROVENANCE.md`, `scripts/build_academy_data.py`, `scripts/validate_academy.py`, `academy/js/views/labs.js`, `academy/js/views/lesson.js`, `academy/data/*` (regenerated), `scripts/dashboard_template.html`, `datasets/README.md`, `.github/workflows/ci.yml`, `tests/test_data_kinds.py`, `tests/browser/test_labs.py`, `tests/test_ci_workflow.py` |

@@ -2049,5 +2049,12 @@ ACADEMY_DEFINE("labs.preference-objective", {
     }
    }
   }
+ },
+ "dataKind": {
+  "kind": 4,
+  "label": "synthetic teaching data",
+  "note": "a deterministic seeded preference corpus audited with Bradley–Terry and DPO objectives; the LoRA training tier's manifest is reported, not re-run.",
+  "entry": "lab:preference-objective",
+  "provenance": "planning/DATA_PROVENANCE.md"
  }
 });
