@@ -49,7 +49,13 @@ SESSIONS = "academy/tutor/sessions"  # five verified transcripts and their READM
 # the page has no script and loads nothing: the policy allows no default source
 # (styles only, for its inline stylesheet); nothing but 'self' may be a base or
 # a form target — the brief's §10, reviewed in planning/SECURITY_S18.md (S3)
-TUTOR_CSP = "default-src 'none'; style-src 'unsafe-inline'; base-uri 'self'; form-action 'none'"
+# img-src is for one thing only: the page declares an empty icon below, because
+# Firefox asks every site for /favicon.ico and a policy without img-src reports
+# the refusal as a console error for every Firefox visitor (S18-U37)
+TUTOR_CSP = (
+    "default-src 'none'; style-src 'unsafe-inline'; img-src data:; "
+    "base-uri 'self'; form-action 'none'"
+)
 _WRAPPER = re.compile(r'^ACADEMY_DEFINE\("[^"]+",\s*(.*)\);\s*$', re.S)
 
 # id, title, repository path, what it is (the manifest's standing resources)
@@ -125,6 +131,8 @@ h3{font-size:1.05rem;margin-bottom:.3rem}
 .prompt{display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:.75rem;
 border:1px solid currentColor;border-radius:6px;background:rgba(127,127,127,.1)}
 ol,ul{padding-left:1.4rem}li{margin:.35rem 0;overflow-wrap:anywhere}
+/* an address or a path has no break opportunity: at 200% text it widened a phone page by 198px */
+a,code{overflow-wrap:anywhere}
 a{text-underline-offset:.15em}.small{font-size:.9rem}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media (prefers-color-scheme:dark){body{color:#eee;background:#111}}"""
@@ -332,6 +340,7 @@ def render() -> str:
       " tutor for the AI Safety Academy: a bounded guide and a manifest of the curriculum's"
       " public pages.">
 <meta http-equiv="Content-Security-Policy" content="{TUTOR_CSP}">
+<link rel="icon" href="data:,">
 <link rel="license" href="{GH_BASE}/blob/main/LICENSE">
 <style>{CSS}</style>
 </head>

@@ -66,7 +66,8 @@ def test_the_page_is_selfcontained_and_leads_nowhere_near_an_answer() -> None:
         assert tag not in text, tag
     hrefs = re.findall(r'href="([^"]+)"', text)
     for href in hrefs:
-        if href.startswith("#") or href.startswith(tutor.GH_BASE):
+        # a data URL is in the page itself (the empty icon), not a destination
+        if href.startswith(("#", "data:")) or href.startswith(tutor.GH_BASE):
             continue
         assert href.startswith(tutor.PAGES), href
         assert not any(f in href for f in FORBIDDEN), href

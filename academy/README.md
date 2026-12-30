@@ -41,7 +41,9 @@ learner's progress stays in their own browser.
 > the accessibility checks are instrument audits (names, heading order,
 > focus, overflow at four widths), not a WCAG certification; charts
 > are drawn in CSS pixels at the width of their host and every label measures
-> 12 px or more from 320 to 1440 px (measured in desktop Chromium only: no
+> 12 px or more from 320 to 1440 px, and at 200% text no page scrolls sideways
+> while a chart's labels do leave their figure (the table behind every chart
+> is the view that scales); all measured in desktop Chromium only: no
 > physical phone, iOS Safari or Firefox has been available to the build);
 > and the chapters carry inconsistencies the authoring runs recorded
 > for their owners (the ledger lists them by chapter). This paragraph is

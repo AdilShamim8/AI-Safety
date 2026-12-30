@@ -779,3 +779,32 @@ http(s) URL, `mailto:`, an in-app route or a repository path, nothing else;
 `tests/test_security_s18.py` and `tests/browser/test_security.py` hold all of
 it in CI. The dashboard keeps inline scripts and therefore no policy — a
 decision, recorded in a test.
+
+## Text zoom — 200% text (session 18, 2026-12-31)
+
+`tests/browser/test_text_zoom.py` doubles every computed font size on every
+route and requires that no page then scrolls sideways (WCAG 1.4.4; the
+dashboard, every view, the tutor page, every lesson and every lab, under both
+mounts at 320 and 390 px). Full zoom is covered by the width audits; a
+text-only zoom is its own case because every intrinsic width doubles with the
+font while no other length does. The rules it leaves behind:
+
+- A grid or flex track that must not grow with its content takes a floor:
+  `grid-template-columns: minmax(0, 1fr)` on `.lab-form`, `min-width: 0` on
+  the form's labels and controls (an input's 20-character intrinsic width and
+  a select's longest option double with the font).
+- A fieldset's `min-inline-size` is `min-content` by default; `fieldset
+  { min-width: 0 }` and `overflow-wrap: anywhere` on option text let a long
+  command wrap (Day 04's answer options).
+- A figure's view (`.viz-view`) and the dashboard's experiment card scroll on
+  their own; a wide table never widens the page.
+- Code, links, the small faces of the dashboard's header rows and the tutor
+  page's addresses may break anywhere; the dashboard's header rows, the
+  segmented mode control and the milestone labels wrap.
+- When a new control or widget is added, run the test before the unit's gate:
+  it names the route and the overflow in its failure message.
+- Open (AUDIT_S18 X15): chart labels are drawn in fixed CSS pixels and at
+  200% text leave their figure; the table behind every chart is the view that
+  scales. A remedy would read the effective label size and re-lay the figure
+  out for it; it was not attempted without a real text-only zoom to verify
+  against (Playwright cannot drive Firefox's `browser.zoom.full`).

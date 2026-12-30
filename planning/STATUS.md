@@ -2115,5 +2115,30 @@ of it with a failing test first.
 
 | S18-U33 — the tutor protocol, the learner's guide, a machine-readable manifest and five verified sessions (X11) | 171e447 (pushed) | `LEARN_WITH_AI.md`, `academy/TUTOR_PROTOCOL.md`, `academy/tutor/manifest.json`, `academy/tutor/index.html`, `academy/tutor/sessions/` (five transcripts and a README), `scripts/build_tutor_page.py`, `scripts/tutor_session_check.py`, `academy/js/views/tutor.js`, `AGENTS.md`, `README.md`, `MAINTENANCE.md`, `planning/AUDIT_S18.md`, `.github/workflows/ci.yml`, `tests/test_tutor_protocol.py`, `tests/test_tutor_page.py`, `tests/test_ci_workflow.py`, `tests/browser/test_tutor_handout.py` |
 | S18-U34 — the longest-option giveaway authored down for Days 01 and 03 (X12; first batch of 32 items, 882 remain queued) | 19c305f (pushed) | `planning/distractors/day-01.json`, `day-03.json`, `academy/data/banks/day-01.js`, `day-03.js`, `planning/ITEM_AUDIT.md`, `scripts/apply_distractors.py`, `tests/test_item_audit.py`, `tests/test_ci_workflow.py`, `.github/workflows/ci.yml`, `MAINTENANCE.md`, `planning/AUDIT_S18.md` |
-| S18-U35 — the traceability map: every concept's chain from prerequisite to evidence, and the gaps it measures (X13) | this unit carries this row (one commit with U36) | `scripts/build_traceability.py`, `planning/TRACEABILITY.md`, `tests/test_traceability.py`, `tests/test_ci_workflow.py`, `.github/workflows/ci.yml`, `MAINTENANCE.md`, `academy/README.md`, `README.md`, `projects/p01-evaluation-harness/README.md`, `index.html` (regenerated counts), `CHANGELOG.md`, `planning/AUDIT_S18.md`, `planning/STATUS.md` |
-| S18-U36 — the security review and a content security policy for the Academy and the tutor page (X14) | this unit carries this row (one commit with U35) | `planning/SECURITY_S18.md`, `SECURITY.md`, `academy/index.html`, `academy/js/boot.js`, `academy/js/views/labs.js`, `academy/js/core/util.js`, `scripts/build_tutor_page.py`, `academy/tutor/index.html`, `tests/test_security_s18.py`, `tests/browser/test_security.py`, `MAINTENANCE.md`, `CHANGELOG.md`, `planning/AUDIT_S18.md` |
+| S18-U35 — the traceability map: every concept's chain from prerequisite to evidence, and the gaps it measures (X13) | c6adde7 (pushed) | `scripts/build_traceability.py`, `planning/TRACEABILITY.md`, `tests/test_traceability.py`, `tests/test_ci_workflow.py`, `.github/workflows/ci.yml`, `MAINTENANCE.md`, `academy/README.md`, `README.md`, `projects/p01-evaluation-harness/README.md`, `index.html` (regenerated counts), `CHANGELOG.md`, `planning/AUDIT_S18.md`, `planning/STATUS.md` |
+| S18-U36 — the security review and a content security policy for the Academy and the tutor page (X14) | c6adde7 (pushed) | `planning/SECURITY_S18.md`, `SECURITY.md`, `academy/index.html`, `academy/js/boot.js`, `academy/js/views/labs.js`, `academy/js/core/util.js`, `scripts/build_tutor_page.py`, `academy/tutor/index.html`, `tests/test_security_s18.py`, `tests/browser/test_security.py`, `tests/browser/test_axe.py`, `test_interview.py`, `test_router.py`, `test_checkpoint_form.py` (the suite repaired for the policy), `MAINTENANCE.md`, `CHANGELOG.md`, `planning/AUDIT_S18.md` |
+| S18-U37 — 200% text: no page scrolls sideways; chart labels recorded open (X15) | this unit carries this row | `academy/academy.css`, `scripts/dashboard_template.html`, `index.html` (regenerated), `scripts/build_tutor_page.py`, `academy/tutor/index.html`, `tests/browser/test_text_zoom.py`, `tests/test_responsive.py`, `tests/test_tutor_page.py`, `MAINTENANCE.md`, `CHANGELOG.md`, `academy/README.md`, `README.md`, `projects/p01-evaluation-harness/README.md`, `planning/AUDIT_S18.md`, `planning/SECURITY_S18.md`, `planning/STATUS.md` |
+
+### Session 18 — next exact action (for the owner and the next session)
+
+1. **Review and merge pull request #9** (https://github.com/AdilShamim8/AI-Safety/pull/9,
+   `academy-repair`): the owner's decision. This session merged nothing,
+   force-pushed nothing and deployed nothing.
+2. **Rotate the GitHub token pasted in the contract message.** It is exposed.
+3. **After the merge, read the Pages run**, then run
+   `uv run python scripts/live_flows.py --target production`: the published
+   assessment flow passes only once `main` carries this branch's
+   `academy/js/views/lesson.js` (X09).
+4. **Authoring work left open** (each measured, named in
+   [AUDIT_S18.md](AUDIT_S18.md)): X12 — 882 single-choice items whose key is
+   the longest option (the batch procedure is in MAINTENANCE.md, "Distractor
+   batches"); X13 — 55 concepts no cumulative checkpoint tests and 3 without
+   an application-level item; X15 — chart labels leave their figure at 200%
+   text (the table view scales).
+5. **Not verified by this build, anywhere:** WebKit (its headless backend
+   aborts at its EGL display in the workspace sandbox), any physical device or
+   iOS Safari, and a real text-only browser zoom (the 200% audits are an
+   emulation: every computed font size doubled).
+6. The branch is one pull request behind `main` only if `main` moved; the
+   ledger above names every commit. The dashboard's commit counter stood at
+   1097 at this unit.

@@ -191,6 +191,27 @@ main p, main li, main dd, main dt, main summary, main blockquote, main figcaptio
 pre { overflow-wrap: normal; }
 .dtable.nowrap-first td:not(:last-child), .dtable.nowrap-first th:not(:last-child) { white-space: nowrap; }
 .dtable.wide-last td:last-child { min-width: 18rem; max-width: 32rem; }
+/* 200% text (WCAG 1.4.4; the audit of 2026-12-31 doubled every computed font
+   size on every route and looked for a page that scrolls sideways). A
+   text-only zoom doubles every intrinsic width with the font — an input's
+   character width, a select's longest option, a fieldset's min-content, a
+   long identifier — and the content-sized track of a lab form, a segmented
+   control that cannot wrap, or a table wider than its host then widen the
+   page. Each gets a shrink floor, a wrap or a scroller of its own. */
+.lab-form { grid-template-columns: minmax(0, 1fr); }
+.lab-form label.opt, .lab-form label.opt-inline { min-width: 0; max-width: 100%; }
+.lab-form label.opt > *, .lab-form input, .lab-form select { min-width: 0; }
+.q label.opt, .q .q-prompt, .q fieldset legend, .q .feedback { overflow-wrap: anywhere; }
+/* an artifact's rubric criteria are a checklist: each takes its own line (the
+   labels sat unstyled in one run and one criterion overhung its fieldset) */
+fieldset.rubric label.opt { display: block; overflow-wrap: anywhere; margin: 4px 0; }
+.q fieldset, fieldset { min-width: 0; }
+.viz-view { max-width: 100%; overflow-x: auto; }
+.seg { flex-wrap: wrap; max-width: 100%; }
+/* a textarea without a width takes its 20-character intrinsic width, which
+   doubles with the font */
+main textarea { max-width: 100%; min-width: 0; }
+code, a { overflow-wrap: anywhere; }
 .lab-list { padding-left: 1.2em; }
 .lab-list li { margin: 6px 0; }
 

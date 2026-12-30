@@ -180,6 +180,26 @@ Unreleased until a tagged release exists.
   script; a bare string polled by `wait_for_function`, which the driver
   evaluates); the suite was repaired, not the policy.
 
+- **200% text: no page scrolls sideways (S18-U37, AUDIT_S18 X15).** The audit
+  doubled every computed font size on every route (a text-only zoom's
+  emulation). At 390 px eight pages overflowed the viewport — the dashboard
+  (173 px of unbreakable code paths, its fact strip, header rows, a result
+  table and milestone labels), the research and import forms (a lab form's
+  grid track grows with a control's doubled intrinsic width), Day 04's
+  command options (a fieldset's min-content), the figure tables of Days 04,
+  18 and 28, the evaluation lab's form and the tutor page's address; at
+  320 px every lesson's artifact textarea and the research view. Repaired
+  with shrink floors, break opportunities, scrollers of their own and rows
+  that wrap; the only change visible at 100% is the artifact rubric, whose
+  criteria each take their own line. `tests/browser/test_text_zoom.py` holds
+  every route under both mounts. Open: chart labels, drawn in fixed CSS
+  pixels, leave their figure at 200% text (956 of 3,636 label instances); the
+  table behind every chart is the view that scales. The Firefox run of the
+  same audit also found the tutor page's strict policy refusing the
+  `favicon.ico` Firefox asks every site for (a console error for every
+  Firefox visitor); the page now declares an empty icon and allows `data:`
+  images for it.
+
 ### Session 17 — the Academy repair (2026-12-30, opened)
 
 - **Baseline.** The repair contract audits `main` at `ac4e42b`. Every release

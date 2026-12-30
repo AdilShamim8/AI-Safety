@@ -33,6 +33,13 @@ which a policy does not govern), and every wait takes a function expression
 permits inline script or string evaluation to keep a test green would be a
 policy that protects nothing.
 
+The Firefox audit of the same session found one more report, not a defect: the
+tutor page's `default-src 'none'` refused the `favicon.ico` that Firefox asks
+every site for, and logged the refusal as a console error for every Firefox
+visitor. The page now declares an empty icon (`<link rel="icon" href="data:,">`)
+and its policy allows `img-src data:` for it: the request is never made, and
+nothing else loads.
+
 ## What this review does not claim
 
 - It is not a penetration test: no input was fuzzed, no browser was exploited.

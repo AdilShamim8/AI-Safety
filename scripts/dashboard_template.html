@@ -136,9 +136,16 @@ body{
   font-family:var(--serif);font-size:16px;line-height:1.62;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
 }
-a{color:var(--link);text-decoration:none;border-bottom:1px solid rgba(49,88,138,.32)}
+a{color:var(--link);text-decoration:none;border-bottom:1px solid rgba(49,88,138,.32);overflow-wrap:anywhere}
 a:hover{color:var(--accent);border-bottom-color:var(--accent)}
-code,.mono{font-family:var(--mono);font-size:max(.92em,12px)}
+/* a path has no break opportunity: at 200% text it widened a phone page by 173px (S18-U37) */
+code,.mono{font-family:var(--mono);font-size:max(.92em,12px);overflow-wrap:anywhere}
+/* 200% text (S18-U37): a header row, a count, a year range or the footer set in 12px
+   faces; at twice the size a part with no break, or a row that cannot wrap, outgrew a
+   phone page. Rows wrap; the small faces break. */
+.topbar .acts,.awsec .as-h,.blockhead,.era .eh{flex-wrap:wrap;white-space:normal}
+.cmp .ce{flex-wrap:wrap;overflow-wrap:anywhere}
+.bh-d,.ey,.cnt,.genfoot{overflow-wrap:anywhere;min-width:0}
 code{background:var(--paper-2);border:1px solid var(--rule);border-radius:2px;padding:.08em .35em}
 ::selection{background:var(--accent);color:var(--paper)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -229,7 +236,7 @@ section:first-of-type{border-top:none;margin-top:0;padding-top:0}
   font-family:var(--mono);font-size:12px;color:var(--ink-2);
   display:flex;flex-wrap:wrap;gap:8px 0;align-items:baseline;
 }
-.mast .facts span{white-space:nowrap}
+.mast .facts span{white-space:normal}
 .mast .facts a{display:inline-flex;align-items:center;min-height:24px}
 /* project and course-entry links measured 20 and 23 px tall (S18) */
 .proj .pm a{display:inline-flex;align-items:center;min-height:24px}
@@ -310,7 +317,8 @@ section:first-of-type{border-top:none;margin-top:0;padding-top:0}
 
 /* ---------- §05 experiments ---------- */
 .experiments{max-width:1080px;margin:0 auto;padding:34px 22px}
-.experiments .exp-card{border:1px solid var(--line);background:var(--paper);margin:0 0 20px;padding:20px 22px}
+/* a result table wider than its card at 200% text scrolls in the card, never the page (S18-U37) */
+.experiments .exp-card{border:1px solid var(--line);background:var(--paper);margin:0 0 20px;padding:20px 22px;overflow-x:auto}
 .experiments .exp-head{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin-bottom:8px}
 .experiments .exp-id{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--accent)}
 .experiments .exp-status{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--line);padding:2px 8px}
@@ -427,6 +435,7 @@ section:first-of-type{border-top:none;margin-top:0;padding-top:0}
   margin-top:10px;font-family:var(--sans);font-size:12px;color:var(--ink-3);
   display:flex;flex-wrap:wrap;gap:5px 0;align-items:baseline;
 }
+.proj .pm .mono{min-width:0}
 .proj .pm .m{padding:0 8px;color:var(--rule-2)}
 .proj .pm .st{
   color:var(--ok);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:12px;
@@ -524,9 +533,9 @@ h3.eh{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit}
 /* ---------- glossary ---------- */
 .gl{columns:2;column-gap:44px;margin-top:6px}
 .gl .ge{break-inside:avoid;padding:12px 0 11px;border-bottom:1px solid var(--rule)}
-.gl .ge h4, .gl .ge h3{font-family:var(--serif);font-size:16px;font-weight:700;display:inline;letter-spacing:-.005em}
+.gl .ge h4, .gl .ge h3{font-family:var(--serif);font-size:16px;font-weight:700;display:inline;letter-spacing:-.005em;overflow-wrap:anywhere}
 .gl .ge h3, .gl .ge h4{margin:0}
-.gl .ge .ga{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-left:8px}
+.gl .ge .ga{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-left:8px;overflow-wrap:anywhere}
 .gl .ge .gd{font-family:var(--sans);font-size:12.8px;color:var(--ink-2);margin-top:4px;line-height:1.55}
 .gl .ge .gc{font-family:var(--sans);font-size:12px;color:var(--ink-3);margin-top:5px;line-height:1.5;font-style:italic}
 .gl .ge .gc b{font-style:normal;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--rule-2);font-weight:600}
@@ -573,9 +582,13 @@ h3.eh{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit}
   position:absolute;left:0;top:0;bottom:0;background:var(--accent);display:block;
 }
 .trackbar .seg.m0 i{background:var(--ink-3)}
-.trackbar .lbl{display:flex;gap:2px;margin-top:5px}
-.trackbar .lbl span{
-  flex:1;font-family:var(--mono);font-size:12px;color:var(--ink-3);min-width:20px;
+/* the label row is the bar's sibling, under .tracker: the old `.trackbar .lbl`
+   selectors matched nothing, and the labels ran as one unbreakable line. Each
+   label keeps at least its own text at 200% text and wraps to a new row rather
+   than overhanging the tracker's edge (S18-U37) */
+.tracker .lbl{display:flex;flex-wrap:wrap;gap:2px;margin-top:5px}
+.tracker .lbl span{
+  flex:1 1 0%;font-family:var(--mono);font-size:12px;color:var(--ink-3);min-width:max(20px,fit-content);
   text-align:center;letter-spacing:.03em;
 }
 
@@ -818,7 +831,7 @@ details.fq .fa{padding:0 0 16px;font-family:var(--sans);font-size:13.5px;color:v
   .topbar .acts .sep{padding:0 2px}
   /* s6: the standing-facts line becomes a two-column grid — a run of
      seven nowrap facts with dot separators wrapped raggedly at 390px */
-  .mast .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;font-size:12px;margin-top:22px}
+  .mast .facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px;font-size:12px;margin-top:22px}
   .mast .facts .m{display:none}
   /* s7: slash-joined vocabulary runs ("hazard/capability/propensity/
      exposure/severity") are one unbreakable word to the line breaker —
