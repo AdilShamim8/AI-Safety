@@ -2107,5 +2107,7 @@ of it with a failing test first.
 
 | S18-U29 — the Academy passes axe: the concept map, the tags, every scroll region, the 24 px target floor, the Firefox axis column; axe-core as a pinned development dependency; the session's register | 6e98708 (pushed) | `academy/academy.css`, `academy/js/core/router.js`, `academy/js/core/util.js`, `academy/js/views/` (diagnostic, labs, lesson, map, mastery, review), `academy/js/viz/charts.js`, `package.json`, `package-lock.json`, `tests/browser/test_axe.py`, `tests/test_academy_a11y.py`, `planning/AUDIT_S18.md` |
 
-S18-U30 (the dashboard's 12 px text floor, 24 px links and generated counts;
-AUDIT_S18 X07) is the unit that carries this row.
+| S18-U30 — the dashboard's 12 px text floor, 24 px links and generated counts (X07) | f78e0e4 (pushed) | `scripts/dashboard_template.html`, `scripts/build_dashboard.py`, `index.html`, `tests/test_dashboard.py`, `tests/browser/test_dashboard_text.py` |
+
+S18-U31 (the brief's regression targets verified; the assessment gate after a reload —
+X08, X09; `scripts/live_flows.py`) is the unit that carries this row.

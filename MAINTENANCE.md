@@ -119,6 +119,16 @@ compute-tier counter is filled at build time (`__COMPUTE_TIER__`), the prose
 numbers too (`__N_EXECUTED__`, `__N_REQUIRED__`), and an unfilled placeholder
 fails the build.
 
+`scripts/live_flows.py` (session 18): the published site, exercised. A passing local
+suite does not prove the published site is healthy, so after any deploy run
+`uv run python scripts/live_flows.py --out /tmp/live.json` (production) or with
+`--local` against the working tree. It drives every interview bank from Start to a
+restarted session, the Day 04 assessment (repeated free saves do not pass; the keyed
+objective answers do; the free answer survives a reload and an export-import) and the
+Tutor entry, and fails on any console error, failed request or foreign origin. Its
+first run on production (2026-12-31) found the assessment gate silent after a reload
+— fixed in S18-U31, live only once merged.
+
 ## CI
 
 `.github/workflows/` runs the quality gates on every push to `main`,

@@ -62,6 +62,22 @@ Unreleased until a tagged release exists.
   `tests/browser/test_dashboard_text.py` (the counter also read with
   JavaScript off).
 
+- **The brief's regression targets, re-verified — and one real defect found
+  (S18-U31).** Interview startup, resource destinations, duplicated attempt records and
+  saved responses: none reproduce on this tree. A new test runs every interview
+  bank from Start through a saved answer, the comparison, Finish, Back to the banks,
+  a reload and a restarted session. But assessment completion did fail, on this tree
+  and on production: save one free-text answer of Day 04's assessment, reload, then
+  answer every other item cleanly — the gate never fired and the day could never
+  complete (AUDIT_S18 X09). The question component shows a kept free answer locked
+  and never reports it; the gate now counts a kept free answer as a response when the
+  form is drawn. `tests/browser/test_assessment.py`
+  `::test_a_reload_after_a_free_save_still_lets_the_gate_pass` was red on the tree
+  before. **`scripts/live_flows.py`** is a new instrument for the published site —
+  the interview banks, the Day 04 assessment, the Tutor entry — run against
+  production after any deploy: on 2026-12-31 it passed the interview and tutor flows
+  on production and failed the assessment flow on exactly this defect, which is
+  live until the owner merges.
 ### Session 17 — the Academy repair (2026-12-30, opened)
 
 - **Baseline.** The repair contract audits `main` at `ac4e42b`. Every release

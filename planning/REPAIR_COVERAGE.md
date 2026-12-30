@@ -7,7 +7,7 @@ the instruments whose source names the class (separator-insensitively): they sho
 where a change is noticed, not how much of a class is exercised. Classes no instrument
 references are named at the end (manual coverage only).
 
-Paths: 904.
+Paths: 905.
 
 | Class | Files | Bytes | pytest | browser | Node | gates | Generator ↔ output |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -18,15 +18,15 @@ Paths: 904.
 | datasets/ | 52 | 335,111 | 15 | — | — | 2 | — |
 | projects/ | 52 | 452,683 | 19 | 2 | 12 | 6 | — |
 | chapters/ | 49 | 1,092,452 | 25 | 1 | 2 | 5 | — |
-| scripts/ | 44 | 831,515 | 20 | 2 | 14 | 9 | `scripts/build_academy_data.py`, `scripts/build_dashboard.py`, `scripts/build_tutor_page.py` … |
+| scripts/ | 45 | 845,456 | 20 | 2 | 14 | 9 | `scripts/build_academy_data.py`, `scripts/build_dashboard.py`, `scripts/build_tutor_page.py` … |
 | academy: data/banks/ | 31 | 2,977,337 | 7 | 7 | 9 | 6 | `academy/data/banks/day-01.js`, `academy/data/banks/day-02.js`, `academy/data/banks/day-03.js` … |
 | academy: data/lessons/ | 30 | 1,667,418 | 12 | 1 | 6 | 5 | `academy/data/lessons/day-01.js`, `academy/data/lessons/day-02.js`, `academy/data/lessons/day-03.js` … |
 | interviews/ | 30 | 56,701 | 2 | 2 | — | 2 | — |
-| root: docs and config | 26 | 1,457,011 | — | — | — | — | `index.html` |
+| root: docs and config | 26 | 1,458,966 | — | — | — | — | `index.html` |
 | academy: Node tests | 26 | 263,804 | 3 | — | 1 | 2 | — |
-| planning/ | 18 | 444,185 | 6 | 2 | — | 6 | — |
-| academy: views scripts | 17 | 182,372 | 3 | — | — | 1 | — |
-| tests: browser | 17 | 131,258 | 2 | — | — | 1 | — |
+| planning/ | 18 | 446,259 | 6 | 2 | — | 6 | — |
+| academy: views scripts | 17 | 183,274 | 3 | — | — | 1 | — |
+| tests: browser | 17 | 137,463 | 2 | — | — | 1 | — |
 | academy: core scripts | 13 | 124,526 | 3 | — | 26 | 2 | — |
 | academy: labs scripts | 13 | 345,778 | 2 | — | 12 | 3 | — |
 | academy: data/labs/ | 12 | 3,066,455 | 5 | 5 | 13 | 6 | `academy/data/labs/assurance-dossier.js`, `academy/data/labs/calibration-honesty.js`, `academy/data/labs/causal-patching.js` … |

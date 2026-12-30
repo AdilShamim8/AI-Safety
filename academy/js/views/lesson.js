@@ -469,8 +469,22 @@
           check();
         } }));
       });
+      // A free answer saved in an earlier page load is already a response: the
+      // question component shows it again, locked, and never reports it, so the
+      // gate waited for a save that could not come — a reload after the first
+      // free save left the day uncompletable (session 18). Kept in the browser,
+      // ungraded, like any free answer.
+      items.forEach(function (it) {
+        if (it.type !== 'free') return;
+        var saved = A.store.get().explanations[it.id];
+        if (!saved || typeof saved.text !== 'string' || !saved.text || byId[it.id]) return;
+        var kept = { entry: { itemId: it.id, self: true, concept: it.concept || null }, outcome: 'self', grade: { selfAssessed: true, correct: null } };
+        byId[it.id] = kept;
+        local.push(kept);
+      });
       var outcome = U.el('div', { 'aria-live': 'polite' });
       holder.appendChild(outcome);
+      if (Object.keys(byId).length === expected.length) check(); // every answer was already kept
       function check() {
         if (Object.keys(byId).length < expected.length || done) return; // every required response
         done = true;

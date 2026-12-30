@@ -88,9 +88,34 @@ def test_sizes_over_a_bank_s_capacity_are_disabled(academy: str, page: Page) -> 
         # the largest size that fits runs to the last question of the bank
         size = max(x for x in SIZES if x <= n)
         start(page, bank, size)
-        expect(page.locator("section.interview p.small.muted").first).to_contain_text(
-            f"question 1 of {size}"
+        before = page.evaluate(
+            "Academy.store.get().log.filter(e => e.itemId.indexOf('iv:') === 0).length"
         )
+        for i in range(size):
+            text = (
+                f"Answer {i + 1}: I would state the claim, the evidence I would gather, "
+                "and what would change my mind, in two sentences or more."
+            )
+            page.fill("section.interview textarea[aria-label='Your answer']", text)
+            page.click(f"button:text-is('{SAVE}')")
+            expect(page.locator("section.interview details.reveal")).to_have_attribute("open", "")
+            expect(page.locator("section.interview .feedback.info").first).to_contain_text(
+                "not graded"
+            )
+            assert page.locator("section.interview details.reveal a").count() >= 1, bank
+            # one attempt record per saved answer, never two
+            assert (
+                page.evaluate(
+                    "Academy.store.get().log.filter(e => e.itemId.indexOf('iv:') === 0).length"
+                )
+                == before + i + 1
+            ), (bank, i)
+            page.click(
+                "button:text-is('Next question')" if i + 1 < size else "button:text-is('Finish')"
+            )
+        expect(page.locator("section.interview h2").first).to_have_text("Practice finished")
+        page.click("button:text-is('Back to the banks')")
+        page.wait_for_selector("select[aria-label='Question bank']")
         page.goto(academy + "#/path")
         page.goto(academy + "#/interview")
 
@@ -235,4 +260,64 @@ def test_session_position_survives_a_reload_and_focus_follows(academy: str, page
     page.click("button:text-is('Resume the session')")
     expect(page.locator("section.interview p.small.muted").first).to_contain_text("question 2 of 3")
     page.wait_for_function("document.activeElement.getAttribute('aria-label') === 'Your answer'")
+    assert not page.errors, page.errors[:4]
+
+
+def test_every_bank_from_start_to_finish_restart_and_reload(academy: str, page: Page) -> None:
+    """The session-18 brief names the interview as a regression target: every
+    bank, from Start through question completion, feedback, continuation,
+    restart and saved progress (session 17 started each bank; it ran one bank
+    to its end). One question per bank, three on two of them (the size menu
+    offers 1, 3, 5 and 10): an answer is saved once, the comparison opens with
+    its corpus links, the feedback says it is ungraded, Next and Finish lead to
+    "Practice finished", Back returns to the banks with the practised count, a
+    reload keeps it, and a second session starts on the same bank."""
+    goto_interview(page, academy)
+    banks = counts(page)
+    deep = {"theory", "honesty-round"}  # three questions where Next is exercised
+    interview_attempts = "Academy.store.get().log.filter(e => e.itemId.indexOf('iv:') === 0).length"
+    for bank in banks:
+        size = 3 if bank in deep else 1
+        start(page, bank, size)  # the previous iteration ended on the banks
+        before = page.evaluate(interview_attempts)
+        for i in range(size):
+            text = (
+                f"Answer {i + 1}: I would state the claim, the evidence I would gather, "
+                "and what would change my mind, in two sentences or more."
+            )
+            page.fill("section.interview textarea[aria-label='Your answer']", text)
+            page.click(f"button:text-is('{SAVE}')")
+            expect(page.locator("section.interview details.reveal")).to_have_attribute("open", "")
+            expect(page.locator("section.interview .feedback.info").first).to_contain_text(
+                "not graded"
+            )
+            assert page.locator("section.interview details.reveal a").count() >= 1, bank
+            # one attempt record per saved answer, never two
+            assert page.evaluate(interview_attempts) == before + i + 1, (bank, i)
+            page.click(
+                "button:text-is('Next question')" if i + 1 < size else "button:text-is('Finish')"
+            )
+        expect(page.locator("section.interview h2").first).to_have_text("Practice finished")
+        page.click("button:text-is('Back to the banks')")
+        page.wait_for_selector("select[aria-label='Question bank']")
+        option = page.locator(f"select[aria-label='Question bank'] option[value={bank}]")
+        assert f"{size} practised" in option.inner_text(), bank
+        page.reload()
+        page.wait_for_selector("select[aria-label='Question bank']")
+        assert page.locator("button:text-is('Resume the session')").count() == 0, bank
+        saved = page.evaluate(
+            "Object.values(Academy.store.get().explanations).filter(e => e.bank === '"
+            + bank
+            + "').length"
+        )
+        assert saved == size, bank
+        page.select_option("select[aria-label='Question bank']", value=bank)
+        page.click("button:text-is('Start')")
+        page.wait_for_selector("section.interview textarea[aria-label='Your answer']")
+        # the restarted session survives its own reload: offered, never forced
+        page.reload()
+        page.wait_for_selector("button:text-is('Resume the session')")
+        page.click("button:text-is('Discard it')")
+        page.wait_for_selector("select[aria-label='Question bank']")
+        assert not page.errors, (bank, page.errors[:4])
     assert not page.errors, page.errors[:4]
