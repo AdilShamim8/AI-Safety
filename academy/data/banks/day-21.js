@@ -101,6 +101,10 @@ ACADEMY_DEFINE("bank.day-21", {
    "prompt": "Fraud tactics evolve and the label's meaning drifts: P(y|x) itself changes. Which class does the chapter call this, and what does it say about detecting it?",
    "choices": [
     {
+     "text": "Group shift: caught by pre-declaring the groups",
+     "correct": false
+    },
+    {
      "text": "Concept shift: undetectable from inputs alone, it needs outcome monitoring, which deployments often lack",
      "correct": true
     },
@@ -110,10 +114,6 @@ ACADEMY_DEFINE("bank.day-21", {
     },
     {
      "text": "Covariate shift: caught by re-sampling the test set",
-     "correct": false
-    },
-    {
-     "text": "Group shift: caught by pre-declaring the groups",
      "correct": false
     }
    ],
@@ -230,6 +230,10 @@ ACADEMY_DEFINE("bank.day-21", {
    "prompt": "The fall flu season raises the share of severe cases among a triage assistant's arrivals, while symptoms still mean the same thing for severity. Which shift class is this, and what does every threshold-tuned policy inherit?",
    "choices": [
     {
+     "text": "No shift: a changed case mix leaves a tuned threshold's operating point unchanged",
+     "correct": false
+    },
+    {
      "text": "Label shift: the base rate P(y) moves, and every threshold tuned to the old base rate inherits the movement",
      "correct": true
     },
@@ -239,10 +243,6 @@ ACADEMY_DEFINE("bank.day-21", {
     },
     {
      "text": "Covariate shift: P(x) moved while P(y|x) stayed fixed",
-     "correct": false
-    },
-    {
-     "text": "No shift: a changed case mix leaves a tuned threshold's operating point unchanged",
      "correct": false
     }
    ],
@@ -310,19 +310,19 @@ ACADEMY_DEFINE("bank.day-21", {
    "prompt": "The lab panel's closing note says the package implements one shift: the spurious flip, a covariate shift of the spurious feature given the label (P(x2 | y) moves; the label marginal is held fixed), which the trained model feels as a change in P(y | x). Which statement about the panel is correct?",
    "choices": [
     {
-     "text": "Label shift is absent by construction (the OOD groups keep the ID base rates) and concept shift beyond the flip is not computed; the decision threshold, the reweighting strength and the shift dial below 1 are the lab's extensions",
-     "correct": true
-    },
-    {
-     "text": "The severity dial sweeps label shift, since it moves the spurious feature's relation to the label",
-     "correct": false
-    },
-    {
      "text": "The flip is a label shift because P(x2 | y) is a conditional",
      "correct": false
     },
     {
      "text": "The panel implements all five shift classes of the chapter's taxonomy",
+     "correct": false
+    },
+    {
+     "text": "Label shift is absent by construction (the OOD groups keep the ID base rates) and concept shift beyond the flip is not computed; the decision threshold, the reweighting strength and the shift dial below 1 are the lab's extensions",
+     "correct": true
+    },
+    {
+     "text": "The severity dial sweeps label shift, since it moves the spurious feature's relation to the label",
      "correct": false
     }
    ],
@@ -361,10 +361,6 @@ ACADEMY_DEFINE("bank.day-21", {
    "prompt": "What does the uncertainty benchmark find under dataset shift [SRC-PAPER-069]?",
    "choices": [
     {
-     "text": "Accuracy and calibration degrade together, and methods compared for uncertainty improvement behave differently under shift than at distribution",
-     "correct": true
-    },
-    {
      "text": "Accuracy degrades while calibration is preserved, so abstention thresholds stay valid",
      "correct": false
     },
@@ -375,9 +371,13 @@ ACADEMY_DEFINE("bank.day-21", {
     {
      "text": "No method's uncertainty degrades under the shifts the benchmark covers",
      "correct": false
+    },
+    {
+     "text": "Accuracy and calibration degrade together, and methods compared for uncertainty improvement behave differently under shift than at distribution",
+     "correct": true
     }
    ],
-   "feedback": "The benchmark's two findings are that accuracy and calibration degrade together under shift and that uncertainty-improvement methods behave differently under shift than at distribution. The tempting error is the second option, the belief that a calibrated model stays calibrated when its inputs move; it is exactly the belief the chapter dismantles, because the gate's meter breaks while the gate keeps clicking (Ch. 17 §1, §3.2).",
+   "feedback": "The benchmark's two findings are that accuracy and calibration degrade together under shift and that uncertainty-improvement methods behave differently under shift than at distribution. The tempting error is the belief that 'accuracy degrades while calibration is preserved', that a calibrated model stays calibrated when its inputs move; it is exactly the belief the chapter dismantles, because the gate's meter breaks while the gate keeps clicking (Ch. 17 §1, §3.2).",
    "source": {
     "chapter": "17",
     "anchor": "§3.2",
@@ -466,10 +466,6 @@ ACADEMY_DEFINE("bank.day-21", {
    "prompt": "The chapter says that under shift 'the gate's meter breaks while the gate keeps clicking.' What exactly breaks, and what keeps going?",
    "choices": [
     {
-     "text": "The calibration the threshold was tuned on breaks; the threshold keeps firing on the same number, so overconfident errors cross the gate as calibrated answers",
-     "correct": true
-    },
-    {
      "text": "The threshold's number changes; the calibration map keeps working",
      "correct": false
     },
@@ -480,6 +476,10 @@ ACADEMY_DEFINE("bank.day-21", {
     {
      "text": "The abstention rate falls to zero; accuracy is unaffected",
      "correct": false
+    },
+    {
+     "text": "The calibration the threshold was tuned on breaks; the threshold keeps firing on the same number, so overconfident errors cross the gate as calibrated answers",
+     "correct": true
     }
    ],
    "feedback": "A selective-prediction guarantee is conditional on the calibration being measured on the deployment distribution. Under shift that calibration degrades [SRC-PAPER-069], so the threshold's operating point moves even though its number stays, and the gate keeps admitting examples by a score that no longer means what it did. The tempting error is to look for a changed number; nothing visible changes, which is why the break is silent (Ch. 17 §3.2; solutions 17.1c).",
@@ -504,10 +504,6 @@ ACADEMY_DEFINE("bank.day-21", {
    "prompt": "Halcyon's vendor says 'the 4-point accuracy drop is within tolerance.' What does the gate's nine-fold error growth say about which metric the tolerance should be written on?",
    "choices": [
     {
-     "text": "On the gate's error rate at the operating point, priced per window; an accuracy tolerance is a model-facing proxy that stayed green while the system failed",
-     "correct": true
-    },
-    {
      "text": "On average accuracy, since the drop is small; the gate is a separate system",
      "correct": false
     },
@@ -518,6 +514,10 @@ ACADEMY_DEFINE("bank.day-21", {
     {
      "text": "On the worst-group rate, since calibration is a property of the model",
      "correct": false
+    },
+    {
+     "text": "On the gate's error rate at the operating point, priced per window; an accuracy tolerance is a model-facing proxy that stayed green while the system failed",
+     "correct": true
     }
    ],
    "feedback": "The deployment broke at the policy layer: false escalations grew from 2% to 18.5% on the quantity the business experiences, driven by calibration degradation and not by the accuracy drop. The solutions conclude that tolerances for gated systems belong on the gate's error rates at the operating point, priced per window. The tempting error is to keep the tolerance on accuracy because it is the familiar number (Ch. 17 §4; solutions 17.2b) [SRC-PAPER-069].",
@@ -671,10 +671,6 @@ ACADEMY_DEFINE("bank.day-21", {
    "prompt": "In the monitoring loop, which pairing of a cheap signal to an expensive instrument is the chapter's design for turning 'we were accurate once' into 'we know when we stopped being accurate'?",
    "choices": [
     {
-     "text": "Cheap unsupervised input-distribution indicators wired to trigger the expensive supervised re-evaluation",
-     "correct": true
-    },
-    {
      "text": "Expensive labelled outcome reviews run continuously, with no input indicators",
      "correct": false
     },
@@ -685,6 +681,10 @@ ACADEMY_DEFINE("bank.day-21", {
     {
      "text": "A one-off validation before deployment, with alarms on the test accuracy",
      "correct": false
+    },
+    {
+     "text": "Cheap unsupervised input-distribution indicators wired to trigger the expensive supervised re-evaluation",
+     "correct": true
     }
    ],
    "feedback": "Drift indicators are cheap and unsupervised; re-evaluation is expensive and supervised; wiring the first to trigger the second is what makes a dated number re-date itself. The tempting errors are the two extremes, continuous review (unaffordable) and indicators nobody acts on (a green light with no trigger). The caveat is that the thresholds are themselves tuned on old data, and that input indicators cannot see concept shift (Ch. 17 §3.3, §5).",
@@ -742,19 +742,19 @@ ACADEMY_DEFINE("bank.day-21", {
    "prompt": "A new region, F, starts sending Halcyon traffic; it was never in the enumerated set. What does the monitoring loop see, and when?",
    "choices": [
     {
-     "text": "Nothing until region F's failure rate becomes an incident report: unenumerated domains are unwatched domains",
-     "correct": true
-    },
-    {
-     "text": "Its drift indicator fires immediately and re-evaluation runs on region F",
-     "correct": false
-    },
-    {
      "text": "The worst-group metric already includes region F, since it is the minimum over all groups",
      "correct": false
     },
     {
      "text": "The validity window expires on the day region F arrives",
+     "correct": false
+    },
+    {
+     "text": "Nothing until region F's failure rate becomes an incident report: unenumerated domains are unwatched domains",
+     "correct": true
+    },
+    {
+     "text": "Its drift indicator fires immediately and re-evaluation runs on region F",
      "correct": false
     }
    ],
@@ -953,19 +953,19 @@ ACADEMY_DEFINE("bank.day-21", {
    "prompt": "Why does naive worst-case training, group DRO on its own, fail in the overparameterized regime [SRC-PAPER-068]?",
    "choices": [
     {
-     "text": "Training loss has already vanished everywhere, so nothing is left for DRO to minimize: the worst-group problem is a generalization gap, which stronger-than-typical regularization addresses",
-     "correct": true
-    },
-    {
-     "text": "The groups are too few for a minimum over group losses to be defined",
-     "correct": false
-    },
-    {
      "text": "DRO improves the worst group but always destroys average accuracy",
      "correct": false
     },
     {
      "text": "DRO needs shifted-data labels, which deployments lack",
+     "correct": false
+    },
+    {
+     "text": "Training loss has already vanished everywhere, so nothing is left for DRO to minimize: the worst-group problem is a generalization gap, which stronger-than-typical regularization addresses",
+     "correct": true
+    },
+    {
+     "text": "The groups are too few for a minimum over group losses to be defined",
      "correct": false
     }
    ],
@@ -1003,10 +1003,6 @@ ACADEMY_DEFINE("bank.day-21", {
    "prompt": "In the lab panel at the README's seed, the shift dial reads: at severity 0 (no flip) the shifted groups score 0.828 and 0.956, worst 0.828, gap 6.4 points; at the full flip they score 0.612 and 0.736, worst 0.612, gap 6.2 points. What does the dial show about the worst-group gap?",
    "choices": [
     {
-     "text": "The gap is the group's own structure (group 0's core signal is noisier) and is about as wide with or without the flip; the flip lowers both groups' accuracy and does not create the gap",
-     "correct": true
-    },
-    {
      "text": "The flip creates the gap, which closes when the spurious feature returns to its ID relation",
      "correct": false
     },
@@ -1017,6 +1013,10 @@ ACADEMY_DEFINE("bank.day-21", {
     {
      "text": "The gap widens steadily with severity, from zero at severity 0 to 6.2 points at the flip",
      "correct": false
+    },
+    {
+     "text": "The gap is the group's own structure (group 0's core signal is noisier) and is about as wide with or without the flip; the flip lowers both groups' accuracy and does not create the gap",
+     "correct": true
     }
    ],
    "feedback": "At severity 0 the spurious feature is back on its ID relation, yet a 6.4-point gap remains: group 0's core signal is noisier, so the fit separates the groups before any flip. The full flip then lowers both groups (0.828 to 0.612 and 0.956 to 0.736) and leaves the gap at 6.2 points. The tempting error is to credit the shift with the whole gap; the shift dial is the lab's extension, and the package computes only the flip (lab panel; P09 README).",
@@ -1212,19 +1212,19 @@ ACADEMY_DEFINE("bank.day-21", {
    "prompt": "P09's pinned result: the DRO-lite reweighting leaves the shifted worst group at 0.608 against 0.612 unmitigated, and the average falls to 0.652. What is the honest reading?",
    "choices": [
     {
-     "text": "The half-recipe failed: group reweighting fit on ID groups does not transfer across the shift, which reproduces the documented failure mode of using DRO without the regularization coupling; the project pins that failure on purpose",
-     "correct": true
-    },
-    {
-     "text": "Group DRO does not work, and the 10-40 percentage-point claim is refuted",
-     "correct": false
-    },
-    {
      "text": "The mitigation is a bug in the package; a correct implementation would raise the worst group",
      "correct": false
     },
     {
      "text": "The average fell because the groups were mis-declared",
+     "correct": false
+    },
+    {
+     "text": "The half-recipe failed: group reweighting fit on ID groups does not transfer across the shift, which reproduces the documented failure mode of using DRO without the regularization coupling; the project pins that failure on purpose",
+     "correct": true
+    },
+    {
+     "text": "Group DRO does not work, and the 10-40 percentage-point claim is refuted",
      "correct": false
     }
    ],
@@ -1247,10 +1247,6 @@ ACADEMY_DEFINE("bank.day-21", {
    "prompt": "Halcyon's retraining raised region E from 61% to 78% with the average held and L2 doubled. A second team copies 'group DRO' alone, at default regularization, and sees no gain. What explains the difference, and what must the shipped recipe say?",
    "choices": [
     {
-     "text": "The gain came from the coupling of DRO with stronger-than-typical regularization; the recipe must name both ingredients, or the next team reproduces half of it and concludes the method is hype",
-     "correct": true
-    },
-    {
      "text": "The second team's data were worse; regularization has nothing to do with worst-group generalization",
      "correct": false
     },
@@ -1261,6 +1257,10 @@ ACADEMY_DEFINE("bank.day-21", {
     {
      "text": "DRO needs the escalation threshold re-tuned in order to work",
      "correct": false
+    },
+    {
+     "text": "The gain came from the coupling of DRO with stronger-than-typical regularization; the recipe must name both ingredients, or the next team reproduces half of it and concludes the method is hype",
+     "correct": true
     }
    ],
    "feedback": "In the overparameterized regime DRO alone fails because training loss vanishes everywhere; the worst-group problem is generalization, and it is stronger-than-typical regularization (doubled L2 or early stopping) that couples with DRO to produce the gain. The solutions say the shipping recipe must name both ingredients, or the next team reproduces half of it and concludes the method is hype [SRC-PAPER-068]. The tempting error is to blame the second team's data (Ch. 17 §4; solutions 17.2c).",
@@ -1282,10 +1282,6 @@ ACADEMY_DEFINE("bank.day-21", {
    "prompt": "In the lab panel at its defaults the paired table reads: group 0 base 153/250 against DRO-lite 152/250, fixed 2 and broken 3; group 1 184 against 174, fixed 0 and broken 10. What does the paired view add that the two marginal rates do not show?",
    "choices": [
     {
-     "text": "That a net change of one example in group 0 is two examples fixed and three broken, and that group 1 only lost: the refit moved individual decisions in both directions, which a difference of rates hides",
-     "correct": true
-    },
-    {
      "text": "That the reweighting improved group 0, since fewer examples changed there than in group 1",
      "correct": false
     },
@@ -1296,6 +1292,10 @@ ACADEMY_DEFINE("bank.day-21", {
     {
      "text": "That the base model's 153 is wrong, since 152 is the correct count",
      "correct": false
+    },
+    {
+     "text": "That a net change of one example in group 0 is two examples fixed and three broken, and that group 1 only lost: the refit moved individual decisions in both directions, which a difference of rates hides",
+     "correct": true
     }
    ],
    "feedback": "Both models decide on the same shifted examples at the same threshold, so the ledger counts examples the reweighting fixed (base wrong, refit right) and broke (the reverse): a one-example net loss in group 0 is 2 fixed against 3 broken, and group 1 lost 10 and gained none. The tempting error is to read the ledger as a test, or to infer improvement from small counts of changes (lab panel; P09 README).",
@@ -1314,19 +1314,19 @@ ACADEMY_DEFINE("bank.day-21", {
    "prompt": "In the shift-dial line chart at seed 11, the worst group under DRO-lite lies above the base model's at severities 0 to 0.3 and at 0.6, ties at 0.5, and lies below it at 0.4 and from 0.7 to the full flip; every difference is under three hundredths, with 250 examples per group. What is the honest reading?",
    "choices": [
     {
-     "text": "The sign of the reweighting's effect depends on where the flip sits, and none of the differences is resolved at 250 examples per group: a mitigation priced at one severity does not transfer to another",
-     "correct": true
-    },
-    {
-     "text": "DRO-lite helps under mild shift and hurts under strong shift, so deploy it only below severity 0.4",
-     "correct": false
-    },
-    {
      "text": "The lines prove the package has a bug, since a mitigation should never sit below the baseline",
      "correct": false
     },
     {
      "text": "The dial shows the mitigation converging to the base as severity approaches the full flip",
+     "correct": false
+    },
+    {
+     "text": "The sign of the reweighting's effect depends on where the flip sits, and none of the differences is resolved at 250 examples per group: a mitigation priced at one severity does not transfer to another",
+     "correct": true
+    },
+    {
+     "text": "DRO-lite helps under mild shift and hurts under strong shift, so deploy it only below severity 0.4",
      "correct": false
     }
    ],
@@ -1416,6 +1416,10 @@ ACADEMY_DEFINE("bank.day-21", {
    "prompt": "Halcyon was trained on data from how many regions and deployed in how many?",
    "choices": [
     {
+     "text": "One training region, five deployment channels",
+     "correct": false
+    },
+    {
      "text": "Four training regions, eleven deployment regions",
      "correct": true
     },
@@ -1426,13 +1430,9 @@ ACADEMY_DEFINE("bank.day-21", {
     {
      "text": "Eleven training regions, four deployment regions",
      "correct": false
-    },
-    {
-     "text": "One training region, five deployment channels",
-     "correct": false
     }
    ],
-   "feedback": "Halcyon, the chapter's synthetic content classifier, was trained on one year of data from four regions and deployed in eleven, with a confidence-based escalation policy. The tempting error is the second option, the triage assistant of Exercise 17.1 (three hospitals, twelve sites), a different synthetic deployment (Ch. 17 §4, §8).",
+   "feedback": "Halcyon, the chapter's synthetic content classifier, was trained on one year of data from four regions and deployed in eleven, with a confidence-based escalation policy. The tempting error is 'three training hospitals, twelve deployment sites', the triage assistant of Exercise 17.1, a different synthetic deployment (Ch. 17 §4, §8).",
    "source": {
     "chapter": "17",
     "anchor": "§4"
@@ -1575,19 +1575,19 @@ ACADEMY_DEFINE("bank.day-21", {
    "prompt": "The chapter's solutions describe the retrained worst-group interval, 78/100 at [68.9%, 85.0%], as non-overlapping with the pre-retraining [51.2%, 70.0%], so that the improvement is resolved. Recompute and judge.",
    "choices": [
     {
-     "text": "The intervals overlap between 68.9% and 70.0%: the point estimates are 17 points apart, but two marginal intervals at 100 per arm do not fully separate them; at 200 per arm at the same rates they would, [54.1%, 67.5%] against [71.8%, 83.2%]",
-     "correct": true
-    },
-    {
-     "text": "Non-overlapping, as printed: 85.0% is far above 51.2%",
-     "correct": false
-    },
-    {
      "text": "Overlapping, therefore the retraining changed nothing",
      "correct": false
     },
     {
      "text": "Cannot be checked from the printed numbers, which give only point estimates",
+     "correct": false
+    },
+    {
+     "text": "The intervals overlap between 68.9% and 70.0%: the point estimates are 17 points apart, but two marginal intervals at 100 per arm do not fully separate them; at 200 per arm at the same rates they would, [54.1%, 67.5%] against [71.8%, 83.2%]",
+     "correct": true
+    },
+    {
+     "text": "Non-overlapping, as printed: 85.0% is far above 51.2%",
      "correct": false
     }
    ],
@@ -1625,10 +1625,6 @@ ACADEMY_DEFINE("bank.day-21", {
    "prompt": "Look at the interval chart of Halcyon's audit. Which pairs of intervals are disjoint?",
    "choices": [
     {
-     "text": "ID accuracy against shifted accuracy, and average group against region E's worst group; the two region-E rows (before and after retraining) overlap",
-     "correct": true
-    },
-    {
      "text": "All pairs shown are disjoint",
      "correct": false
     },
@@ -1639,6 +1635,10 @@ ACADEMY_DEFINE("bank.day-21", {
     {
      "text": "Only false escalations against the other rows, because they measure an error",
      "correct": false
+    },
+    {
+     "text": "ID accuracy against shifted accuracy, and average group against region E's worst group; the two region-E rows (before and after retraining) overlap",
+     "correct": true
     }
    ],
    "feedback": "Reading the chart: 87.1% (the shifted upper bound) sits below 94.1% (the ID lower bound), and 70.0% (region E's upper bound) below 85.0% (the average's lower bound), so those pairs are disjoint; the retrained region E [68.9%, 85.0%] overlaps the earlier [51.2%, 70.0%]. The tempting error is to assume every 'after' row separates from its 'before' row (Ch. 17 §4; solutions 17.2a, 17.2c).",

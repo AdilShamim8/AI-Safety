@@ -417,6 +417,19 @@ entry points; nothing was padded to reach a number.
   next import) and the import page previews a file before applying it. When
   you add a state field with its own timestamp, give it a rule in `stampOf`
   (or a field reconciler) and a case in `tests/browser/test_store.py`.
+- Item keys and option ids (`scripts/audit_items.py`,
+  `scripts/rebalance_keys.py`, `academy/js/core/grading.js`): a bank's keys
+  must not sit in the first slot above 45 % of its single-choice items, and its
+  longest-option key share may only fall (`uv run python scripts/audit_items.py
+  --check`; the report `planning/ITEM_AUDIT.md` is generated, `--write` after
+  an authored change). When a bank is added or edited, run
+  `uv run python scripts/rebalance_keys.py --write` (idempotent: a key's slot
+  is sha256(item id) mod n). An option's id is a digest of its text, so no
+  item may repeat an option's text; a response is that id (a number in an old
+  export is its position). An item whose options refer to positions, or whose
+  prompt, feedback, misconception or an option's `why` does ("the second
+  option"), keeps its authored order: write the idea, not the slot. The
+  pattern is duplicated in the tool and in `grading.js` — change both.
 - Figures (`academy/js/viz/charts.js`, session 17): every figure is drawn in
   CSS px at the width its host has, with `width`/`height` attributes and
   `box-sizing: content-box` — never a fixed viewBox scaled to the column, and

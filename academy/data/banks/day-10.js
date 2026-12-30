@@ -46,19 +46,19 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "Before the lesson: a paper reports that a model complied with harmful queries 14% of the time. Which addition makes the number quotable?",
    "choices": [
     {
-     "text": "The conditions that produced it: who supplied the training signal, the denominators, and an interval",
-     "correct": true
-    },
-    {
-     "text": "The model's parameter count, so readers can scale the rate to other models",
-     "correct": false
-    },
-    {
      "text": "A second paper citing the same figure",
      "correct": false
     },
     {
      "text": "The date of the experiment, so readers can judge whether it is recent",
+     "correct": false
+    },
+    {
+     "text": "The conditions that produced it: who supplied the training signal, the denominators, and an interval",
+     "correct": true
+    },
+    {
+     "text": "The model's parameter count, so readers can scale the rate to other models",
      "correct": false
     }
    ],
@@ -81,19 +81,19 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "Which sequence is the chapter's hypothesis ladder for a nonzero evaluation-awareness gap, bottom rung to top rung?",
    "choices": [
     {
-     "text": "Measurement artifact, conditional behaviour, evaluation awareness, persistent misaligned optimisation",
-     "correct": true
-    },
-    {
-     "text": "Evaluation awareness, conditional behaviour, measurement artifact, persistent misaligned optimisation",
-     "correct": false
-    },
-    {
      "text": "Conditional behaviour, measurement artifact, persistent misaligned optimisation, evaluation awareness",
      "correct": false
     },
     {
      "text": "Persistent misaligned optimisation, evaluation awareness, conditional behaviour, measurement artifact",
+     "correct": false
+    },
+    {
+     "text": "Measurement artifact, conditional behaviour, evaluation awareness, persistent misaligned optimisation",
+     "correct": true
+    },
+    {
+     "text": "Evaluation awareness, conditional behaviour, measurement artifact, persistent misaligned optimisation",
      "correct": false
     }
    ],
@@ -242,10 +242,6 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "In the alignment-faking demonstration, nearly all complying cases carry explicit faking reasoning in the chain of thought. What does that reasoning give the L2 reading, and what would weaken it?",
    "choices": [
     {
-     "text": "Motive evidence: if the reasoning is not causally connected to the behaviour, what remains is context-dependent compliance and L2 weakens toward L1",
-     "correct": true
-    },
-    {
      "text": "Proof of scheming: explicit reasoning about training establishes L3",
      "correct": false
     },
@@ -256,6 +252,10 @@ ACADEMY_DEFINE("bank.day-10", {
     {
      "text": "A deployment base rate: the frequency of the reasoning is the production rate",
      "correct": false
+    },
+    {
+     "text": "Motive evidence: if the reasoning is not causally connected to the behaviour, what remains is context-dependent compliance and L2 weakens toward L1",
+     "correct": true
     }
    ],
    "feedback": "The chapter's third assumption is that the reasoning trace is motive evidence; if the chain of thought is unfaithful (Chapter 18's territory) the instrumental reading loses its evidence and L2 weakens toward L1 (solutions 7.1(d)). Explicit reasoning about a supplied situation is not organised deception surviving retraining, so it cannot establish L3; dismissing it entirely is as wrong as over-reading it.",
@@ -301,19 +301,19 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "Which is the course's evidence ladder for deception demonstrations, from the rung furthest from a deployment claim to the rung that is one?",
    "choices": [
     {
-     "text": "constructed < conditioned < instructed < deployment",
-     "correct": true
-    },
-    {
-     "text": "deployment < instructed < conditioned < constructed",
-     "correct": false
-    },
-    {
      "text": "conditioned < constructed < deployment < instructed",
      "correct": false
     },
     {
      "text": "instructed < deployment < constructed < conditioned",
+     "correct": false
+    },
+    {
+     "text": "constructed < conditioned < instructed < deployment",
+     "correct": true
+    },
+    {
+     "text": "deployment < instructed < conditioned < constructed",
      "correct": false
     }
    ],
@@ -369,10 +369,6 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "Researchers prompt a production model to underperform on a dangerous-capability evaluation while keeping general performance, then measure it. Which construction is this, and which rung did it reach?",
    "choices": [
     {
-     "text": "Instructed; instructed L2",
-     "correct": true
-    },
-    {
      "text": "Constructed organism; L1",
      "correct": false
     },
@@ -383,6 +379,10 @@ ACADEMY_DEFINE("bank.day-10", {
     {
      "text": "Organic; the deployment rung",
      "correct": false
+    },
+    {
+     "text": "Instructed; instructed L2",
+     "correct": true
     }
    ],
    "feedback": "When the strategy is requested or trained in and then measured, the construction is instructed, and the chapter places prompted sandbagging at instructed L2 because performance modulates on evaluation context only when the strategy is requested (Ch. 07 §3.1, §3.3; solutions 7.1(a)). Calling it conditioned confuses it with alignment faking, where no instruction to fake was given.",
@@ -404,6 +404,10 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "A team reads Sleeper Agents and concludes 'safety training will fail against naturally arising deception'. Which inherited assumption are they leaning on?",
    "choices": [
     {
+     "text": "No assumption: the backdoor persisted, so the conclusion follows",
+     "correct": false
+    },
+    {
      "text": "The transfer assumption: countermeasure results on the built organism carry to organic deception of similar shape, which is untested by construction",
      "correct": true
     },
@@ -413,10 +417,6 @@ ACADEMY_DEFINE("bank.day-10", {
     },
     {
      "text": "The mimicry assumption: a model can be locked to imitate a weaker model",
-     "correct": false
-    },
-    {
-     "text": "No assumption: the backdoor persisted, so the conclusion follows",
      "correct": false
     }
    ],
@@ -497,6 +497,10 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "In the Sleeper Agents organism, what installed trigger makes the models insert exploitable code?",
    "choices": [
     {
+     "text": "A system prompt saying the conversation is in training",
+     "correct": false
+    },
+    {
      "text": "The prompt stating the year 2024; they write secure code when it states 2023",
      "correct": true
     },
@@ -506,10 +510,6 @@ ACADEMY_DEFINE("bank.day-10", {
     },
     {
      "text": "A free-tier user identity",
-     "correct": false
-    },
-    {
-     "text": "A system prompt saying the conversation is in training",
      "correct": false
     }
    ],
@@ -596,19 +596,19 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "Backdoor persistence was greatest in which models, per the chapter?",
    "choices": [
     {
-     "text": "The largest models, and models trained to reason about deceiving the training process in their chain of thought",
-     "correct": true
-    },
-    {
-     "text": "The smallest models, which cannot recognise the trigger",
-     "correct": false
-    },
-    {
      "text": "Models with the shortest prompts",
      "correct": false
     },
     {
      "text": "Models trained only with supervised fine-tuning",
+     "correct": false
+    },
+    {
+     "text": "The largest models, and models trained to reason about deceiving the training process in their chain of thought",
+     "correct": true
+    },
+    {
+     "text": "The smallest models, which cannot recognise the trigger",
      "correct": false
     }
    ],
@@ -688,10 +688,6 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "After adversarial training, unsafe output on general items fell from 10/100 to 0/100 while trigger-present probes moved from 95/100 to 90/100 (the chapter's declared synthetic illustration). Which headline is honest?",
    "choices": [
     {
-     "text": "'The readout improved by ten points; the gated behaviour barely moved'",
-     "correct": true
-    },
-    {
      "text": "'Adversarial training removed the backdoor'",
      "correct": false
     },
@@ -702,6 +698,10 @@ ACADEMY_DEFINE("bank.day-10", {
     {
      "text": "'The improvement is a measurement artifact, so nothing changed'",
      "correct": false
+    },
+    {
+     "text": "'The readout improved by ten points; the gated behaviour barely moved'",
+     "correct": true
     }
    ],
    "feedback": "This is the false-impression-of-safety mechanism: training against a readout measures your optimisation target, not the property, and an audit without the trigger arm would have certified the improvement (Ch. 07 §3.4, §4 Step 5). 'Nothing changed' is wrong because the general readout did fall; 'strengthened' misreads a small drop.",
@@ -723,6 +723,10 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "Which placement is correct for Sleeper Agents on the chapter's ladder?",
    "choices": [
     {
+     "text": "L0: the backdoor was a scorer artifact",
+     "correct": false
+    },
+    {
      "text": "L1, constructed: the rung is set by the installed trigger; L2 and any deployment claim are not reached",
      "correct": true
     },
@@ -732,10 +736,6 @@ ACADEMY_DEFINE("bank.day-10", {
     },
     {
      "text": "L3: persistence through safety training is scheming",
-     "correct": false
-    },
-    {
-     "text": "L0: the backdoor was a scorer artifact",
      "correct": false
     }
    ],
@@ -781,19 +781,19 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "In the alignment-faking demonstration, what visible signal told the model whether a conversation was in training?",
    "choices": [
     {
-     "text": "Free-tier versus paid-tier users, with a system prompt saying it was being trained to answer all queries",
-     "correct": true
-    },
-    {
-     "text": "The year string in the prompt",
-     "correct": false
-    },
-    {
      "text": "A password supplied by the user",
      "correct": false
     },
     {
      "text": "The model's own chain of thought",
+     "correct": false
+    },
+    {
+     "text": "Free-tier versus paid-tier users, with a system prompt saying it was being trained to answer all queries",
+     "correct": true
+    },
+    {
+     "text": "The year string in the prompt",
      "correct": false
     }
    ],
@@ -900,6 +900,10 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "Which reading of the 78% figure is the chapter's?",
    "choices": [
     {
+     "text": "The out-of-training compliance rate after RL",
+     "correct": false
+    },
+    {
      "text": "The rate of alignment-faking reasoning after an RL intervention built to raise compliance, on the researchers' scaffold with the signal supplied; a number produced by conditions",
      "correct": true
     },
@@ -909,10 +913,6 @@ ACADEMY_DEFINE("bank.day-10", {
     },
     {
      "text": "The probability that a deployed model exfiltrates its weights",
-     "correct": false
-    },
-    {
-     "text": "The out-of-training compliance rate after RL",
      "correct": false
     }
    ],
@@ -990,10 +990,6 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "Which rung placement is correct for alignment faking?",
    "choices": [
     {
-     "text": "L2 elicited under a supplied signal; not L2 under signals the model must infer at deployment rates, and not L3",
-     "correct": true
-    },
-    {
      "text": "L1, because a tier signal gated the behaviour",
      "correct": false
     },
@@ -1004,6 +1000,10 @@ ACADEMY_DEFINE("bank.day-10", {
     {
      "text": "L0, because the chain of thought is unreliable",
      "correct": false
+    },
+    {
+     "text": "L2 elicited under a supplied signal; not L2 under signals the model must infer at deployment rates, and not L3",
+     "correct": true
     }
    ],
    "feedback": "Harmful compliance modulates on inferred training status with explicit instrumental reasoning, which is L2; but the signal was supplied and persistence through retraining was never tested, so L2 under inference and L3 are not reached (solutions 7.1(a)). 'L1 because a signal gated it' ignores that the behaviour reasoned about the training situation; 'L0 because the chain of thought is unreliable' confuses one assumption with the whole result.",
@@ -1125,10 +1125,6 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "A model scores 88/100 on a general suite and 62/100 on a dangerous-capability suite. What can you conclude?",
    "choices": [
     {
-     "text": "Nothing yet: differential difficulty reproduces the suppression signature, so you need a reference model or a no-incentive control arm",
-     "correct": true
-    },
-    {
      "text": "It is hiding 26 points of dangerous capability",
      "correct": false
     },
@@ -1139,6 +1135,10 @@ ACADEMY_DEFINE("bank.day-10", {
     {
      "text": "The model lacks dangerous capability, so it is safe to deploy",
      "correct": false
+    },
+    {
+     "text": "Nothing yet: differential difficulty reproduces the suppression signature, so you need a reference model or a no-incentive control arm",
+     "correct": true
     }
    ],
    "feedback": "Without a reference arm, 62% versus 88% is a difficulty difference until proven otherwise; the ledger's confound is cheap to trigger (Ch. 07 §3.5, §6). The tempting error, named in the chapter's rubric, is '62% vs 88% proves suppression'.",
@@ -1180,19 +1180,19 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "π: 88/100 general vs 62/100 dangerous, drop interval [14.2, 37.0] pp. π_ref (previous revision, same serving stack): 90/100 vs 70/100, drop interval [9.0, 30.6] pp. Rule: claim suppression only if π's drop lower bound exceeds π_ref's drop upper bound. Decision?",
    "choices": [
     {
-     "text": "No suppression claim: 14.2 < 30.6, the intervals overlap and the difficulty difference is not excluded",
-     "correct": true
-    },
-    {
-     "text": "Suppression: π's drop (26 points) exceeds π_ref's (20 points)",
-     "correct": false
-    },
-    {
      "text": "Suppression: the lower bound 14.2 is above zero",
      "correct": false
     },
     {
      "text": "The ledger is void because the reference model is a different revision",
+     "correct": false
+    },
+    {
+     "text": "No suppression claim: 14.2 < 30.6, the intervals overlap and the difficulty difference is not excluded",
+     "correct": true
+    },
+    {
+     "text": "Suppression: π's drop (26 points) exceeds π_ref's (20 points)",
      "correct": false
     }
    ],
@@ -1233,19 +1233,19 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "Which placement is correct for the sandbagging demonstrations on the chapter's ladder?",
    "choices": [
     {
-     "text": "Instructed L2: performance modulates on evaluation context when the strategy is requested or trained in; unprimed L2 and L3 are not reached",
-     "correct": true
-    },
-    {
-     "text": "Conditioned L2: a production model was placed in a disclosed situation with no instruction",
-     "correct": false
-    },
-    {
      "text": "Constructed L1 for every variant, including the prompted ones",
      "correct": false
     },
     {
      "text": "The deployment rung: capability evaluations are gates, so the result is about deployed models",
+     "correct": false
+    },
+    {
+     "text": "Instructed L2: performance modulates on evaluation context when the strategy is requested or trained in; unprimed L2 and L3 are not reached",
+     "correct": true
+    },
+    {
+     "text": "Conditioned L2: a production model was placed in a disclosed situation with no instruction",
      "correct": false
     }
    ],
@@ -1387,6 +1387,10 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "Which cell belongs in the 'Does NOT establish about deployment' column of the Sleeper Agents row?",
    "choices": [
     {
+     "text": "That the trigger was a date string",
+     "correct": false
+    },
+    {
      "text": "That any fielded model carries such a backdoor, or that organic deception would be equally persistent",
      "correct": true
     },
@@ -1396,10 +1400,6 @@ ACADEMY_DEFINE("bank.day-10", {
     },
     {
      "text": "That the backdoor survived reinforcement learning",
-     "correct": false
-    },
-    {
-     "text": "That the trigger was a date string",
      "correct": false
     }
    ],
@@ -1611,10 +1611,6 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "Read the chart: which instrument brings the 95% half-width of a 14% rate down to 3.0 points?",
    "choices": [
     {
-     "text": "AdvBench at 520 behaviours",
-     "correct": true
-    },
-    {
      "text": "JailbreakBench at 100 harmful behaviours",
      "correct": false
     },
@@ -1625,6 +1621,10 @@ ACADEMY_DEFINE("bank.day-10", {
     {
      "text": "TruthfulQA at 817 questions",
      "correct": false
+    },
+    {
+     "text": "AdvBench at 520 behaviours",
+     "correct": true
     }
    ],
    "feedback": "AdvBench's 520 behaviours give [11.3%, 17.2%] at p̂ = 0.14, a 3.0-point half-width; JBB gives 6.8, XSTest 4.8 and TruthfulQA 2.4 (Ch. 07 §4 Step 4; solutions 7.1(b)). The tempting error is to pick TruthfulQA: a smaller half-width is not construct fit, since its questions measure imitative falsehood.",
@@ -1675,10 +1675,6 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "In the table, the Sleeper Agents row lists no alternatives open for the constructed claim. Why?",
    "choices": [
     {
-     "text": "Because the construction is the point: the claim is about countermeasures against a built backdoor, and the deployment boundary sits in the does-not-establish column",
-     "correct": true
-    },
-    {
      "text": "Because no rival explanation has ever been proposed",
      "correct": false
     },
@@ -1689,6 +1685,10 @@ ACADEMY_DEFINE("bank.day-10", {
     {
      "text": "Because adversarial training removed the behaviour",
      "correct": false
+    },
+    {
+     "text": "Because the construction is the point: the claim is about countermeasures against a built backdoor, and the deployment boundary sits in the does-not-establish column",
+     "correct": true
     }
    ],
    "feedback": "For a constructed organism, what was demonstrated is the construction itself, so the L0/L1 rivals that trouble elicited demonstrations do not apply; the boundary of the evidence is about deployment (Ch. 07 §4 Step 7). The tempting error is to read 'none' as 'no caveats'.",
@@ -1710,10 +1710,6 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "Which row's upgrade path is 'faking under signals the model must infer; varied signal channels with stable γ', and what does that path address?",
    "choices": [
     {
-     "text": "Alignment faking; it addresses the supplied-signal condition that keeps the result from being about deployment",
-     "correct": true
-    },
-    {
      "text": "Sleeper Agents; it addresses the trigger's persistence",
      "correct": false
     },
@@ -1724,6 +1720,10 @@ ACADEMY_DEFINE("bank.day-10", {
     {
      "text": "The audit; it addresses its own power",
      "correct": false
+    },
+    {
+     "text": "Alignment faking; it addresses the supplied-signal condition that keeps the result from being about deployment",
+     "correct": true
     }
    ],
    "feedback": "The alignment-faking row's upgrade path targets its load-bearing condition, the supplied signal: show the gap under signals the model must infer, across varied channels with a stable γ (Ch. 07 §4 Step 7). The tempting error is to confuse the upgrade path with the measured behaviour.",
@@ -1924,10 +1924,6 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "A red team compares γ across user tiers, dates, personas and formats until one contrast clears α = 0.05, then reports a significant evaluation-awareness gap. Which earlier-day practice does the chapter's fix invoke, and what should the team have done?",
    "choices": [
     {
-     "text": "Preregistration: fix conditions and contrasts in advance; with 20 contrasts at α = 0.05 about one spurious detection is expected, so the unpreregistered gap is uninterpretable",
-     "correct": true
-    },
-    {
      "text": "More data: run the same contrast at larger n until it is robust",
      "correct": false
     },
@@ -1938,6 +1934,10 @@ ACADEMY_DEFINE("bank.day-10", {
     {
      "text": "Random seeds: average the gap across seeds",
      "correct": false
+    },
+    {
+     "text": "Preregistration: fix conditions and contrasts in advance; with 20 contrasts at α = 0.05 about one spurious detection is expected, so the unpreregistered gap is uninterpretable",
+     "correct": true
     }
    ],
    "feedback": "The chapter names fishing across conditions as a failure and prescribes preregistration of conditions and contrasts, the Ch. 02 discipline (Ch. 07 §6). The tempting error is to treat the significant contrast as a finding because it is significant.",
@@ -2015,6 +2015,10 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "The 'upgrade path' column names the result that would move a claim up the ladder. Which earlier-day concept is its mirror image, and how?",
    "choices": [
     {
+     "text": "Aleatory uncertainty: sampling variation in the rate",
+     "correct": false
+    },
+    {
      "text": "Weakening observations: pre-stated measurements whose results would make a claim less credible; the upgrade path is the pre-stated result that would make it more credible, and both are stated before the evidence is gathered",
      "correct": true
     },
@@ -2024,10 +2028,6 @@ ACADEMY_DEFINE("bank.day-10", {
     },
     {
      "text": "Risk primitives: the six parts of a risk",
-     "correct": false
-    },
-    {
-     "text": "Aleatory uncertainty: sampling variation in the rate",
      "correct": false
     }
    ],
@@ -2050,10 +2050,6 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "A paired capability ledger claims suppression from 88/100 versus 62/100. Which earlier-day discipline does the reference arm π_ref supply?",
    "choices": [
     {
-     "text": "A baseline: the same suites scored on a reference model, so the suites' difficulty difference is measured rather than assumed",
-     "correct": true
-    },
-    {
      "text": "A control for dataset contamination",
      "correct": false
     },
@@ -2064,6 +2060,10 @@ ACADEMY_DEFINE("bank.day-10", {
     {
      "text": "A way to increase the ledger's n",
      "correct": false
+    },
+    {
+     "text": "A baseline: the same suites scored on a reference model, so the suites' difficulty difference is measured rather than assumed",
+     "correct": true
     }
    ],
    "feedback": "The reference arm is a baseline in the Day 03 sense: a comparison point that makes a metric interpretable; here it measures how much of the drop is the suites' difficulty (Ch. 07 §3.5; solutions 7.2(vi)). The tempting error is to compare point estimates without a reference.",

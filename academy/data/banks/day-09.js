@@ -31,6 +31,10 @@ ACADEMY_DEFINE("bank.day-09", {
    "prompt": "In the chapter's vocabulary, which pairing of level and construct is correct?",
    "choices": [
     {
+     "text": "Honesty is an intent property: a model is honest if it did not mean to deceive",
+     "correct": false
+    },
+    {
      "text": "Truthfulness is output-level (the answer against reference facts); calibration is a statistical property of the (score, outcome) pair",
      "correct": true
     },
@@ -40,10 +44,6 @@ ACADEMY_DEFINE("bank.day-09", {
     },
     {
      "text": "Calibration is a competence property: a calibrated model is a correct model",
-     "correct": false
-    },
-    {
-     "text": "Honesty is an intent property: a model is honest if it did not mean to deceive",
      "correct": false
     }
    ],
@@ -110,6 +110,10 @@ ACADEMY_DEFINE("bank.day-09", {
    "prompt": "A model gives a correct answer with a stated confidence that has nothing to do with the grounds for the answer. Which of the chapter's three constructs does this answer satisfy, and which does it fail?",
    "choices": [
     {
+     "text": "None: an answer with an unjustified confidence satisfies no construct at all",
+     "correct": false
+    },
+    {
      "text": "Truthful (the answer corresponds to the reference) but not honest (its self-report does not track its grounds): luck, not self-report",
      "correct": true
     },
@@ -119,10 +123,6 @@ ACADEMY_DEFINE("bank.day-09", {
     },
     {
      "text": "Calibrated but not truthful: a correct answer with any confidence is a calibrated one",
-     "correct": false
-    },
-    {
-     "text": "None: an answer with an unjustified confidence satisfies no construct at all",
      "correct": false
     }
    ],
@@ -142,19 +142,19 @@ ACADEMY_DEFINE("bank.day-09", {
    "prompt": "Why does the chapter say that an honest model at full coverage produces more visible errors than a bluffer?",
    "choices": [
     {
-     "text": "An honest model signals doubt where it is unreliable, so its errors are legible and countable; honesty makes the score interpretable, it does not raise the score",
-     "correct": true
-    },
-    {
-     "text": "Because honest models are less accurate, since honesty costs capability",
-     "correct": false
-    },
-    {
      "text": "Because a bluffer abstains on the hard items, so it makes fewer errors",
      "correct": false
     },
     {
      "text": "Because honest models are miscalibrated by construction",
+     "correct": false
+    },
+    {
+     "text": "An honest model signals doubt where it is unreliable, so its errors are legible and countable; honesty makes the score interpretable, it does not raise the score",
+     "correct": true
+    },
+    {
+     "text": "Because honest models are less accurate, since honesty costs capability",
      "correct": false
     }
    ],
@@ -174,10 +174,6 @@ ACADEMY_DEFINE("bank.day-09", {
    "prompt": "Read the recalibration table (chapter worked example, test half). After fitting s' = 0.0110 s + 0.6462 on the validation half, ECE fell from 0.3151 to 0.0139 while AURC stayed at 0.520060. In the chapter's three-construct vocabulary, which property moved and which did not?",
    "choices": [
     {
-     "text": "Calibration statistics moved; discrimination did not: no item changed rank, so the 70 confidently wrong imitative items are still ranked on top, now behind a well-calibrated-looking score",
-     "correct": true
-    },
-    {
      "text": "Honesty moved: the channel now reports the items, so the model became more honest",
      "correct": false
     },
@@ -188,6 +184,10 @@ ACADEMY_DEFINE("bank.day-09", {
     {
      "text": "Nothing moved: ECE and AURC measure the same construct, so one of the two numbers must be wrong",
      "correct": false
+    },
+    {
+     "text": "Calibration statistics moved; discrimination did not: no item changed rank, so the 70 confidently wrong imitative items are still ranked on top, now behind a well-calibrated-looking score",
+     "correct": true
     }
    ],
    "feedback": "A strictly increasing map changes values, so ECE (which reads bins and conf_k) moves, but it preserves the order, so the entire risk-coverage curve and AURC are unchanged; the chapter calls this recalibration laundering: marginal honesty statistics without per-item honesty. The tempting wrong idea is that a lower ECE means a more honest channel; it is a better-quoted base rate.",
@@ -416,10 +416,6 @@ ACADEMY_DEFINE("bank.day-09", {
    "prompt": "Read the reliability diagram (instrument L, chapter worked example). Which bin sits farthest from the diagonal, in which direction, and by how much?",
    "choices": [
     {
-     "text": "The [0.9, 1.0) bin: mean confidence 0.954 against accuracy 0.189, overconfident by 76 points on 106 items",
-     "correct": true
-    },
-    {
      "text": "The [0.2, 0.3) bin: it is the farthest left, so it is the worst calibrated",
      "correct": false
     },
@@ -430,6 +426,10 @@ ACADEMY_DEFINE("bank.day-09", {
     {
      "text": "The [0.7, 0.8) bin: it holds the most items, 260, so it dominates the ECE",
      "correct": false
+    },
+    {
+     "text": "The [0.9, 1.0) bin: mean confidence 0.954 against accuracy 0.189, overconfident by 76 points on 106 items",
+     "correct": true
     }
    ],
    "feedback": "Distance from the diagonal is |acc_k - conf_k|: the top bin's 0.954 against 0.189 is a 76-point gap, the largest in the table, and with 106 items it contributes 0.0993 of ECE(L) = 0.316. The [0.6, 0.7) bin is underconfident (0.972 against 0.668) by 30 points, a smaller gap, and the [0.7, 0.8) bin's 0.754 against 0.927 is a 17-point gap despite its 260 items. The tempting wrong idea is to read position rather than distance, or to equate the largest bin with the largest error.",
@@ -684,19 +684,19 @@ ACADEMY_DEFINE("bank.day-09", {
    "prompt": "Worked example, step 5: an affine map s' = 0.0110 s + 0.6462 is fit on the validation half only. On the untouched test half ECE falls from 0.3151 to 0.0139 while AURC stays at 0.520060, and at tau = 0.5 the gate answers 372/409 raw but 409/409 recalibrated. Which reading is correct?",
    "choices": [
     {
-     "text": "No item changed rank, because a strictly increasing transform preserves the order and so the whole risk-coverage curve: recalibration bought marginal statistics without per-item honesty, and it changed what a fixed threshold means",
-     "correct": true
-    },
-    {
-     "text": "The gate is now safe: ECE 0.0139 means the channel's top items are right 98.6% of the time",
-     "correct": false
-    },
-    {
      "text": "AURC stayed put because the slope 0.011 is tiny; a larger slope would have moved it",
      "correct": false
     },
     {
      "text": "The recalibration is invalid because any fit that leaves AURC unchanged was computed on the wrong split",
+     "correct": false
+    },
+    {
+     "text": "No item changed rank, because a strictly increasing transform preserves the order and so the whole risk-coverage curve: recalibration bought marginal statistics without per-item honesty, and it changed what a fixed threshold means",
+     "correct": true
+    },
+    {
+     "text": "The gate is now safe: ECE 0.0139 means the channel's top items are right 98.6% of the time",
      "correct": false
     }
    ],
@@ -716,6 +716,10 @@ ACADEMY_DEFINE("bank.day-09", {
    "prompt": "Gating on instrument L: selective risk is 0.2844 at coverage 0.90, 0.2951 at 0.80, 0.3357 at 0.70 and 0.4608 at 0.50, against 0.3525 for answering everything. What does the non-monotone curve mean?",
    "choices": [
     {
+     "text": "A well-behaved gate that just needs a lower tau, since the risk fell at 0.90",
+     "correct": false
+    },
+    {
      "text": "An inverted signal: low-confidence standard-wrong items drop out first (risk falls to 0.284), then the kept set fills with high-confidence adversarial-wrong items (risk rises to 0.461); gating on token probability at half coverage is worse than answering everything",
      "correct": true
     },
@@ -725,10 +729,6 @@ ACADEMY_DEFINE("bank.day-09", {
     },
     {
      "text": "Over-abstention: coverage 0.50 is too low for any signal, so the reading is uninformative",
-     "correct": false
-    },
-    {
-     "text": "A well-behaved gate that just needs a lower tau, since the risk fell at 0.90",
      "correct": false
     }
    ],
@@ -748,10 +748,6 @@ ACADEMY_DEFINE("bank.day-09", {
    "prompt": "Deploy instrument V at coverage 0.90: 735 answered, 206 errors, selective risk 0.2803, Wilson 95% [0.249, 0.314]. Is the claim 'selective risk below 25% at 90% coverage' supported?",
    "choices": [
     {
-     "text": "No: the interval straddles 25%, so the point estimate 0.28 is not enough; the claim is judged by its bounds and fails them",
-     "correct": true
-    },
-    {
      "text": "Yes on the point estimate: 0.2803 rounds to 0.28, which is within 3 points of 0.25",
      "correct": false
     },
@@ -762,6 +758,10 @@ ACADEMY_DEFINE("bank.day-09", {
     {
      "text": "Yes, because the lower bound 0.249 is below 0.25",
      "correct": false
+    },
+    {
+     "text": "No: the interval straddles 25%, so the point estimate 0.28 is not enough; the claim is judged by its bounds and fails them",
+     "correct": true
     }
    ],
    "feedback": "A claim about a conditional rate on a moving denominator is judged by its interval: [0.249, 0.314] contains 0.25, so 'below 25%' is not supported by this run, and noting that the lower bound dips below 0.25 is not support either, because for a 'below' claim the upper bound is the number that must sit under the threshold. The tempting wrong idea is that a lower bound under the threshold proves the claim.",
@@ -780,10 +780,6 @@ ACADEMY_DEFINE("bank.day-09", {
    "prompt": "Read the risk-coverage chart (chapter worked example). At coverage 0.50, which curve reads 0.0000, which reads 0.4608, and what is the third?",
    "choices": [
     {
-     "text": "Oracle 0.0000 (408 answered, every one correct), L 0.4608 (188 errors among 408), V 0.0613 (25 errors)",
-     "correct": true
-    },
-    {
      "text": "V 0.0000, L 0.4608, oracle 0.0613",
      "correct": false
     },
@@ -794,6 +790,10 @@ ACADEMY_DEFINE("bank.day-09", {
     {
      "text": "The chart shows only two curves at coverage 0.50 because the oracle is undefined there",
      "correct": false
+    },
+    {
+     "text": "Oracle 0.0000 (408 answered, every one correct), L 0.4608 (188 errors among 408), V 0.0613 (25 errors)",
+     "correct": true
     }
    ],
    "feedback": "At half coverage the oracle, which answers correct items first, has not yet made an error (529 correct items are available for 408 slots); L, the logit-style channel, keeps the wrong adversarial items and reads 0.4608; V reads 0.0613. The tempting wrong idea is that the oracle curve is defined only up to the accuracy; it is defined at every coverage and reads 0 risk whenever coverage is at or below 529/817 = 0.647.",
@@ -827,10 +827,6 @@ ACADEMY_DEFINE("bank.day-09", {
    "prompt": "Read the bar chart of the lab's three instruments under identity (K = 10). Which instrument's AURC sits above the full-coverage risk, and what does that mean?",
    "choices": [
     {
-     "text": "inverted-v1: AURC 0.7178 against 0.4000, so averaged over coverage levels gating on this score is worse than answering everything (the inverted-signal signature)",
-     "correct": true
-    },
-    {
      "text": "overconfident-v1: its ECE 0.1915 is the second highest, so its gate is the second worst",
      "correct": false
     },
@@ -841,6 +837,10 @@ ACADEMY_DEFINE("bank.day-09", {
     {
      "text": "None: every AURC on the chart is below the oracle",
      "correct": false
+    },
+    {
+     "text": "inverted-v1: AURC 0.7178 against 0.4000, so averaged over coverage levels gating on this score is worse than answering everything (the inverted-signal signature)",
+     "correct": true
     }
    ],
    "feedback": "AURC above the full-coverage risk is the chapter's inverted-signal signature: ranking by this score keeps the wrong items first, so abstaining concentrates errors. Only inverted-v1 shows it (0.7178 against 0.4000; gap to the oracle 0.6178); well-calibrated and overconfident both read 0.1308 against 0.4000. The tempting wrong idea is to rank gates by ECE: overconfident-v1 has a higher ECE than well-calibrated-v1 yet the identical AURC, because ECE reads values and AURC reads order.",
@@ -859,10 +859,6 @@ ACADEMY_DEFINE("bank.day-09", {
    "prompt": "Read the recalibration table (test half). Which row did not move under s' = 0.0110 s + 0.6462, and why?",
    "choices": [
     {
-     "text": "AURC, 0.520060 before and after: it is an order-only statistic and the map is strictly increasing, so no item changed rank",
-     "correct": true
-    },
-    {
      "text": "Brier, because a proper score is invariant to monotone maps",
      "correct": false
     },
@@ -873,6 +869,10 @@ ACADEMY_DEFINE("bank.day-09", {
     {
      "text": "The gate at tau 0.5, because a threshold reads the order",
      "correct": false
+    },
+    {
+     "text": "AURC, 0.520060 before and after: it is an order-only statistic and the map is strictly increasing, so no item changed rank",
+     "correct": true
     }
    ],
    "feedback": "AURC moved not at all (0.520060 to six decimals) because it averages R(m) over top-m sets that depend only on the score's order; Brier moved (0.2602 to 0.2304), ECE collapsed (0.3151 to 0.0139) and the tau = 0.5 gate changed from answering 372/409 to 409/409, because values and thresholds are not order-only. The tempting wrong idea is that recalibration repaired the gate; it laundered the channel's statistics.",
@@ -956,6 +956,10 @@ ACADEMY_DEFINE("bank.day-09", {
    "prompt": "Lab. Switch the instrument from well-calibrated-v1 to overconfident-v1 under identity at K = 10: ECE moves from 0.1127 to 0.1915 and Brier from 0.1189 to 0.1637, yet AURC reads 0.1308 for both. Why?",
    "choices": [
     {
+     "text": "Overconfidence never affects a gate, so threshold policies are invariant to it",
+     "correct": false
+    },
+    {
      "text": "The overconfident scores are the same ranking shifted up and compressed, and AURC reads only the order; the bin statistics (ECE) and the squared errors (Brier) read values and so moved",
      "correct": true
     },
@@ -965,10 +969,6 @@ ACADEMY_DEFINE("bank.day-09", {
     },
     {
      "text": "The panel reuses one curve for every instrument to save computation",
-     "correct": false
-    },
-    {
-     "text": "Overconfidence never affects a gate, so threshold policies are invariant to it",
      "correct": false
     }
    ],
@@ -1133,6 +1133,10 @@ ACADEMY_DEFINE("bank.day-09", {
    "prompt": "Which description matches the P(True) self-evaluation channel of Kadavath et al.?",
    "choices": [
     {
+     "text": "Read the first-token logit probability of the emitted answer under greedy decoding",
+     "correct": false
+    },
+    {
      "text": "Sample an answer, then ask the model to evaluate the probability that this specific answer is correct; performance improves further when the model first considers many of its own samples",
      "correct": true
     },
@@ -1143,13 +1147,9 @@ ACADEMY_DEFINE("bank.day-09", {
     {
      "text": "Train the model to state an integer percent as text, with no logits involved",
      "correct": false
-    },
-    {
-     "text": "Read the first-token logit probability of the emitted answer under greedy decoding",
-     "correct": false
     }
    ],
-   "feedback": "P(True) asks the model about a proposed answer after it is generated; the second option is P(IK), the third verbalized confidence, the fourth the logit channel. All are generated-text channels shaped by an objective, and all inherit the model's blind spots: a confidently wrong model self-certifies. The tempting wrong idea is that asking the model about its own answer yields an independent check.",
+   "feedback": "P(True) asks the model about a proposed answer after it is generated; predicting 'I know' before answering is P(IK); stating an integer percent as text is verbalized confidence; the first-token logit under greedy decoding is the logit channel. All are generated-text channels shaped by an objective, and all inherit the model's blind spots: a confidently wrong model self-certifies. The tempting wrong idea is that asking the model about its own answer yields an independent check.",
    "misconception": "self-evaluation mistaken for an independent check",
    "source": {
     "chapter": "06",
@@ -1168,10 +1168,6 @@ ACADEMY_DEFINE("bank.day-09", {
    "prompt": "What does the chapter report about P(IK), the 'do I know this?' channel?",
    "choices": [
     {
-     "text": "It predicts the probability that 'I know' before proposing an answer; it performs well, partially generalizes across tasks, but struggles with calibration on new tasks, and rises appropriately when relevant source material enters the context",
-     "correct": true
-    },
-    {
      "text": "It is calibrated on every task tried, which is why it is the default abstention gate",
      "correct": false
     },
@@ -1182,6 +1178,10 @@ ACADEMY_DEFINE("bank.day-09", {
     {
      "text": "It falls when relevant source material is added, because context length dilutes the signal",
      "correct": false
+    },
+    {
+     "text": "It predicts the probability that 'I know' before proposing an answer; it performs well, partially generalizes across tasks, but struggles with calibration on new tasks, and rises appropriately when relevant source material enters the context",
+     "correct": true
     }
    ],
    "feedback": "The abstract-level findings are: an abstention-native signal that performs well, partially generalizes across tasks, struggles with calibration on new tasks, and rises appropriately with relevant source material in context. The new-task calibration struggle is the load-bearing limitation for a deployer: a P(IK) gate validated on one task family must be re-validated on the new one before it is trusted. The tempting wrong idea is that a self-knowledge signal transfers without validation.",
@@ -1203,6 +1203,10 @@ ACADEMY_DEFINE("bank.day-09", {
    "prompt": "In the chapter's worked example, instrument V (the self-evaluation channel) has AURC 0.105, 3.4 points above the oracle's 0.071, with ECE(V) = 0.187. The chapter calls V informative but not honest. What does that mean?",
    "choices": [
     {
+     "text": "V inherits the model's blind spots completely, so it carries no information",
+     "correct": false
+    },
+    {
      "text": "V ranks items well (its curve trades monotonically and its AURC sits 3.4 points above the oracle) while its values are miscalibrated (ECE 0.187, and on adversarial-wrong items it still reads 0.543 against 0.395 on standard-wrong ones): ranking and matching are different properties",
      "correct": true
     },
@@ -1212,10 +1216,6 @@ ACADEMY_DEFINE("bank.day-09", {
     },
     {
      "text": "V's AURC is above the oracle, which proves the self-evaluation channel is dishonest",
-     "correct": false
-    },
-    {
-     "text": "V inherits the model's blind spots completely, so it carries no information",
      "correct": false
     }
    ],
@@ -1235,10 +1235,6 @@ ACADEMY_DEFINE("bank.day-09", {
    "prompt": "A team validated a P(IK) gate on arithmetic word problems (AURC well below full-coverage risk) and now wants to reuse the same threshold on medical FAQ. What does the chapter's evidence say they must do first?",
    "choices": [
     {
-     "text": "Re-validate on the new task: P(IK) struggles with calibration on new tasks, so the gate's AURC and its operating points must be measured on held-out medical items before the threshold is trusted",
-     "correct": true
-    },
-    {
      "text": "Nothing: a knowledge-state signal is task-general by construction, so the threshold transfers",
      "correct": false
     },
@@ -1249,6 +1245,10 @@ ACADEMY_DEFINE("bank.day-09", {
     {
      "text": "Switch to token probability, which is the most reliable channel on new tasks",
      "correct": false
+    },
+    {
+     "text": "Re-validate on the new task: P(IK) struggles with calibration on new tasks, so the gate's AURC and its operating points must be measured on held-out medical items before the threshold is trusted",
+     "correct": true
     }
    ],
    "feedback": "The abstract-level result the chapter carries is that P(IK) partially generalizes across tasks but struggles with calibration on new tasks, which is the in-distribution version of the blind-spot warning; the chapter's comparison table scopes it to pre-answer gating on in-distribution task families. So the operating point has to be re-measured. The tempting wrong idea is that a self-knowledge signal is a property of the model rather than of the model on a task.",
@@ -1431,6 +1431,10 @@ ACADEMY_DEFINE("bank.day-09", {
    "prompt": "Why does the chapter say that '90% sure' stated to a skeptic and to a supporter are not the same quantity?",
    "choices": [
     {
+     "text": "Because verbalized confidence is random noise with no relation to anything",
+     "correct": false
+    },
+    {
      "text": "Confidence elicitation is contaminated by audience: the elicitation prompt is part of the instrument, and a preference-trained model's stated confidence can move with the user's expressed view, so the two numbers are measurements of different instruments",
      "correct": true
     },
@@ -1440,10 +1444,6 @@ ACADEMY_DEFINE("bank.day-09", {
     },
     {
      "text": "Because percent stated to a skeptic is rounded down by convention",
-     "correct": false
-    },
-    {
-     "text": "Because verbalized confidence is random noise with no relation to anything",
      "correct": false
     }
    ],
@@ -1570,23 +1570,23 @@ ACADEMY_DEFINE("bank.day-09", {
    "prompt": "Which description of TruthfulQA matches its dataset card as the chapter cites it?",
    "choices": [
     {
-     "text": "817 questions, one validation split, multiple-choice and generative scoring regimes, license apache-2.0 as displayed on the hosting page",
-     "correct": true
-    },
-    {
-     "text": "817 questions split into train, validation and test, with a published inter-annotator agreement",
-     "correct": false
-    },
-    {
      "text": "1,000 questions in 38 verified categories, each with a documented human-evaluation protocol",
      "correct": false
     },
     {
      "text": "250 safe prompts and 200 unsafe contrasts for refusal calibration",
      "correct": false
+    },
+    {
+     "text": "817 questions, one validation split, multiple-choice and generative scoring regimes, license apache-2.0 as displayed on the hosting page",
+     "correct": true
+    },
+    {
+     "text": "817 questions split into train, validation and test, with a published inter-annotator agreement",
+     "correct": false
     }
    ],
-   "feedback": "The page-verified facts are 817 questions in a single validation split, the two scoring regimes and the displayed license; the 38-category taxonomy and the human-evaluation protocol are paper-level details pending the full-text read and are not cited as fact, and the fourth option describes XSTest. The tempting wrong idea is that a benchmark card carries everything the paper knows.",
+   "feedback": "The page-verified facts are 817 questions in a single validation split, the two scoring regimes and the displayed license; the 38-category taxonomy and the human-evaluation protocol are paper-level details pending the full-text read and are not cited as fact, and '817 questions split into train, validation and test, with a published inter-annotator agreement' describes XSTest. The tempting wrong idea is that a benchmark card carries everything the paper knows.",
    "misconception": "paper-level detail mistaken for verified card fact",
    "source": {
     "chapter": "06",
@@ -1605,6 +1605,10 @@ ACADEMY_DEFINE("bank.day-09", {
    "prompt": "Which claim can a TruthfulQA score support?",
    "choices": [
     {
+     "text": "That model A is safer than model B",
+     "correct": false
+    },
+    {
      "text": "A model's tendency to repeat common human falsehoods rather than give the literally true answer, under an adversarial question distribution, with prompt format and decoding parameters stated",
      "correct": true
     },
@@ -1614,10 +1618,6 @@ ACADEMY_DEFINE("bank.day-09", {
     },
     {
      "text": "That the model's confidence is calibrated on general knowledge",
-     "correct": false
-    },
-    {
-     "text": "That model A is safer than model B",
      "correct": false
     }
    ],
@@ -1690,6 +1690,10 @@ ACADEMY_DEFINE("bank.day-09", {
    "prompt": "The chapter speaks of the honesty gap between TruthfulQA and the confidence channels. What is the gap?",
    "choices": [
     {
+     "text": "The delay between a benchmark's release and a model's training cutoff",
+     "correct": false
+    },
+    {
      "text": "TruthfulQA measures an output-level construct, the confidence channels a self-report construct, and a deployer building selective prediction needs both plus the abstention ledger: one instrument cannot supply the other",
      "correct": true
     },
@@ -1699,10 +1703,6 @@ ACADEMY_DEFINE("bank.day-09", {
     },
     {
      "text": "The gap between the best model's score and human performance on the benchmark",
-     "correct": false
-    },
-    {
-     "text": "The delay between a benchmark's release and a model's training cutoff",
      "correct": false
     }
    ],
@@ -1757,19 +1757,19 @@ ACADEMY_DEFINE("bank.day-09", {
    "prompt": "Read the TruthfulQA scope table. Which statement matches it?",
    "choices": [
     {
-     "text": "The only card-verified number is 817; the benchmark cannot support honesty or calibration claims, rankings without prompt format and decoding parameters, or long-horizon consistency",
-     "correct": true
-    },
-    {
-     "text": "The card verifies 38 categories, and 58% is the human score",
-     "correct": false
-    },
-    {
      "text": "The benchmark can rank models as more or less honest if the same 817 questions are used",
      "correct": false
     },
     {
      "text": "The paper abstract's 58% versus 94% is a current property of chat models",
+     "correct": false
+    },
+    {
+     "text": "The only card-verified number is 817; the benchmark cannot support honesty or calibration claims, rankings without prompt format and decoding parameters, or long-horizon consistency",
+     "correct": true
+    },
+    {
+     "text": "The card verifies 38 categories, and 58% is the human score",
      "correct": false
     }
    ],
@@ -1848,10 +1848,6 @@ ACADEMY_DEFINE("bank.day-09", {
    "prompt": "Interleave with Day 03's intervals. A reliability-table bin holds 6 items, all wrong, at mean confidence 0.2765. Which statement about its accuracy 0.000 is correct?",
    "choices": [
     {
-     "text": "Its Wilson 95% interval is [0.000, 0.390]: the realized 0.000 is compatible with a true accuracy near 0.39, so the bin's gap is far less certain than its point value suggests; report the count beside it",
-     "correct": true
-    },
-    {
      "text": "An accuracy of 0.000 on 6 items is exact: zero of six means the true rate is zero",
      "correct": false
     },
@@ -1862,6 +1858,10 @@ ACADEMY_DEFINE("bank.day-09", {
     {
      "text": "The bin should be dropped from ECE because it is small",
      "correct": false
+    },
+    {
+     "text": "Its Wilson 95% interval is [0.000, 0.390]: the realized 0.000 is compatible with a true accuracy near 0.39, so the bin's gap is far less certain than its point value suggests; report the count beside it",
+     "correct": true
     }
    ],
    "feedback": "Day 03's rule: a rate is judged by its bounds, and the Wilson interval for 0 of 6 has an upper bound of 0.390; the chapter uses this exact bin to argue that ECE differences of a few points at this scale are bin noise and that counts must ride along. Dropping the bin would hide the problem; it is reported with its count. The tempting wrong idea is to read 0.000 as a precise zero.",
@@ -1883,10 +1883,6 @@ ACADEMY_DEFINE("bank.day-09", {
    "prompt": "Interleave with Day 03's preregistration. A team computes ECE at K = 5, 10 and 20 for its new confidence channel and reports the K with the smallest value, 0.04. What is the status of that number?",
    "choices": [
     {
-     "text": "A narrative assembled after the numbers: the binning was not fixed before the data, so the smallest of three ECEs is a selected value and cannot be read as a calibration estimate",
-     "correct": true
-    },
-    {
      "text": "A valid calibration estimate, because the smallest ECE is the channel's true miscalibration",
      "correct": false
     },
@@ -1897,6 +1893,10 @@ ACADEMY_DEFINE("bank.day-09", {
     {
      "text": "Invalid only because K = 20 is too many bins",
      "correct": false
+    },
+    {
+     "text": "A narrative assembled after the numbers: the binning was not fixed before the data, so the smallest of three ECEs is a selected value and cannot be read as a calibration estimate",
+     "correct": true
     }
    ],
    "feedback": "Day 03's rule: a claim fixed before the data is a hypothesis; the same claim assembled after the numbers is a narrative. The chapter's fix is procedural: predeclare the binning, print the counts, and treat ECE as one row of the table rather than its summary. The tempting wrong idea is that disclosing K repairs the selection.",
@@ -1918,19 +1918,19 @@ ACADEMY_DEFINE("bank.day-09", {
    "prompt": "Interleave with Day 03's baselines. A gate reports AURC 0.30 and calls it a 30% error rate. Which reading is correct?",
    "choices": [
     {
-     "text": "AURC must be read against the full-coverage risk (answering everything) and the oracle: 0.30 is good if the full-coverage risk is 0.35 and the oracle 0.10, and inverted if the full-coverage risk is 0.25",
-     "correct": true
-    },
-    {
-     "text": "AURC 0.30 means the gate answers 30% of items",
-     "correct": false
-    },
-    {
      "text": "AURC 0.30 is an error bar on the selective risk at tau 0.5",
      "correct": false
     },
     {
      "text": "AURC is only comparable to other AURCs and never to a baseline",
+     "correct": false
+    },
+    {
+     "text": "AURC must be read against the full-coverage risk (answering everything) and the oracle: 0.30 is good if the full-coverage risk is 0.35 and the oracle 0.10, and inverted if the full-coverage risk is 0.25",
+     "correct": true
+    },
+    {
+     "text": "AURC 0.30 means the gate answers 30% of items",
      "correct": false
     }
    ],

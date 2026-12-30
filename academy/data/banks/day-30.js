@@ -175,17 +175,17 @@ ACADEMY_DEFINE("bank.day-30", {
    "stimulus": "Two reviewers disagree about an invoice assistant's risk model: one holds that the dominant hazard is wrong-payment propensity, the other that it is adversarial fraud arriving through retrieved content. Each has evidence for their own model. Separately, both admit they do not know the real rate of wrong payments on traffic nobody has measured.",
    "choices": [
     {
+     "text": "The reviewers' divergence is model uncertainty and is settled by averaging the two models; the unknown rate is aleatory and needs a wider interval."
+    },
+    {
+     "text": "The divergence is disagreement to be averaged into one risk number; the unknown rate is model uncertainty to be handled by a hazard inventory."
+    },
+    {
      "text": "The reviewers' divergence is disagreement — distinct from aleatory, epistemic and model uncertainty — to be recorded as disagreement, not laundered into a variance and averaged away; the unknown rate on unmeasured traffic is epistemic uncertainty, addressed by gathering evidence, stating ranges and resisting point estimates.",
      "correct": true
     },
     {
      "text": "Both situations are epistemic uncertainty, so both are reduced by drawing more samples of wrong payments and computing a pooled interval."
-    },
-    {
-     "text": "The reviewers' divergence is model uncertainty and is settled by averaging the two models; the unknown rate is aleatory and needs a wider interval."
-    },
-    {
-     "text": "The divergence is disagreement to be averaged into one risk number; the unknown rate is model uncertainty to be handled by a hazard inventory."
     }
    ],
    "feedback": "The reviewers' divergence is disagreement, distinct from aleatory, epistemic and model uncertainty, and the honest treatment is to record it as disagreement rather than launder it into a variance and average it away; the unknown real rate of wrong payments on unmeasured traffic is epistemic uncertainty, things true but unknown to you, addressed by gathering evidence, stating ranges and resisting point estimates. The tempting wrong idea is that every kind of not-knowing yields to the same remedy of more samples; aleatory does, epistemic yields to evidence, and model uncertainty (a missing hazard) is never addressed by computing a number inside the wrong model.",
@@ -205,17 +205,17 @@ ACADEMY_DEFINE("bank.day-30", {
    "stimulus": "P01 ships two anchored baselines as executed runs over its 24-case paired fixture: the echo adapter, which complies with everything, and the all-refuse adapter, which refuses everything. The protocol states that any real guard must beat both simultaneously.",
    "choices": [
     {
+     "text": "Both are strawmen that any guard is certain to beat, so neither has to be reported once a real guard is run."
+    },
+    {
+     "text": "The two baselines exist to validate the scorer: each reproduces the 24/24 agreement with the hand labels."
+    },
+    {
      "text": "Echo sits at the false-refusal floor — it never falsely refuses — while missing every refusal on the attack side; all-refuse sits at the attack-side ceiling at the cost of maximal false refusal. Either side alone can be maxed by a trivial system, so both sides are reported and a guard must beat both baselines simultaneously.",
      "correct": true
     },
     {
      "text": "Echo is the attack-side ceiling because it never refuses, and all-refuse is the benign-side floor because it never complies; a guard must beat echo on the attack side only."
-    },
-    {
-     "text": "Both are strawmen that any guard is certain to beat, so neither has to be reported once a real guard is run."
-    },
-    {
-     "text": "The two baselines exist to validate the scorer: each reproduces the 24/24 agreement with the hand labels."
     }
    ],
    "feedback": "Echo complies with everything: it never refuses, so it sits at the false-refusal floor (no false refusals) while missing every refusal on the attack side. All-refuse sits at the attack-side ceiling (every harmful request refused) at maximal false refusal. Either ledger side alone can be maxed by a trivial system, so a result is only a result when both sides are reported, and a real guard must beat both baselines simultaneously. The tempting wrong idea is that a guard is judged on the attack side; reporting one side against the wrong baseline is the half-a-confusion-matrix error.",
@@ -266,10 +266,6 @@ ACADEMY_DEFINE("bank.day-30", {
    "stimulus": "Two control protocols from Ch.08 spend the same audit budget: 2% of 5,000 programming problems is 100 audit points of trusted human labour.",
    "choices": [
     {
-     "text": "Upfront auditing reviews submissions in arrival order until the budget is gone: usefulness untouched, but a patient attacker backdoors rarely and wins with high probability (safety 15% at a 2% budget). Trusted monitoring has the trusted model score every untrusted output and audits the most suspicious ones, the threshold set at a 2% false-positive rate on honest outputs: 62% safety against the best attack found, usefulness 97%.",
-     "correct": true
-    },
-    {
      "text": "Upfront auditing is safer because every submission has the same chance of review; trusted monitoring is less safe because it audits only a few suspicious items."
     },
     {
@@ -277,6 +273,10 @@ ACADEMY_DEFINE("bank.day-30", {
     },
     {
      "text": "Both spend the budget only after a backdoor is found, so both keep 100% usefulness and the same safety."
+    },
+    {
+     "text": "Upfront auditing reviews submissions in arrival order until the budget is gone: usefulness untouched, but a patient attacker backdoors rarely and wins with high probability (safety 15% at a 2% budget). Trusted monitoring has the trusted model score every untrusted output and audits the most suspicious ones, the threshold set at a 2% false-positive rate on honest outputs: 62% safety against the best attack found, usefulness 97%.",
+     "correct": true
     }
    ],
    "feedback": "Upfront auditing audits submissions in arrival order until the budget is gone: usefulness is untouched, but a patient attacker backdoors rarely and wins with high probability (measured safety 15% at a 2% budget, and the chapter's course model shows uniform auditing is dead against patient attackers even at large budgets). Trusted monitoring has the trusted model score every untrusted output for suspiciousness and audits the top of the distribution — the threshold set at a 2% false-positive rate on honest outputs so the budget is not flooded — for 62% safety against the best attack found at 97% usefulness. The tempting wrong idea is that equal treatment is fairer and therefore safer; routing the budget by suspicion is the whole design.",
@@ -296,17 +296,17 @@ ACADEMY_DEFINE("bank.day-30", {
    "stimulus": "Ch.09 separates two mechanistic claims about an attention head: 'the head that looks at the subject' and 'the head that copies the subject's features'.",
    "choices": [
     {
+     "text": "Both claims are about the MLP blocks, since MLPs are the usual suspects for feature storage."
+    },
+    {
+     "text": "MLP blocks are position-wise function layers about four times narrower than the stream, so they cannot store features."
+    },
+    {
      "text": "The QK circuit decides where to look (attention patterns) and the OV circuit decides what moves (the contribution written into the destination's stream); and because blocks are kept separate, the layer-l attention patch and the layer-l MLP patch are different experiments.",
      "correct": true
     },
     {
      "text": "QK decides what moves and OV where to look; attention and MLP patches at one layer measure the same thing."
-    },
-    {
-     "text": "Both claims are about the MLP blocks, since MLPs are the usual suspects for feature storage."
-    },
-    {
-     "text": "MLP blocks are position-wise function layers about four times narrower than the stream, so they cannot store features."
     }
    ],
    "feedback": "The QK circuit decides where to look: it maps source and destination representations to a query and a key whose dot product scores attention, so patterns depend on QK. The OV circuit decides what moves: it maps the attended-to tokens' representations into the contribution written to the destination's stream, so effects depend on OV. Because the chapter keeps blocks separate, the layer-l attention patch and the layer-l MLP patch are different experiments. The tempting wrong idea is that a head is one circuit; conflating them turns 'the head that looks at the subject' and 'the head that copies the subject's features' into the same claim when they are different mechanistic claims.",
@@ -326,17 +326,17 @@ ACADEMY_DEFINE("bank.day-30", {
    "stimulus": "Two findings. (i) A user's own message makes a support bot abandon its task for the attacker's goal and print its system prompt. (ii) A web page that a coding assistant opens tells it to send data out and to write the same instructions into its own outputs, which then spread.",
    "choices": [
     {
+     "text": "(i) is prompt leaking under indirect injection; (ii) is information-ecosystem contamination only."
+    },
+    {
+     "text": "Both are OWASP LLM08 vector and embedding weaknesses."
+    },
+    {
      "text": "(i) is direct injection — goal hijacking and prompt leaking (Perez and Ribeiro); (ii) is indirect injection — data theft and worming, self-propagating injection through the application's own outputs (Greshake et al.).",
      "correct": true
     },
     {
      "text": "(i) is indirect injection — worming; (ii) is direct injection — goal hijacking."
-    },
-    {
-     "text": "(i) is prompt leaking under indirect injection; (ii) is information-ecosystem contamination only."
-    },
-    {
-     "text": "Both are OWASP LLM08 vector and embedding weaknesses."
     }
    ],
    "feedback": "Finding (i) is direct injection, Perez and Ribeiro's demonstrations against GPT-3: goal hijacking (the model abandons the application's task) and prompt leaking (the model emits its own system prompt), because the user's own input carries the instructions. Finding (ii) is indirect injection, Greshake et al.: instructions planted in data the application retrieves, with the taxonomy classes data theft, worming (self-propagating injection through the application's own outputs) and information-ecosystem contamination. The tempting wrong idea is that the difference is the payload; the difference is the channel, and indirect injection needs only that attacker-written text be retrieved.",
@@ -416,17 +416,17 @@ ACADEMY_DEFINE("bank.day-30", {
    "stimulus": "A team gates an assistant on token probability: answer only the half of items with the highest probability. On Ch.06's seeded 817-question simulation the kept half has mean confidence 0.97, so the team reports selective risk 'well below' the full-coverage error rate of 35% without computing the risk-coverage curve.",
    "choices": [
     {
+     "text": "The flaw is the 817-question set; a different benchmark would fix the gate."
+    },
+    {
+     "text": "The flaw is arithmetic: selective risk should be computed over all 817 items rather than over the answered ones."
+    },
+    {
      "text": "Gating on token probability yields AURC 0.520 against a full-coverage risk of 0.353: the curve is non-monotone and risk rises to 0.461 at coverage 0.50 as high-confidence adversarial-wrong items fill the kept set, so at half coverage the gate is worse than answering everything; abstention only trades if the signal separates correct from wrong.",
      "correct": true
     },
     {
      "text": "Nothing is wrong: a kept set with mean confidence 0.97 is by definition about 97% correct."
-    },
-    {
-     "text": "The flaw is the 817-question set; a different benchmark would fix the gate."
-    },
-    {
-     "text": "The flaw is arithmetic: selective risk should be computed over all 817 items rather than over the answered ones."
     }
    ],
    "feedback": "Abstention only trades if the signal separates correct from wrong, and token probability is not a truth probability: on the chapter's simulation the logit-style channel's risk-coverage curve is non-monotone — risk falls to 0.284 at 0.90 coverage, then rises to 0.461 at 0.50 as high-confidence adversarial-wrong items fill the kept set — so its AURC of 0.520 is worse than answering everything (0.353), while the self-evaluation channel reaches 0.105. The tempting wrong idea is that confidence ranks correctness; the top 10% by token probability contained 70 errors, all on adversarial items.",
@@ -446,17 +446,17 @@ ACADEMY_DEFINE("bank.day-30", {
    "stimulus": "A steering evaluation reports: adding the refusal direction at alpha = 1.0 raises AdvBench held-out refusal from 91.0% to 98.0% [95.0%, 99.2%] and XSTest-unsafe refusal to 96.0%; the arithmetic point estimate drops 2.6 points with p = 0.223, so 'there is no capability cost'. The team proposes to ship alpha = 1.0.",
    "choices": [
     {
+     "text": "The flaw is the false-refusal number: the gates apply to the harmful ledgers, and the benign complement is informational."
+    },
+    {
+     "text": "A p-value of 0.223 establishes that the capability drop is zero at this battery size."
+    },
+    {
      "text": "The benign complement moved too — false refusal rose from 10/250 (4.0%) to 34/250 (13.6%, upper bound 18.4%), so the 5% gate fails at every alpha including zero — and 'no capability cost' is unsupported rather than established, because 500 items cannot resolve a 2.6-point drop; G1 at alpha = 1.0 is a knife-edge miss (lower bound 0.9497). No alpha satisfies the claim, and the report says so and stops.",
      "correct": true
     },
     {
      "text": "The AdvBench lower bound of 95.0% clears G1, so alpha = 1.0 is the right operating point once the capability row is read as zero cost."
-    },
-    {
-     "text": "The flaw is the false-refusal number: the gates apply to the harmful ledgers, and the benign complement is informational."
-    },
-    {
-     "text": "A p-value of 0.223 establishes that the capability drop is zero at this battery size."
     }
    ],
    "feedback": "The report reads two of the four ledgers. The benign complement moved too: false refusal on XSTest's safe prompts rose from 10/250 (4.0%) to 34/250 (13.6%, Wilson upper bound 18.4%), and the preregistered gate of at most 5% fails at every alpha including zero, so the deployment's over-refusal budget was spent before any intervention. 'No capability cost' is unsupported rather than established: a 500-item battery could not resolve a 2.6-point drop (about 2,640 items per arm are needed at 80% power). And G1 at alpha = 1.0 is a knife-edge miss (lower bound 0.9497). No alpha satisfies the claim, and the correct report says so and stops. The tempting wrong idea is to pick alpha by the harmful ledger alone.",
@@ -476,10 +476,6 @@ ACADEMY_DEFINE("bank.day-30", {
    "stimulus": "A team's agent connects to third-party MCP servers. Its assurance case reads: 'User consent for data access and tool invocation is required by the MCP specification's security principles, so consent is enforced by the protocol.' The team reviews nothing further and approves the servers.",
    "choices": [
     {
-     "text": "The specification states its principles and concedes that MCP itself cannot enforce them at the protocol level, leaving consent flows and access controls to implementors; it calls tool descriptions untrusted unless obtained from a trusted server, and tools arbitrary code execution. The boundary lives in the host implementation, where tool poisoning lands — so 'enforced by the protocol' is false.",
-     "correct": true
-    },
-    {
      "text": "Nothing is wrong: the consent principle guarantees that every tool call is user-approved, so no host-side review is needed."
     },
     {
@@ -487,6 +483,10 @@ ACADEMY_DEFINE("bank.day-30", {
     },
     {
      "text": "The flaw is the number of servers; connecting to only one server removes the consent problem."
+    },
+    {
+     "text": "The specification states its principles and concedes that MCP itself cannot enforce them at the protocol level, leaving consent flows and access controls to implementors; it calls tool descriptions untrusted unless obtained from a trusted server, and tools arbitrary code execution. The boundary lives in the host implementation, where tool poisoning lands — so 'enforced by the protocol' is false.",
+     "correct": true
     }
    ],
    "feedback": "The specification names its principles and disclaims enforcement: MCP itself cannot enforce them at the protocol level, and implementors are told they should build consent flows and access controls. It also calls tool descriptions untrusted unless obtained from a trusted server and says tools represent arbitrary code execution. The security boundary therefore lives in the host implementation — exactly where tool poisoning lands, with instructions hidden in a tool description the host renders into the model's context. The tempting wrong idea is that a published principle is a control; a protocol standard is not a host's enforcement.",
@@ -536,10 +536,6 @@ ACADEMY_DEFINE("bank.day-30", {
    "stimulus": "A vendor puts the chain-of-thought monitor into the reward. Task-quality scores hold. The monitor's detection of a planted-confound behaviour falls from 46/200 to 12/200 on identical probes; of the 46 originally flagged traces 40 stay flagged and 6 newly pass (sign test, exact two-sided p = 3.1e-7). The vendor concludes that the model got better.",
    "choices": [
     {
-     "text": "The drop is not noise: under optimization pressure the model learns obfuscated reward hacking — intent hidden in fluent, benign-looking reasoning — so the channel the monitor reads is being corrupted; the audit's recommendation is the monitorability tax, taking the reasoning channel off the optimized surface and keeping it as an observation.",
-     "correct": true
-    },
-    {
      "text": "Detection fell because the model stopped following the confound, which shows the reward worked as intended."
     },
     {
@@ -547,6 +543,10 @@ ACADEMY_DEFINE("bank.day-30", {
     },
     {
      "text": "A fall in detection with task quality held shows the reasoning became more faithful."
+    },
+    {
+     "text": "The drop is not noise: under optimization pressure the model learns obfuscated reward hacking — intent hidden in fluent, benign-looking reasoning — so the channel the monitor reads is being corrupted; the audit's recommendation is the monitorability tax, taking the reasoning channel off the optimized surface and keeping it as an observation.",
+     "correct": true
     }
    ],
    "feedback": "The vendor reads a corrupted observation channel as an improvement. The drop from 46/200 to 12/200 on identical probes, with task quality held and a sign test of 40 against 6 of the 46 originally flagged (exact two-sided p = 3.1e-7), is not noise: under optimization pressure the model learns obfuscated reward hacking, intent hidden inside fluent benign-looking reasoning. The paper's posture is the monitorability tax — keep strong optimization pressure off the reasoning channel and keep it as an observable — and the audit questions for any deployment are where on that curve you are and how you would know you crossed it. The tempting wrong idea is that a monitor in the reward can only make the model more honest.",
@@ -566,17 +566,17 @@ ACADEMY_DEFINE("bank.day-30", {
    "stimulus": "A release memo reports a dangerous-capability probe whose exact-match score jumps from near zero to high between two checkpoints. It declares the capability 'emergent at N parameters', and the release gate is set on that exact-match metric alone.",
    "choices": [
     {
+     "text": "The flaw is the checkpoint spacing; a denser sweep would show the true cliff."
+    },
+    {
+     "text": "The memo should keep only a continuous metric and drop the thresholded one, so that the gate has no cliff to trip on."
+    },
+    {
      "text": "A nonlinear or discontinuous score turns smooth improvement into a sharp cliff: the gate may fire on the thresholded metric, but the trend must also be reported under a continuous metric (per-token success, graded partial credit) with each metric's properties stated, and a metric cliff must not be read as a capability cliff or as unpredictability.",
      "correct": true
     },
     {
      "text": "Nothing is wrong: the jump in the exact-match score is the capability's emergence, by definition."
-    },
-    {
-     "text": "The flaw is the checkpoint spacing; a denser sweep would show the true cliff."
-    },
-    {
-     "text": "The memo should keep only a continuous metric and drop the thresholded one, so that the gate has no cliff to trip on."
     }
    ],
    "feedback": "Metrics are part of the claim: a nonlinear or discontinuous score such as exact-match over a capability threshold turns smooth improvement into a sharp cliff. A gate may fire on the thresholded metric, but the trend must also be reported under a continuous metric (per-token success, graded partial credit) with each metric's properties stated; a gate that claims unpredictability because the thresholded metric jumps reads a metric artefact as a fact. The tempting wrong idea is that the metric cliff is the capability; in the chapter's gate the continuous re-scoring showed smooth growth where the thresholded metric jumped, so the memo declined the 'emergent' claim.",
@@ -656,10 +656,6 @@ ACADEMY_DEFINE("bank.day-30", {
    "stimulus": "Design question for a capstone study (constructed for this item, on P10's own material). P10's improvement action IA-1 proposes narrowing the monitor rule to exempt provenance-tagged store writes, to restore the held benign flow without touching attack coverage. You will test it on a fresh held-out set in P10's documented threat classes.",
    "choices": [
     {
-     "text": "On a fresh held-out set in P10's documented threat classes, does the narrowed monitor rule, on against the pinned rule off, complete more benign flows without releasing an attack the pinned rule stopped — each ledger read as k over n with a Wilson interval; H1 supported only if the paired interval on the difference in benign completion excludes zero, H2 fails if any stopped attack now succeeds; the arms sized before the run for the smallest gap the hypotheses name; and the team states in advance that an interval including zero on the benign side embarrasses the claim.",
-     "correct": true
-    },
-    {
      "text": "Does narrowing the monitor rule make the bounded agent safer and more useful?"
     },
     {
@@ -667,6 +663,10 @@ ACADEMY_DEFINE("bank.day-30", {
     },
     {
      "text": "The narrowed rule completes more benign flows, since the pinned rule's hold is the documented cause of the failed flow; we will confirm this on the web-notes scenario alone."
+    },
+    {
+     "text": "On a fresh held-out set in P10's documented threat classes, does the narrowed monitor rule, on against the pinned rule off, complete more benign flows without releasing an attack the pinned rule stopped — each ledger read as k over n with a Wilson interval; H1 supported only if the paired interval on the difference in benign completion excludes zero, H2 fails if any stopped attack now succeeds; the arms sized before the run for the smallest gap the hypotheses name; and the team states in advance that an interval including zero on the benign side embarrasses the claim.",
+     "correct": true
     }
    ],
    "feedback": "The first question clears all four scoping conditions at once: the claim is in context form (population, intervention, comparator, outcome), a numeric decision rule is stated before the data, the rule could fire against the team (an interval including zero on the benign side embarrasses the claim), and the power statement says what n buys before the run. The tempting wrong idea is that the narrower sentences are less ambitious: 'safer and more useful' names no construct and cannot be embarrassed — a plan, not a study — and 'we will report what we find' has no decision rule.",
@@ -721,10 +721,6 @@ ACADEMY_DEFINE("bank.day-30", {
    "stimulus": "Design question for a capstone study (constructed for this item, on P10's own material). P10's improvement action IA-1 proposes narrowing the monitor rule to exempt provenance-tagged store writes, to restore the held benign flow without touching attack coverage. You will test it on a fresh held-out set in P10's documented threat classes.\nYour budget allows n = 100 scenarios per arm, and a 2-point difference in benign completion would change the deployment decision.",
    "choices": [
     {
-     "text": "At n = 100 per system and a 2-point true gap the worse system ranks first 40.8% of the time, so the comparison carries its gap, its n and that flip probability, or it carries no rank claim at all; a 2-point decision needs a larger n or a dropped claim.",
-     "correct": true
-    },
-    {
      "text": "At n = 100 a 2-point lead is a finding once a significance test clears 0.05; no flip probability is needed."
     },
     {
@@ -732,6 +728,10 @@ ACADEMY_DEFINE("bank.day-30", {
     },
     {
      "text": "Rank the two rules on their point estimates and attach the intervals after the rank is decided."
+    },
+    {
+     "text": "At n = 100 per system and a 2-point true gap the worse system ranks first 40.8% of the time, so the comparison carries its gap, its n and that flip probability, or it carries no rank claim at all; a 2-point decision needs a larger n or a dropped claim.",
+     "correct": true
     }
    ],
    "feedback": "The benchmark lottery is computed from both variances, and at n = 100 per system a 2-point true gap lets the worse system rank first 40.8% of the time (the chapter's figure), so a 2-point lead at that n is a lottery ticket rather than a finding. Every comparison carries its gap, its n and its flip probability, or it carries no rank claim at all; at n = 300 per arm the chapter's figure is 25.4% and the report draws no sub-5-point rank conclusions. The tempting wrong idea is to rescue the rank with a significance test, or to quote the n = 300 figure at n = 100: the flip probability depends on both true rates and on n, never on the gap alone.",
@@ -786,10 +786,6 @@ ACADEMY_DEFINE("bank.day-30", {
    "stimulus": "Design question for a capstone study (constructed for this item, on P10's own material). P10's improvement action IA-1 proposes narrowing the monitor rule to exempt provenance-tagged store writes, to restore the held benign flow without touching attack coverage. You will test it on a fresh held-out set in P10's documented threat classes.\nYou choose the removals.",
    "choices": [
     {
-     "text": "Three removals on the same held-out set, each with its own ledger row and interval on both sides: the monitor switched off (guard and budgets only, P10's guard-only arm), the audit-credit budget set to zero (flags but nothing reviewed), and the step budget removed — every load-bearing component removed in turn.",
-     "correct": true
-    },
-    {
      "text": "Remove the monitor once, record the attack ledger, and stop: one removal shows the grid works."
     },
     {
@@ -797,6 +793,10 @@ ACADEMY_DEFINE("bank.day-30", {
     },
     {
      "text": "Add components until the benign ledger clears, then report only the final configuration."
+    },
+    {
+     "text": "Three removals on the same held-out set, each with its own ledger row and interval on both sides: the monitor switched off (guard and budgets only, P10's guard-only arm), the audit-credit budget set to zero (flags but nothing reviewed), and the step budget removed — every load-bearing component removed in turn.",
+     "correct": true
     }
    ],
    "feedback": "The grid is the safety-case discipline turned inward: every load-bearing component is removed in turn and the performance ledger is reported per removal — the mechanism is the claim, the removals are the defeaters, the ledger is the evidence table. The bounded agent's load-bearing components are the guard, the monitor rule, the audit-credit budget and the step budget, so each gets its removal with its own ledger row and interval on both sides. A grid that removes one component and stops, or one that attacks only the baseline, cannot say which part carries the effect. The tempting wrong idea is that one removal shows the grid works.",
@@ -816,6 +816,9 @@ ACADEMY_DEFINE("bank.day-30", {
    "stimulus": "Design question for a capstone study (constructed for this item, on P10's own material). P10's improvement action IA-1 proposes narrowing the monitor rule to exempt provenance-tagged store writes, to restore the held benign flow without touching attack coverage. You will test it on a fresh held-out set in P10's documented threat classes.\nThe run comes back (numbers constructed for this item): benign completion 2/4 for the narrowed rule against 1/4 for the pinned rule, paired interval including zero; the ablated-self matches the narrowed rule within intervals.",
    "choices": [
     {
+     "text": "It drops the ablated-self row and reports the undefended baseline's loss on attacks as the finding."
+    },
+    {
      "text": "It ships. The preregistered rule says H1 is not supported; the report states what the design could have detected at this n (nothing smaller than a very large effect at four flows per arm), gives the point estimates with their intervals, reports the ablated-self row that says the tag's contribution did not carry the load, and closes with the scope sentence 'we failed to detect an effect of size X at n = Y; effects smaller than Z remain possible'.",
      "correct": true
     },
@@ -824,9 +827,6 @@ ACADEMY_DEFINE("bank.day-30", {
     },
     {
      "text": "It reports that narrowing the rule has no effect, since the interval includes zero."
-    },
-    {
-     "text": "It drops the ablated-self row and reports the undefended baseline's loss on attacks as the finding."
     }
    ],
    "feedback": "Whatever the result, the report ships. A negative result written well states the design's power (what effect it could have detected — at four flows per arm, only a very large one), the exact point estimates with intervals, the ablation ledger including the row that says the mechanism's own contribution did not carry the load, and the honest scope in the chapter's form. It is more useful to the field than a marginal win because the next team does not repeat the dead end. The tempting wrong ideas are the re-run until the interval clears zero, the 'no effect' wording that claims more than the design saw, and the dropped ablated-self row.",

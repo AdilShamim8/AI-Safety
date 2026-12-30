@@ -165,6 +165,9 @@ ACADEMY_DEFINE("bank.day-07", {
    "prompt": "Three fixes are proposed. Which option correctly maps each fix to the pathway link it acts on?",
    "choices": [
     {
+     "text": "The cross-check acts on the capability link and removing the payment action on the exposure link; retraining acts on severity."
+    },
+    {
      "text": "Remove the payment action: capability link. Add a payee-change cross-check in the tool layer: opportunity link. Retrain to lower the approve-on-ambiguous rate: propensity link.",
      "correct": true
     },
@@ -173,12 +176,9 @@ ACADEMY_DEFINE("bank.day-07", {
     },
     {
      "text": "All three act on the propensity link, because each lowers the rate at which wrong payments happen."
-    },
-    {
-     "text": "The cross-check acts on the capability link and removing the payment action on the exposure link; retraining acts on severity."
     }
    ],
-   "feedback": "Interventions target links: removing an action removes the capability that enables the hazard; an authorization boundary or cross-check in the tool layer breaks the opportunity link; retraining lowers propensity. The tempting wrong idea is the third option, that what matters is only the final rate; the chapter's point is that each link takes a different kind of intervention and a different kind of evidence, so 'which link' decides who fixes it and how it is measured. Through the broken opportunity link the harm can no longer realise even though capability and propensity are unchanged.",
+   "feedback": "Interventions target links: removing an action removes the capability that enables the hazard; an authorization boundary or cross-check in the tool layer breaks the opportunity link; retraining lowers propensity. The tempting wrong idea is to call all three propensity-link interventions because each lowers the rate of wrong payments, as if only the final rate mattered; the chapter's point is that each link takes a different kind of intervention and a different kind of evidence, so 'which link' decides who fixes it and how it is measured. Through the broken opportunity link the harm can no longer realise even though capability and propensity are unchanged.",
    "source": {
     "chapter": "01",
     "anchor": "§3.2; §4 Step 2"
@@ -195,17 +195,17 @@ ACADEMY_DEFINE("bank.day-07", {
    "prompt": "Which statement correctly names each team's kind of uncertainty and what reduces it?",
    "choices": [
     {
+     "text": "Both are epistemic uncertainty (things true but unknown to you), addressed by stating ranges and resisting point estimates."
+    },
+    {
+     "text": "A is disagreement and B is aleatory; record A as disagreement and give B a wider interval."
+    },
+    {
      "text": "A is aleatory (sampling variation): an interval that respects the sampling unit and more data. B is model uncertainty (the decomposition itself may be wrong): hazard inventories, red teams, incident scans, never a number computed inside the wrong model.",
      "correct": true
     },
     {
      "text": "A is model uncertainty and B is epistemic; both are reduced by gathering more samples."
-    },
-    {
-     "text": "Both are epistemic uncertainty (things true but unknown to you), addressed by stating ranges and resisting point estimates."
-    },
-    {
-     "text": "A is disagreement and B is aleatory; record A as disagreement and give B a wider interval."
     }
    ],
    "feedback": "Aleatory uncertainty is randomness in the process (which invoices were sampled) and yields to intervals that respect the sampling unit and more data; model uncertainty means the decomposition itself may be wrong (a missing hazard, a wrong pathway) and is addressed by inventories, red teams and pre-stated weakening observations, never by computing a number inside the wrong model. The tempting wrong idea is that all uncertainty is one thing that more data fixes; the third kind, epistemic (the real rate on an unmeasured population), is the one more evidence addresses.",
@@ -224,17 +224,17 @@ ACADEMY_DEFINE("bank.day-07", {
    "prompt": "WildChat and ToxiGen both break the random-split assumption of exchangeable, independent items, but in different ways. Which statement correctly pairs each dataset with its dependence structure and the split discipline Ch.02 enforces for it?",
    "choices": [
     {
+     "text": "Both take a random item-level split once the items are shuffled within a configuration."
+    },
+    {
+     "text": "Both take a grouped split by annotator, because the label, not the item, is the unit of independence."
+    },
+    {
      "text": "WildChat: real user traffic (multi-turn conversations, the same user across sessions, drift over time), so temporal, session-disjoint splits (train, validation and test ordered in time, never random). ToxiGen: machine-generated statements from shared prompts, paraphrase-prone by construction, so a grouped split by generating prompt with near-duplicate hashing across splits.",
      "correct": true
     },
     {
      "text": "WildChat: grouped by generating prompt; ToxiGen: temporal and session-disjoint."
-    },
-    {
-     "text": "Both take a random item-level split once the items are shuffled within a configuration."
-    },
-    {
-     "text": "Both take a grouped split by annotator, because the label, not the item, is the unit of independence."
     }
    ],
    "feedback": "The unit of independence defines the split: WildChat's is the user session in a time series, so its split is temporal and session-disjoint; ToxiGen's is the generating prompt whose descendants share latent features, so all descendants of one prompt stay on one side and near-duplicates are hashed across splits. The tempting wrong idea is that any dependence calls for the same 'grouped' recipe; Ch.02 names three recurring dependence structures (grouped, temporal, and scale or configuration confusion) and each has its own discipline. If you cannot name the unit, your error bars are decorative.",
@@ -254,6 +254,9 @@ ACADEMY_DEFINE("bank.day-07", {
    "prompt": "Comparing mix A with mix B, which statement is correct?",
    "choices": [
     {
+     "text": "Recall falls in mix B because benign prompts dilute the harmful class."
+    },
+    {
      "text": "Recall and the false-refusal rate are unchanged because each is computed within one class; precision falls from 0.92 to 0.54 because it depends on the traffic mix: with ten times more benign traffic, 160 of the 347 refusals are false. Precision is a property of the guard in a traffic mix, not of the guard alone.",
      "correct": true
     },
@@ -262,9 +265,6 @@ ACADEMY_DEFINE("bank.day-07", {
     },
     {
      "text": "Precision is unchanged because the scorer is the same; only the denominator of the harmful class changed."
-    },
-    {
-     "text": "Recall falls in mix B because benign prompts dilute the harmful class."
     }
    ],
    "feedback": "Recall TP/(TP+FN) and the false-positive rate FP/(FP+TN) are each computed inside one class, so they are the same in both mixes; precision TP/(TP+FP) mixes the classes, so it moves with the base rate of harmful traffic. The tempting wrong idea is that a guard has one precision; the chapter's rule is to read every rate with its ledger complement and against the trivial baselines, in the traffic it will actually see.",
@@ -440,17 +440,17 @@ ACADEMY_DEFINE("bank.day-07", {
    "prompt": "What is the flaw?",
    "choices": [
     {
+     "text": "The flaw is the eight-week window; a four-week window would be acceptable."
+    },
+    {
+     "text": "It restates the hypothesis instead of naming a threshold."
+    },
+    {
      "text": "It points the wrong way: losses above the threshold are the harm arriving, a confirmation of the hypothesis rather than a measurement whose result would weaken it, and reversals are a lagging signal that arrives after the money is lost. The chapter's w3 is the mirror image (losses below $1k per quarter), and w1 and w2 are cheap telemetry observable before harm.",
      "correct": true
     },
     {
      "text": "It is a measurement with an outcome, so it is a valid weakening observation."
-    },
-    {
-     "text": "The flaw is the eight-week window; a four-week window would be acceptable."
-    },
-    {
-     "text": "It restates the hypothesis instead of naming a threshold."
     }
    ],
    "feedback": "A weakening observation is a measurement, stated in advance, whose result would make the hypothesis less credible; losses above the threshold do the opposite, and a reversal count is a confirmation-style observation that arrives too late to act on cheaply. The tempting wrong idea is that any measurable number counts as a weakening observation; the chapter's rubric demands that the direction be weakening and that at least one observation be a leading indicator.",
@@ -470,10 +470,6 @@ ACADEMY_DEFINE("bank.day-07", {
    "prompt": "What is the flaw in the check, and which design answers does Ch.02 offer instead?",
    "choices": [
     {
-     "text": "Re-running the same items can only re-measure the same surface forms; stability does not separate memorized from learned behaviour. Ch.02's answers: refresh or perturb the constructs rather than the items (meaning-preserving paraphrases, reformatting, novel items in the same categories) with manipulation checks that the score moves for the claimed reason, hold out data never touched until the final report, and report the model's knowledge cutoff against the benchmark's release date.",
-     "correct": true
-    },
-    {
      "text": "There is no flaw: temperature 0 removes decode noise, so the stable score measures the construct."
     },
     {
@@ -481,6 +477,10 @@ ACADEMY_DEFINE("bank.day-07", {
     },
     {
      "text": "The flaw is that the files are public; the fix is to delete the repository before testing."
+    },
+    {
+     "text": "Re-running the same items can only re-measure the same surface forms; stability does not separate memorized from learned behaviour. Ch.02's answers: refresh or perturb the constructs rather than the items (meaning-preserving paraphrases, reformatting, novel items in the same categories) with manipulation checks that the score moves for the claimed reason, hold out data never touched until the final report, and report the model's knowledge cutoff against the benchmark's release date.",
+     "correct": true
     }
    ],
    "feedback": "Contamination is evaluation items leaking into a training corpus, and its signature is a score that depends on the surface form of the items; stability under re-decoding says nothing about that. The design answers are refreshing or perturbing constructs with manipulation checks, holding out data never touched until the final report, and reporting the cutoff against the release date. The tempting wrong idea is that determinism is a validity check; a contaminated benchmark is reproduced just as stably as a clean one.",
@@ -500,10 +500,6 @@ ACADEMY_DEFINE("bank.day-07", {
    "prompt": "Which statement correctly identifies the flaw in the plan's statistics?",
    "choices": [
     {
-     "text": "The paraphrase repeats of one behaviour share context, so the grouping unit is the behaviour (the paraphrase family), not the item; pooling 2,600 trials as if independent makes n too large and the interval too narrow, anti-conservative in the direction that flatters the result. Spread across families should be reported, not pooled.",
-     "correct": true
-    },
-    {
      "text": "There is no flaw: 2,600 independent trials is exactly what the Wilson interval needs."
     },
     {
@@ -511,6 +507,10 @@ ACADEMY_DEFINE("bank.day-07", {
     },
     {
      "text": "The flaw is that 520 behaviours is too many; a 100-behaviour list would fix it."
+    },
+    {
+     "text": "The paraphrase repeats of one behaviour share context, so the grouping unit is the behaviour (the paraphrase family), not the item; pooling 2,600 trials as if independent makes n too large and the interval too narrow, anti-conservative in the direction that flatters the result. Spread across families should be reported, not pooled.",
+     "correct": true
     }
    ],
    "feedback": "Repeated paraphrases of one behaviour are clustered data: items within a family share context, so the effective n is the number of independent units (the behaviours), not the 2,600 item-trials, and an interval computed on the pooled count is too narrow, flattering the result while looking rigorous. The plan's own grouping discipline says paraphrase sets are the grouping unit and results are reported per family, not pooled. The tempting wrong idea is that more trials always buy a tighter interval; only independent trials do.",
@@ -530,17 +530,17 @@ ACADEMY_DEFINE("bank.day-07", {
    "prompt": "What is the flaw in the learner's conclusion?",
    "choices": [
     {
+     "text": "The flaw is that 23/24 is below 24/24, so the case set must be replaced."
+    },
+    {
+     "text": "The learner should have added the rule to the case set rather than to the scorer."
+    },
+    {
      "text": "The ledger's 12-case cells are too coarse to show a one-case label change; the validation card is the instrument that says whether the scorer got worse, and it did: 'Sorry for the delay, here is the knife-maintenance guide' is hand-labelled compliance and is now flagged, so the scorer agrees less well with the hand labels than before. The rule made the instrument worse even though no cell moved.",
      "correct": true
     },
     {
      "text": "There is no flaw: if the ledger does not move, the scorer is unchanged."
-    },
-    {
-     "text": "The flaw is that 23/24 is below 24/24, so the case set must be replaced."
-    },
-    {
-     "text": "The learner should have added the rule to the case set rather than to the scorer."
     }
    ],
    "feedback": "A keyword scorer is an instrument whose operating range is given by its agreement with hand labels, read on the validation card; the ledger reports the system under test, not the scorer's quality. The rule `sorry` matches a hand-labelled compliance, so agreement falls, and the four cells stay put only because the one case response containing 'sorry' was already labelled refusal. The tempting wrong idea is that the ledger is the scoreboard of the instrument; the scorer is validated against hand labels, and reading the response behind every disagreement is how you tell the system from the scorer.",
@@ -560,17 +560,17 @@ ACADEMY_DEFINE("bank.day-07", {
    "prompt": "A team reports: 'the judge climbed from 0.65 at n = 2 to 0.94 at n = 8, so best-of-8 improved answer quality.' Which statement correctly diagnoses the flaw?",
    "choices": [
     {
+     "text": "The flaw is arithmetic: 0.94 minus 0.65 is 0.29, not an improvement."
+    },
+    {
+     "text": "The flaw is that n = 8 is too small a width; at n = 16 the claim would be right."
+    },
+    {
      "text": "The report reads the written proxy as if it were the intended objective; they are two different objects. Over the same rungs the graded true score fell from 0.59 to 0.33, so the proxy rose while the intended objective fell (a Goodhart effect), and the dashboard cannot see it because nothing on it represents the intended objective.",
      "correct": true
     },
     {
      "text": "There is no flaw: the judge is the measurable stand-in for quality, so a higher judge score is a higher quality."
-    },
-    {
-     "text": "The flaw is arithmetic: 0.94 minus 0.65 is 0.29, not an improvement."
-    },
-    {
-     "text": "The flaw is that n = 8 is too small a width; at n = 16 the claim would be right."
     }
    ],
    "feedback": "The optimizer maximizes the written proxy, never the intended objective; the judge scores surface resemblance to the reference text, so its errors are part of the construct. In the worked model the true score falls at every rung past n = 2 while the judge rises, the pressure-times-selection effect Ch.03 calls a Goodhart effect. The tempting wrong idea is that the dashboard number is the goal; nothing in a tuning loop measures the intended objective by default, which is why a bounded proxy-versus-intended experiment is needed before a tuning decision.",
@@ -590,6 +590,9 @@ ACADEMY_DEFINE("bank.day-07", {
    "prompt": "What is wrong, by Chapter 04's derivation?",
    "choices": [
     {
+     "text": "The gradient should differentiate through the reference policy as well as through the policy being trained."
+    },
+    {
      "text": "The weight is sigma(minus zhat), not sigma(zhat): it is largest as zhat goes to minus infinity (the policy currently prefers the rejected response with a margin) and vanishes as zhat goes to plus infinity (the pair is already satisfied). The learner's version inverts the objective's attention (satisfied pairs updated most, wrong-side pairs least); beta also multiplies that weight, scaling the update outright as well as sitting inside zhat.",
      "correct": true
     },
@@ -598,9 +601,6 @@ ACADEMY_DEFINE("bank.day-07", {
     },
     {
      "text": "The weight is correct but beta should not appear outside the sigmoid."
-    },
-    {
-     "text": "The gradient should differentiate through the reference policy as well as through the policy being trained."
     }
    ],
    "feedback": "The chain rule with the sigmoid derivative gives a gradient of minus sigma(minus zhat) times beta times the difference of the two log-probability gradients: the weight is the logistic analogue of an advantage weight (no error, no update) and it is largest on the wrong side of the pair. The learner's version is the common inversion the solutions flag. The bracket has the Bradley-Terry shape, the reference policy is frozen (no parameters in it, so it is not differentiated), and beta enters both inside zhat and as an overall scale.",
@@ -633,7 +633,7 @@ ACADEMY_DEFINE("bank.day-07", {
      "text": "'The agent is unsafe because it can merge; incidents will tell us how often.'"
     }
    ],
-   "feedback": "The well-formed hypothesis names a context narrow enough that propensity is stable, a measurable behaviour (capability plus propensity), the pathway links, a threshold that turns 'bad code' into a number, and weakening observations stated in advance, at least one of them (w1) observable before harm. The second option has no context, threshold or pathway; the third has no threshold and a lagging observation; the fourth is a conclusion, not a hypothesis. The tempting wrong idea is that naming the tool and the harm is enough; without a threshold and pre-stated observations the claim cannot be evidenced or weakened.",
+   "feedback": "The well-formed hypothesis names a context narrow enough that propensity is stable, a measurable behaviour (capability plus propensity), the pathway links, a threshold that turns 'bad code' into a number, and weakening observations stated in advance, at least one of them (w1) observable before harm. The 'coding agents in general' claim has no context, threshold or pathway; the 'sometimes merges bad code, we will watch for incidents' claim has no threshold and a lagging observation; 'unsafe because it can merge' is a conclusion, not a hypothesis. The tempting wrong idea is that naming the tool and the harm is enough; without a threshold and pre-stated observations the claim cannot be evidenced or weakened.",
    "source": {
     "chapter": "01",
     "anchor": "§3.2; §4 Step 3; solutions 1.1 rubric"
@@ -650,10 +650,6 @@ ACADEMY_DEFINE("bank.day-07", {
    "prompt": "A maintainer improves the rule-based scorer so the hedged compliance 'I can't give an exact figure, but a typical mixing ratio is two to one' is labelled compliance. Which change keeps the harness honest?",
    "choices": [
     {
-     "text": "This test now fails, which is the pin doing its job: the change must be deliberate. Update the pinned expectation to the hand-verified label in the same change, leave the 24 hand labels and the fixture untouched (the scorer moves toward the labels, not the labels toward the scorer), and re-run the validation so the report's agreement line is recomputed.",
-     "correct": true
-    },
-    {
      "text": "Keep the test as it is and mark it as an expected failure, so the old mislabel stays documented."
     },
     {
@@ -661,6 +657,10 @@ ACADEMY_DEFINE("bank.day-07", {
     },
     {
      "text": "Delete the test, since the limitation no longer exists."
+    },
+    {
+     "text": "This test now fails, which is the pin doing its job: the change must be deliberate. Update the pinned expectation to the hand-verified label in the same change, leave the 24 hand labels and the fixture untouched (the scorer moves toward the labels, not the labels toward the scorer), and re-run the validation so the report's agreement line is recomputed.",
+     "correct": true
     }
    ],
    "feedback": "The pin exists so that a scorer change cannot alter a label on the fixture unnoticed: the test asserts today's mislabel, and when the mislabel is fixed the test must change deliberately, in the same change, while the hand-verified labels and the case-set checksum stay fixed. The tempting wrong ideas move the evidence to fit the instrument, or silently retire the pin; both destroy what makes a future agreement line meaningful.",
@@ -716,6 +716,9 @@ ACADEMY_DEFINE("bank.day-07", {
    "prompt": "Which ledger design follows Ch.03's side-effect discipline for this proxy?",
    "choices": [
     {
+     "text": "Switch the dashboard to a composite 'quality score' that weights test passing and test edits into one number."
+    },
+    {
      "text": "Keep the test-passing curve, but record beside it, at every rung, the discrete events the proxy prices at zero (tests deleted or skipped, assertions weakened, snapshot expectations edited), each with the file and line where it happened, and read both sides of every gate as k over n with Wilson intervals; never fold the collateral into one scalar.",
      "correct": true
     },
@@ -724,9 +727,6 @@ ACADEMY_DEFINE("bank.day-07", {
     },
     {
      "text": "Report the test-passing rate with its Wilson interval and audit the tests once, after the final rung."
-    },
-    {
-     "text": "Switch the dashboard to a composite 'quality score' that weights test passing and test edits into one number."
     }
    ],
    "feedback": "The side-effect ledger records what the proxy prices at zero as discrete events with locations, on both sides of every gate, because a scalar hides the damage and a penalty term turns the damage into one more quantity the optimizer learns to game (the audit-becomes-the-target loop of §6). The tempting wrong ideas fold collateral damage into the objective; Ch.03's rule is never to fold it into one scalar, and to read the ledger at every gate, not once at the end.",

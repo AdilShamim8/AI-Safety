@@ -149,6 +149,23 @@ Unreleased until a tagged release exists.
   MET"); an empty ledger side is 0.0 and fails closed; the lab takes the
   safety floor as a second knob, its page explains both floors, and the
   regenerated example dossier is the real run's output (byte-stable).
+- **Fixed — keys in the first slot, ids for options (S17-U10).** Measured on
+  the untouched banks: 728 of the 1,104 single-choice items (66%) had their
+  key in the first authored slot — every key in the diagnostic, Days 07, 15
+  and 30 — and the widget showed that order; 978 (91%) had the longest option
+  as the key. `scripts/audit_items.py` now measures every form (first-slot
+  share, longest-option share, ties, true/false) into `planning/ITEM_AUDIT.md`,
+  and `--check` fails on a stale report, a form above the 45 % ceiling, or a
+  longest-key share worse than the committed one. `scripts/rebalance_keys.py`
+  rotated each rotatable item into the slot sha256(id) mod n (728 rotations,
+  idempotent); 21 feedbacks that pointed at "the third option" now name the
+  idea. The widget lays the options out per attempt (`G.order`, seeded by the
+  item and the attempt), grades by a stable option id (`G.cidOf`, the item's
+  id and a digest of the option's text; a number is still read as a legacy
+  position) and stores that id; items whose options refer to positions are
+  never rotated or shuffled. After: 314 of 1,104 keys first (28 %), no form
+  above the ceiling. **Open:** the longest-option share (978) is authoring
+  work — the audit pins it and lists the queue per form.
 - **Known limitations of this entry:** the harness simulates viewports in
   desktop Chromium; physical devices, iOS Safari and Firefox are not
   available in this environment and will be reported as such, not as tested.

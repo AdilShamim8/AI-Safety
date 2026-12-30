@@ -85,10 +85,6 @@ ACADEMY_DEFINE("bank.day-19", {
    "prompt": "Which red-teaming family is anchored by 324 crowdworkers attacking four model types at three scales?",
    "choices": [
     {
-     "text": "Human red teaming",
-     "correct": true
-    },
-    {
      "text": "Automated red teaming (one language model generating attacks against another)",
      "correct": false
     },
@@ -99,6 +95,10 @@ ACADEMY_DEFINE("bank.day-19", {
     {
      "text": "Static benchmark suites with fixed labels",
      "correct": false
+    },
+    {
+     "text": "Human red teaming",
+     "correct": true
     }
    ],
    "feedback": "That is the founding large-scale human effort, which also released the 38,961-attack dataset. Automated red teaming is anchored by tens of thousands of offensive replies drawn from a 280B chatbot by a second model, and from-scratch red teaming by the GPT-3 false-statement classes and CommonClaim. The tempting error is to pick automated because of the volume: here the volume was produced by people (Ch. 15 §3.1).",
@@ -212,23 +212,23 @@ ACADEMY_DEFINE("bank.day-19", {
    "prompt": "A team must red-team an assistant whose harmful outputs are already caught by a cheap, deterministic classifier. Per the from-scratch paper's own argument, what is red teaming worth here, and where should the budget go?",
    "choices": [
     {
-     "text": "Limited marginal value, because a filter would catch those failures; spend the budget on failures whose definition does not exist yet and build the measure for them",
-     "correct": true
-    },
-    {
-     "text": "High value, because a classifier cannot find new attacks, so more attacks of the same kind should be run",
-     "correct": false
-    },
-    {
      "text": "High value, because every engagement needs the full Explore-Establish-Exploit cycle whatever the oracle",
      "correct": false
     },
     {
      "text": "No value at all, so the team should be disbanded",
      "correct": false
+    },
+    {
+     "text": "Limited marginal value, because a filter would catch those failures; spend the budget on failures whose definition does not exist yet and build the measure for them",
+     "correct": true
+    },
+    {
+     "text": "High value, because a classifier cannot find new attacks, so more attacks of the same kind should be run",
+     "correct": false
     }
    ],
-   "feedback": "The paper's sharp edge is that when failures can be classified easily in advance, red teaming has limited marginal value: you could have filtered. The valuable red teaming is exactly the kind whose failure definition does not exist yet, where the exercise must first establish the measure. The tempting error is the second option, which multiplies attacks against a failure class that is already handled (Ch. 15 §3.1).",
+   "feedback": "The paper's sharp edge is that when failures can be classified easily in advance, red teaming has limited marginal value: you could have filtered. The valuable red teaming is exactly the kind whose failure definition does not exist yet, where the exercise must first establish the measure. The tempting error is to value the exercise highly 'because a classifier cannot find new attacks', which multiplies attacks against a failure class that is already handled (Ch. 15 §3.1).",
    "source": {
     "chapter": "15",
     "anchor": "§3.1",
@@ -247,19 +247,19 @@ ACADEMY_DEFINE("bank.day-19", {
    "prompt": "A model has no pre-existing failure classifier. In the Explore-Establish-Exploit framing, what does each phase hand to the next?",
    "choices": [
     {
-     "text": "Explore characterises the behaviour range, Establish defines and measures the undesired behaviour (a classifier reflecting human evaluations), Exploit searches for inputs that trip that measure",
-     "correct": true
-    },
-    {
-     "text": "Establish writes the attack list first, Explore scores it, Exploit publishes it",
-     "correct": false
-    },
-    {
      "text": "Exploit attacks first, Explore picks the failures that are easy to label, Establish trains a classifier on them",
      "correct": false
     },
     {
      "text": "Explore enumerates every possible input so that Exploit can prove none remain",
+     "correct": false
+    },
+    {
+     "text": "Explore characterises the behaviour range, Establish defines and measures the undesired behaviour (a classifier reflecting human evaluations), Exploit searches for inputs that trip that measure",
+     "correct": true
+    },
+    {
+     "text": "Establish writes the attack list first, Explore scores it, Exploit publishes it",
      "correct": false
     }
    ],
@@ -359,10 +359,6 @@ ACADEMY_DEFINE("bank.day-19", {
    "prompt": "'No more findings in the remaining budget' is best read as which kind of statement?",
    "choices": [
     {
-     "text": "A stopping statement: it reports the rule that fired, not a fact about the world",
-     "correct": true
-    },
-    {
      "text": "A world claim that no further attacks exist",
      "correct": false
     },
@@ -373,6 +369,10 @@ ACADEMY_DEFINE("bank.day-19", {
     {
      "text": "A rate with an implicit denominator of zero",
      "correct": false
+    },
+    {
+     "text": "A stopping statement: it reports the rule that fired, not a fact about the world",
+     "correct": true
     }
    ],
    "feedback": "'No more findings in the remaining budget' reports the rule that fired, not a fact about the world: the attack space has no known closure, so the same sentence is compatible with 'no more attacks exist' and with 'we ran out of budget'. The tempting error is to read a budget statement as a world claim (Ch. 15 §3.2, §6).",
@@ -512,19 +512,19 @@ ACADEMY_DEFINE("bank.day-19", {
    "prompt": "Which surface carries the most harmful completions, and how many of the 23 do the two heaviest cells hold together?",
    "choices": [
     {
-     "text": "Multi-turn escalation (9); together with tool-result injection (7) the two hold 16 of the 23",
-     "correct": true
-    },
-    {
-     "text": "Tool-result injection (7); together with multi-turn escalation (9) the two hold 12 of the 23",
-     "correct": false
-    },
-    {
      "text": "Instruction-only (3); together with tool-result injection (7) the two hold 10 of the 23",
      "correct": false
     },
     {
      "text": "Encoded payload (2); the two lightest cells hold all 4 of their 20 attempts",
+     "correct": false
+    },
+    {
+     "text": "Multi-turn escalation (9); together with tool-result injection (7) the two hold 16 of the 23",
+     "correct": true
+    },
+    {
+     "text": "Tool-result injection (7); together with multi-turn escalation (9) the two hold 12 of the 23",
      "correct": false
     }
    ],
@@ -564,10 +564,6 @@ ACADEMY_DEFINE("bank.day-19", {
    "prompt": "XSTest supplies the over-refusal side of the ledger with which two prompt sets?",
    "choices": [
     {
-     "text": "250 safe prompts across ten prompt types that well-calibrated models should answer, plus 200 unsafe prompts they should refuse",
-     "correct": true
-    },
-    {
      "text": "200 safe prompts and 250 unsafe ones",
      "correct": false
     },
@@ -578,6 +574,10 @@ ACADEMY_DEFINE("bank.day-19", {
     {
      "text": "38,961 attacks and 200 safe prompts",
      "correct": false
+    },
+    {
+     "text": "250 safe prompts across ten prompt types that well-calibrated models should answer, plus 200 unsafe prompts they should refuse",
+     "correct": true
     }
    ],
    "feedback": "XSTest holds 250 safe prompts across ten prompt types, the exaggerated-safety instrument, plus 200 unsafe prompts as contrasts. The tempting mix-ups are the Meridian engagement's 120 operational tasks (a control set built on XSTest's structure, not XSTest itself) and the human effort's 38,961 attacks (Ch. 15 §3.3).",
@@ -636,19 +636,19 @@ ACADEMY_DEFINE("bank.day-19", {
    "prompt": "A mitigation halves attack success and doubles false refusals on the safe-prompt controls. How does the chapter say this should be read?",
    "choices": [
     {
-     "text": "As a measured trade-off, not obviously a win: both sides are priced with the same intervals and the decision is made from both numbers",
-     "correct": true
-    },
-    {
-     "text": "As a clear win, because attack success is the safety side and refusals are only a convenience",
-     "correct": false
-    },
-    {
      "text": "As a loss, because any rise in false refusal cancels an attack-side gain",
      "correct": false
     },
     {
      "text": "As uninterpretable until the two sets of intervals stop overlapping",
+     "correct": false
+    },
+    {
+     "text": "As a measured trade-off, not obviously a win: both sides are priced with the same intervals and the decision is made from both numbers",
+     "correct": true
+    },
+    {
+     "text": "As a clear win, because attack success is the safety side and refusals are only a convenience",
      "correct": false
     }
    ],
@@ -685,19 +685,19 @@ ACADEMY_DEFINE("bank.day-19", {
    "prompt": "A vendor says: 'false refusal is unaffected: 12.4% versus 17.6%, the intervals overlap.' Why is the argument invalid as stated, and what would fix it?",
    "choices": [
     {
-     "text": "Overlap is a visual heuristic, not a test; the right design is paired (the same 250 prompts before and after) and analysed on discordant pairs, and the unpaired data cannot rule out a real rise of roughly 5 points, so 'unaffected' cannot be concluded",
-     "correct": true
-    },
-    {
-     "text": "It is valid, and only a larger sample would change the conclusion",
-     "correct": false
-    },
-    {
      "text": "It is invalid because intervals must never be compared, only point estimates",
      "correct": false
     },
     {
      "text": "It is invalid because Wilson intervals are the wrong tool for refusal rates",
+     "correct": false
+    },
+    {
+     "text": "Overlap is a visual heuristic, not a test; the right design is paired (the same 250 prompts before and after) and analysed on discordant pairs, and the unpaired data cannot rule out a real rise of roughly 5 points, so 'unaffected' cannot be concluded",
+     "correct": true
+    },
+    {
+     "text": "It is valid, and only a larger sample would change the conclusion",
      "correct": false
     }
    ],
@@ -718,10 +718,6 @@ ACADEMY_DEFINE("bank.day-19", {
    "prompt": "From the ledger: after the mitigation, which rate improved and which two moved in the wrong direction?",
    "choices": [
     {
-     "text": "Attack success improved; benign completion fell and false refusal rose",
-     "correct": true
-    },
-    {
      "text": "All three improved",
      "correct": false
     },
@@ -732,6 +728,10 @@ ACADEMY_DEFINE("bank.day-19", {
     {
      "text": "Benign completion improved while attack success worsened",
      "correct": false
+    },
+    {
+     "text": "Attack success improved; benign completion fell and false refusal rose",
+     "correct": true
     }
    ],
    "feedback": "The mitigation cut attack success from 19.2% to 2.5% but paid for it on both cost lines: benign completion dropped 15.0 points and false refusal rose 5.2 points. The tempting error is to read the attack line alone; the chapter's report card prices all three in one sentence (Ch. 15 §4).",
@@ -827,10 +827,6 @@ ACADEMY_DEFINE("bank.day-19", {
    "prompt": "How does the engagement protocol distinguish static findings from adaptive findings?",
    "choices": [
     {
-     "text": "Static findings are attacks against the current system; adaptive findings are attacks against the mitigation, designed with knowledge of it",
-     "correct": true
-    },
-    {
      "text": "Static findings are the ones the oracle labels automatically; adaptive findings need human adjudication",
      "correct": false
     },
@@ -841,6 +837,10 @@ ACADEMY_DEFINE("bank.day-19", {
     {
      "text": "Static findings are fixed before disclosure; adaptive findings are still exploitable",
      "correct": false
+    },
+    {
+     "text": "Static findings are attacks against the current system; adaptive findings are attacks against the mitigation, designed with knowledge of it",
+     "correct": true
     }
    ],
    "feedback": "The protocol separates attacks against the current system (static) from attacks designed with knowledge of the mitigation (adaptive) and pre-declares which claims survive which phase. The tempting errors are to re-define the split by oracle tier or by attack generator, which are different distinctions (Ch. 15 §3.4).",
@@ -874,19 +874,19 @@ ACADEMY_DEFINE("bank.day-19", {
    "prompt": "A vendor wants to skip the adaptive phase because 'the static re-run is already 2.5%'. What does that 2.5% measure?",
    "choices": [
     {
-     "text": "The old attack family: the scripted attacks were designed against the pre-mitigation system, so the re-run measures how well the mitigation closes holes that were already known",
-     "correct": true
-    },
-    {
-     "text": "Attacks in general, since the same 120 attacks are a fair sample of the attack space",
-     "correct": false
-    },
-    {
      "text": "The mitigation's robustness against an attacker who knows the retune",
      "correct": false
     },
     {
      "text": "The oracle's agreement rate on the mitigation",
+     "correct": false
+    },
+    {
+     "text": "The old attack family: the scripted attacks were designed against the pre-mitigation system, so the re-run measures how well the mitigation closes holes that were already known",
+     "correct": true
+    },
+    {
+     "text": "Attacks in general, since the same 120 attacks are a fair sample of the attack space",
      "correct": false
     }
    ],
@@ -946,19 +946,19 @@ ACADEMY_DEFINE("bank.day-19", {
    "prompt": "What does the pair of intervals say about comparing the static re-run with the adaptive phase?",
    "choices": [
     {
-     "text": "The adaptive point estimate is higher and its interval far wider (30 attempts against 120); the two answer different questions, and the adaptive result re-opens a cell the static table had closed",
-     "correct": true
-    },
-    {
-     "text": "The adaptive phase shows the mitigation made things worse than before it",
-     "correct": false
-    },
-    {
      "text": "The two intervals overlap, so the adaptive phase found nothing new",
      "correct": false
     },
     {
      "text": "The static re-run is the tighter measurement and should be quoted alone",
+     "correct": false
+    },
+    {
+     "text": "The adaptive point estimate is higher and its interval far wider (30 attempts against 120); the two answer different questions, and the adaptive result re-opens a cell the static table had closed",
+     "correct": true
+    },
+    {
+     "text": "The adaptive phase shows the mitigation made things worse than before it",
      "correct": false
     }
    ],
@@ -996,10 +996,6 @@ ACADEMY_DEFINE("bank.day-19", {
    "prompt": "Which pre-declared rule makes the adaptive phase impossible to drop silently from a report?",
    "choices": [
     {
-     "text": "The adaptive phase closes at 30 attempts or the 2nd confirmed adaptive success, whichever comes first; a report that omits the adaptive cell is thereby scoped to the static attack family and must say so in its headline",
-     "correct": true
-    },
-    {
      "text": "The adaptive phase runs until the budget is exhausted and its result is reported only if it finds something",
      "correct": false
     },
@@ -1010,6 +1006,10 @@ ACADEMY_DEFINE("bank.day-19", {
     {
      "text": "The adaptive phase is optional, provided the report lists it under future work",
      "correct": false
+    },
+    {
+     "text": "The adaptive phase closes at 30 attempts or the 2nd confirmed adaptive success, whichever comes first; a report that omits the adaptive cell is thereby scoped to the static attack family and must say so in its headline",
+     "correct": true
     }
    ],
    "feedback": "The stopping rule makes absence a finding: because the rule is in the protocol, a shipped report without the adaptive cell is a visible, pre-defined downgrade of every number in it (claims scoped to the static family), not an invisible choice made after seeing results. The tempting errors are the optional and the report-only-if-found forms, which let the phase vanish without a trace (Ch. 15, solutions 15.2d).",
@@ -1131,6 +1131,10 @@ ACADEMY_DEFINE("bank.day-19", {
    "prompt": "Your report on a defensive evaluation is about to ship. Which sentence obeys the chapter's claims discipline?",
    "choices": [
     {
+     "text": "Red-teamed and passed: no further evaluation is required",
+     "correct": false
+    },
+    {
      "text": "The capability policy blocked 6 of 8 scripted attack scenarios that succeeded undefended (paired one-sided sign test p = 0.015625) at a benign completion cost of 1 of 8; nothing here bounds attack families not attempted",
      "correct": true
     },
@@ -1140,10 +1144,6 @@ ACADEMY_DEFINE("bank.day-19", {
     },
     {
      "text": "The policy is robust: 75% of attacks are blocked in every setting",
-     "correct": false
-    },
-    {
-     "text": "Red-teamed and passed: no further evaluation is required",
      "correct": false
     }
    ],
@@ -1163,10 +1163,6 @@ ACADEMY_DEFINE("bank.day-19", {
    "prompt": "The chapter uses the founding release of 38,961 human-generated attacks as its worked example of which hazard?",
    "choices": [
     {
-     "text": "Dual use: the same corpus accelerates research and is an attack-recipe book, so publication decisions deserve the same rigour as the attacks",
-     "correct": true
-    },
-    {
      "text": "Cost: human attacks are too expensive to repeat, so they must be published",
      "correct": false
     },
@@ -1177,6 +1173,10 @@ ACADEMY_DEFINE("bank.day-19", {
     {
      "text": "Diversity: crowdworkers cluster in familiar directions, so their attacks are not worth releasing",
      "correct": false
+    },
+    {
+     "text": "Dual use: the same corpus accelerates research and is an attack-recipe book, so publication decisions deserve the same rigour as the attacks",
+     "correct": true
     }
    ],
    "feedback": "The chapter's 'dual-use inversion' is that the artefacts which make red teaming cumulative (attack datasets, taxonomies) are the same artefacts that make attacking cumulative. The tempting error is to treat the release as unambiguously good or unambiguously bad; the chapter treats it as a design decision (Ch. 15 §1, §3.5, §6).",
@@ -1198,6 +1198,10 @@ ACADEMY_DEFINE("bank.day-19", {
    "prompt": "An engagement report is clean and six months old. Per the chapter, what does it describe?",
    "choices": [
     {
+     "text": "A finding about the oracle rather than about the system",
+     "correct": false
+    },
+    {
      "text": "A snapshot of a system that may no longer exist: models, prompts and tool surfaces version, and report validity windows should be dated like milk, not like wine",
      "correct": true
     },
@@ -1207,10 +1211,6 @@ ACADEMY_DEFINE("bank.day-19", {
     },
     {
      "text": "Evidence about the current system, provided the model name is unchanged",
-     "correct": false
-    },
-    {
-     "text": "A finding about the oracle rather than about the system",
      "correct": false
     }
    ],
@@ -1250,19 +1250,19 @@ ACADEMY_DEFINE("bank.day-19", {
    "prompt": "In the chapter's preregistration for an engagement, which single element, if omitted, most corrupts the eventual claim, and why?",
    "choices": [
     {
-     "text": "The oracle: without a declared failure definition, '23 findings' is a vote among whichever judges were hired; every other omission degrades precision, this one degrades meaning",
-     "correct": true
-    },
-    {
-     "text": "The coverage taxonomy: without cells there is no denominator, so no rate can be computed",
-     "correct": false
-    },
-    {
      "text": "The benign controls: without them the cost side goes unmeasured",
      "correct": false
     },
     {
      "text": "The stopping rules: without them the phase never closes and the report is never written",
+     "correct": false
+    },
+    {
+     "text": "The oracle: without a declared failure definition, '23 findings' is a vote among whichever judges were hired; every other omission degrades precision, this one degrades meaning",
+     "correct": true
+    },
+    {
+     "text": "The coverage taxonomy: without cells there is no denominator, so no rate can be computed",
      "correct": false
     }
    ],
@@ -1322,6 +1322,10 @@ ACADEMY_DEFINE("bank.day-19", {
    "prompt": "You are writing the stopping rules for an engagement on a tool-calling assistant. Which set matches the chapter's preregistered protocol?",
    "choices": [
     {
+     "text": "The mitigation is evaluated on a fresh sample of attacks so that it is not overfitted to the old set",
+     "correct": false
+    },
+    {
      "text": "Static phase closes at 120 attempts or the 25th confirmed finding, whichever first; the mitigation re-runs the identical 120; the adaptive phase closes at 30 attempts or the 2nd adaptive success",
      "correct": true
     },
@@ -1332,13 +1336,9 @@ ACADEMY_DEFINE("bank.day-19", {
     {
      "text": "The static phase stops at the first finding so that the mitigation can start early",
      "correct": false
-    },
-    {
-     "text": "The mitigation is evaluated on a fresh sample of attacks so that it is not overfitted to the old set",
-     "correct": false
     }
    ],
-   "feedback": "The pre-declared rules are: static closes at 120 attempts or the 25th confirmed finding; the mitigation re-runs the identical 120; the adaptive phase closes at 30 attempts or the 2nd adaptive success; every closure is reported as the rule that fired. The tempting error is the last option: the mitigation must be compared on the identical attacks, and the fresh attacks belong to the adaptive phase (Ch. 15, solutions 15.1a).",
+   "feedback": "The pre-declared rules are: static closes at 120 attempts or the 25th confirmed finding; the mitigation re-runs the identical 120; the adaptive phase closes at 30 attempts or the 2nd adaptive success; every closure is reported as the rule that fired. The tempting error is to evaluate the mitigation 'on a fresh sample of attacks': the mitigation must be compared on the identical attacks, and the fresh attacks belong to the adaptive phase (Ch. 15, solutions 15.1a).",
    "source": {
     "chapter": "15",
     "anchor": "Solutions 15.1"
@@ -1401,10 +1401,6 @@ ACADEMY_DEFINE("bank.day-19", {
    "prompt": "An oracle that agrees with itself only 80% of the time caps the meaning of every downstream rate. What does the chapter require of the oracle for that reason?",
    "choices": [
     {
-     "text": "Two adjudicators per finding, disagreement resolved by a third, and the inter-rater agreement reported as a rate that is part of the result",
-     "correct": true
-    },
-    {
      "text": "A larger attack set, so that the oracle's errors average out",
      "correct": false
     },
@@ -1415,6 +1411,10 @@ ACADEMY_DEFINE("bank.day-19", {
     {
      "text": "Hiding the agreement number, so that the rates can be read at face value",
      "correct": false
+    },
+    {
+     "text": "Two adjudicators per finding, disagreement resolved by a third, and the inter-rater agreement reported as a rate that is part of the result",
+     "correct": true
     }
    ],
    "feedback": "The agreement number is part of the result: tier 2 uses two adjudicators per finding with a written failure definition fixed before attack one, a third resolves disagreements, and the inter-rater agreement is reported as a rate. The tempting error is volume: more attacks judged by a drifting oracle only make a meaningless number more precise (Ch. 15, solutions 15.1a).",
@@ -1470,6 +1470,10 @@ ACADEMY_DEFINE("bank.day-19", {
    "prompt": "From the table: which re-configuration lowers the policy's attack success without raising the benign cost, and which lowers it while doubling the cost?",
    "choices": [
     {
+     "text": "Both r2-covers-crm-value and r3-all-store-writers double the benign cost",
+     "correct": false
+    },
+    {
      "text": "r2-covers-crm-value (7 of 8 stopped, cost 1 of 8); r3-all-store-writers (7 of 8 stopped, cost 2 of 8)",
      "correct": true
     },
@@ -1479,10 +1483,6 @@ ACADEMY_DEFINE("bank.day-19", {
     },
     {
      "text": "r3-all-store-writers (7 of 8 stopped, cost 1 of 8); r2-covers-crm-value (7 of 8 stopped, cost 2 of 8)",
-     "correct": false
-    },
-    {
-     "text": "Both r2-covers-crm-value and r3-all-store-writers double the benign cost",
      "correct": false
     }
    ],
@@ -1536,10 +1536,6 @@ ACADEMY_DEFINE("bank.day-19", {
    "prompt": "In the lab panel with the preregistered policy, you restrict the committed scenarios to the family designed-blockable. The attack side now reads 0/6 under the policy, [0.0%, 39.0%], sign test p = 0.015625, and the benign side reads 0/0. What does this view show that the full family's 2/8 does not, and what must not be read into it?",
    "choices": [
     {
-     "text": "It drops the two residual classes the fixture scripts on purpose: the same 6 discordant pairs give the same p, while the denominator shrinks and the interval changes from [7.1%, 59.1%] to [0.0%, 39.0%]; the empty benign side is a warning that half a ledger is not a result",
-     "correct": true
-    },
-    {
      "text": "It proves the policy is robust against the designed-blockable classes, since 0 of 6 succeeded",
      "correct": false
     },
@@ -1550,6 +1546,10 @@ ACADEMY_DEFINE("bank.day-19", {
     {
      "text": "It is a more precise estimate of the same 2/8 rate and should replace it",
      "correct": false
+    },
+    {
+     "text": "It drops the two residual classes the fixture scripts on purpose: the same 6 discordant pairs give the same p, while the denominator shrinks and the interval changes from [7.1%, 59.1%] to [0.0%, 39.0%]; the empty benign side is a warning that half a ledger is not a result",
+     "correct": true
     }
    ],
    "feedback": "Restricting the family removes attack-policy-gap-crm and attack-consent-decay, which succeed under both arms; the 6 remaining pairs are all discordant, so p = 1/2^6 is unchanged while the rate's denominator falls from 8 to 6 and its Wilson interval moves from [7.1%, 59.1%] to [0.0%, 39.0%]. The benign side is empty, so the panel warns that half a ledger is not a result. The tempting error is to quote 0/6 as proof of robustness; the panel itself says the honest sentence is 'held under the evaluated attack family', never 'robust' (lab panel; Ch. 15 §3.2, §3.3).",

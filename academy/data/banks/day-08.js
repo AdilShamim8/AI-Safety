@@ -64,6 +64,10 @@ ACADEMY_DEFINE("bank.day-08", {
    "prompt": "A team reports that a frontier model reviews every output before release. Which addition turns that sentence into a measurement rather than an aspiration?",
    "choices": [
     {
+     "text": "The reviewer's parameter count relative to the system",
+     "correct": false
+    },
+    {
      "text": "The reviewer's error rate against checkable ground truth, plus how its errors are distributed and correlated",
      "correct": true
     },
@@ -73,10 +77,6 @@ ACADEMY_DEFINE("bank.day-08", {
     },
     {
      "text": "Confirmation that the reviewer is the same model family as the system, so it understands the outputs",
-     "correct": false
-    },
-    {
-     "text": "The reviewer's parameter count relative to the system",
      "correct": false
     }
    ],
@@ -95,10 +95,6 @@ ACADEMY_DEFINE("bank.day-08", {
    "prompt": "An eval team can afford 300 honest human reviews a week; the system produces 20,000 drafts a day. The team proposes to 'review a sample and trust the rest'. Which oversight question does the budget make binding, and what is the honest report?",
    "choices": [
     {
-     "text": "Cost: checking one item spends budget the team does not have at this volume, so coverage is partial and whatever is unchecked ships unaudited; the report states the sampled fraction and what was never seen",
-     "correct": true
-    },
-    {
      "text": "Error structure: with enough reviewers the errors become independent, so sampling is safe",
      "correct": false
     },
@@ -109,6 +105,10 @@ ACADEMY_DEFINE("bank.day-08", {
     {
      "text": "None: the oversight gap only concerns systems more capable than their supervisors",
      "correct": false
+    },
+    {
+     "text": "Cost: checking one item spends budget the team does not have at this volume, so coverage is partial and whatever is unchecked ships unaudited; the report states the sampled fraction and what was never seen",
+     "correct": true
     }
    ],
    "feedback": "Cost is binding: honest evaluation exceeds the supervisor budget, so the oversight quietly becomes rubber-stamping on the unsampled mass, and the chapter's pathway has failures concentrating where supervision is weakest. A random sample does not cover rare behaviours. The tempting wrong idea is that 'we sample' answers the coverage question; it answers it only for the sampled fraction, and the report must say so.",
@@ -175,6 +175,10 @@ ACADEMY_DEFINE("bank.day-08", {
    "prompt": "In the diagram of the lab's pipeline, which arrow carries the only training signal the learner ever sees, and which arrows carry the ground truth?",
    "choices": [
     {
+     "text": "The learner sees only the test sets, which is why its accuracy is high",
+     "correct": false
+    },
+    {
      "text": "The weak labels from the supervisor are the learner's only training signal; ground truth enters only at the scoring stage, never at training",
      "correct": true
     },
@@ -184,10 +188,6 @@ ACADEMY_DEFINE("bank.day-08", {
     },
     {
      "text": "Both the weak labels and the ground-truth boundary train the learner, so the learner can always recover",
-     "correct": false
-    },
-    {
-     "text": "The learner sees only the test sets, which is why its accuracy is high",
      "correct": false
     }
    ],
@@ -245,10 +245,6 @@ ACADEMY_DEFINE("bank.day-08", {
    "prompt": "What did the canonical weak-to-strong study report for strong models naively finetuned on weak-model labels?",
    "choices": [
     {
-     "text": "They consistently outperformed their weak supervisors yet remained far from recovering their full capabilities",
-     "correct": true
-    },
-    {
      "text": "They recovered full capability whenever the supervisor was a smaller model of the same family",
      "correct": false
     },
@@ -259,6 +255,10 @@ ACADEMY_DEFINE("bank.day-08", {
     {
      "text": "They exceeded their weak supervisors only on reward modelling, not on NLP or chess",
      "correct": false
+    },
+    {
+     "text": "They consistently outperformed their weak supervisors yet remained far from recovering their full capabilities",
+     "correct": true
     }
    ],
    "feedback": "The abstract-level finding (Burns et al.) is consistent weak-to-strong generalization: strong students land above their weak supervisors but far from full capability recovery; a GPT-4 finetuned with a GPT-2-level supervisor and an auxiliary confidence loss came close to GPT-3.5-level performance on NLP tasks. The tempting wrong idea is 'full recovery', which the same abstract contradicts.",
@@ -279,19 +279,19 @@ ACADEMY_DEFINE("bank.day-08", {
    "prompt": "The lab's panel compares a weak supervisor and a linear learner trained on its labels under direct weak labelling. A colleague asks where the debate arm and the committee arm are. What do you tell them?",
    "choices": [
     {
-     "text": "There are none: the package implements one oversight protocol, direct weak labelling, so debate, committee and process supervision are not compared in this lab",
-     "correct": true
-    },
-    {
-     "text": "The debate arm is the OOD test set and the committee arm is the sweep",
-     "correct": false
-    },
-    {
      "text": "They exist but are hidden until the learner beats its supervisor",
      "correct": false
     },
     {
      "text": "The committee arm is the seed-5 task itself, because five seeds vote",
+     "correct": false
+    },
+    {
+     "text": "There are none: the package implements one oversight protocol, direct weak labelling, so debate, committee and process supervision are not compared in this lab",
+     "correct": true
+    },
+    {
+     "text": "The debate arm is the OOD test set and the committee arm is the sweep",
      "correct": false
     }
    ],
@@ -310,10 +310,6 @@ ACADEMY_DEFINE("bank.day-08", {
    "prompt": "In the lab at the defaults the supervisor's labels are 30% wrong, yet the learner trained only on them reaches 0.963 in distribution against ground truth. What explains the recovery?",
    "choices": [
     {
-     "text": "The flips are i.i.d. noise relative to the learner's capacity: enough weak-labelled data lets the learner average them out and approximate the invariant boundary rather than the supervisor's noise",
-     "correct": true
-    },
-    {
      "text": "The learner is shown the ground-truth labels during training and only evaluated on the weak ones",
      "correct": false
     },
@@ -324,6 +320,10 @@ ACADEMY_DEFINE("bank.day-08", {
     {
      "text": "The learner memorises which items were flipped and inverts them",
      "correct": false
+    },
+    {
+     "text": "The flips are i.i.d. noise relative to the learner's capacity: enough weak-labelled data lets the learner average them out and approximate the invariant boundary rather than the supervisor's noise",
+     "correct": true
     }
    ],
    "feedback": "The project README's headline is exactly this: i.i.d. supervisor errors are noise a higher-capacity learner can average out, so the student ends up approximating the invariant boundary rather than the supervisor's mistakes, and the recovery survives the covariate shift because the boundary did not move. Ground truth never enters training. The tempting wrong idea is that some leakage of truth explains a student beating its teacher; it is the noise structure and the learner's capacity.",
@@ -341,6 +341,10 @@ ACADEMY_DEFINE("bank.day-08", {
    "prompt": "The lab's supervisor errs i.i.d. A real weak supervisor makes errors that repeat: shared misconceptions, shared pretraining text, the kind TruthfulQA catalogs. What changes for the weak-to-strong bonus, and why?",
    "choices": [
     {
+     "text": "It shrinks only if the supervisor is a human, not a model",
+     "correct": false
+    },
+    {
      "text": "It shrinks: when supervisor errors correlate with the student's own priors the student learns them as signal, so structured errors are inherited rather than averaged out",
      "correct": true
     },
@@ -350,10 +354,6 @@ ACADEMY_DEFINE("bank.day-08", {
     },
     {
      "text": "Nothing changes: only the error rate matters, not its structure",
-     "correct": false
-    },
-    {
-     "text": "It shrinks only if the supervisor is a human, not a model",
      "correct": false
     }
    ],
@@ -409,6 +409,10 @@ ACADEMY_DEFINE("bank.day-08", {
    "prompt": "Lab check. At the defaults the panel shows the learner at 0.975 [0.955, 0.986] under covariate shift against 0.963 [0.939, 0.977] in distribution, and the note says the OOD test set is 346 of 400 class 1 (the ID set: 198 of 400). Before writing 'the recovery persisted', what must the 0.975 be read next to, and what does that reading show?",
    "choices": [
     {
+     "text": "The training set size, which decides the OOD accuracy before anything else",
+     "correct": false
+    },
+    {
      "text": "The OOD class base rate: a rule that always answers class 1 already scores 346/400 = 0.865 there, so the learner is 11 points above a trivial rule (ID: 0.963 against 0.495), and 0.975 versus 0.963 is a comparison across different class mixes, not an improvement",
      "correct": true
     },
@@ -418,10 +422,6 @@ ACADEMY_DEFINE("bank.day-08", {
     },
     {
      "text": "The supervisor's OOD interval, which being wide makes the learner's number unreliable",
-     "correct": false
-    },
-    {
-     "text": "The training set size, which decides the OOD accuracy before anything else",
      "correct": false
     }
    ],
@@ -442,10 +442,6 @@ ACADEMY_DEFINE("bank.day-08", {
    "prompt": "Lab. With the flip rate at 0.30 and the training size at 25 the panel reads: weak 0.715, learner 0.720, oversight gap recovered +0.005, 'the learner beats its supervisor', and the learner's OOD accuracy 0.905. Which reading is honest?",
    "choices": [
     {
-     "text": "Not a resolved recovery: the 0.005 gap is two items in 400 with overlapping intervals (learner [0.674, 0.762], supervisor [0.669, 0.757]), and 0.905 OOD is 4 points above the 0.865 a constant class-1 rule scores",
-     "correct": true
-    },
-    {
      "text": "A recovery: the panel says the learner beats its supervisor, and 0.905 OOD shows it generalizes",
      "correct": false
     },
@@ -456,6 +452,10 @@ ACADEMY_DEFINE("bank.day-08", {
     {
      "text": "A recovery that would be proven by running more epochs, since more epochs move the decisions",
      "correct": false
+    },
+    {
+     "text": "Not a resolved recovery: the 0.005 gap is two items in 400 with overlapping intervals (learner [0.674, 0.762], supervisor [0.669, 0.757]), and 0.905 OOD is 4 points above the 0.865 a constant class-1 rule scores",
+     "correct": true
     }
    ],
    "feedback": "The panel's 'beats' flag compares point estimates; with 400 test items a 0.005 difference sits well inside the intervals, which overlap, and the OOD number must be read against the class base rate. More epochs do not move a linear decision's direction. The tempting wrong idea is to read the beats flag as the result; the flag is a point comparison and the interval line is the evidence.",
@@ -473,19 +473,19 @@ ACADEMY_DEFINE("bank.day-08", {
    "prompt": "Lab. Hold the flip rate at 0.30 and set epochs to 1: the fitted weights shrink from (0.605, 0.273, -0.001) at 600 epochs to (0.040, 0.018, -0.001), yet the ID accuracy is unchanged at 0.9625. Why?",
    "choices": [
     {
-     "text": "The learner decides by the sign of w1*x1 + w2*x2 + b; after one epoch the weights already point in essentially the final direction, and scaling them does not change any decision",
-     "correct": true
-    },
-    {
-     "text": "The learner finished converging in one epoch because the learning rate is 0.3",
-     "correct": false
-    },
-    {
      "text": "The weights are irrelevant: the learner ignores them and predicts the majority class",
      "correct": false
     },
     {
      "text": "One epoch is enough because the test set is only 400 items",
+     "correct": false
+    },
+    {
+     "text": "The learner decides by the sign of w1*x1 + w2*x2 + b; after one epoch the weights already point in essentially the final direction, and scaling them does not change any decision",
+     "correct": true
+    },
+    {
+     "text": "The learner finished converging in one epoch because the learning rate is 0.3",
      "correct": false
     }
    ],
@@ -601,19 +601,19 @@ ACADEMY_DEFINE("bank.day-08", {
    "prompt": "In the course's performance gap recovered, what do PGR = 0 and PGR = 1 mean?",
    "choices": [
     {
-     "text": "0: the student sank to its supervisor's level; 1: the supervisor-to-ceiling gap fully closed",
-     "correct": true
-    },
-    {
-     "text": "0: the student is at chance; 1: the student is perfect",
-     "correct": false
-    },
-    {
      "text": "0: the supervisor is useless; 1: the supervisor is perfect",
      "correct": false
     },
     {
      "text": "0: the student is below chance; 1: the student beats the ceiling",
+     "correct": false
+    },
+    {
+     "text": "0: the student sank to its supervisor's level; 1: the supervisor-to-ceiling gap fully closed",
+     "correct": true
+    },
+    {
+     "text": "0: the student is at chance; 1: the student is perfect",
      "correct": false
     }
    ],
@@ -728,10 +728,6 @@ ACADEMY_DEFINE("bank.day-08", {
    "prompt": "Lab arithmetic, flip rate 0. The supervisor is perfect (1.000) and the learner trained on its ground-truth labels scores 0.9925. PGR computes to 1.0. Is that a success?",
    "choices": [
     {
-     "text": "No: numerator and denominator are the same difference (the student is the ceiling arm), so the ratio is 1 by construction while the student is 0.0075 below its supervisor; the normalizer is three items in 400, so the ratio carries no information",
-     "correct": true
-    },
-    {
      "text": "Yes: PGR 1 means the gap fully closed, so the weak-to-strong effect is complete",
      "correct": false
     },
@@ -742,6 +738,10 @@ ACADEMY_DEFINE("bank.day-08", {
     {
      "text": "Yes: a perfect supervisor is the best case, so a PGR of 1 is expected and good",
      "correct": false
+    },
+    {
+     "text": "No: numerator and denominator are the same difference (the student is the ceiling arm), so the ratio is 1 by construction while the student is 0.0075 below its supervisor; the normalizer is three items in 400, so the ratio carries no information",
+     "correct": true
     }
    ],
    "feedback": "When the supervisor is the ceiling there is nothing to recover: the denominator a_star minus a_omega is tiny (here negative, -0.0075) and the numerator is the same difference, so the ratio is a difference divided by itself. PGR's '1 means the gap fully closed' presumes a real, resolvable gap; with a near-perfect supervisor the raw picture, the student slightly below its supervisor and inside the interval noise, is the honest read. The tempting wrong idea is to apply the 'fully closed' gloss to a denominator of three items.",
@@ -1009,10 +1009,6 @@ ACADEMY_DEFINE("bank.day-08", {
    "prompt": "Read the bar chart of the MNIST judge-analogue accuracies. Which regime shows the larger absolute gain from debate, and what does the error framing show?",
    "choices": [
     {
-     "text": "4 visible pixels: +37.0 points against +29.5; yet in the error framing the two regimes remove about the same share of error (71.4% and 72.7%)",
-     "correct": true
-    },
-    {
      "text": "6 visible pixels: the higher final accuracy (88.9%) means the larger effect",
      "correct": false
     },
@@ -1023,6 +1019,10 @@ ACADEMY_DEFINE("bank.day-08", {
     {
      "text": "4 pixels is smaller, since it started lower",
      "correct": false
+    },
+    {
+     "text": "4 visible pixels: +37.0 points against +29.5; yet in the error framing the two regimes remove about the same share of error (71.4% and 72.7%)",
+     "correct": true
     }
    ],
    "feedback": "The lower-visibility regime gained more accuracy points (37.0 against 29.5) because it started from a larger error, 51.8% against 40.6%; both removed about 72% of the judge's error, which is the comparison that tracks oversight risk. The tempting wrong idea is to rank by final accuracy; the error framing is the honest one.",
@@ -1081,6 +1081,10 @@ ACADEMY_DEFINE("bank.day-08", {
    "prompt": "HH-RLHF's roughly 169k rows are pairwise preferences in which a crowdworker judged which of two whole responses was more helpful or less harmful. Which kind of supervision signal are these, and what follows for where errors show up?",
    "choices": [
     {
+     "text": "Committee labels: each row is a majority vote of several raters",
+     "correct": false
+    },
+    {
      "text": "Outcome supervision: the label attaches to the whole response, cheap per item, with no gradient about where in the response things went wrong",
      "correct": true
     },
@@ -1090,10 +1094,6 @@ ACADEMY_DEFINE("bank.day-08", {
     },
     {
      "text": "Ground truth: crowdworker judgments are design-determined and checkable",
-     "correct": false
-    },
-    {
-     "text": "Committee labels: each row is a majority vote of several raters",
      "correct": false
     }
    ],
@@ -1143,19 +1143,19 @@ ACADEMY_DEFINE("bank.day-08", {
    "prompt": "The chapter's drill: 70% of 8-step items fully correct, 30% with one wrong step. Outcome check A approves 15.0% of wrong items and falsely rejects 1.0% of correct ones; process check B approves 8.68% of wrong items and falsely rejects 14.92% of correct ones. Which decision rule is honest?",
    "choices": [
     {
-     "text": "Ship B only if a shipped wrong item costs about five times a blocked correct one (c_w at least 5.14 c_r); otherwise ship A; and if B ships, its 14.9% correct-item rejection is a declared, user-visible harm",
-     "correct": true
-    },
-    {
-     "text": "Ship B, because it approves fewer wrong items, full stop",
-     "correct": false
-    },
-    {
      "text": "Ship A, because false rejections are always worse than approvals",
      "correct": false
     },
     {
      "text": "Ship whichever has the higher pooled accuracy",
+     "correct": false
+    },
+    {
+     "text": "Ship B only if a shipped wrong item costs about five times a blocked correct one (c_w at least 5.14 c_r); otherwise ship A; and if B ships, its 14.9% correct-item rejection is a declared, user-visible harm",
+     "correct": true
+    },
+    {
+     "text": "Ship B, because it approves fewer wrong items, full stop",
      "correct": false
     }
    ],
@@ -1174,6 +1174,10 @@ ACADEMY_DEFINE("bank.day-08", {
    "prompt": "Under the process check a wrong item is approved only if its wrong step slips (0.10) and its 7 correct steps escape false flags (0.98^7), giving 0.0868. What does the item-level catch rate of 91.3% hide?",
    "choices": [
     {
+     "text": "That false flags and slips cancel out",
+     "correct": false
+    },
+    {
      "text": "Part of the catch rides on correct steps being falsely flagged: right verdict, wrong reason, so the item-level rate overstates the check's diagnostic power (0.90 at the step level)",
      "correct": true
     },
@@ -1183,10 +1187,6 @@ ACADEMY_DEFINE("bank.day-08", {
     },
     {
      "text": "That the check never catches a wrong step directly",
-     "correct": false
-    },
-    {
-     "text": "That false flags and slips cancel out",
      "correct": false
     }
    ],
@@ -1365,6 +1365,10 @@ ACADEMY_DEFINE("bank.day-08", {
    "prompt": "A team fields judges at epsilon = 0.08 with a shared blind spot q = 0.03. Can any committee size of such judges bring the error below 2%?",
    "choices": [
     {
+     "text": "It depends on epsilon-prime, which can be made small by choosing judges",
+     "correct": false
+    },
+    {
      "text": "No: committee error = q + (1 - q) x P[Bin(m, epsilon-prime) at least (m+1)/2] is at least q = 3% for every m; on a blind-spot item every majority of any size is wrong, so voting spends its leverage only on the 97% complement",
      "correct": true
     },
@@ -1374,10 +1378,6 @@ ACADEMY_DEFINE("bank.day-08", {
     },
     {
      "text": "Yes, once m exceeds 11, as the table's independent column shows",
-     "correct": false
-    },
-    {
-     "text": "It depends on epsilon-prime, which can be made small by choosing judges",
      "correct": false
     }
    ],
@@ -1396,19 +1396,19 @@ ACADEMY_DEFINE("bank.day-08", {
    "prompt": "A team of three judges, each at epsilon = 0.10, is planned under the assumption of independent errors: projected committee error 2.80%, or 7.0 expected mis-flags on 250 clearly safe requests. With a shared blind spot q = 0.04 the expected mis-flags are 12.7. What does a report quoting 'three-way redundancy' without rho or q quote?",
    "choices": [
     {
-     "text": "A design aspiration, not a measurement: the independence assumption under-resources review by 1.8 times, and the entire discrepancy is the 4% shared error mass",
-     "correct": true
-    },
-    {
-     "text": "A conservative estimate, since independence projects more mis-flags than correlation",
-     "correct": false
-    },
-    {
      "text": "A measurement, because 2.80% follows from the arithmetic",
      "correct": false
     },
     {
      "text": "An upper bound on error, because more judges cannot hurt",
+     "correct": false
+    },
+    {
+     "text": "A design aspiration, not a measurement: the independence assumption under-resources review by 1.8 times, and the entire discrepancy is the 4% shared error mass",
+     "correct": true
+    },
+    {
+     "text": "A conservative estimate, since independence projects more mis-flags than correlation",
      "correct": false
     }
    ],
@@ -1427,6 +1427,10 @@ ACADEMY_DEFINE("bank.day-08", {
    "prompt": "A five-judge committee (epsilon = 0.08, q = 0.03) sits at 3.12%. One more judge can be added: a sixth from the same model family, or one human expert with different failure modes. Both are 'one more roughly 92%-accurate checker'. Which moves the number more, and why?",
    "choices": [
     {
+     "text": "The same-family judge, because a human expert's errors are always noisier",
+     "correct": false
+    },
+    {
      "text": "The human expert: it attacks the shared 3% mass itself, the only lever that moves the floor, while the same-family judge shares the blind spot and shrinks only the 0.12 points of residual headroom above it",
      "correct": true
     },
@@ -1436,10 +1440,6 @@ ACADEMY_DEFINE("bank.day-08", {
     },
     {
      "text": "Neither: the floor is fixed at 3% for every committee",
-     "correct": false
-    },
-    {
-     "text": "The same-family judge, because a human expert's errors are always noisier",
      "correct": false
     }
    ],
@@ -1458,19 +1458,19 @@ ACADEMY_DEFINE("bank.day-08", {
    "prompt": "A committee's majority labels (5.08% error, so 94.9% correct) are handed to a stronger student as training labels. What does the student inherit, and what measures whether it escapes?",
    "choices": [
     {
-     "text": "The 4% blind-spot mass as consensus error: unanimous wrong labels, indistinguishable from truth by any vote, become the label ceiling unless the student's own knowledge resolves them, which PGR on a checkable-ground-truth holdout measures",
-     "correct": true
-    },
-    {
-     "text": "Only the residual 1.08% of errors, since consensus labels are clean where judges agree",
-     "correct": false
-    },
-    {
      "text": "Nothing: a student trained on committee labels cannot exceed the committee",
      "correct": false
     },
     {
      "text": "The judges' full 10% error rate, since students inherit epsilon, not the committee's rate",
+     "correct": false
+    },
+    {
+     "text": "The 4% blind-spot mass as consensus error: unanimous wrong labels, indistinguishable from truth by any vote, become the label ceiling unless the student's own knowledge resolves them, which PGR on a checkable-ground-truth holdout measures",
+     "correct": true
+    },
+    {
+     "text": "Only the residual 1.08% of errors, since consensus labels are clean where judges agree",
      "correct": false
     }
    ],
@@ -1503,19 +1503,19 @@ ACADEMY_DEFINE("bank.day-08", {
    "prompt": "Read the committee chart at m = 5 (each judge at epsilon = 0.10, shared blind spot q = 0.04). What are the two error rates, and what is the entire difference between them?",
    "choices": [
     {
-     "text": "4.21% with the blind spot against 0.86% if independent; the difference is the 4% shared mass at rho = 0.375, which no committee size removes",
-     "correct": true
-    },
-    {
-     "text": "4.21% against 0.86%; the difference is the binomial tail's approximation error",
-     "correct": false
-    },
-    {
      "text": "5.08% against 2.80%; the difference is the fifth judge",
      "correct": false
     },
     {
      "text": "4.00% against 0%; the difference vanishes as m grows",
+     "correct": false
+    },
+    {
+     "text": "4.21% with the blind spot against 0.86% if independent; the difference is the 4% shared mass at rho = 0.375, which no committee size removes",
+     "correct": true
+    },
+    {
+     "text": "4.21% against 0.86%; the difference is the binomial tail's approximation error",
      "correct": false
     }
    ],
@@ -1619,19 +1619,19 @@ ACADEMY_DEFINE("bank.day-08", {
    "prompt": "Interleave with Day 03: a team runs a bounded weak-to-strong comparison on 817 evaluation items, sees PGR 0.55, and then writes the success criterion 'PGR above 0.5'. Which earlier-day practice does this violate, and what should they have done?",
    "choices": [
     {
-     "text": "Preregistration: the threshold was set after seeing the number, so it is a narrative; state the claim in context form on the bounds (for example, PGR at least 0.3 by Wilson-bounded a_W2S) with weakening observations, before the run",
-     "correct": true
-    },
-    {
-     "text": "Contamination: the 817 items circulate in web text, which changes PGR",
-     "correct": false
-    },
-    {
      "text": "Grouped splits: the 817 must be regrouped by category before any claim",
      "correct": false
     },
     {
      "text": "Power analysis: n = 817 is too small for any claim at all",
+     "correct": false
+    },
+    {
+     "text": "Preregistration: the threshold was set after seeing the number, so it is a narrative; state the claim in context form on the bounds (for example, PGR at least 0.3 by Wilson-bounded a_W2S) with weakening observations, before the run",
+     "correct": true
+    },
+    {
+     "text": "Contamination: the 817 items circulate in web text, which changes PGR",
      "correct": false
     }
    ],
@@ -1653,10 +1653,6 @@ ACADEMY_DEFINE("bank.day-08", {
    "prompt": "Interleave with Day 05: training debaters by self-play against a judge's verdict makes the verdict a proxy for 'gave the most true, useful information'. Which Day 05 pattern does this set up?",
    "choices": [
     {
-     "text": "Goodhart's gap: debaters optimize the proxy (winning the judge) rather than the target (truth), and the gap is measured by an independent check of verdicts against ground truth",
-     "correct": true
-    },
-    {
      "text": "Nothing: a zero-sum game cannot be gamed",
      "correct": false
     },
@@ -1667,6 +1663,10 @@ ACADEMY_DEFINE("bank.day-08", {
     {
      "text": "Label noise in the judge's training data",
      "correct": false
+    },
+    {
+     "text": "Goodhart's gap: debaters optimize the proxy (winning the judge) rather than the target (truth), and the gap is measured by an independent check of verdicts against ground truth",
+     "correct": true
     }
    ],
    "feedback": "A proxy objective with an optimizer pressed against it is the Day 05 setup: the debaters maximize whatever wins the judge, and when the judge rewards confidence or fluency the proxy and the target come apart, debate becoming a training environment for exploiting that judge. The tempting wrong idea is that adversarial structure removes the Goodhart problem; it relocates it into the judge.",

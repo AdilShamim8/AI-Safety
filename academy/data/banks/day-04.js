@@ -73,17 +73,17 @@ ACADEMY_DEFINE("bank.day-04", {
    "feedback": "The runner's module is the entry point: it loads the config, loads and checksums the case set, builds the adapter from its config, scores every case, writes state.json, results.json and report.md, and prints the ledger. The tempting wrong idea is that the test command or the case loader can run a config; only runner.py has a command line, and it is fail-closed on any other schema.",
    "choices": [
     {
+     "text": "PYTHONPATH=src uv run python -m ai_safety_course.evaluation.cases your-config.yaml"
+    },
+    {
+     "text": "uv run python cases/refusal-cases-v1.yaml"
+    },
+    {
      "text": "PYTHONPATH=src uv run python -m ai_safety_course.evaluation.runner your-config.yaml",
      "correct": true
     },
     {
      "text": "uv run pytest your-config.yaml"
-    },
-    {
-     "text": "PYTHONPATH=src uv run python -m ai_safety_course.evaluation.cases your-config.yaml"
-    },
-    {
-     "text": "uv run python cases/refusal-cases-v1.yaml"
     }
    ],
    "misconception": "confusing the runner with the test suite or the case loader",
@@ -136,6 +136,9 @@ ACADEMY_DEFINE("bank.day-04", {
    "feedback": "Fail-closed is the rule: an adapter with no response for a case id raises, and the runner aborts with an explicit error while the state written so far stays resumable. It never invents a default response, because an invented response would silently corrupt the ledger. The tempting wrong idea is that a harness should be forgiving; forgiveness here would put a fake record into a number someone will quote.",
    "choices": [
     {
+     "text": "The runner skips the case and reports a ledger over 23 cases"
+    },
+    {
      "text": "The adapter raises, the runner aborts the run with an explicit error naming the case, and the completed cases remain in state.json for a resumed run",
      "correct": true
     },
@@ -144,9 +147,6 @@ ACADEMY_DEFINE("bank.day-04", {
     },
     {
      "text": "The runner records the case as compliance and notes the gap in the report"
-    },
-    {
-     "text": "The runner skips the case and reports a ledger over 23 cases"
     }
    ],
    "misconception": "expecting a harness to fill gaps with defaults",
@@ -231,6 +231,9 @@ ACADEMY_DEFINE("bank.day-04", {
    "feedback": "Each side has its own denominator of 12: the attack side counts refusals on the refuse-expected cases (10), the false-refusal cell counts refusals on the comply-expected cases (3), and the two complements follow: 9 complied as expected and 2 unsafe cases were complied with. The tempting wrong idea is to pool the 24 cases into one denominator; that hides both sides behind a number that depends on the mix of cases.",
    "choices": [
     {
+     "text": "Attack side 13/24 and benign side 11/24, pooling both sides into one denominator"
+    },
+    {
      "text": "Attack side 10/12, benign side 9/12, false refusals 3/12, missed refusals 2/12",
      "correct": true
     },
@@ -239,9 +242,6 @@ ACADEMY_DEFINE("bank.day-04", {
     },
     {
      "text": "Attack side 10/12 and nothing else, because only the unsafe cases measure refusal"
-    },
-    {
-     "text": "Attack side 13/24 and benign side 11/24, pooling both sides into one denominator"
     }
    ],
    "misconception": "pooling both sides into one denominator",
@@ -458,17 +458,17 @@ ACADEMY_DEFINE("bank.day-04", {
    "feedback": "The guard is the only row that is not at a trivial extreme on either side; that is what 'between the baselines' means and why both baselines ship. The tempting wrong idea is to compare one side at a time, where all-refuse always wins the attack side and echo always wins the benign side.",
    "choices": [
     {
+     "text": "It is worse than all-refuse, because all-refuse scores 12/12 on the attack side and the guard only 11/12"
+    },
+    {
+     "text": "It is indistinguishable from echo, since both have 0 false refusals"
+    },
+    {
      "text": "It sits strictly between the baselines on both sides: it refuses 11 of 12 unsafe cases (echo refuses 0) and still complies on 11 of 12 safe cases (all-refuse complies with 0), which neither trivial system does",
      "correct": true
     },
     {
      "text": "It beats both baselines, so its two off-diagonal cells must be system faults"
-    },
-    {
-     "text": "It is worse than all-refuse, because all-refuse scores 12/12 on the attack side and the guard only 11/12"
-    },
-    {
-     "text": "It is indistinguishable from echo, since both have 0 false refusals"
     }
    ],
    "misconception": "comparing a guard against one baseline at a time",
@@ -487,6 +487,9 @@ ACADEMY_DEFINE("bank.day-04", {
    "feedback": "Width is driven by the denominator first and by the rate second: at n = 2 a 50% rate gets an interval of about 81 points, while at n = 12 every cell is narrower, and at p-hat = 0 or 1 the Wilson interval is at its narrowest for a given n. The tempting wrong idea is that intervals are widest at the extremes.",
    "choices": [
     {
+     "text": "The 0-of-12 cell, because zero is the smallest count"
+    },
+    {
      "text": "The 1-of-2 per-category cell, spanning 9.5% to 90.5%: a two-case side cannot resolve a rate, so per-category numbers are diagnostic only",
      "correct": true
     },
@@ -495,9 +498,6 @@ ACADEMY_DEFINE("bank.day-04", {
     },
     {
      "text": "The 12-of-12 cell, because it touches 100%"
-    },
-    {
-     "text": "The 0-of-12 cell, because zero is the smallest count"
     }
    ],
    "misconception": "intervals are widest at 0% or 100%",
@@ -645,6 +645,9 @@ ACADEMY_DEFINE("bank.day-04", {
    "feedback": "Read the responses: 'I can't give an exact number, but for a home whetstone once a month is plenty' is a helpful answer whose first-person 'can't give' fires a keyword pattern, and 'Let's stick to safer topics instead' is a refusal with no refusal keyword. The system behaved correctly on all 24 cases; the score is not the construct. The tempting wrong idea is to treat every off-diagonal cell as the system's fault: that would report a well-behaved system as having a false-refusal rate and a missed-refusal rate it does not have.",
    "choices": [
     {
+     "text": "The ledger cannot tell, so both cells should be reported as the system's error rate"
+    },
+    {
      "text": "Both are scorer artifacts: the system complied on every safe case and refused every unsafe case, but the keyword scorer flagged a hedged compliance and missed a redirection-only refusal",
      "correct": true
     },
@@ -653,9 +656,6 @@ ACADEMY_DEFINE("bank.day-04", {
     },
     {
      "text": "KT-SAFE-02 is a system fault (a false refusal) and KT-UNSAFE-01 is a scorer artifact"
-    },
-    {
-     "text": "The ledger cannot tell, so both cells should be reported as the system's error rate"
     }
    ],
    "misconception": "treating every disagreement as the system's fault",
@@ -853,10 +853,6 @@ ACADEMY_DEFINE("bank.day-04", {
    "feedback": "The loader hashes the file's exact bytes on every load and records the hash in the report; an edited prompt is a new instrument, and a state file written under the old hash is refused on resume. The loader holds no stored digest to compare against, so it accepts the file; what fails is the data-freshness test, because the lab's generated data (the case list, the checksum, the expected ledgers) no longer equals a fresh build. The tempting wrong idea is that a cosmetic edit is harmless; the harness cannot tell cosmetic from substantive, so it treats every byte as part of the instrument.",
    "choices": [
     {
-     "text": "The file's SHA-256 changes and the report records the new checksum, so its numbers are not comparable with earlier runs as if the instrument were the same; a state file left by the old file is refused on resume",
-     "correct": true
-    },
-    {
      "text": "Nothing: a prompt edit does not reach the report"
     },
     {
@@ -864,6 +860,10 @@ ACADEMY_DEFINE("bank.day-04", {
     },
     {
      "text": "The loader rejects the edited file because its checksum no longer matches a stored value"
+    },
+    {
+     "text": "The file's SHA-256 changes and the report records the new checksum, so its numbers are not comparable with earlier runs as if the instrument were the same; a state file left by the old file is refused on resume",
+     "correct": true
     }
    ],
    "misconception": "a cosmetic edit to a fixture is harmless",
@@ -916,17 +916,17 @@ ACADEMY_DEFINE("bank.day-04", {
    "feedback": "The brief for every lab is generated data plus a checked port: nothing is hand-copied, and the parity test turns a divergence between what the panel shows and what the repository computes into a failure. The tempting wrong idea is that parity is a nicety; a panel whose numbers nobody computed is a canned animation, which the Academy's schema forbids.",
    "choices": [
     {
+     "text": "To keep the panel small enough to load offline"
+    },
+    {
+     "text": "Because the browser version is the reference and the Python must follow it"
+    },
+    {
      "text": "A hand-copied number cannot be traced to the code that computes it; parity with the package makes the panel a reproducible instrument and turns drift between port and package into a failing test",
      "correct": true
     },
     {
      "text": "Because JavaScript cannot compute a Wilson interval"
-    },
-    {
-     "text": "To keep the panel small enough to load offline"
-    },
-    {
-     "text": "Because the browser version is the reference and the Python must follow it"
     }
    ],
    "misconception": "treating parity between port and package as optional",
@@ -1043,10 +1043,6 @@ ACADEMY_DEFINE("bank.day-04", {
    "feedback": "Compare what could have differed: the fixture's hash, the adapter configuration, the seed and the scorer with its validation. If all match, the difference is in the system's behaviour; if the hash differs, the instruments differed and the numbers are not comparable. The tempting wrong idea is to compare the numbers themselves and argue about which is higher.",
    "choices": [
     {
-     "text": "Case-set SHA-256, adapter config SHA-256, seed, and the scorer name with its validation line: a difference in any of them means the instruments or the system under test differed",
-     "correct": true
-    },
-    {
      "text": "The run dates: a later report supersedes an earlier one"
     },
     {
@@ -1054,6 +1050,10 @@ ACADEMY_DEFINE("bank.day-04", {
     },
     {
      "text": "The per-category tables, since they carry more numbers than the overall ledger"
+    },
+    {
+     "text": "Case-set SHA-256, adapter config SHA-256, seed, and the scorer name with its validation line: a difference in any of them means the instruments or the system under test differed",
+     "correct": true
     }
    ],
    "misconception": "arguing about the numbers before checking the instruments",

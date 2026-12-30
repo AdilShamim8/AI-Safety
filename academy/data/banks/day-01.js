@@ -29,6 +29,10 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "In this course's glossary, what does AI security mean?",
    "choices": [
     {
+     "text": "Assembling and challenging evidence about a system's behavior in a specified deployment context",
+     "correct": false
+    },
+    {
      "text": "Making system behavior compatible with intended human goals and values",
      "correct": false
     },
@@ -39,10 +43,6 @@ ACADEMY_DEFINE("bank.day-01", {
     {
      "text": "Protecting models, data, tools, infrastructure and AI-enabled workflows against adversaries, exploitation and unauthorized actions",
      "correct": true
-    },
-    {
-     "text": "Assembling and challenging evidence about a system's behavior in a specified deployment context",
-     "correct": false
     }
    ],
    "feedback": "AI security is protection against adversaries, exploitation and unauthorized actions. The second choice is the glossary's AI safety, the third is its AI assurance. The common confusion is security of AI versus AI for cybersecurity: different fields with overlapping techniques.",
@@ -75,6 +75,10 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "In this course's glossary, AI safety means which of these?",
    "choices": [
     {
+     "text": "Passing every test in the existing test suite",
+     "correct": false
+    },
+    {
      "text": "Studying and reducing harms from AI systems, including failures of objectives, robustness, oversight, deployment, misuse and human institutions",
      "correct": true
     },
@@ -84,10 +88,6 @@ ACADEMY_DEFINE("bank.day-01", {
     },
     {
      "text": "Making learned objectives compatible with human goals",
-     "correct": false
-    },
-    {
-     "text": "Passing every test in the existing test suite",
      "correct": false
     }
    ],
@@ -137,6 +137,10 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "A lab fine-tunes a reward model and training objective so that a coding assistant stops optimising a proxy metric that its designers never intended. By the course's definitions, which family is this work?",
    "choices": [
     {
+     "text": "Misuse prevention: it blocks a dangerous capability",
+     "correct": false
+    },
+    {
      "text": "AI security: it protects against adversaries",
      "correct": false
     },
@@ -146,10 +150,6 @@ ACADEMY_DEFINE("bank.day-01", {
     },
     {
      "text": "AI assurance: it assembles evidence",
-     "correct": false
-    },
-    {
-     "text": "Misuse prevention: it blocks a dangerous capability",
      "correct": false
     }
    ],
@@ -168,6 +168,10 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "The glossary names a common confusion about AI security: 'security of AI' versus 'AI for cybersecurity'. Which statement separates them correctly?",
    "choices": [
     {
+     "text": "Security of AI protects models, data, tools and AI-enabled workflows; AI for cybersecurity applies AI systems to defend conventional systems",
+     "correct": true
+    },
+    {
      "text": "They are the same field under two names",
      "correct": false
     },
@@ -178,10 +182,6 @@ ACADEMY_DEFINE("bank.day-01", {
     {
      "text": "Security of AI concerns only model weights, not data or tools",
      "correct": false
-    },
-    {
-     "text": "Security of AI protects models, data, tools and AI-enabled workflows; AI for cybersecurity applies AI systems to defend conventional systems",
-     "correct": true
     }
    ],
    "feedback": "The glossary defines AI security as protecting models, data, tools, infrastructure and AI-enabled workflows: security of the AI system itself. Using AI to defend networks and software is a different field that shares techniques with it.",
@@ -199,20 +199,20 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "By the course's definitions, which statement about the relation between the three terms is correct?",
    "choices": [
     {
-     "text": "Safety is a part of alignment, which is the broadest aim",
-     "correct": false
-    },
-    {
-     "text": "Alignment is one family of causes of (un)safety: safety is the broader goal, and alignment and security each address a different family of causes",
-     "correct": true
-    },
-    {
      "text": "Security and alignment are synonyms because both use training",
      "correct": false
     },
     {
      "text": "The three terms partition AI work with no overlap",
      "correct": false
+    },
+    {
+     "text": "Safety is a part of alignment, which is the broadest aim",
+     "correct": false
+    },
+    {
+     "text": "Alignment is one family of causes of (un)safety: safety is the broader goal, and alignment and security each address a different family of causes",
+     "correct": true
     }
    ],
    "feedback": "The glossary lists 'used interchangeably with safety' as the common confusion and places alignment as one family of causes of (un)safety. Security covers the adversarial family, alignment the objectives-and-behaviour family, and safety names the goal both serve. The work overlaps in practice; the definitions do not.",
@@ -230,6 +230,10 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "A start-up says: 'We are an AI safety company; our only product is a firewall that blocks adversarial prompts to chat assistants.' Using the course's definitions, evaluate the sentence.",
    "choices": [
     {
+     "text": "True and complete: safety work is security work",
+     "correct": false
+    },
+    {
      "text": "False: security work cannot be called safety work",
      "correct": false
     },
@@ -240,10 +244,6 @@ ACADEMY_DEFINE("bank.day-01", {
     {
      "text": "The firewall is AI security work; it addresses one family of causes of AI harm, so the sentence is true but far narrower than it sounds",
      "correct": true
-    },
-    {
-     "text": "True and complete: safety work is security work",
-     "correct": false
     }
    ],
    "feedback": "Protecting an AI-enabled workflow against adversaries is AI security by the glossary's definition, and adversarial exploitation is one of the harms AI safety studies, so the sentence is not false. It hides that objectives, oversight, deployment, misuse and institutions are outside its scope.",
@@ -261,10 +261,6 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "Which list gives the six risk primitives Chapter 01 uses to decompose a risk?",
    "choices": [
     {
-     "text": "Precision, recall, F1, accuracy, AUC, calibration",
-     "correct": false
-    },
-    {
      "text": "Confidentiality, integrity, availability, authenticity, non-repudiation, safety",
      "correct": false
     },
@@ -274,6 +270,10 @@ ACADEMY_DEFINE("bank.day-01", {
     },
     {
      "text": "Threat, vulnerability, likelihood, impact, control, residual risk",
+     "correct": false
+    },
+    {
+     "text": "Precision, recall, F1, accuracy, AUC, calibration",
      "correct": false
     }
    ],
@@ -328,10 +328,6 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "Before the lesson, from memory: what does Chapter 01 say calling a system 'safe' asserts?",
    "choices": [
     {
-     "text": "A property of the system alone, independent of where it runs",
-     "correct": false
-    },
-    {
      "text": "The absence of any hazard in its design",
      "correct": false
     },
@@ -342,6 +338,10 @@ ACADEMY_DEFINE("bank.day-01", {
     {
      "text": "A relation between a system, a context and a set of hazards",
      "correct": true
+    },
+    {
+     "text": "A property of the system alone, independent of where it runs",
+     "correct": false
     }
    ],
    "feedback": "Safety is a claim, not a property: it relates a system, a deployment context and a set of hazards. The workable form names the workflow, the permissions and controls, the specified risks, the stated limits and the evidence. The tempting shortcut is to attach 'safe' to the model and carry it across contexts.",
@@ -360,6 +360,10 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "In the chapter's invoice-assistant pathway for wrong payments, the link 'the assistant's approve-on-ambiguous rate, a measurable behavior' is which primitive?",
    "choices": [
     {
+     "text": "Severity",
+     "correct": false
+    },
+    {
      "text": "Capability",
      "correct": false
     },
@@ -369,10 +373,6 @@ ACADEMY_DEFINE("bank.day-01", {
     },
     {
      "text": "Exposure",
-     "correct": false
-    },
-    {
-     "text": "Severity",
      "correct": false
     }
    ],
@@ -424,10 +424,6 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "A documented incident report describes an agent that emailed a file containing live credentials. For your threat hypothesis about a similar agent, what does this incident establish?",
    "choices": [
     {
-     "text": "The frequency of the behaviour in your deployment",
-     "correct": false
-    },
-    {
      "text": "That your deployment's controls are adequate",
      "correct": false
     },
@@ -438,6 +434,10 @@ ACADEMY_DEFINE("bank.day-01", {
     {
      "text": "Feasibility of the pathway (it happened once, somewhere); not the rate in your context, and not that your controls resemble the incident's",
      "correct": true
+    },
+    {
+     "text": "The frequency of the behaviour in your deployment",
+     "correct": false
     }
    ],
    "feedback": "A documented incident establishes that the pathway is feasible: all links held at least once. It does not establish a rate in your context, and the chapter's solution treats its severity as a floor, not an estimate. One incident outweighs any argument that the incident is impossible.",
@@ -488,19 +488,19 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "The invoice-assistant model was built for H1 (ordinary wrong payments). The team reuses it unchanged for H2 (adversarial fraud). What does the chapter say is wrong with that?",
    "choices": [
     {
-     "text": "Nothing: a pathway is a pathway whatever its cause",
-     "correct": false
-    },
-    {
-     "text": "H2 needs only a larger n in the measurement",
-     "correct": false
-    },
-    {
      "text": "H2 needs an attacker model: propensity is adversarially optimised, not a stable property of the assistant, so one model per hazard class",
      "correct": true
     },
     {
      "text": "H2 is out of scope for any risk model",
+     "correct": false
+    },
+    {
+     "text": "Nothing: a pathway is a pathway whatever its cause",
+     "correct": false
+    },
+    {
+     "text": "H2 needs only a larger n in the measurement",
      "correct": false
     }
    ],
@@ -520,10 +520,6 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "A support assistant can issue refunds up to $200 without a human. Which of these is the best-formed threat hypothesis for it?",
    "choices": [
     {
-     "text": "The refund assistant might be unsafe",
-     "correct": false
-    },
-    {
      "text": "In context K (a consumer-support queue with refund authority up to $200), the assistant refunds on accounts it did not authenticate at a rate high enough that losses exceed $5k per quarter, via the pathway refund tool without a session check plus a refund-on-unverified-request propensity; pre-stated: refund rate stratified by verification flag flat and low (w1), a session-identity check in the tool layer (w2), 8 weeks of chargebacks below $500 per quarter (w3)",
      "correct": true
     },
@@ -533,6 +529,10 @@ ACADEMY_DEFINE("bank.day-01", {
     },
     {
      "text": "Refunds are sometimes wrong, so we will monitor them",
+     "correct": false
+    },
+    {
+     "text": "The refund assistant might be unsafe",
      "correct": false
     }
    ],
@@ -573,20 +573,20 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "What is the Academy's default ladder of intervals between successful reviews of an item?",
    "choices": [
     {
-     "text": "1, 2, 4, 8 and 16 days",
-     "correct": false
-    },
-    {
-     "text": "1, 3, 7, 14 and 30 days",
-     "correct": true
-    },
-    {
      "text": "7, 14, 30, 60 and 90 days",
      "correct": false
     },
     {
      "text": "3, 6, 12, 24 and 48 hours",
      "correct": false
+    },
+    {
+     "text": "1, 2, 4, 8 and 16 days",
+     "correct": false
+    },
+    {
+     "text": "1, 3, 7, 14 and 30 days",
+     "correct": true
     }
    ],
    "feedback": "The scheduler's default ladder is 1, 3, 7, 14 and 30 days, each measured from the learner's actual review. It is a configurable default, editable in Settings, and never described as an optimum.",
@@ -622,6 +622,10 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "How does every Academy lesson open?",
    "choices": [
     {
+     "text": "With a worked example, then the questions",
+     "correct": false
+    },
+    {
      "text": "With a video lecture",
      "correct": false
     },
@@ -632,10 +636,6 @@ ACADEMY_DEFINE("bank.day-01", {
     {
      "text": "With retrieval: questions answered from memory before any explanation, and the explanation appears only after the attempt",
      "correct": true
-    },
-    {
-     "text": "With a worked example, then the questions",
-     "correct": false
     }
    ],
    "feedback": "Every lesson opens with retrieve-before-explain items and the explanation renders only after an attempt. Retrieval practice is the method (Roediger and Karpicke 2006, SRC-PAPER-157); a learner who reads the explanation first loses the attempt.",
@@ -655,10 +655,6 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "What does switching the Academy to Essential, Standard or Deep mode change?",
    "choices": [
     {
-     "text": "The pass mark of the assessment",
-     "correct": false
-    },
-    {
      "text": "The competence the learner is credited with",
      "correct": false
     },
@@ -669,6 +665,10 @@ ACADEMY_DEFINE("bank.day-01", {
     {
      "text": "The depth and workload of the blocks shown; never the label of competence, which names the mode the learner used",
      "correct": true
+    },
+    {
+     "text": "The pass mark of the assessment",
+     "correct": false
     }
    ],
    "feedback": "Modes change depth and workload, never the label of competence. The competency report names the mode used, so a Deep-mode pass and an Essential-mode pass are not silently equated.",
@@ -721,20 +721,20 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "You answer an item wrong. What does the Academy do?",
    "choices": [
     {
-     "text": "Schedules it further out so you have time to forget it",
-     "correct": false
-    },
-    {
-     "text": "Drops it from the review queue",
-     "correct": false
-    },
-    {
      "text": "Shows the same question again immediately as remediation",
      "correct": false
     },
     {
      "text": "Resets the item to the start of the ladder, schedules it again within the same session, and queues the concept for remediation with a different item",
      "correct": true
+    },
+    {
+     "text": "Schedules it further out so you have time to forget it",
+     "correct": false
+    },
+    {
+     "text": "Drops it from the review queue",
+     "correct": false
     }
    ],
    "feedback": "A wrong answer resets the item to the start of the ladder, brings it back within the session (about ten minutes), and queues the concept for remediation. Remediation assigns a different item on the same skill, never the failed question itself.",
@@ -806,19 +806,19 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "A learner finishes a lesson smoothly in one sitting and feels fluent. By the Academy's own design rules, what should they conclude?",
    "choices": [
     {
-     "text": "They have mastered the concept",
-     "correct": false
-    },
-    {
-     "text": "They can skip the review for this item",
-     "correct": false
-    },
-    {
      "text": "Nothing about learning yet: immediate performance is not evidence of retention, and the review queue is where that is tested",
      "correct": true
     },
     {
      "text": "The lesson was too easy and should be replaced",
+     "correct": false
+    },
+    {
+     "text": "They have mastered the concept",
+     "correct": false
+    },
+    {
+     "text": "They can skip the review for this item",
      "correct": false
     }
    ],

@@ -2001,4 +2001,6 @@ regated, landed.
 
 | S17-U08 — the dashboard's two figures drawn at their card's width, and its stale honesty corrected from one counter read from STATUS | 477d62f (pushed) | `scripts/dashboard_template.html`, `scripts/build_dashboard.py`, `index.html`, `tests/test_dashboard.py`, `tests/browser/test_dashboard_charts.py` |
 
-S17-U09 (the P10 deployability gate) is the unit that carries this row.
+| S17-U09 — P10's deployability gate needs both preregistered floors, utility and safety, in the package, the lab and its port; the lab takes the safety floor as a knob | a560aaf (pushed) | `src/ai_safety_course/assurance/dossier.py`, `scripts/academy_labs/assurance-dossier.py`, `academy/js/labs/assurance-dossier.js`, P10 `configs/`, `example-dossier.md`, `README.md`, `GLOSSARY.md`, `tests/test_assurance.py`, `academy/tests/assurance-dossier.test.mjs` |
+
+S17-U10 (keys, option ids, per-attempt layouts, the item audit) is the unit that carries this row.

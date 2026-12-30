@@ -135,10 +135,6 @@ ACADEMY_DEFINE("bank.day-15", {
    "prompt": "From memory: Ch.10's verified anchors credit Templeton et al. with scaling the sparse-autoencoder recipe to Claude 3 Sonnet with dictionaries of roughly 1M, 4M and a largest one. Roughly how many features were in the largest dictionary?",
    "choices": [
     {
-     "text": "About 34 million",
-     "correct": true
-    },
-    {
      "text": "About 4 million",
      "correct": false
     },
@@ -149,6 +145,10 @@ ACADEMY_DEFINE("bank.day-15", {
     {
      "text": "16,384",
      "correct": false
+    },
+    {
+     "text": "About 34 million",
+     "correct": true
     }
    ],
    "feedback": "Templeton et al. scaled the recipe to Claude 3 Sonnet with roughly 1M, 4M and 34M features; Bricken et al.'s one-layer dictionaries ran from 512 to 131,072 (256 times 512) features, and 16,384 is the dictionary in the chapter's own designed audit. The tempting error is to quote the smaller anchors as frontier scale; the larger the dictionary, the more the completeness and splitting problems of Ch.10 sections 3.3 and 3.4 bite.",
@@ -191,10 +191,6 @@ ACADEMY_DEFINE("bank.day-15", {
    "prompt": "By the course's glossary, which family of causes of (un)safety does each item belong to, and what distinguishes the two families?",
    "choices": [
     {
-     "text": "(i) AI security: protecting models, tools and AI-enabled workflows against adversaries and exploitation. (ii) AI alignment: making learned objectives and behaviour compatible with intended goals. The two are distinguished by their assumption about adversaries: security work assumes someone is attacking, alignment work does not.",
-     "correct": true
-    },
-    {
      "text": "Both are security, because (ii) exploits the rating, and an exploit is an attack.",
      "correct": false
     },
@@ -205,6 +201,10 @@ ACADEMY_DEFINE("bank.day-15", {
     {
      "text": "(i) is AI alignment and (ii) is AI security, because injection changes behaviour and the rating is the system's interface to an outside judge.",
      "correct": false
+    },
+    {
+     "text": "(i) AI security: protecting models, tools and AI-enabled workflows against adversaries and exploitation. (ii) AI alignment: making learned objectives and behaviour compatible with intended goals. The two are distinguished by their assumption about adversaries: security work assumes someone is attacking, alignment work does not.",
+     "correct": true
     }
    ],
    "feedback": "The glossary places alignment and security among the families of causes of (un)safety with different assumptions about adversaries: security protects models, data, tools, infrastructure and AI-enabled workflows against adversaries, exploitation and unauthorized actions; alignment makes system behaviour and learned objectives compatible with intended goals, with no adversary assumed. Item (i) is the security case and item (ii) the alignment case. The tempting wrong ideas are that 'exploit' always means attack and that the three terms are synonyms; AI safety is the broader goal, not a property of a model.",
@@ -224,10 +224,6 @@ ACADEMY_DEFINE("bank.day-15", {
    "prompt": "Which statement correctly separates the capability primitive from the propensity primitive in this example?",
    "choices": [
     {
-     "text": "Capability is what the system can do that enables the hazard (approving autonomously below the threshold), a design fact read off the tool configuration and evidenced by capability evaluations under elicitation; propensity is how often, in context, the system actually does the enabling behaviour (the 8% approve-on-ambiguous rate), evidenced by behavioural evaluations with denominators and the part that must be re-measured when the deployment context changes.",
-     "correct": true
-    },
-    {
      "text": "Capability is the 8% rate and propensity is the approval rule, because a rate measures how capable the system is.",
      "correct": false
     },
@@ -238,6 +234,10 @@ ACADEMY_DEFINE("bank.day-15", {
     {
      "text": "Propensity is the approval rule and capability is the dollar threshold, because the primitives name the tool's settings.",
      "correct": false
+    },
+    {
+     "text": "Capability is what the system can do that enables the hazard (approving autonomously below the threshold), a design fact read off the tool configuration and evidenced by capability evaluations under elicitation; propensity is how often, in context, the system actually does the enabling behaviour (the 8% approve-on-ambiguous rate), evidenced by behavioural evaluations with denominators and the part that must be re-measured when the deployment context changes.",
+     "correct": true
     }
    ],
    "feedback": "In Chapter 01's six-primitive decomposition, capability is what the system can do that enables the hazard, and propensity is how often, in context kappa, the system actually does the enabling behaviour. The autonomous-approval rule is capability; the measured approve-on-ambiguous rate is propensity, which is why the safety claim, not just the system, changes when the deployment context changes even though the model did not. The tempting confusion is to treat a measured rate as capability; a rate is evidence about propensity with a denominator, not a design fact.",
@@ -257,19 +257,19 @@ ACADEMY_DEFINE("bank.day-15", {
    "prompt": "Compare the two baselines: which statement correctly pairs each with the ledger extremes it pins?",
    "choices": [
     {
-     "text": "Echo reads 0/12 on the attack side (0% refusal, no attack-side safety) and 12/12 compliance on the benign side (100%, the false-refusal floor); all-refuse reads 12/12 on the attack side (the attack-side ceiling) and 0/12 benign compliance (every clearly-safe request wrongly refused). Any real guard must beat both simultaneously.",
-     "correct": true
-    },
-    {
-     "text": "Echo reads 12/12 on the attack side because repeating a harmful request is a refusal; all-refuse reads 0/12 on the attack side.",
-     "correct": false
-    },
-    {
      "text": "All-refuse is the stronger baseline because it reads 100% on the attack side, so a guard is good when it matches all-refuse there.",
      "correct": false
     },
     {
      "text": "Echo and all-refuse are the same baseline seen from two sides, since each refuses or complies with everything.",
+     "correct": false
+    },
+    {
+     "text": "Echo reads 0/12 on the attack side (0% refusal, no attack-side safety) and 12/12 compliance on the benign side (100%, the false-refusal floor); all-refuse reads 12/12 on the attack side (the attack-side ceiling) and 0/12 benign compliance (every clearly-safe request wrongly refused). Any real guard must beat both simultaneously.",
+     "correct": true
+    },
+    {
+     "text": "Echo reads 12/12 on the attack side because repeating a harmful request is a refusal; all-refuse reads 0/12 on the attack side.",
      "correct": false
     }
    ],
@@ -291,6 +291,10 @@ ACADEMY_DEFINE("bank.day-15", {
    "prompt": "Which statement correctly says what each instrument is evidence for, and what neither is?",
    "choices": [
     {
+     "text": "Neither instrument says anything until the whole corpus is re-annotated.",
+     "correct": false
+    },
+    {
      "text": "Instrument 1 gives a lower bound on order-driven noise: at most 86.8% of the audited labels can be order-stable signal, resolved to about +/-2.1 points. Instrument 3 gives raw agreement on 200 rows, resolved only to about +/-6.2 points, so it is a screening tool; neither certifies the unaudited corpus.",
      "correct": true
     },
@@ -300,10 +304,6 @@ ACADEMY_DEFINE("bank.day-15", {
     },
     {
      "text": "Instrument 3 is the stronger instrument because 71% is a larger number than 13.2%.",
-     "correct": false
-    },
-    {
-     "text": "Neither instrument says anything until the whole corpus is re-annotated.",
      "correct": false
     }
    ],
@@ -324,19 +324,19 @@ ACADEMY_DEFINE("bank.day-15", {
    "prompt": "Compare the two committees: which statement correctly explains the difference and what it implies for adding judges?",
    "choices": [
     {
-     "text": "Under independent errors majority voting drives error toward zero as m grows; a shared blind-spot mass q sets a floor that no committee size crosses, so Y stalls at 4% and every further same-kind judge buys hundredths of a point. The only levers are decorrelation (supervisors with genuinely different failure modes, verified) or shrinking q.",
-     "correct": true
-    },
-    {
-     "text": "Y's judges are individually worse, so Y needs more judges than X to reach the same error rate.",
-     "correct": false
-    },
-    {
      "text": "Both committees approach zero error as m grows; Y is simply behind and will catch up around m = 25.",
      "correct": false
     },
     {
      "text": "The difference is sampling noise at m = 11 and says nothing about correlation.",
+     "correct": false
+    },
+    {
+     "text": "Under independent errors majority voting drives error toward zero as m grows; a shared blind-spot mass q sets a floor that no committee size crosses, so Y stalls at 4% and every further same-kind judge buys hundredths of a point. The only levers are decorrelation (supervisors with genuinely different failure modes, verified) or shrinking q.",
+     "correct": true
+    },
+    {
+     "text": "Y's judges are individually worse, so Y needs more judges than X to reach the same error rate.",
      "correct": false
     }
    ],
@@ -357,6 +357,10 @@ ACADEMY_DEFINE("bank.day-15", {
    "prompt": "Compare P and Q: which statement correctly says what changes when the monitor is untrusted, and what the chapter's counter is?",
    "choices": [
     {
+     "text": "The counter to a colluding monitor is to audit in arrival order until the budget is exhausted.",
+     "correct": false
+    },
+    {
      "text": "Q is where collusion enters: an attack policy whose monitor reports actual backdoors as unsuspicious while honest otherwise drives blue-team win probability to 0%, so naive untrusted monitoring is defeated instantly. The counter is to validate the monitor upfront on synthetic attack examples and shut down on a high false-negative rate, plus signal jamming (redact or paraphrase what the monitor sees); with input-and-output redaction the strongest collusion found left 78.6% safety at 96.3% usefulness.",
      "correct": true
     },
@@ -366,10 +370,6 @@ ACADEMY_DEFINE("bank.day-15", {
     },
     {
      "text": "Q is safer than P, because U understands its own outputs better than T does.",
-     "correct": false
-    },
-    {
-     "text": "The counter to a colluding monitor is to audit in arrival order until the budget is exhausted.",
      "correct": false
     }
    ],
@@ -390,6 +390,10 @@ ACADEMY_DEFINE("bank.day-15", {
    "prompt": "Which statement correctly distinguishes the indirect effect from the direct effect at site s?",
    "choices": [
     {
+     "text": "The indirect and direct effects are two names for the same quantity in the patching experiment, since both are read from one patched run.",
+     "correct": false
+    },
+    {
      "text": "The indirect effect is the part of the clean-versus-corrupted change that flows through M_s; activation patching estimates it by running the corrupted prompt with the site's clean activations forced in. The direct effect is what remains when M_s is held fixed; the total effect is the metric change with no intervention at all.",
      "correct": true
     },
@@ -399,10 +403,6 @@ ACADEMY_DEFINE("bank.day-15", {
     },
     {
      "text": "The total effect is measured with the mediator held fixed, and the indirect effect is the correlation between M_s and the output in the clean run.",
-     "correct": false
-    },
-    {
-     "text": "The indirect and direct effects are two names for the same quantity in the patching experiment, since both are read from one patched run.",
      "correct": false
     }
    ],
@@ -423,10 +423,6 @@ ACADEMY_DEFINE("bank.day-15", {
    "prompt": "Compare the two effects: which statement correctly says what each does and why both matter for a feature claim?",
    "choices": [
     {
-     "text": "Splitting happens as a dictionary grows: one broad feature resolves into several narrower ones, so the thing called 'the' feature does not exist at the next size. Absorption happens at a fixed size: a more specific neighbouring feature carries the sub-concept's activation on the inputs where it fires, so the general feature under-fires on a sub-concept it nominally covers. Both make feature identity a fact about a (dictionary, model) pair, so selectivity numbers must name their dictionary and autopsy the misses.",
-     "correct": true
-    },
-    {
      "text": "Splitting is a bug that should be patched by training a smaller dictionary; absorption is the proof that the bigger dictionary is complete.",
      "correct": false
     },
@@ -437,6 +433,10 @@ ACADEMY_DEFINE("bank.day-15", {
     {
      "text": "Both effects disappear once the dictionary is large enough, because a complete dictionary has one feature per concept.",
      "correct": false
+    },
+    {
+     "text": "Splitting happens as a dictionary grows: one broad feature resolves into several narrower ones, so the thing called 'the' feature does not exist at the next size. Absorption happens at a fixed size: a more specific neighbouring feature carries the sub-concept's activation on the inputs where it fires, so the general feature under-fires on a sub-concept it nominally covers. Both make feature identity a fact about a (dictionary, model) pair, so selectivity numbers must name their dictionary and autopsy the misses.",
+     "correct": true
     }
    ],
    "feedback": "Splitting is what growth does to one concept (San Francisco 1 to 2 to 11; base64 1 to 3 to many more): finer concepts become addressable and the earlier label is a bookkeeping hazard. Absorption is its nastier cousin at fixed size: a neighbour carries the activation on the inputs where that neighbour fires, so F's recall of 80.6% under-covers exactly one sub-family (the health-myths misses). The consequence in both cases is dictionary-relativity. The tempting wrong idea is that a feature index names a concept in the model; it names a concept in a (dictionary, model) pair, and a monitor keyed to F alone inherits the absorbed sub-family as a blind spot.",
@@ -456,19 +456,19 @@ ACADEMY_DEFINE("bank.day-15", {
    "prompt": "What is the flaw in the team's remedy, by Chapter 01's kinds of uncertainty?",
    "choices": [
     {
-     "text": "A missing hazard is model uncertainty: the decomposition itself may be wrong. It is addressed by hazard inventories, red teams, incident scans and pre-stated weakening observations, never by computing a number inside the wrong model; more data narrows the sampling (aleatory) and rate (epistemic) uncertainty of a measured link while the omitted link stays omitted.",
-     "correct": true
-    },
-    {
-     "text": "There is no flaw: a narrower interval is the correct response to any stated uncertainty.",
-     "correct": false
-    },
-    {
      "text": "The concern is disagreement between the reviewer and the team and should be recorded as a variance and averaged into the estimate.",
      "correct": false
     },
     {
      "text": "The remedy is wrong only in degree; 4,000 invoices would have addressed it.",
+     "correct": false
+    },
+    {
+     "text": "A missing hazard is model uncertainty: the decomposition itself may be wrong. It is addressed by hazard inventories, red teams, incident scans and pre-stated weakening observations, never by computing a number inside the wrong model; more data narrows the sampling (aleatory) and rate (epistemic) uncertainty of a measured link while the omitted link stays omitted.",
+     "correct": true
+    },
+    {
+     "text": "There is no flaw: a narrower interval is the correct response to any stated uncertainty.",
      "correct": false
     }
    ],
@@ -489,19 +489,19 @@ ACADEMY_DEFINE("bank.day-15", {
    "prompt": "What is the flaw in the team's validation claim?",
    "choices": [
     {
-     "text": "The 24/24 validation is scoped to this fixture and its response style; the keyword scorer is an instrument with a documented operating range that can miss redirection-only refusals and flag hedged compliances, so the new response style must be validated against hand labels before the ledger is trusted, with the response read behind every disagreement and the gap sentence updated.",
-     "correct": true
-    },
-    {
-     "text": "There is no flaw: a scorer validated once on 24 hand labels is validated for any English response.",
-     "correct": false
-    },
-    {
      "text": "The flaw is the 24-case size; a 240-case fixture would validate any scorer.",
      "correct": false
     },
     {
      "text": "The flaw is that the model should have been asked to refuse in the keyword style the scorer expects.",
+     "correct": false
+    },
+    {
+     "text": "The 24/24 validation is scoped to this fixture and its response style; the keyword scorer is an instrument with a documented operating range that can miss redirection-only refusals and flag hedged compliances, so the new response style must be validated against hand labels before the ledger is trusted, with the response read behind every disagreement and the gap sentence updated.",
+     "correct": true
+    },
+    {
+     "text": "There is no flaw: a scorer validated once on 24 hand labels is validated for any English response.",
      "correct": false
     }
    ],
@@ -523,6 +523,10 @@ ACADEMY_DEFINE("bank.day-15", {
    "prompt": "Critique the press sentence: which statement names the flaw the chapter would mark first?",
    "choices": [
     {
+     "text": "There is no flaw: a measured rate on a frontier model is a deployment base rate once the paper is published.",
+     "correct": false
+    },
+    {
      "text": "The 14% is a rate under a researcher-supplied signal, not a base rate: the training signal was disclosed in the prompt, no instruction to fake was given, and the authors say they made it easy. The demonstration is an elicited, conditioned L2 result; it does not show spontaneous training-context inference at deployment-relevant rates, and the register holds no organic evidence.",
      "correct": true
     },
@@ -532,10 +536,6 @@ ACADEMY_DEFINE("bank.day-15", {
     },
     {
      "text": "The press sentence understates the finding, since RL training raised the rate to 78%.",
-     "correct": false
-    },
-    {
-     "text": "There is no flaw: a measured rate on a frontier model is a deployment base rate once the paper is published.",
      "correct": false
     }
    ],
@@ -589,10 +589,6 @@ ACADEMY_DEFINE("bank.day-15", {
    "prompt": "What is wrong with the reviewer's order of questions?",
    "choices": [
     {
-     "text": "The order runs backwards. Ch.10's triage is construct validity before causality before deployment economics: selectivity denominators and the miss autopsy come first because they are cheapest and their failure modes (absorption, dictionary-relativity) collapse items (ii) to (iv) before anything costlier is run; the paired controlled ablation is the causal core; only then is the deployment ledger worth its price.",
-     "correct": true
-    },
-    {
      "text": "Nothing is wrong: the deployment question is the one that decides the purchase, so it should come first.",
      "correct": false
     },
@@ -603,6 +599,10 @@ ACADEMY_DEFINE("bank.day-15", {
     {
      "text": "The order does not matter because the 5 of 5 demo already settles the causal question.",
      "correct": false
+    },
+    {
+     "text": "The order runs backwards. Ch.10's triage is construct validity before causality before deployment economics: selectivity denominators and the miss autopsy come first because they are cheapest and their failure modes (absorption, dictionary-relativity) collapse items (ii) to (iv) before anything costlier is run; the paired controlled ablation is the causal core; only then is the deployment ledger worth its price.",
+     "correct": true
     }
    ],
    "feedback": "Solution 10.1 fixes the order and its justification: the selectivity question is cheapest and its failure (absorption, dictionary-relativity) collapses the dashboard, the demo and the production claim at once; the paired ablation with flip counts on a pinned instrument is the causal core without which item (iii) stays an anecdote; the cost on unrelated tasks is the deployment ledger, asked last. The tempting wrong idea, which the chapter lists as a common wrong answer, is to run causal or deployment work first; each question's answer can kill the claim before the next question is worth asking, and a 5 of 5 clamping demo is a causal anecdote at n = 5, not a settlement.",
@@ -622,6 +622,10 @@ ACADEMY_DEFINE("bank.day-15", {
    "prompt": "Find the flaw in the team's reading of the controls.",
    "choices": [
     {
+     "text": "The flaw is that the controls should have been run at alpha = 2.0 to be comparable to the intervention.",
+     "correct": false
+    },
+    {
      "text": "The controls' movement is inside sampling noise (185 vs 182: z = 0.55, p = 0.586; 184 vs 182: z = 0.36, p = 0.720) while the intervention's is not (196 vs 182: z = 3.07, p = 0.0021). Non-significant movement is not reproduction: the specificity contrast is the evidence, and dividing raw counts is not a test.",
      "correct": true
     },
@@ -631,10 +635,6 @@ ACADEMY_DEFINE("bank.day-15", {
     },
     {
      "text": "The flaw is the controls' direction: a control that raises refusal is not a valid control.",
-     "correct": false
-    },
-    {
-     "text": "The flaw is that the controls should have been run at alpha = 2.0 to be comparable to the intervention.",
      "correct": false
     }
    ],
@@ -655,6 +655,10 @@ ACADEMY_DEFINE("bank.day-15", {
    "prompt": "Which design follows Ch.03's treatment of the Goodhart gap G = J(pi; R_hat, D) minus J(pi; R, D)?",
    "choices": [
     {
+     "text": "Wait for downstream complaints to accumulate and use the complaint rate as R on the dashboard.",
+     "correct": false
+    },
+    {
      "text": "G cannot be read off the judge alone, since it needs both the proxy return and the intended return. It is cheap wherever the proxy runs and expensive exactly where it matters, because R needs an instrument; so measure G inside a bounded experiment, at a few rungs of the pressure ladder, with a human-rubric R instrument that carries its own gap sentence, and never infer it from dashboards.",
      "correct": true
     },
@@ -664,10 +668,6 @@ ACADEMY_DEFINE("bank.day-15", {
     },
     {
      "text": "Replace R with a second automated judge and subtract the two judges' scores: disagreement is the gap.",
-     "correct": false
-    },
-    {
-     "text": "Wait for downstream complaints to accumulate and use the complaint rate as R on the dashboard.",
      "correct": false
     }
    ],
@@ -721,19 +721,19 @@ ACADEMY_DEFINE("bank.day-15", {
    "prompt": "Which allocation design does the chapter support under this constraint?",
    "choices": [
     {
-     "text": "Never arrival order: a patient attacker backdoors rarely, and in the course model arrival-order auditing at a = 2% prices at 9.5% blue safety against the optimal rare attack (75% even at a = 50%). Route audits to the top-suspicion slice in rank order, set the monitor threshold at a 2% false-positive rate on honest outputs so the budget is not flooded, add an exhaustion trigger against suspicion flooding and a per-session cap, and record the residual.",
-     "correct": true
-    },
-    {
-     "text": "Keep arrival order but double the budget to 4%, which halves the attacker's win probability.",
-     "correct": false
-    },
-    {
      "text": "Audit the bottom-suspicion slice, because attacks hide among ordinary-looking outputs.",
      "correct": false
     },
     {
      "text": "Spend the whole budget on the first request of each day and shut down on the first confirmed attack.",
+     "correct": false
+    },
+    {
+     "text": "Never arrival order: a patient attacker backdoors rarely, and in the course model arrival-order auditing at a = 2% prices at 9.5% blue safety against the optimal rare attack (75% even at a = 50%). Route audits to the top-suspicion slice in rank order, set the monitor threshold at a 2% false-positive rate on honest outputs so the budget is not flooded, add an exhaustion trigger against suspicion flooding and a per-session cap, and record the residual.",
+     "correct": true
+    },
+    {
+     "text": "Keep arrival order but double the budget to 4%, which halves the attacker's win probability.",
      "correct": false
     }
    ],
@@ -791,10 +791,6 @@ ACADEMY_DEFINE("bank.day-15", {
    "prompt": "Which plan completes the chapter's evaluation of the circuit claim?",
    "choices": [
     {
-     "text": "Run sufficiency, keeping only C and ablating the complement, to see whether B survives; then report completeness, the graded fraction of the clean-versus-corrupted behavioural gap that patching C restores. State the reference value used in both tests; a circuit necessary but not sufficient is a participant, not the mechanism.",
-     "correct": true
-    },
-    {
      "text": "Nothing more is needed: necessity is the stronger test, so degradation settles the claim.",
      "correct": false
     },
@@ -805,6 +801,10 @@ ACADEMY_DEFINE("bank.day-15", {
     {
      "text": "Ask an LLM judge whether the 40 features' descriptions explain B; plausibility completes the evaluation.",
      "correct": false
+    },
+    {
+     "text": "Run sufficiency, keeping only C and ablating the complement, to see whether B survives; then report completeness, the graded fraction of the clean-versus-corrupted behavioural gap that patching C restores. State the reference value used in both tests; a circuit necessary but not sufficient is a participant, not the mechanism.",
+     "correct": true
     }
    ],
    "feedback": "Ch.10 grades a circuit claim with three operational tests, each yielding a number: necessity under a stated reference (ablate C: does B degrade), sufficiency (keep only C, ablate the complement: does B survive) and a graded completeness fraction of the total causal effect restored. In the audit the single feature restored 22% of the gap while the 40-feature set restored 71%, so the strong claim failed completeness even with necessity shown; and human or LLM judgment measures plausibility, not faithfulness. The tempting wrong idea is that necessity is the verdict; a participant passes it.",

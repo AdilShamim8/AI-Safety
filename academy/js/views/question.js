@@ -26,28 +26,25 @@
     var read = null, inputs = [];
     var uid = item.id;
 
-    if (item.type === 'mc' || item.type === 'code') {
-      item.choices.forEach(function (c, i) {
-        var lab = U.el('label', { class: 'opt', for: uid + '-' + i });
-        var inp = U.el('input', { type: 'radio', name: uid, id: uid + '-' + i, value: String(i) });
+    if (item.type === 'mc' || item.type === 'code' || item.type === 'multi') {
+      // this attempt's layout: a shuffle seeded by the item and the attempt
+      // (the first meeting is attempt 1); an item whose options refer to
+      // positions is shown in its authored order. A response is the option's id.
+      var attempt = 1 + A.store.get().log.filter(function (e) { return e.itemId === item.id; }).length;
+      var multi = item.type === 'multi';
+      A.grading.order(item, attempt).forEach(function (ci, pos) {
+        var c = item.choices[ci];
+        var lab = U.el('label', { class: 'opt', for: uid + '-' + pos });
+        var inp = U.el('input', { type: multi ? 'checkbox' : 'radio', name: uid, id: uid + '-' + pos, value: A.grading.cidOf(item, ci) });
         lab.appendChild(inp);
-        lab.appendChild(document.createTextNode(' ' + LETTERS[i] + '. '));
+        lab.appendChild(document.createTextNode(' ' + LETTERS[pos] + '. '));
         lab.appendChild(U.el('span', { html: U.inline(c.text) }));
         inputs.push(inp);
         body.appendChild(lab);
       });
-      read = function () { var v = inputs.filter(function (i) { return i.checked; })[0]; return v ? Number(v.value) : undefined; };
-    } else if (item.type === 'multi') {
-      item.choices.forEach(function (c, i) {
-        var lab = U.el('label', { class: 'opt' });
-        var inp = U.el('input', { type: 'checkbox', name: uid, id: uid + '-' + i, value: String(i) });
-        lab.appendChild(inp);
-        lab.appendChild(document.createTextNode(' ' + LETTERS[i] + '. '));
-        lab.appendChild(U.el('span', { html: U.inline(c.text) }));
-        inputs.push(inp);
-        body.appendChild(lab);
-      });
-      read = function () { return inputs.filter(function (i) { return i.checked; }).map(function (i) { return Number(i.value); }); };
+      read = multi
+        ? function () { return inputs.filter(function (i) { return i.checked; }).map(function (i) { return i.value; }); }
+        : function () { var v = inputs.filter(function (i) { return i.checked; })[0]; return v ? v.value : undefined; };
     } else if (item.type === 'tf') {
       [true, false].forEach(function (v) {
         var lab = U.el('label', { class: 'opt' });

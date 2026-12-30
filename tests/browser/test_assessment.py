@@ -18,12 +18,13 @@ ANSWER_TEXT = "My own worked explanation, long enough to be a real attempt at th
 KEY_JS = """([id]) => {
   const item = Academy.activity.item(id);
   const q = document.querySelector(`.q input[id^='${id}-']`).closest('.q');
+  const click = cid => q.querySelector(`input[value='${cid}']`).click();
   if (item.type === 'numeric') q.querySelector('input').value = String(item.answer);
   else if (item.type === 'short') q.querySelector('textarea').value = item.accept[0];
   else if (item.type === 'tf') q.querySelector(`input[value='${item.answer}']`).click();
   else if (item.type === 'multi') {
-    item.choices.forEach((c, i) => c.correct && q.querySelector(`input[value='${i}']`).click());
-  } else q.querySelector(`input[value='${item.choices.findIndex(c => c.correct)}']`).click();
+    item.choices.forEach((c, i) => c.correct && click(Academy.grading.cidOf(item, i)));
+  } else click(Academy.grading.cidOf(item, item.choices.findIndex(c => c.correct)));
   q.querySelector('button').click();
 }"""
 
@@ -35,14 +36,15 @@ REST_JS = """() => {
     const m = el.id.match(/^(d\\d\\d-.*)-(\\d+|t|n|true|false)$/);
     const item = Academy.activity.item(m ? m[1] : el.id);
     if (!item) continue;
+    const click = cid => q.querySelector(`input[value='${cid}']`).click();
     if (item.type === 'numeric') q.querySelector('input').value = String(item.answer);
     else if (item.type === 'short') q.querySelector('textarea').value = item.accept[0];
     else if (item.type === 'tf') q.querySelector(`input[value='${item.answer}']`).click();
     else if (item.type === 'multi') {
-      item.choices.forEach((c, i) => c.correct && q.querySelector(`input[value='${i}']`).click());
+      item.choices.forEach((c, i) => c.correct && click(Academy.grading.cidOf(item, i)));
     } else if (item.type === 'mc' || item.type === 'code') {
       const i = item.choices.findIndex(c => c.correct);
-      q.querySelector(`input[value='${i}']`).click();
+      click(Academy.grading.cidOf(item, i));
     } else if (item.type === 'free') q.querySelector('textarea').value = MY_TEXT;
     btn.click();
   }
@@ -128,7 +130,8 @@ def test_a_double_click_counts_once_and_the_response_is_stored(academy: str, pag
     open_day04(academy, page)
     obj = ids(page, "objective")
     item_id = next(i for i in obj if page.evaluate(f"Academy.activity.item('{i}').type") == "mc")
-    page.evaluate(f'document.querySelector(\'.q input[id^="{item_id}-"][value="0"]\').click()')
+    # whichever option is shown first this attempt (the options are shuffled per attempt)
+    page.evaluate(f"document.querySelector('.q input[type=radio][id^=\"{item_id}-\"]').click()")
     q = page.locator(f"{ASSESS} .q").filter(has=page.locator(f"input[id^='{item_id}-']"))
     q.locator("button:text-is('Check')").first.dblclick()
     entries = page.evaluate(f"Academy.store.get().log.filter(e => e.itemId === '{item_id}')")

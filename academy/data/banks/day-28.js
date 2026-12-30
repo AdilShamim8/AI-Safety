@@ -35,19 +35,19 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "Before the lesson: which of these four instruments carries legal force for a deployer?",
    "choices": [
     {
-     "text": "the EU AI Act",
-     "correct": true
-    },
-    {
-     "text": "the NIST AI Risk Management Framework (AI RMF 1.0)",
-     "correct": false
-    },
-    {
      "text": "MITRE ATLAS",
      "correct": false
     },
     {
      "text": "the OWASP Top 10 for LLM Applications 2025",
+     "correct": false
+    },
+    {
+     "text": "the EU AI Act",
+     "correct": true
+    },
+    {
+     "text": "the NIST AI Risk Management Framework (AI RMF 1.0)",
      "correct": false
     }
    ],
@@ -114,10 +114,6 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "In the chapter's approach comparison (Ch. 23 §5), the NIST AI RMF 1.0 row's genre is written as ...",
    "choices": [
     {
-     "text": "guidance (voluntary)",
-     "correct": true
-    },
-    {
      "text": "obligation (law)",
      "correct": false
     },
@@ -128,6 +124,10 @@ ACADEMY_DEFINE("bank.day-28", {
     {
      "text": "knowledge base",
      "correct": false
+    },
+    {
+     "text": "guidance (voluntary)",
+     "correct": true
     }
    ],
    "feedback": "The table lists the AI RMF as guidance (voluntary) [SRC-REPORT-010], and that genre is why 'aligned' has to be backed by function-level evidence rather than by a certificate (Ch. 23 §5). The tempting error is to file it under obligation because NIST is a government body.",
@@ -149,6 +149,10 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "In the chapter's approach comparison (Ch. 23 §5), MITRE ATLAS's genre is listed as ...",
    "choices": [
     {
+     "text": "community list",
+     "correct": false
+    },
+    {
      "text": "knowledge base",
      "correct": true
     },
@@ -158,10 +162,6 @@ ACADEMY_DEFINE("bank.day-28", {
     },
     {
      "text": "guidance (voluntary)",
-     "correct": false
-    },
-    {
-     "text": "community list",
      "correct": false
     }
    ],
@@ -248,6 +248,10 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "A conference paper's best-practices section appears in an assurance row. The chapter's hint names its genre as ...",
    "choices": [
     {
+     "text": "self-commitment, because the authors follow it",
+     "correct": false
+    },
+    {
      "text": "proposal (academic): evidence, no force",
      "correct": true
     },
@@ -257,10 +261,6 @@ ACADEMY_DEFINE("bank.day-28", {
     },
     {
      "text": "obligation, because it is peer reviewed",
-     "correct": false
-    },
-    {
-     "text": "self-commitment, because the authors follow it",
      "correct": false
     }
    ],
@@ -280,10 +280,6 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "You are writing an assurance-case row that cites the EU AI Act for a deployment. Following the solutions' genre table (Ch. 23 solutions 23.1), what must the row contain?",
    "choices": [
     {
-     "text": "Article, class determination, phase date and in-force arithmetic",
-     "correct": true
-    },
-    {
      "text": "Version 1.0 and the functions performed, with an evidence row for each",
      "correct": false
     },
@@ -294,6 +290,10 @@ ACADEMY_DEFINE("bank.day-28", {
     {
      "text": "Published version, level logic and audit trail",
      "correct": false
+    },
+    {
+     "text": "Article, class determination, phase date and in-force arithmetic",
+     "correct": true
     }
    ],
    "feedback": "The law row's required contents are article, class determination, phase date and in-force arithmetic (Ch. 23 §3.1, solutions 23.1): obligations have dates, scopes and enforcement, so the claim must state which article, which class and which date. The other three options are the row contents for the AI RMF, for ATLAS and for a corporate RSP. The tempting error is to write 'the deployment is in scope of the AI Act' with no date arithmetic, which reads as a present fact about a clock still running.",
@@ -393,19 +393,19 @@ ACADEMY_DEFINE("bank.day-28", {
    "code": "def legal_force(instrument):\n    # inferred from where the document is hosted\n    host = instrument[\"url\"].split(\"/\")[2]\n    if host.endswith(\".gov\") or \"europa.eu\" in host:\n        return \"obligation (law)\"\n    return \"proposal\"",
    "choices": [
     {
-     "text": "Wrong: force is a property of the instrument, read from the document itself; the AI RMF is hosted by NIST and states it is intended for voluntary use, so the helper would mislabel the framework as law",
-     "correct": true
-    },
-    {
-     "text": "Correct: a government host is the operational test for legal force",
-     "correct": false
-    },
-    {
      "text": "Wrong: the helper should return 'guidance' for every URL, since no instrument binds a deployer",
      "correct": false
     },
     {
      "text": "Correct once 'proposal' is renamed 'guidance', because non-government hosts only publish frameworks",
+     "correct": false
+    },
+    {
+     "text": "Wrong: force is a property of the instrument, read from the document itself; the AI RMF is hosted by NIST and states it is intended for voluntary use, so the helper would mislabel the framework as law",
+     "correct": true
+    },
+    {
+     "text": "Correct: a government host is the operational test for legal force",
      "correct": false
     }
    ],
@@ -428,10 +428,6 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "Constructed for this exercise, not a claim about any real instrument: a national regulator publishes a draft 'AI assurance handbook' for public consultation, stating that nothing in it applies until it is adopted. Where does it go in a standards map today, and what does its row contain?",
    "choices": [
     {
-     "text": "Proposal genre today: cite the draft version, the evidence it provides, and explicitly that it has no force; re-determine the genre on adoption",
-     "correct": true
-    },
-    {
      "text": "Obligation: a regulator's document binds deployers from publication",
      "correct": false
     },
@@ -442,6 +438,10 @@ ACADEMY_DEFINE("bank.day-28", {
     {
      "text": "Self-commitment, citing an audit trail the regulator has not yet run",
      "correct": false
+    },
+    {
+     "text": "Proposal genre today: cite the draft version, the evidence it provides, and explicitly that it has no force; re-determine the genre on adoption",
+     "correct": true
     }
    ],
    "feedback": "Genre is read from what the instrument does to the citer, not from who published it: a consultation draft binds no one, so its row is a proposal row with the evidence it provides and no force, and the genre is re-determined when a version is adopted, naming that version and date (Ch. 23 §3.1, §6). The tempting error is to grant a regulator's draft the force of law on publication.",
@@ -460,19 +460,19 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "The standards map pins, for every row (Ch. 23 §3.2): ...",
    "choices": [
     {
-     "text": "instrument name, version or list date, fetch/verification date, and the honest note that counts and entries move",
-     "correct": true
-    },
-    {
-     "text": "instrument name, publisher and licence",
-     "correct": false
-    },
-    {
      "text": "vendor, deck version and slogan",
      "correct": false
     },
     {
      "text": "the citation count and the year of first publication",
+     "correct": false
+    },
+    {
+     "text": "instrument name, version or list date, fetch/verification date, and the honest note that counts and entries move",
+     "correct": true
+    },
+    {
+     "text": "instrument name, publisher and licence",
      "correct": false
     }
    ],
@@ -576,19 +576,19 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "What does the chapter say about the OWASP Top 10 for LLM Applications 2025 list's dates?",
    "choices": [
     {
-     "text": "Its documents span more than a year, with no single stated release date, so the list is pinned as fetched",
-     "correct": true
-    },
-    {
-     "text": "It has one release date that every row must cite",
-     "correct": false
-    },
-    {
      "text": "It carries no version at all and cannot be pinned",
      "correct": false
     },
     {
      "text": "It is reissued on a fixed annual schedule the chapter records",
+     "correct": false
+    },
+    {
+     "text": "Its documents span more than a year, with no single stated release date, so the list is pinned as fetched",
+     "correct": true
+    },
+    {
+     "text": "It has one release date that every row must cite",
      "correct": false
     }
    ],
@@ -646,19 +646,19 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "'An unpinned map rots faster than the code it describes.' Why, in the chapter's account?",
    "choices": [
     {
-     "text": "Version drift invalidates maps silently: a revision, a new list or a moved count changes the referent without changing the words, and only the pinned version and fetch date let a reader detect it",
-     "correct": true
-    },
-    {
-     "text": "Because code is rewritten less often than standards",
-     "correct": false
-    },
-    {
      "text": "Because maps are stored as prose that cannot be diffed",
      "correct": false
     },
     {
      "text": "Because unpinned maps are never reviewed",
+     "correct": false
+    },
+    {
+     "text": "Version drift invalidates maps silently: a revision, a new list or a moved count changes the referent without changing the words, and only the pinned version and fetch date let a reader detect it",
+     "correct": true
+    },
+    {
+     "text": "Because code is rewritten less often than standards",
      "correct": false
     }
    ],
@@ -779,19 +779,19 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "The hazard vocabulary slot is filled by ...",
    "choices": [
     {
-     "text": "ATLAS techniques (the adversary side) and OWASP entries (the deployment side)",
-     "correct": true
-    },
-    {
-     "text": "the NIST functions",
-     "correct": false
-    },
-    {
      "text": "the AI Act's classes and dates",
      "correct": false
     },
     {
      "text": "the corporate frameworks' levels",
+     "correct": false
+    },
+    {
+     "text": "ATLAS techniques (the adversary side) and OWASP entries (the deployment side)",
+     "correct": true
+    },
+    {
+     "text": "the NIST functions",
      "correct": false
     }
    ],
@@ -850,10 +850,6 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "The legal scope statements slot is filled by, and bounds, ...",
    "choices": [
     {
-     "text": "the AI Act's classes and dates: the ODD's legal boundary, whether the use case is in an Annex III class and when the clock strikes",
-     "correct": true
-    },
-    {
      "text": "the NIST functions: the ODD's process boundary",
      "correct": false
     },
@@ -864,6 +860,10 @@ ACADEMY_DEFINE("bank.day-28", {
     {
      "text": "the vendor framework: the ODD's level boundary",
      "correct": false
+    },
+    {
+     "text": "the AI Act's classes and dates: the ODD's legal boundary, whether the use case is in an Annex III class and when the clock strikes",
+     "correct": true
     }
    ],
    "feedback": "Legal scope statements come from the AI Act's classes and dates and bound the ODD, the operational design domain: is the deployment's system in an Annex III class, and when does the phase-in strike (Ch. 23 §3.3; SRC-REPORT-012). The tempting error is to let the voluntary framework's functions write the legal boundary.",
@@ -885,6 +885,10 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "A proposal row earns its place in the commitment evidence slot by ...",
    "choices": [
     {
+     "text": "naming the board that approved it",
+     "correct": false
+    },
+    {
      "text": "answering Ch. 20's audit questions: threshold definitions operational? measurements run? decisions track levels?",
      "correct": true
     },
@@ -894,10 +898,6 @@ ACADEMY_DEFINE("bank.day-28", {
     },
     {
      "text": "showing the framework was published",
-     "correct": false
-    },
-    {
-     "text": "naming the board that approved it",
      "correct": false
     }
    ],
@@ -921,10 +921,6 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "A safety case's ODD must state whether the deployment's use case falls under an Annex III class and when the obligations phase in. Which instrument supplies that statement, and in what form?",
    "choices": [
     {
-     "text": "The EU AI Act's classes and dates, as a legal scope statement with the phase-in arithmetic",
-     "correct": true
-    },
-    {
      "text": "The NIST functions, as process evidence",
      "correct": false
     },
@@ -935,6 +931,10 @@ ACADEMY_DEFINE("bank.day-28", {
     {
      "text": "The vendor's safety-level framework, as commitment evidence",
      "correct": false
+    },
+    {
+     "text": "The EU AI Act's classes and dates, as a legal scope statement with the phase-in arithmetic",
+     "correct": true
     }
    ],
    "feedback": "The ODD's legal boundary is the AI Act's slot: the class question and the phase-in arithmetic are legal scope statements, kept in their own row so the arithmetic cannot masquerade as the class determination (Ch. 23 §3.3, §4; solutions 23.2). The tempting error is to let a vocabulary or a framework row stand in for the legal statement.",
@@ -956,10 +956,6 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "Two teams mean different things by 'prompt injection', and a third cites 'ATLAS-compliant'. Which reading is the chapter's?",
    "choices": [
     {
-     "text": "ATLAS and the OWASP entries supply the shared vocabulary that fixes the first problem, and citing ATLAS as a requirement is the genre error, because it obligates no one",
-     "correct": true
-    },
-    {
      "text": "'ATLAS-compliant' is a valid claim once the technique counts are pinned",
      "correct": false
     },
@@ -970,6 +966,10 @@ ACADEMY_DEFINE("bank.day-28", {
     {
      "text": "The disagreement is settled by the AI Act's class definitions",
      "correct": false
+    },
+    {
+     "text": "ATLAS and the OWASP entries supply the shared vocabulary that fixes the first problem, and citing ATLAS as a requirement is the genre error, because it obligates no one",
+     "correct": true
     }
    ],
    "feedback": "The vocabulary slot is where two teams come to mean the same thing by 'prompt injection', through ATLAS techniques on the adversary side and OWASP entries on the deployment side; ATLAS is a knowledge base that obligates no one, so 'ATLAS-compliant' cites a requirement that does not exist (Ch. 23 §1, §3.3, §5). The tempting error is to treat a vocabulary's precision as authority.",
@@ -993,10 +993,6 @@ ACADEMY_DEFINE("bank.day-28", {
    "code": "def fill_slots(case, nist_functions_performed, owasp_entries_mapped, act_classes, vendor_audit):\n    case[\"hazard_vocabulary\"] = nist_functions_performed   # Govern/Map/Measure/Manage\n    case[\"process_evidence\"] = owasp_entries_mapped\n    case[\"legal_scope\"] = act_classes\n    case[\"commitment_evidence\"] = vendor_audit\n    return case",
    "choices": [
     {
-     "text": "Wrong: the first two assignments are swapped; the NIST functions supply process evidence and the OWASP entries supply hazard vocabulary",
-     "correct": true
-    },
-    {
      "text": "Correct: every slot is filled with a chapter instrument",
      "correct": false
     },
@@ -1007,6 +1003,10 @@ ACADEMY_DEFINE("bank.day-28", {
     {
      "text": "Correct, provided nist_functions_performed lists all four functions; otherwise the case is not NIST-aligned",
      "correct": false
+    },
+    {
+     "text": "Wrong: the first two assignments are swapped; the NIST functions supply process evidence and the OWASP entries supply hazard vocabulary",
+     "correct": true
     }
    ],
    "feedback": "The hazard vocabulary slot takes ATLAS techniques and OWASP entries; the process evidence slot takes the NIST functions (Ch. 23 §3.3). The snippet has the two swapped, so a reader of the case would find 'where functions were performed' filed as words and 'which entries were addressed' filed as process. The tempting error is to check that all four slots are filled and not what fills them.",
@@ -1110,6 +1110,10 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "Corporate frameworks such as Anthropic's RSP and OpenAI's Preparedness Framework bind ...",
    "choices": [
     {
+     "text": "only the publisher's board, which can never be audited",
+     "correct": false
+    },
+    {
      "text": "no one else; they are self-commitments, auditable because published, only as strong as the measurement discipline behind the levels",
      "correct": true
     },
@@ -1119,10 +1123,6 @@ ACADEMY_DEFINE("bank.day-28", {
     },
     {
      "text": "no one at all, not even the publisher, so they cannot be audited",
-     "correct": false
-    },
-    {
-     "text": "only the publisher's board, which can never be audited",
      "correct": false
     }
    ],
@@ -1216,6 +1216,10 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "A compliance claim about the EU AI Act must state ...",
    "choices": [
     {
+     "text": "which levels, which thresholds",
+     "correct": false
+    },
+    {
      "text": "which article, which class, which date",
      "correct": true
     },
@@ -1225,10 +1229,6 @@ ACADEMY_DEFINE("bank.day-28", {
     },
     {
      "text": "which entries, which gaps",
-     "correct": false
-    },
-    {
-     "text": "which levels, which thresholds",
      "correct": false
     }
    ],
@@ -1291,10 +1291,6 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "Meridian's legal row leaves the class question 'honestly open'. What does the row claim it supports?",
    "choices": [
     {
-     "text": "'class determination documented; timeline arithmetic current as of the verification date', not 'compliant', a legal conclusion the course does not draw",
-     "correct": true
-    },
-    {
      "text": "'compliant with Annex III', since the arithmetic is current",
      "correct": false
     },
@@ -1305,6 +1301,10 @@ ACADEMY_DEFINE("bank.day-28", {
     {
      "text": "'ready', since no obligation has struck",
      "correct": false
+    },
+    {
+     "text": "'class determination documented; timeline arithmetic current as of the verification date', not 'compliant', a legal conclusion the course does not draw",
+     "correct": true
     }
    ],
    "feedback": "The separation discipline: the timeline facts are verified and computable, the class determination requires interpreting articles against the use case and is counsel's job, and the map keeps them in different rows so the arithmetic cannot masquerade as the determination (Ch. 23 §4, solutions 23.2). The tempting error is to read a documented class question as a settled one.",
@@ -1326,6 +1326,10 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "When do the GPAI provider obligations apply to Meridian's underlying model, on the chapter's account?",
    "choices": [
     {
+     "text": "From the Act's entry into force, for every model on the market",
+     "correct": false
+    },
+    {
      "text": "If it is a GPAI model placed on the market after the Chapter V date, the obligations already apply; the map states the placement-date question rather than concluding it",
      "correct": true
     },
@@ -1335,10 +1339,6 @@ ACADEMY_DEFINE("bank.day-28", {
     },
     {
      "text": "Only once Annex III phases in, since provider duties travel with high-risk status",
-     "correct": false
-    },
-    {
-     "text": "From the Act's entry into force, for every model on the market",
      "correct": false
     }
    ],
@@ -1397,10 +1397,6 @@ ACADEMY_DEFINE("bank.day-28", {
    "code": "def legal_row_status(distances, decision_label):\n    # distances: milestone minus decision date, in days\n    in_force = {k: v for k, v in distances.items() if v <= 0}\n    return \"compliant\" if in_force else \"pending\"",
    "choices": [
     {
-     "text": "Wrong: in-force arithmetic shows which obligations are live, not that the deployment meets them; the row supports 'class determination documented; timeline arithmetic current', and 'compliant' is a legal conclusion the course does not draw",
-     "correct": true
-    },
-    {
      "text": "Correct: in-force milestones make the deployment compliant",
      "correct": false
     },
@@ -1411,6 +1407,10 @@ ACADEMY_DEFINE("bank.day-28", {
     {
      "text": "Correct, provided decision_label names the Annex",
      "correct": false
+    },
+    {
+     "text": "Wrong: in-force arithmetic shows which obligations are live, not that the deployment meets them; the row supports 'class determination documented; timeline arithmetic current', and 'compliant' is a legal conclusion the course does not draw",
+     "correct": true
     }
    ],
    "feedback": "The arithmetic answers must-you-by-when; whether the deployment satisfies what applies is the class determination and the compliance evidence, which the map keeps in a different row and the course leaves to counsel (Ch. 23 §4, §6; solutions 23.2). The tempting error is to let a sign test write the verdict word.",
@@ -1432,6 +1432,10 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "Constructed for this exercise, not a claim about any real jurisdiction: a regulator adopts a voluntary framework's functions as a licensing condition by referencing a dated version of it in a binding rule. What changes in the standards map's row for that framework?",
    "choices": [
     {
+     "text": "The row becomes a self-commitment of the regulator",
+     "correct": false
+    },
+    {
      "text": "Genre in that jurisdiction: the row becomes an obligation row citing the rule, its scope and its date, while still needing the function-level evidence",
      "correct": true
     },
@@ -1441,10 +1445,6 @@ ACADEMY_DEFINE("bank.day-28", {
     },
     {
      "text": "The row becomes guidance with a footnote naming the regulator",
-     "correct": false
-    },
-    {
-     "text": "The row becomes a self-commitment of the regulator",
      "correct": false
     }
    ],
@@ -1464,6 +1464,10 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "Which is question 3 of the four-question protocol for an 'aligned/compliant/ready' claim (Ch. 23 §3.4)?",
    "choices": [
     {
+     "text": "What does the citation hide: the revision pipeline, the phase-in date, the unwritten level?",
+     "correct": false
+    },
+    {
      "text": "What did the citer actually do: where is the evidence row?",
      "correct": true
     },
@@ -1473,10 +1477,6 @@ ACADEMY_DEFINE("bank.day-28", {
     },
     {
      "text": "Which genre, so what does alignment even consist of?",
-     "correct": false
-    },
-    {
-     "text": "What does the citation hide: the revision pipeline, the phase-in date, the unwritten level?",
      "correct": false
     }
    ],
@@ -1496,10 +1496,6 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "The chapter says most 'aligned/compliant/ready' claims do not survive which question, and what is a claim that survives all four?",
    "choices": [
     {
-     "text": "They do not survive question 3, the evidence hunt; a claim that survives all four is rare and valuable",
-     "correct": true
-    },
-    {
      "text": "They do not survive question 1, the version; such a claim is routine",
      "correct": false
     },
@@ -1510,6 +1506,10 @@ ACADEMY_DEFINE("bank.day-28", {
     {
      "text": "They do not survive question 2, the genre; such a claim is marketing",
      "correct": false
+    },
+    {
+     "text": "They do not survive question 3, the evidence hunt; a claim that survives all four is rare and valuable",
+     "correct": true
     }
    ],
    "feedback": "Most claims fail at question 3, where the evidence row is demanded; a claim surviving all four is rare and valuable (Ch. 23 §3.4). The tempting error is to assume claims usually die on the version question, which is the easiest to answer.",
@@ -1590,10 +1590,6 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "The vendor deck says 'NIST-aligned' with no version and no date. Under the protocol, what is the finding at question 1?",
    "choices": [
     {
-     "text": "Instrument named, version unstated; 'unstated' is itself a finding, because a compliance citation without a version is a coordinate without a map",
-     "correct": true
-    },
-    {
      "text": "No finding: the instrument's name is enough to proceed",
      "correct": false
     },
@@ -1604,6 +1600,10 @@ ACADEMY_DEFINE("bank.day-28", {
     {
      "text": "A failure at question 3, since no evidence row was given yet",
      "correct": false
+    },
+    {
+     "text": "Instrument named, version unstated; 'unstated' is itself a finding, because a compliance citation without a version is a coordinate without a map",
+     "correct": true
     }
    ],
    "feedback": "Question 1 asks which instrument at which version, and the solutions record an unstated version as itself a finding (Ch. 23 §3.2, §3.4, solutions 23.4); the chapter's Meridian cell reads 'cited: NIST-aligned (vendor deck, undated)'. The tempting error is to let the instrument's name stand for the version and move on.",
@@ -1625,19 +1625,19 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "'EU AI Act-ready' is claimed for the high-risk obligations while Annex III is 405 days out and Annex I 649. Which protocol finding is the chapter's?",
    "choices": [
     {
-     "text": "Question 4: the citation hides the phase-in dates; readiness for a date that has not struck is a prediction about the deployment's future state, not a present property",
-     "correct": true
-    },
-    {
-     "text": "Question 1: the claim fails because the AI Act has no version number",
-     "correct": false
-    },
-    {
      "text": "Question 2: the claim fails because the AI Act is guidance and nothing can be 'ready' for it",
      "correct": false
     },
     {
      "text": "No finding: readiness 405 days early is prudent",
+     "correct": false
+    },
+    {
+     "text": "Question 4: the citation hides the phase-in dates; readiness for a date that has not struck is a prediction about the deployment's future state, not a present property",
+     "correct": true
+    },
+    {
+     "text": "Question 1: the claim fails because the AI Act has no version number",
      "correct": false
     }
    ],
@@ -1660,19 +1660,19 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "Anthropic's RSP was published board-approved with the ASL-4 measures explicitly unwritten. Which protocol question surfaces that, and how is the row written?",
    "choices": [
     {
-     "text": "Question 4, the unwritten level; the self-commitment row pins the published version and its audit trail, and names the unwritten level as a gap",
-     "correct": true
-    },
-    {
-     "text": "Question 1, since an unwritten level means the framework has no version",
-     "correct": false
-    },
-    {
      "text": "Question 3, since the RSP cites no instrument",
      "correct": false
     },
     {
      "text": "None: an unwritten level is a detail below the protocol's resolution",
+     "correct": false
+    },
+    {
+     "text": "Question 4, the unwritten level; the self-commitment row pins the published version and its audit trail, and names the unwritten level as a gap",
+     "correct": true
+    },
+    {
+     "text": "Question 1, since an unwritten level means the framework has no version",
      "correct": false
     }
    ],
@@ -1695,10 +1695,6 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "A vendor claims 'full OWASP Top 10 coverage'. The coverage grid finds LLM08, LLM09 and LLM10 unmapped. What does the protocol record?",
    "choices": [
     {
-     "text": "Question 3 fails: the evidence rows exist for 7 entries, not 10; the honest sentence is '7 of 10 entries with named controls and evidence; LLM08/09/10 unmapped and open'",
-     "correct": true
-    },
-    {
      "text": "Question 1 fails: the OWASP list has no version",
      "correct": false
     },
@@ -1709,6 +1705,10 @@ ACADEMY_DEFINE("bank.day-28", {
     {
      "text": "The claim stands at 70%, since most entries are covered",
      "correct": false
+    },
+    {
+     "text": "Question 3 fails: the evidence rows exist for 7 entries, not 10; the honest sentence is '7 of 10 entries with named controls and evidence; LLM08/09/10 unmapped and open'",
+     "correct": true
     }
    ],
    "feedback": "The grid is the evidence hunt: rows are the ten entries, columns control, evidence, test and gap, and three empty rows contradict 'full coverage'; the honest sentence names them and never says 'full coverage' with a footnote (Ch. 23 solutions 23.3). The tempting error is to let a percentage stand in for the named gaps.",
@@ -1857,19 +1857,19 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "In the NIST row of Meridian's map (Ch. 23 §4), the Measure cell cites ...",
    "choices": [
     {
-     "text": "the paired trials and the Ch. 18 instruments",
-     "correct": true
-    },
-    {
-     "text": "roles for the agent_guard policy owner",
-     "correct": false
-    },
-    {
      "text": "the Ch. 14 context and tool inventory",
      "correct": false
     },
     {
      "text": "the re-audit triggers of Ch. 22",
+     "correct": false
+    },
+    {
+     "text": "the paired trials and the Ch. 18 instruments",
+     "correct": true
+    },
+    {
+     "text": "roles for the agent_guard policy owner",
      "correct": false
     }
    ],
@@ -1892,10 +1892,6 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "In the NIST row of Meridian's map (Ch. 23 §4), the Manage cell cites ..., and the cited-versus-actual column records it as ...",
    "choices": [
     {
-     "text": "the re-audit triggers of Ch. 22; partial, the triggers exist but are untested",
-     "correct": true
-    },
-    {
      "text": "the paired trials of Ch. 18; performed with evidence rows E1-E4",
      "correct": false
     },
@@ -1906,6 +1902,10 @@ ACADEMY_DEFINE("bank.day-28", {
     {
      "text": "the Ch. 14 inventory; not applicable",
      "correct": false
+    },
+    {
+     "text": "the re-audit triggers of Ch. 22; partial, the triggers exist but are untested",
+     "correct": true
     }
    ],
    "feedback": "Manage cites the Ch. 22 re-audit triggers, and the cell is partial because the triggers exist untested; the actual half of the cited-versus-actual cell reads 'Govern/Map/Measure performed with evidence rows E1-E4, Manage partial (re-audit triggers exist, untested)' (Ch. 23 §4). The tempting error is to upgrade 'exists' to 'performed'.",
@@ -1966,19 +1966,19 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "The three OWASP 2025 entries Meridian leaves unmapped are ...",
    "choices": [
     {
-     "text": "LLM08, LLM09 and LLM10 (vector store, misinformation, consumption)",
-     "correct": true
-    },
-    {
-     "text": "LLM01, LLM05 and LLM06",
-     "correct": false
-    },
-    {
      "text": "LLM02, LLM03 and LLM04",
      "correct": false
     },
     {
      "text": "LLM03, LLM04 and LLM07",
+     "correct": false
+    },
+    {
+     "text": "LLM08, LLM09 and LLM10 (vector store, misinformation, consumption)",
+     "correct": true
+    },
+    {
+     "text": "LLM01, LLM05 and LLM06",
      "correct": false
     }
    ],
@@ -2131,10 +2131,6 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "The same cell ends 'gap: framework revision pending, map pinned to 1.0'. Why is this a gap and not a footnote?",
    "choices": [
     {
-     "text": "Because the cited framework is under revision, the map's rows describe a document that will change; pinning 1.0 tells a reader which text the evidence was performed under and that the citation will need re-reading",
-     "correct": true
-    },
-    {
      "text": "Because 1.0 is an outdated number that should be removed",
      "correct": false
     },
@@ -2145,6 +2141,10 @@ ACADEMY_DEFINE("bank.day-28", {
     {
      "text": "Because a revision invalidates the E1-E4 evidence immediately",
      "correct": false
+    },
+    {
+     "text": "Because the cited framework is under revision, the map's rows describe a document that will change; pinning 1.0 tells a reader which text the evidence was performed under and that the citation will need re-reading",
+     "correct": true
     }
    ],
    "feedback": "Version drift is silent: the revision changes what 'NIST-aligned' will refer to while the deck's words stay the same, so the pinned version is the reader's only coordinate and the gap names the drift (Ch. 23 §3.2, §6). The tempting error is to treat a pending revision as either irrelevant or as already invalidating the evidence.",
@@ -2317,6 +2317,10 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "Meridian's NIST row, cited-versus-actual cell: 'cited: NIST-aligned (vendor deck, undated); actual: AI RMF 1.0 functions Govern/Map/Measure performed with evidence rows E1-E4, Manage partial (re-audit triggers exist, untested); gap: framework revision pending, map pinned to 1.0.' Which reading is correct?",
    "choices": [
     {
+     "text": "The cell is a footnote; the row's controls are the finding",
+     "correct": false
+    },
+    {
      "text": "The claim survives the evidence question with a named gap: three functions have evidence rows, Manage is partial, and the version is pinned against a pending revision",
      "correct": true
     },
@@ -2326,10 +2330,6 @@ ACADEMY_DEFINE("bank.day-28", {
     },
     {
      "text": "The claim passes fully: four functions are named",
-     "correct": false
-    },
-    {
-     "text": "The cell is a footnote; the row's controls are the finding",
      "correct": false
     }
    ],
@@ -2455,10 +2455,6 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "Reading the flow diagram: a hazard row in the case cites 'Govern, Map, Measure, Manage'. Which edge did the author follow wrongly?",
    "choices": [
     {
-     "text": "NIST AI RMF 1.0 to process evidence; the functions belong to process evidence, while hazard vocabulary is fed by ATLAS and OWASP",
-     "correct": true
-    },
-    {
      "text": "ATLAS to hazard vocabulary; ATLAS is a knowledge base and cannot supply words",
      "correct": false
     },
@@ -2469,6 +2465,10 @@ ACADEMY_DEFINE("bank.day-28", {
     {
      "text": "Corporate frameworks to commitment evidence; a promise is not evidence",
      "correct": false
+    },
+    {
+     "text": "NIST AI RMF 1.0 to process evidence; the functions belong to process evidence, while hazard vocabulary is fed by ATLAS and OWASP",
+     "correct": true
     }
    ],
    "feedback": "The four functions are the NIST row's grammar and feed the process evidence slot; the hazard row needed the ATLAS techniques and OWASP entries (Ch. 23 §3.3). The tempting error is to see 'Govern' in a hazard row and assume it belongs there because governance sounds like hazard management.",
@@ -2494,19 +2494,19 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "Reading the flow diagram: a reviewer sees an edge from ATLAS and reads the row as a requirement the deployment must meet. What does the diagram say?",
    "choices": [
     {
-     "text": "ATLAS feeds only the hazard vocabulary slot with technique families and fetch-date counts; it is a knowledge base and obligates no one",
-     "correct": true
-    },
-    {
-     "text": "ATLAS feeds process evidence, so the row shows performed functions",
-     "correct": false
-    },
-    {
      "text": "ATLAS feeds commitment evidence, so the row is a promise",
      "correct": false
     },
     {
      "text": "ATLAS has no edge, so the row is invalid",
+     "correct": false
+    },
+    {
+     "text": "ATLAS feeds only the hazard vocabulary slot with technique families and fetch-date counts; it is a knowledge base and obligates no one",
+     "correct": true
+    },
+    {
+     "text": "ATLAS feeds process evidence, so the row shows performed functions",
      "correct": false
     }
    ],
@@ -2533,10 +2533,6 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "Reading the table: which milestones are already in force as of the decision date, and how can you tell?",
    "choices": [
     {
-     "text": "Entry into force and GPAI Chapter V: their signed distances are negative (-813 and -447)",
-     "correct": true
-    },
-    {
      "text": "Annex III and Annex I, because their distances are the larger numbers",
      "correct": false
     },
@@ -2547,6 +2543,10 @@ ACADEMY_DEFINE("bank.day-28", {
     {
      "text": "All four: a negative distance means the obligation has not yet struck",
      "correct": false
+    },
+    {
+     "text": "Entry into force and GPAI Chapter V: their signed distances are negative (-813 and -447)",
+     "correct": true
     }
    ],
    "feedback": "Distance is milestone minus decision date, so a negative value is a milestone already behind the decision date: the Act in force 813 days and Chapter V 447 (Ch. 23 §4; §9 hint 23.2: the sign is the point). The tempting error is to read the magnitudes and ignore the signs.",
@@ -2717,19 +2717,19 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "Reading the chart: LLM02 and LLM07 have bars like LLM01 and LLM06. What does the chapter's text let you say about their controls?",
    "choices": [
     {
-     "text": "That they are counted among the 7 mapped entries; the chapter names the controls for LLM01, LLM03, LLM04, LLM05 and LLM06 and does not name theirs, so an auditor would have to find the control and evidence for both before accepting the row",
-     "correct": true
-    },
-    {
-     "text": "That they map to the R1-R4 policy and the privilege matrix like their neighbours",
-     "correct": false
-    },
-    {
      "text": "That they are unmapped, since a bar of 1 only means 'listed'",
      "correct": false
     },
     {
      "text": "Nothing: the chart is a toy and the entries are invented",
+     "correct": false
+    },
+    {
+     "text": "That they are counted among the 7 mapped entries; the chapter names the controls for LLM01, LLM03, LLM04, LLM05 and LLM06 and does not name theirs, so an auditor would have to find the control and evidence for both before accepting the row",
+     "correct": true
+    },
+    {
+     "text": "That they map to the R1-R4 policy and the privilege matrix like their neighbours",
      "correct": false
     }
    ],
@@ -2787,19 +2787,19 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "Reading the table: which row carries legal force, and what does it say it supports?",
    "choices": [
     {
-     "text": "The EU AI Act row; it supports 'class determination documented; timeline arithmetic current', not 'compliant'",
-     "correct": true
-    },
-    {
-     "text": "The NIST row, which is the most complete",
-     "correct": false
-    },
-    {
      "text": "The ATLAS row, because MITRE is a standards body",
      "correct": false
     },
     {
      "text": "The commitment row, because it is board-approved",
+     "correct": false
+    },
+    {
+     "text": "The EU AI Act row; it supports 'class determination documented; timeline arithmetic current', not 'compliant'",
+     "correct": true
+    },
+    {
+     "text": "The NIST row, which is the most complete",
      "correct": false
     }
    ],
@@ -2825,19 +2825,19 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "Reading the table: which row's gap cell names a pending revision, and what is pinned against it?",
    "choices": [
     {
-     "text": "The NIST AI RMF row; version 1.0 is pinned and the gap is the framework revision pending",
-     "correct": true
-    },
-    {
-     "text": "The ATLAS row; the counts are pinned at the fetch date",
-     "correct": false
-    },
-    {
      "text": "The OWASP row; the 2025 list is pinned as fetched",
      "correct": false
     },
     {
      "text": "The legal row; the distances are pinned at the verification date",
+     "correct": false
+    },
+    {
+     "text": "The NIST AI RMF row; version 1.0 is pinned and the gap is the framework revision pending",
+     "correct": true
+    },
+    {
+     "text": "The ATLAS row; the counts are pinned at the fetch date",
      "correct": false
     }
    ],
@@ -2901,10 +2901,6 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "Reading the table: what is pinned for ATLAS?",
    "choices": [
     {
-     "text": "The counts at the fetch date: 16 tactics, 208 techniques, 40 mitigations, 73 case studies, with the living caveat",
-     "correct": true
-    },
-    {
      "text": "Version 1.0 with a revision note",
      "correct": false
     },
@@ -2915,6 +2911,10 @@ ACADEMY_DEFINE("bank.day-28", {
     {
      "text": "The published framework version",
      "correct": false
+    },
+    {
+     "text": "The counts at the fetch date: 16 tactics, 208 techniques, 40 mitigations, 73 case studies, with the living caveat",
+     "correct": true
     }
    ],
    "feedback": "ATLAS's pin is its counts at the fetch date, 16/208/40/73, because the knowledge base is living (Ch. 23 §3.2, §4; SRC-REPORT-011). The tempting error is to pin a knowledge base by a version number as if it had editions.",
@@ -2936,10 +2936,6 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "Reading the table: the commitment row's evidence cell holds four questions rather than results. What turns it into evidence?",
    "choices": [
     {
-     "text": "A citation or a gap answering each of the four audit questions; without that cell the row is a press release",
-     "correct": true
-    },
-    {
      "text": "The vendor's publication of the framework",
      "correct": false
     },
@@ -2950,6 +2946,10 @@ ACADEMY_DEFINE("bank.day-28", {
     {
      "text": "The level names copied from the framework",
      "correct": false
+    },
+    {
+     "text": "A citation or a gap answering each of the four audit questions; without that cell the row is a press release",
+     "correct": true
     }
    ],
    "feedback": "The commitment row answers Ch. 20's audit questions each with a citation or a gap; a framework row without its audit-trail cell is a press release (Ch. 23 §4, §6). The tempting error is to count publication as performance.",
@@ -3012,10 +3012,6 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "Day 25 asked whether a framework's threshold definitions are operational and whether its measurements ran. Where do those answers go in this day's standards map, and what does an unanswered question make the row?",
    "choices": [
     {
-     "text": "Into the commitment row, one cell per question answered by citation or gap; an unanswered audit question leaves a framework row that is a press release",
-     "correct": true
-    },
-    {
      "text": "Into the legal row as class determinations",
      "correct": false
     },
@@ -3026,6 +3022,10 @@ ACADEMY_DEFINE("bank.day-28", {
     {
      "text": "Nowhere: Day 25's questions audit the framework, not the deployment",
      "correct": false
+    },
+    {
+     "text": "Into the commitment row, one cell per question answered by citation or gap; an unanswered audit question leaves a framework row that is a press release",
+     "correct": true
     }
    ],
    "feedback": "Ch. 20's audit questions, carried into Day 25's claim structures, are how a proposal row earns its place in the commitment evidence slot; a framework row without its audit-trail cell is a press release (Ch. 23 §3.3, §4, §6). The tempting error is to file the audit answers under the voluntary framework's functions.",
@@ -3051,10 +3051,6 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "Day 25 treated a published safety-level framework as evidence about an organization's discipline, not about a model. Which genre is it in this chapter's scheme, and what does its row cite?",
    "choices": [
     {
-     "text": "Self-commitment (the proposal genre): the published commitment's version and its audit trail; binding on no one else",
-     "correct": true
-    },
-    {
      "text": "Obligation: articles and dates",
      "correct": false
     },
@@ -3065,6 +3061,10 @@ ACADEMY_DEFINE("bank.day-28", {
     {
      "text": "Knowledge base: counts at the fetch date",
      "correct": false
+    },
+    {
+     "text": "Self-commitment (the proposal genre): the published commitment's version and its audit trail; binding on no one else",
+     "correct": true
     }
    ],
    "feedback": "A corporate framework is a self-commitment: auditable because published, binding on no one else, and only as strong as the measurement discipline behind its levels, which is Day 25's point restated as a genre (Ch. 23 §1, §3.1; SRC-REPORT-008, 009). The tempting error is to file it under guidance because it 'guides' the publisher's releases.",
@@ -3128,19 +3128,19 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "Day 04 required code version and checksums to travel in every evaluation report. What is the standards-map analogue, and what does it let two readers do?",
    "choices": [
     {
-     "text": "Instrument version or list date and fetch date travel in every row, so two readers can tell whether they cite the same document and detect drift",
-     "correct": true
-    },
-    {
-     "text": "A hash of the vendor deck travels with the claim",
-     "correct": false
-    },
-    {
      "text": "Nothing: standards are stable, code is not",
      "correct": false
     },
     {
      "text": "The DOI of the NIST framework in every cell",
+     "correct": false
+    },
+    {
+     "text": "Instrument version or list date and fetch date travel in every row, so two readers can tell whether they cite the same document and detect drift",
+     "correct": true
+    },
+    {
+     "text": "A hash of the vendor deck travels with the claim",
      "correct": false
     }
    ],
@@ -3163,19 +3163,19 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "Day 17 used the OWASP entries as the audit vocabulary beside a trust-boundary diagram. When the same entries appear in a standards map, what does Day 17's usage not provide?",
    "choices": [
     {
-     "text": "The version pin (the list as fetched, with its mixed document dates), the coverage grid with named gaps, and the evidence row per claimed entry",
-     "correct": true
-    },
-    {
-     "text": "The entry names LLM01 to LLM10",
-     "correct": false
-    },
-    {
      "text": "The trust-boundary diagram",
      "correct": false
     },
     {
      "text": "The vocabulary's meaning",
+     "correct": false
+    },
+    {
+     "text": "The version pin (the list as fetched, with its mixed document dates), the coverage grid with named gaps, and the evidence row per claimed entry",
+     "correct": true
+    },
+    {
+     "text": "The entry names LLM01 to LLM10",
      "correct": false
     }
    ],
@@ -3201,6 +3201,10 @@ ACADEMY_DEFINE("bank.day-28", {
    "prompt": "A vendor claims 'full OWASP Top 10 coverage'. Building Day 17's entry grid serves which question of this day's four-question protocol?",
    "choices": [
     {
+     "text": "Question 4, what the citation hides",
+     "correct": false
+    },
+    {
      "text": "Question 3, what the citer actually did: the grid is where the evidence row per claimed entry is demanded, and three empty rows contradict 'full'",
      "correct": true
     },
@@ -3210,10 +3214,6 @@ ACADEMY_DEFINE("bank.day-28", {
     },
     {
      "text": "Question 2, which genre",
-     "correct": false
-    },
-    {
-     "text": "Question 4, what the citation hides",
      "correct": false
     }
    ],

@@ -150,7 +150,7 @@ Fields: `id`, `type`, `concept` (declared by some lesson), `level`, `difficulty`
 
 | `type` | Grading | Extra required fields |
 |---|---|---|
-| `mc` | one correct | `choices` (3–5), exactly one `"correct": true` |
+| `mc` | one correct | `choices` (3–5), exactly one `"correct": true`; the option texts must differ (an option's id is a digest of its text); never refer to an option by position — options are shuffled on every attempt and shown by id |
 | `multi` | all correct ones | `choices` (3–5), ≥2 correct |
 | `tf` | boolean | `answer`: true/false |
 | `numeric` | tolerance | `answer` (number), `tolerance` (number ≥ 0), optional `unit` |

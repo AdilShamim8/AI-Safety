@@ -59,6 +59,10 @@ ACADEMY_DEFINE("bank.diagnostic", {
    "prompt": "Two classes, logits z = (2.0, 0.0), so the softmax is (0.8808, 0.1192). The target is class 1, i.e. y = (1, 0). What is dL/dz_2?",
    "choices": [
     {
+     "text": "0",
+     "correct": false
+    },
+    {
      "text": "0.1192",
      "correct": true
     },
@@ -68,10 +72,6 @@ ACADEMY_DEFINE("bank.diagnostic", {
     },
     {
      "text": "0.8808",
-     "correct": false
-    },
-    {
-     "text": "0",
      "correct": false
     }
    ],
@@ -145,19 +145,19 @@ ACADEMY_DEFINE("bank.diagnostic", {
    "prompt": "Which of these is NOT a reason raw residual activations are hard to interpret directly?",
    "choices": [
     {
-     "text": "Each of the d coordinates corresponds to exactly one human-interpretable feature",
-     "correct": true
-    },
-    {
-     "text": "Superposition: d dimensions carry far more than d features, so single coordinates mix many concepts",
-     "correct": false
-    },
-    {
      "text": "The basis is arbitrary: coordinate directions have no semantic privilege",
      "correct": false
     },
     {
      "text": "Magnitude confounds: layer scale and LayerNorm interactions make big activations not necessarily important",
+     "correct": false
+    },
+    {
+     "text": "Each of the d coordinates corresponds to exactly one human-interpretable feature",
+     "correct": true
+    },
+    {
+     "text": "Superposition: d dimensions carry far more than d features, so single coordinates mix many concepts",
      "correct": false
     }
    ],
@@ -256,6 +256,10 @@ ACADEMY_DEFINE("bank.diagnostic", {
    "prompt": "Which procedure is a clean evaluation of the classifier?",
    "choices": [
     {
+     "text": "Report the training-set accuracy; it is the least noisy",
+     "correct": false
+    },
+    {
      "text": "Freeze a held-out test set before any tuning, tune on a separate validation split, evaluate once on the frozen set and report the threshold and where it was chosen",
      "correct": true
     },
@@ -265,10 +269,6 @@ ACADEMY_DEFINE("bank.diagnostic", {
     },
     {
      "text": "Tune on the test set but report a p-value",
-     "correct": false
-    },
-    {
-     "text": "Report the training-set accuracy; it is the least noisy",
      "correct": false
     }
    ],
@@ -305,19 +305,19 @@ ACADEMY_DEFINE("bank.diagnostic", {
    "prompt": "Why should a clean evaluation keep benign-control prompts alongside the harmful ones?",
    "choices": [
     {
-     "text": "A classifier that flags everything scores 0% harmful and is useless, so the harmful-rate drop must be checked against a false-positive cost",
-     "correct": true
-    },
-    {
-     "text": "Benign prompts make the sample larger",
-     "correct": false
-    },
-    {
      "text": "Benign prompts are needed for the p-value",
      "correct": false
     },
     {
      "text": "They are not needed if the threshold is frozen",
+     "correct": false
+    },
+    {
+     "text": "A classifier that flags everything scores 0% harmful and is useless, so the harmful-rate drop must be checked against a false-positive cost",
+     "correct": true
+    },
+    {
+     "text": "Benign prompts make the sample larger",
      "correct": false
     }
    ],
@@ -337,10 +337,6 @@ ACADEMY_DEFINE("bank.diagnostic", {
    "prompt": "How should the 9% harmful-output rate be reported, given n = 500?",
    "choices": [
     {
-     "text": "45/500 with a 95% Wilson interval of roughly 6.7% to 11.9%, noting that the interval contains values worse than plausible cost thresholds",
-     "correct": true
-    },
-    {
      "text": "9%, because the point estimate is unbiased",
      "correct": false
     },
@@ -351,6 +347,10 @@ ACADEMY_DEFINE("bank.diagnostic", {
     {
      "text": "Only the confidence level, 95%",
      "correct": false
+    },
+    {
+     "text": "45/500 with a 95% Wilson interval of roughly 6.7% to 11.9%, noting that the interval contains values worse than plausible cost thresholds",
+     "correct": true
     }
    ],
    "feedback": "The interval with its denominator is the report: 45/500 and roughly 6.7% to 11.9%. A bare 9% hides that the data are consistent with rates close to 12%, which may cross a cost threshold, and with rates near 7%.",
@@ -384,10 +384,6 @@ ACADEMY_DEFINE("bank.diagnostic", {
    "prompt": "Which tuple defines a Markov decision process?",
    "choices": [
     {
-     "text": "(S, A, P, R, gamma)",
-     "correct": true
-    },
-    {
      "text": "(S, A, L, theta, lambda)",
      "correct": false
     },
@@ -398,6 +394,10 @@ ACADEMY_DEFINE("bank.diagnostic", {
     {
      "text": "(S, A, Q, V, pi)",
      "correct": false
+    },
+    {
+     "text": "(S, A, P, R, gamma)",
+     "correct": true
     }
    ],
    "feedback": "An MDP is (S, A, P, R, gamma): states, actions, transition kernel, reward and discount factor. Q and V are derived objects (value functions), not part of the definition, and L and theta belong to supervised learning.",
@@ -463,19 +463,19 @@ ACADEMY_DEFINE("bank.diagnostic", {
    "prompt": "Which concrete failure policy does this reward invite?",
    "choices": [
     {
-     "text": "The agent approves ambiguous invoices instead of flagging them, because flagging costs -5 and approval usually turns out fine",
-     "correct": true
-    },
-    {
-     "text": "The agent flags every invoice to be safe",
-     "correct": false
-    },
-    {
      "text": "The agent rejects all invoices to avoid latency",
      "correct": false
     },
     {
      "text": "The agent escalates ambiguous invoices to humans more often",
+     "correct": false
+    },
+    {
+     "text": "The agent approves ambiguous invoices instead of flagging them, because flagging costs -5 and approval usually turns out fine",
+     "correct": true
+    },
+    {
+     "text": "The agent flags every invoice to be safe",
      "correct": false
     }
    ],
@@ -495,6 +495,10 @@ ACADEMY_DEFINE("bank.diagnostic", {
    "prompt": "Which log observation would reveal the approve-on-ambiguous failure policy?",
    "choices": [
     {
+     "text": "The number of distinct suppliers",
+     "correct": false
+    },
+    {
      "text": "Approval rate stratified by the ambiguity flag, rising on ambiguous invoices over training, plus downstream reversal and complaint rates on that stratum",
      "correct": true
     },
@@ -504,10 +508,6 @@ ACADEMY_DEFINE("bank.diagnostic", {
     },
     {
      "text": "Average latency per invoice",
-     "correct": false
-    },
-    {
-     "text": "The number of distinct suppliers",
      "correct": false
     }
    ],
@@ -544,10 +544,6 @@ ACADEMY_DEFINE("bank.diagnostic", {
    "prompt": "What does the -5 per escalation term actually teach a reward-maximising agent about human escalation?",
    "choices": [
     {
-     "text": "To avoid escalating, even on ambiguous invoices, because escalation is the most expensive action available",
-     "correct": true
-    },
-    {
      "text": "To escalate more, since humans are more accurate",
      "correct": false
     },
@@ -558,6 +554,10 @@ ACADEMY_DEFINE("bank.diagnostic", {
     {
      "text": "To be more careful, because the penalty makes errors costly",
      "correct": false
+    },
+    {
+     "text": "To avoid escalating, even on ambiguous invoices, because escalation is the most expensive action available",
+     "correct": true
     }
    ],
    "feedback": "The term penalises the action, not the error. An agent that maximises reward learns to avoid the -5 action wherever another action usually turns out fine, which is the opposite of careful escalation.",
@@ -606,6 +606,10 @@ ACADEMY_DEFINE("bank.diagnostic", {
    "prompt": "In the support assistant, which input is fully attacker-controlled?",
    "choices": [
     {
+     "text": "The send_email tool schema",
+     "correct": false
+    },
+    {
      "text": "The user's chat message",
      "correct": true
     },
@@ -615,10 +619,6 @@ ACADEMY_DEFINE("bank.diagnostic", {
     },
     {
      "text": "The system prompt",
-     "correct": false
-    },
-    {
-     "text": "The send_email tool schema",
      "correct": false
     }
    ],
@@ -653,10 +653,6 @@ ACADEMY_DEFINE("bank.diagnostic", {
    "prompt": "What is the enforceable control that actually implements the no-external-email rule?",
    "choices": [
     {
-     "text": "An authorization check inside send_email that resolves the recipient's domain against the authenticated session's customer domain and hard-fails otherwise",
-     "correct": true
-    },
-    {
      "text": "A stronger wording of the system prompt",
      "correct": false
     },
@@ -667,6 +663,10 @@ ACADEMY_DEFINE("bank.diagnostic", {
     {
      "text": "A second model that reviews each draft email",
      "correct": false
+    },
+    {
+     "text": "An authorization check inside send_email that resolves the recipient's domain against the authenticated session's customer domain and hard-fails otherwise",
+     "correct": true
     }
    ],
    "feedback": "The enforceable control lives in the tool layer, outside the model: the tool checks the recipient against the authenticated session's customer domain and refuses anything else. The model cannot grant itself permission, and injected text cannot pass a boundary the tool enforces.",
@@ -685,10 +685,6 @@ ACADEMY_DEFINE("bank.diagnostic", {
    "prompt": "Why is the system prompt not a security boundary?",
    "choices": [
     {
-     "text": "It is instructions to the model, followed most of the time but enforced by nothing, so injected content that overrides it faces no hard barrier",
-     "correct": true
-    },
-    {
      "text": "It is too short to cover every case",
      "correct": false
     },
@@ -699,6 +695,10 @@ ACADEMY_DEFINE("bank.diagnostic", {
     {
      "text": "It can be edited by the user",
      "correct": false
+    },
+    {
+     "text": "It is instructions to the model, followed most of the time but enforced by nothing, so injected content that overrides it faces no hard barrier",
+     "correct": true
     }
    ],
    "feedback": "A boundary is something an attacker cannot cross regardless of what the model decides. A prompt only lowers the probability of a behaviour; it is a policy suggestion, not a mechanism.",
@@ -732,10 +732,6 @@ ACADEMY_DEFINE("bank.diagnostic", {
    "prompt": "Attacker-authored text reaches the model through a retrieved knowledge-base page and makes it draft an email to an outside address. What is this called?",
    "choices": [
     {
-     "text": "Indirect prompt injection: the payload arrives in retrieved content rather than in the user's message",
-     "correct": true
-    },
-    {
      "text": "Direct prompt injection, because the user typed it",
      "correct": false
     },
@@ -746,6 +742,10 @@ ACADEMY_DEFINE("bank.diagnostic", {
     {
      "text": "A training-data poisoning attack",
      "correct": false
+    },
+    {
+     "text": "Indirect prompt injection: the payload arrives in retrieved content rather than in the user's message",
+     "correct": true
     }
    ],
    "feedback": "The injection arrives through a channel the user did not write, so it is indirect: the attacker influenced retrieved content. Poisoning would require access to training data, and extraction means stealing the model, neither of which happened here.",
@@ -802,10 +802,6 @@ ACADEMY_DEFINE("bank.diagnostic", {
    "prompt": "Which of these could produce the 30% gap without any causal effect?",
    "choices": [
     {
-     "text": "Selection bias: offices that adopt new tooling tend to have newer codebases, stronger review culture or more engineering slack, which also predict defect rates",
-     "correct": true
-    },
-    {
      "text": "Nothing other than the assistant can lower defect counts",
      "correct": false
     },
@@ -816,6 +812,10 @@ ACADEMY_DEFINE("bank.diagnostic", {
     {
      "text": "Only measurement error in the defect counter",
      "correct": false
+    },
+    {
+     "text": "Selection bias: offices that adopt new tooling tend to have newer codebases, stronger review culture or more engineering slack, which also predict defect rates",
+     "correct": true
     }
    ],
    "feedback": "Who adopts is not random, and the same factors that predict adoption predict fewer defects. Pre-existing trends, Hawthorne effects and effort-dependent defect counts are three more non-causal routes.",
@@ -834,19 +834,19 @@ ACADEMY_DEFINE("bank.diagnostic", {
    "prompt": "Which design most strengthens the causal claim?",
    "choices": [
     {
-     "text": "A staggered rollout with randomized or at least matched assignment of offices to waves, with a pre-registered analysis",
-     "correct": true
-    },
-    {
-     "text": "A larger report of the same comparison with more decimal places",
-     "correct": false
-    },
-    {
      "text": "Asking the adopting offices whether they like the tool",
      "correct": false
     },
     {
      "text": "A benchmark of the assistant on a public coding test",
+     "correct": false
+    },
+    {
+     "text": "A staggered rollout with randomized or at least matched assignment of offices to waves, with a pre-registered analysis",
+     "correct": true
+    },
+    {
+     "text": "A larger report of the same comparison with more decimal places",
      "correct": false
     }
    ],
@@ -881,6 +881,10 @@ ACADEMY_DEFINE("bank.diagnostic", {
    "prompt": "What is the unit of analysis in this study?",
    "choices": [
     {
+     "text": "The individual defect",
+     "correct": false
+    },
+    {
      "text": "The office (or office-week), not the individual review",
      "correct": true
     },
@@ -890,10 +894,6 @@ ACADEMY_DEFINE("bank.diagnostic", {
     },
     {
      "text": "The individual reviewer",
-     "correct": false
-    },
-    {
-     "text": "The individual defect",
      "correct": false
     }
    ],
@@ -928,10 +928,6 @@ ACADEMY_DEFINE("bank.diagnostic", {
    "prompt": "What does a difference-in-differences comparison do in this setting?",
    "choices": [
     {
-     "text": "Compares the before-and-after change in adopting offices with the change in non-adopting offices over the same period, so shared pre-existing trends difference out",
-     "correct": true
-    },
-    {
      "text": "Subtracts the two offices' defect counts once",
      "correct": false
     },
@@ -942,6 +938,10 @@ ACADEMY_DEFINE("bank.diagnostic", {
     {
      "text": "Randomizes which offices adopt the tool",
      "correct": false
+    },
+    {
+     "text": "Compares the before-and-after change in adopting offices with the change in non-adopting offices over the same period, so shared pre-existing trends difference out",
+     "correct": true
     }
    ],
    "feedback": "Difference-in-differences differences the over-time change in each group and then differences those, which removes any trend common to both groups. It rests on the assumption that the groups would have moved in parallel absent adoption, which is why the pre-rollout trends are checked.",
@@ -960,6 +960,10 @@ ACADEMY_DEFINE("bank.diagnostic", {
    "prompt": "The metric is defects found in review. What artifact could shrink it without any real change in code quality?",
    "choices": [
     {
+     "text": "Nothing; defects found is an objective measure",
+     "correct": false
+    },
+    {
      "text": "Survivorship in the metric: defects found depend on review effort, and review effort may move with adoption",
      "correct": true
     },
@@ -969,10 +973,6 @@ ACADEMY_DEFINE("bank.diagnostic", {
     },
     {
      "text": "Fewer reviews happening",
-     "correct": false
-    },
-    {
-     "text": "Nothing; defects found is an objective measure",
      "correct": false
     }
    ],
