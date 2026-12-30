@@ -398,6 +398,16 @@ entry points; nothing was padded to reach a number.
   A fork with its own domain edits `academy/js/config.js` once. Never write a
   raw `../chapters/…` href in a view; `tests/browser/test_links.py` walks every
   anchor on the main routes under both mounts and resolves it.
+- The dashboard's two §05 figures (`scripts/dashboard_template.html`, the
+  script under "§05 experiment charts") are drawn at the card's width in CSS
+  px with `viewBox`, `width` and `height` set at draw time, text 12 px, and
+  redrawn on `resize`; measure a rotated label's scale along its own axis
+  (`Math.hypot(ctm.a, ctm.b)` — a −90° label has `ctm.a` = 0). The
+  compute-tier counter on the page is read from `planning/STATUS.md` by the
+  generator (`_compute_tier`) and filled from the page data by the script:
+  never type a count into the template or the generator — a typed "0 of 3"
+  stayed there for a whole session. `tests/test_dashboard.py` pins the
+  counter, the navigation's numbering and an idempotent second generation.
 - Progress import (`academy/js/core/store.js`): a merge reconciles each
   record by its own timestamp, never by the length of its JSON; days and
   sessions reconcile field by field; conflicting learner writing is kept in

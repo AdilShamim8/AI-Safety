@@ -115,6 +115,25 @@ Unreleased until a tagged release exists.
   never the page. Up to 640 px wide the table is the default view; the
   learner's chart/table choice for a figure is kept in the browser until
   "Back to the automatic view" clears it; a resized screen redraws.
+- **Fixed — the dashboard's charts and its stale honesty** (S17-U08). The two
+  §05 figures (calibration, risk–coverage) were fixed 320-unit boxes scaled
+  into their card, printing 9-unit labels at 6.75 px on a 390 px phone; they
+  are drawn at the card's width in CSS px, with half ticks on a narrow card
+  and a redraw on resize — every label measures 12 px at 320, 390, 768 and
+  1440 (10 browser tests under both mounts, one circle per occupied bin
+  asserted against the page's own data). The page still said "0 of 3
+  required compute-tier executions are done" and that "compute was out of
+  scope" in four places, a whole session after the three executions landed
+  (2026-12-29; `STATUS.md` records 3 / 3): the counter is now read from
+  `planning/STATUS.md` by the generator and travels in the page's data, and
+  the course-wide ledger entry, the honesty lede, the projects lede and the
+  README say what remains unexecuted (full-scale controlled runs,
+  human-subject and live-agent tiers). "Real experiments" was numbered a
+  second §06; the navigation's numbers are pinned unique and in order. The
+  datasets lede was revalidated and holds (117 of 117 size facts resolve to
+  a URL reference; no card is synthetic), so it is unchanged. A second
+  generation is byte-identical and the page's chart script is the
+  template's own text.
 - **Known limitations of this entry:** the harness simulates viewports in
   desktop Chromium; physical devices, iOS Safari and Firefox are not
   available in this environment and will be reported as such, not as tested.

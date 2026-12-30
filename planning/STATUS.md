@@ -1997,4 +1997,6 @@ regated, landed.
 
 | S17-U06 — the progress import: each record reconciled by its own timestamp, days and sessions field by field, conflicting writing kept, validated before any mutation, every import previewed and undoable | ef30bf5 (pushed) | `academy/js/core/store.js`, `views/io.js`, `academy.css`, `academy/README.md`, `tests/browser/test_store.py` |
 
-S17-U07 (chart legibility) is the unit that carries this row.
+| S17-U07 — figures drawn in the browser's own pixels: every label 12 px at eight widths, the table by default up to 640 px, a choice kept per figure, a redraw on resize | (see `git log` for the sha; recorded by the next ledger line) | `academy/js/viz/charts.js`, `views/lesson.js`, `core/store.js`, `academy.css`, `academy/SCHEMA.md`, `tests/browser/test_charts.py` |
+
+S17-U08 (the dashboard's charts and its stale honesty) is the unit that carries this row.
