@@ -64,7 +64,10 @@ test('a hint or "not sure" is recorded and schedules earlier without counting as
   assert.strictEqual(unsure.outcome, 'uncertain');
   assert.strictEqual(A.store.get().log[1].uncertain, true);
   const sc = A.activity.scoreSet([hinted, unsure]);
-  same(sc, { correct: 2, of: 2, clean: 0 }, 'hints and doubts are never clean');
+  // the shape since S17-U04: required items in the denominator (missing), free
+  // text counted apart and never scored, duplicates never counted
+  same(sc, { correct: 2, of: 2, clean: 0, missing: [], selfAssessed: 0, duplicates: 0 },
+    'hints and doubts are never clean');
 });
 
 test('free text is self-assessed: no grade, no schedule change, a log entry marked self', () => {

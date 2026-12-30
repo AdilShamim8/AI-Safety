@@ -132,14 +132,7 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   };
-  // Minimal inline markup for authored prose: **bold**, `code`, and plain text
-  // only. No links or HTML are accepted from data; everything is escaped first.
-  U.inline = function (s) {
-    var t = U.escape(s);
-    t = t.replace(/`([^`]+)`/g, function (_, c) { return '<code>' + c + '</code>'; });
-    t = t.replace(/\*\*([^*]+)\*\*/g, function (_, b) { return '<strong>' + b + '</strong>'; });
-    return t;
-  };
+  // (U.inline is defined with the repository-link helper above)
   U.paragraphs = function (s) {
     return String(s || '').split(/\n\s*\n/).map(function (p) {
       return '<p>' + U.inline(p).replace(/\n/g, '<br>') + '</p>';
@@ -147,12 +140,52 @@
   };
   // A repository file by path relative to academy/ ("../chapters/.../README.md"):
   // a relative link when the app runs from file:// (the file is right there),
-  // the GitHub blob view when it is served from Pages (where a .md link would
-  // be re-rendered by Jekyll or 404).
+  // A repository file's URL from a repo-relative path.
+  //   file://            → a relative path from academy/, so the link works offline
+  //   online, .md        → the rendered file on the deploying fork's GitHub
+  //   online, anything else → the file as the site serves it (yaml, json, images)
+  // Never an external URL, never "academy/academy/…". The base is read from the
+  // Pages host when it is <owner>.github.io/<repo> (a fork routes to its own
+  // files); otherwise from the configured default (academy/js/config.js), which
+  // a fork with its own domain edits once. An explicit override (Academy.repoBase)
+  // wins.
+  U.repoBaseFor = function (pageUrl) {
+    if (A.repoBase) return A.repoBase;
+    var m = /^https?:\/\/([A-Za-z0-9-]+)\.github\.io\/([^\/?#]+)/i.exec(String(pageUrl || ''));
+    var cfg = A.repo || { owner: 'AdilShamim8', repo: 'AI-Safety' };
+    if (m) return 'https://github.com/' + m[1].toLowerCase() + '/' + m[2] + '/blob/HEAD/';
+    return 'https://github.com/' + cfg.owner + '/' + cfg.repo + '/blob/HEAD/';
+  };
+  U.repoBase = function () { return U.repoBaseFor((typeof location !== 'undefined' && location.href) || ''); };
+  U.isOffline = function () { return (typeof location !== 'undefined' && location.protocol) === 'file:'; };
+  U.repoPath = function (rel) {
+    // repo-relative: leading ../ and / are stripped
+    return String(rel == null ? '' : rel).replace(/^(\.\.\/)+/, '').replace(/^\/+/, '');
+  };
   U.repoUrl = function (rel) {
-    var proto = (typeof location !== 'undefined' && location.protocol) || 'http:';
-    var base = (global.Academy && global.Academy.repoBase) || 'https://github.com/AdilShamim8/AI-Safety/blob/main/';
-    return proto === 'file:' ? rel : base + String(rel).replace(/^(\.\.\/)+/, '');
+    var s = String(rel == null ? '' : rel);
+    if (/^(https?:|mailto:|#)/i.test(s)) return s; // external, mail, an in-app route
+    var path = U.repoPath(s);
+    var cut = path.indexOf('#'), file = cut < 0 ? path : path.slice(0, cut), frag = cut < 0 ? '' : path.slice(cut);
+    var here = /^academy\//i.test(file); // a file of this very directory: never doubled
+    var local = (here ? file.slice(8) : '../' + file) + frag;
+    if (U.isOffline()) return local;
+    return /\.md$/i.test(file) ? U.repoBase() + file + frag : local;
+  };
+  // Markdown links in authored data render as links (the data is the
+  // repository's own prose); a target is a repo-relative path, an in-app
+  // route, mail, or an absolute http(s) URL — nothing else.
+  U.LINK = /\[([^\]]+)\]\(([^\s)]+)(?:\s+"[^"]*")?\)/g;
+  U.inline = function (s) {
+    var t = U.escape(s);
+    t = t.replace(/`([^`]+)`/g, function (_, c) { return '<code>' + c + '</code>'; });
+    t = t.replace(/\*\*([^*]+)\*\*/g, function (_, b) { return '<strong>' + b + '</strong>'; });
+    t = t.replace(U.LINK, function (whole, label, href) {
+      var safe = /^(https?:\/\/|mailto:|#[\/]|[A-Za-z0-9_.\/-]+)/.test(href) && !/^javascript:/i.test(href);
+      if (!safe) return label; // shown as plain text, never as a link
+      return '<a href="' + U.repoUrl(href) + '">' + label + '</a>';
+    });
+    return t;
   };
   U.byid = function (id) { return document.getElementById(id); };
   U.el = function (tag, attrs, children) {

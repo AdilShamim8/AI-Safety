@@ -40,10 +40,11 @@
     STEPS.forEach(function (st) {
       var done = !!steps[st[0]];
       var li = U.el('li', {}, [U.el('strong', { text: st[1] + '. ' }), U.el('span', { text: st[3] })]);
-      if (st[2]) li.appendChild(U.el('span', { class: 'small' }, [' ', U.el('a', { href: st[0] === 'prereg' ? '#/research' : '../' + st[2], text: 'Open' }), ' ']));
+      if (st[2]) li.appendChild(U.el('span', { class: 'small' }, [' ', U.el('a', { href: st[0] === 'prereg' ? '#/research' : U.repoUrl(st[2]), text: 'Open' }), ' ']));
       if (st[0] === 'prereg') li.appendChild(U.el('span', { class: 'small' }, [U.el('a', { href: '#/research', text: 'Open the Research Lab' })]));
       var b = U.el('button', { type: 'button', class: 'btn btn-secondary btn-small', text: done ? 'done — undo' : 'mark done' });
-      b.addEventListener('click', function () { A.store.update(function (st2) { var dd = st2.days[DAY] || (st2.days[DAY] = {}); dd.capstoneSteps = dd.capstoneSteps || {}; if (dd.capstoneSteps[st[0]]) delete dd.capstoneSteps[st[0]]; else dd.capstoneSteps[st[0]] = Date.now(); }); R.go('/capstone'); });
+      b.setAttribute('data-rf', 'step-' + st[0]);
+      b.addEventListener('click', function () { A.store.update(function (st2) { var dd = st2.days[DAY] || (st2.days[DAY] = {}); dd.capstoneSteps = dd.capstoneSteps || {}; if (dd.capstoneSteps[st[0]]) delete dd.capstoneSteps[st[0]]; else dd.capstoneSteps[st[0]] = Date.now(); }); R.go('/capstone', { focus: 'step-' + st[0] }); });
       li.appendChild(U.el('span', { class: 'small' }, [' ', b]));
       ol.appendChild(li);
     });

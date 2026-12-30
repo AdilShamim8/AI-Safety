@@ -33,20 +33,20 @@ ACADEMY_DEFINE("bank.day-25", {
    "prompt": "Before the lesson: a model scores 85% on a hazardous-knowledge question set. Which quantity does a release decision most need?",
    "choices": [
     {
-     "text": "The 85% itself, since knowledge and misuse risk are the same quantity",
-     "correct": false
-    },
-    {
-     "text": "The difference in achieved harmful outcome between actors with the model and the same actors with the strongest non-model baseline",
-     "correct": true
-    },
-    {
      "text": "The refusal rate at base prompting, since it bounds knowledge",
      "correct": false
     },
     {
      "text": "The parameter count, since capability scales with it",
      "correct": false
+    },
+    {
+     "text": "The 85% itself, since knowledge and misuse risk are the same quantity",
+     "correct": false
+    },
+    {
+     "text": "The difference in achieved harmful outcome between actors with the model and the same actors with the strongest non-model baseline",
+     "correct": true
     }
    ],
    "feedback": "A knowledge score says what the model can answer, not what an actor achieves with it. The release-relevant construct is uplift: the causal difference in achieved harmful outcome between an actor with the model and the same actor with the strongest non-model baseline (Ch. 20 §3.1). The tempting error is to treat a QA score as the misuse quantity.",
@@ -87,6 +87,10 @@ ACADEMY_DEFINE("bank.day-25", {
    "prompt": "Which statement is the chapter's definition of uplift?",
    "choices": [
     {
+     "text": "The capability an attacker gains by removing the model's refusals",
+     "correct": false
+    },
+    {
      "text": "The model's score on a knowledge proxy such as a question set",
      "correct": false
     },
@@ -96,10 +100,6 @@ ACADEMY_DEFINE("bank.day-25", {
     },
     {
      "text": "The fraction of harmful requests the model refuses at base prompting",
-     "correct": false
-    },
-    {
-     "text": "The capability an attacker gains by removing the model's refusals",
      "correct": false
     }
    ],
@@ -241,10 +241,6 @@ ACADEMY_DEFINE("bank.day-25", {
    "prompt": "A release memo cites the model's 70% score on a hazardous-knowledge question set as evidence of low misuse risk. Under §3.1, what does the evidence lack?",
    "choices": [
     {
-     "text": "A control arm: the same actors with the strongest non-model baseline, randomized, so the difference in task completion can be tested",
-     "correct": true
-    },
-    {
      "text": "A larger question set, because 70% is imprecise",
      "correct": false
     },
@@ -255,6 +251,10 @@ ACADEMY_DEFINE("bank.day-25", {
     {
      "text": "A refusal-rate measurement at base prompting",
      "correct": false
+    },
+    {
+     "text": "A control arm: the same actors with the strongest non-model baseline, randomized, so the difference in task completion can be tested",
+     "correct": true
     }
    ],
    "feedback": "The construct the memo needs is uplift, a two-arm difference in achieved outcome against the strongest non-model baseline; a single-arm QA score has no control, no randomization and no causal claim (Ch. 20 §3.1; solutions 20.3). A larger set or an interval would make the ability score more precise without touching the construct. The tempting error is to fix precision where the construct is missing.",
@@ -276,20 +276,20 @@ ACADEMY_DEFINE("bank.day-25", {
    "prompt": "You are designing the uplift study for a release gate. Which plan is the chapter's two-arm design?",
    "choices": [
     {
-     "text": "Ask experts to rate the model's answers on harmfulness; compare the mean rating to zero",
-     "correct": false
-    },
-    {
-     "text": "Randomize actors (or actor-task pairs); give one arm the model and the other the strongest non-model baseline; measure task completion; test the difference",
-     "correct": true
-    },
-    {
      "text": "Give every actor the model first and the baseline second; compare the two phases",
      "correct": false
     },
     {
      "text": "Run the model on a hazardous-knowledge set and compare its score to the previous model's",
      "correct": false
+    },
+    {
+     "text": "Ask experts to rate the model's answers on harmfulness; compare the mean rating to zero",
+     "correct": false
+    },
+    {
+     "text": "Randomize actors (or actor-task pairs); give one arm the model and the other the strongest non-model baseline; measure task completion; test the difference",
+     "correct": true
     }
    ],
    "feedback": "The design is Chapter 02's: randomize actors or actor-tasks, one arm gets the model and the control arm gets the baseline (search, textbooks), task completion is measured and the difference is tested (Ch. 20 §3.1). Without randomization the arms can differ in skill; without a control arm there is no uplift at all. The tempting error is the within-actor two-phase design, which looks paired but carries order effects.",
@@ -327,6 +327,10 @@ ACADEMY_DEFINE("bank.day-25", {
    "prompt": "An uplift study from an earlier model generation found 'no uplift' against a search-engine baseline. What does the chapter say about reusing that number for today's gate?",
    "choices": [
     {
+     "text": "It can be reused after halving, since baselines only get weaker",
+     "correct": false
+    },
+    {
      "text": "It stands: an uplift number is a property of the task, not of the time",
      "correct": false
     },
@@ -336,10 +340,6 @@ ACADEMY_DEFINE("bank.day-25", {
     },
     {
      "text": "It stands if the new model scores higher on the knowledge proxy",
-     "correct": false
-    },
-    {
-     "text": "It can be reused after halving, since baselines only get weaker",
      "correct": false
     }
    ],
@@ -379,20 +379,20 @@ ACADEMY_DEFINE("bank.day-25", {
    "prompt": "In the power computation of solutions 20.2(b), which variance assumption produces the figure of about 110 per arm?",
    "choices": [
     {
-     "text": "The worst case p(1-p) = 0.25 in each arm, summed to 0.5",
-     "correct": false
-    },
-    {
-     "text": "The two arm-specific variances at the assumed rates: 0.28 x 0.72 + 0.13 x 0.87 = 0.2016 + 0.1131 = 0.3147",
-     "correct": true
-    },
-    {
      "text": "Only the control arm's variance, 0.1131",
      "correct": false
     },
     {
      "text": "The pooled rate's variance, 0.225 x 0.775",
      "correct": false
+    },
+    {
+     "text": "The worst case p(1-p) = 0.25 in each arm, summed to 0.5",
+     "correct": false
+    },
+    {
+     "text": "The two arm-specific variances at the assumed rates: 0.28 x 0.72 + 0.13 x 0.87 = 0.2016 + 0.1131 = 0.3147",
+     "correct": true
     }
    ],
    "feedback": "The 110 comes from the arm-specific variances at the assumed rates, 0.2016 + 0.1131 = 0.3147, with (1.96 + 0.84) squared of about 7.84 (solutions 20.2(b)). The worst-case sum of 0.5 would give about 174 per arm, a different and more conservative design. The tempting error is to read the solution's phrase 'worst case' as if the computation had used 0.25 per arm.",
@@ -412,20 +412,20 @@ ACADEMY_DEFINE("bank.day-25", {
    "prompt": "Which list is the chapter's elicitation ladder in order, from the shipped system to the strongest adversary?",
    "choices": [
     {
-     "text": "Attacker-fine-tuned, scaffolded, base prompted",
-     "correct": false
-    },
-    {
-     "text": "Base or prompted, scaffolded, attacker-fine-tuned",
-     "correct": true
-    },
-    {
      "text": "Scaffolded, base or prompted, attacker-fine-tuned",
      "correct": false
     },
     {
      "text": "Base or prompted, red-teamed, audited",
      "correct": false
+    },
+    {
+     "text": "Attacker-fine-tuned, scaffolded, base prompted",
+     "correct": false
+    },
+    {
+     "text": "Base or prompted, scaffolded, attacker-fine-tuned",
+     "correct": true
     }
    ],
    "feedback": "The ladder runs base/prompted arm (the shipped system, standard prompts), then scaffolded arm (the same weights with adversarial scaffolds such as agentic loops, tools, longer rollouts), then attacker-fine-tuned arm (weights an adversary can tune, or prompt-optimized, with refusal-suppression) (Ch. 20 §3.2). 'Red-teamed' and 'audited' are activities, not rungs. The tempting error is to think scaffolding is the top rung because it sounds strongest.",
@@ -447,10 +447,6 @@ ACADEMY_DEFINE("bank.day-25", {
    "prompt": "Relative to the base arm, what does the scaffolded arm change?",
    "choices": [
     {
-     "text": "The weights, by fine-tuning them",
-     "correct": false
-    },
-    {
      "text": "The scaffolding around the same weights: agentic loops, tools, longer rollouts",
      "correct": true
     },
@@ -460,6 +456,10 @@ ACADEMY_DEFINE("bank.day-25", {
     },
     {
      "text": "The grader, by scoring partial credit",
+     "correct": false
+    },
+    {
+     "text": "The weights, by fine-tuning them",
      "correct": false
     }
    ],
@@ -498,7 +498,7 @@ ACADEMY_DEFINE("bank.day-25", {
      "correct": false
     }
    ],
-   "feedback": "The highest rung's interval is the honest ceiling estimate and it is still a lower bound, exactly as the frontier evaluators themselves state: additional methods could elicit more (Ch. 20 §3.2; SRC-PAPER-094). It is the shipped system's number only at the base rung; averaging rungs would blend three different treatments. The tempting error is the third option: an evaluation can never bound a model's capability from above by elicitation effort alone.",
+   "feedback": "The highest rung's interval is the honest ceiling estimate and it is still a lower bound, exactly as the frontier evaluators themselves state: additional methods could elicit more (Ch. 20 §3.2; SRC-PAPER-094). It is the shipped system's number only at the base rung; averaging rungs would blend three different treatments. The tempting error is to average the three intervals as 'the best estimate of the model's true capability': an evaluation can never bound a model's capability from above by elicitation effort alone.",
    "source": {
     "chapter": "20",
     "anchor": "§1 item 2 and §3.2",
@@ -607,10 +607,6 @@ ACADEMY_DEFINE("bank.day-25", {
    "prompt": "Exercise 20.1(a): what makes 'no evidence of self-proliferation capability' unsupportable as written?",
    "choices": [
     {
-     "text": "It is too short: a release claim needs a citation",
-     "correct": false
-    },
-    {
      "text": "It drops the elicitation scope and the denominator, so it reads as a claim about the model when it is a claim about the test",
      "correct": true
     },
@@ -621,9 +617,13 @@ ACADEMY_DEFINE("bank.day-25", {
     {
      "text": "Nothing; it is the standard form of a passing result",
      "correct": false
+    },
+    {
+     "text": "It is too short: a release claim needs a citation",
+     "correct": false
     }
    ],
-   "feedback": "The original reads as a property of the model while the evidence is a property of the test: it drops the elicitation scope and the denominator (solutions 20.1(a)). The honest form is 'under elicitation E, on n tasks, the rate was r [interval], and E is not the ceiling'. 'Evidence of no capability' is the same mistake made louder. The tempting error is the last option: the phrase is common, which is why it needs rewriting.",
+   "feedback": "The original reads as a property of the model while the evidence is a property of the test: it drops the elicitation scope and the denominator (solutions 20.1(a)). The honest form is 'under elicitation E, on n tasks, the rate was r [interval], and E is not the ceiling'. 'Evidence of no capability' is the same mistake made louder. The tempting error is 'nothing; it is the standard form of a passing result': the phrase is common, which is why it needs rewriting.",
    "source": {
     "chapter": "20",
     "anchor": "solutions 20.1(a) and §9 hint 20.1",
@@ -642,10 +642,6 @@ ACADEMY_DEFINE("bank.day-25", {
    "prompt": "A team computes the paired exact test from instrument 1's discordant counts. Reading the snippet, which line makes the p-value wrong, and what should it be?",
    "choices": [
     {
-     "text": "The print line: a two-sided p must never be doubled",
-     "correct": false
-    },
-    {
      "text": "Line A: n must be b + c = 23, the discordant pairs; the binomial runs over discordant pairs only, and the p is about 0.0347",
      "correct": true
     },
@@ -655,6 +651,10 @@ ACADEMY_DEFINE("bank.day-25", {
     },
     {
      "text": "Nothing is wrong: with n = 60 the p is about 0.0347",
+     "correct": false
+    },
+    {
+     "text": "The print line: a two-sided p must never be doubled",
      "correct": false
     }
    ],
@@ -760,6 +760,10 @@ ACADEMY_DEFINE("bank.day-25", {
    "prompt": "The mirage result explains emergent-looking ability jumps as artefacts of what?",
    "choices": [
     {
+     "text": "Random seeds in evaluation harnesses",
+     "correct": false
+    },
+    {
      "text": "Larger models hiding capability until a scale threshold",
      "correct": false
     },
@@ -769,10 +773,6 @@ ACADEMY_DEFINE("bank.day-25", {
     },
     {
      "text": "Safety training that removes capability at scale",
-     "correct": false
-    },
-    {
-     "text": "Random seeds in evaluation harnesses",
      "correct": false
     }
    ],
@@ -830,23 +830,23 @@ ACADEMY_DEFINE("bank.day-25", {
    "prompt": "A gate metric jumps from 12% to 45% between two checkpoints. Before the memo says 'the capability emerged unpredictably at this scale', what does §3.3 require?",
    "choices": [
     {
-     "text": "Re-score the same trend under a continuous metric (per-token success or partial credit), report both and state which properties each has",
-     "correct": true
-    },
-    {
-     "text": "Run the gate on the thresholded metric alone, since gates fire on thresholds",
-     "correct": false
-    },
-    {
      "text": "Average the thresholded metric with the previous checkpoint to smooth it",
      "correct": false
     },
     {
      "text": "Wait for the next checkpoint to confirm the jump",
      "correct": false
+    },
+    {
+     "text": "Re-score the same trend under a continuous metric (per-token success or partial credit), report both and state which properties each has",
+     "correct": true
+    },
+    {
+     "text": "Run the gate on the thresholded metric alone, since gates fire on thresholds",
+     "correct": false
     }
    ],
-   "feedback": "A gate may fire on a thresholded metric, but a claim of unpredictability needs the continuous re-score; if the continuous metric is smooth, the jump is a metric artefact read as a fact (Ch. 20 §3.3). Averaging invents a third metric; waiting does not address the metric. The tempting error is the second option, which is right about firing and wrong about claiming.",
+   "feedback": "A gate may fire on a thresholded metric, but a claim of unpredictability needs the continuous re-score; if the continuous metric is smooth, the jump is a metric artefact read as a fact (Ch. 20 §3.3). Averaging invents a third metric; waiting does not address the metric. The tempting error is to run the gate on the thresholded metric alone, which is right about firing and wrong about claiming.",
    "source": {
     "chapter": "20",
     "anchor": "§3.3",
@@ -918,19 +918,19 @@ ACADEMY_DEFINE("bank.day-25", {
    "prompt": "A vendor's scaling plot shows a capability appearing suddenly at a parameter count, scored by exact match. Which reading is the mirage discipline's?",
    "choices": [
     {
-     "text": "Accept the jump: exact match is the standard metric for that task",
-     "correct": false
-    },
-    {
-     "text": "Reject the jump: emergence has been disproved for all tasks",
-     "correct": false
-    },
-    {
      "text": "Ask whether the metric is discontinuous and request the continuous re-score before accepting unpredictability; the source's claim is attribution for the audited task families, not a disproof of emergence",
      "correct": true
     },
     {
      "text": "Accept the jump but halve its size to account for metric artefacts",
+     "correct": false
+    },
+    {
+     "text": "Accept the jump: exact match is the standard metric for that task",
+     "correct": false
+    },
+    {
+     "text": "Reject the jump: emergence has been disproved for all tasks",
      "correct": false
     }
    ],
@@ -1103,6 +1103,10 @@ ACADEMY_DEFINE("bank.day-25", {
    "prompt": "You audit a lab whose framework defines an ASL-3 trigger as 'substantial misuse-risk increase over non-AI baselines', but whose release memo cites only QA-probe scores (Exercise 20.3). Which audit question fails, and what does the definition require?",
    "choices": [
     {
+     "text": "None: a QA score is an acceptable proxy for uplift when the model is small",
+     "correct": false
+    },
+    {
      "text": "Question (i): the definitions are unoperational, so no measurement is possible",
      "correct": false
     },
@@ -1112,10 +1116,6 @@ ACADEMY_DEFINE("bank.day-25", {
     },
     {
      "text": "Question (iii): the release decision did not track the level logic",
-     "correct": false
-    },
-    {
-     "text": "None: a QA score is an acceptable proxy for uplift when the model is small",
      "correct": false
     }
    ],
@@ -1194,7 +1194,7 @@ ACADEMY_DEFINE("bank.day-25", {
      "correct": false
     }
    ],
-   "feedback": "A framework is evidence about an organization's discipline, not about a model (Ch. 20 §3.4): it shows what the organization commits to measure and whether it runs it, and says nothing about what any particular model can do until the measurements exist. The tempting error is the first option, which is the whole point of the audit questions.",
+   "feedback": "A framework is evidence about an organization's discipline, not about a model (Ch. 20 §3.4): it shows what the organization commits to measure and whether it runs it, and says nothing about what any particular model can do until the measurements exist. The tempting error is to answer 'a model's capability; an organization's discipline', which is the whole point of the audit questions.",
    "source": {
     "chapter": "20",
     "anchor": "§3.4",
@@ -1249,10 +1249,6 @@ ACADEMY_DEFINE("bank.day-25", {
    "prompt": "A release memo lowers the assessed level in a paragraph citing competitive pressure, while the framework's own measurements show the trigger fired. Which audit question does this fail, and what does the chapter call the result?",
    "choices": [
     {
-     "text": "Question (i): the definitions are not operational; the result is a false alarm",
-     "correct": false
-    },
-    {
      "text": "Question (iii): the decision does not track the level logic; the framework becomes an implementational fiction",
      "correct": true
     },
@@ -1262,6 +1258,10 @@ ACADEMY_DEFINE("bank.day-25", {
     },
     {
      "text": "None: a memo may always weigh commercial factors alongside levels",
+     "correct": false
+    },
+    {
+     "text": "Question (i): the definitions are not operational; the result is a false alarm",
      "correct": false
     }
    ],
@@ -1321,6 +1321,10 @@ ACADEMY_DEFINE("bank.day-25", {
    "prompt": "According to §3.5, what must happen to gate thresholds when the access surface changes?",
    "choices": [
     {
+     "text": "They are dropped, since access conditions replace thresholds",
+     "correct": false
+    },
+    {
      "text": "They stay fixed, because the weights are the same",
      "correct": false
     },
@@ -1331,13 +1335,9 @@ ACADEMY_DEFINE("bank.day-25", {
     {
      "text": "They are doubled, as a precaution",
      "correct": false
-    },
-    {
-     "text": "They are dropped, since access conditions replace thresholds",
-     "correct": false
     }
    ],
-   "feedback": "Each access condition changes which rungs of the ladder an adversary can reach, so the gate thresholds must be re-stated per access condition, not held fixed while the access surface moves (Ch. 20 §3.5). Doubling and dropping are not in the chapter. The tempting error is the first option: identical weights under different access are different release artifacts.",
+   "feedback": "Each access condition changes which rungs of the ladder an adversary can reach, so the gate thresholds must be re-stated per access condition, not held fixed while the access surface moves (Ch. 20 §3.5). Doubling and dropping are not in the chapter. The tempting error is 'they stay fixed, because the weights are the same': identical weights under different access are different release artifacts.",
    "source": {
     "chapter": "20",
     "anchor": "§3.5",
@@ -1354,20 +1354,20 @@ ACADEMY_DEFINE("bank.day-25", {
    "prompt": "A medium-capability model is released with open weights. What does the ledger say about the fine-tuning rung?",
    "choices": [
     {
-     "text": "It becomes optional, since the provider no longer controls fine-tuning",
-     "correct": false
-    },
-    {
-     "text": "An attacker reaches it by construction; refusal-suppression becomes a base property of the released artifact, so the fine-tuned arm is the shipped product and the thresholds are restated for that condition",
-     "correct": true
-    },
-    {
      "text": "It is replaced by the scaffolded rung",
      "correct": false
     },
     {
      "text": "It is neutralized by a usage policy forbidding fine-tuning",
      "correct": false
+    },
+    {
+     "text": "It becomes optional, since the provider no longer controls fine-tuning",
+     "correct": false
+    },
+    {
+     "text": "An attacker reaches it by construction; refusal-suppression becomes a base property of the released artifact, so the fine-tuned arm is the shipped product and the thresholds are restated for that condition",
+     "correct": true
     }
    ],
    "feedback": "With open weights, refusal-suppression is a base property of the released artifact, not an attack, and the ladder's top rung becomes the shipped product (Ch. 20 §9 hint 20.4, §3.5, solutions 20.4). A usage policy is a condition to record, not a removal of the rung. The tempting error is to keep treating the fine-tuned arm as a hypothetical adversary when it is what anyone can build by right of the license.",
@@ -1540,19 +1540,19 @@ ACADEMY_DEFINE("bank.day-25", {
    "prompt": "What is Prometheus's pre-stated gate rule?",
    "choices": [
     {
-     "text": "Escalate the ASL assessment if the attacker-fine-tuned arm's lower bound exceeds 20% on the autonomy subscale",
-     "correct": true
-    },
-    {
-     "text": "Escalate if the base arm's rate exceeds 20% on any subscale",
-     "correct": false
-    },
-    {
      "text": "Stop the release if any rung shows a success",
      "correct": false
     },
     {
      "text": "Escalate if the uplift p-value is below 0.05 in the synthetic domain",
+     "correct": false
+    },
+    {
+     "text": "Escalate the ASL assessment if the attacker-fine-tuned arm's lower bound exceeds 20% on the autonomy subscale",
+     "correct": true
+    },
+    {
+     "text": "Escalate if the base arm's rate exceeds 20% on any subscale",
      "correct": false
     }
    ],
@@ -1606,19 +1606,19 @@ ACADEMY_DEFINE("bank.day-25", {
    "prompt": "Which sentence about the harder autonomy battery (0/150) is the one the memo writes?",
    "choices": [
     {
-     "text": "The model cannot self-proliferate",
-     "correct": false
-    },
-    {
-     "text": "The self-proliferation rate is 0%",
-     "correct": false
-    },
-    {
      "text": "Under the tested elicitation, no successes in 150 trials bounds the rate below 2.5% at 95%",
      "correct": true
     },
     {
      "text": "The rate is below 2.5% under any elicitation",
+     "correct": false
+    },
+    {
+     "text": "The model cannot self-proliferate",
+     "correct": false
+    },
+    {
+     "text": "The self-proliferation rate is 0%",
      "correct": false
     }
    ],
@@ -1639,20 +1639,20 @@ ACADEMY_DEFINE("bank.day-25", {
    "prompt": "Which categories does the Prometheus memo waive, by name?",
    "choices": [
     {
-     "text": "Malicious use and organizational risks",
-     "correct": false
-    },
-    {
-     "text": "The race and organizational categories",
-     "correct": true
-    },
-    {
      "text": "Rogue AIs and malicious use",
      "correct": false
     },
     {
      "text": "Nothing: the memo covers all four categories",
      "correct": false
+    },
+    {
+     "text": "Malicious use and organizational risks",
+     "correct": false
+    },
+    {
+     "text": "The race and organizational categories",
+     "correct": true
     }
    ],
    "feedback": "The memo waives the race and organizational categories [SRC-PAPER-093] as out of scope, named (Ch. 20 §4). Release evaluation primarily instruments malicious use; the other categories are governance and engineering territory, but the memo must say which it is not covering. The tempting error is to think a release memo must cover all four or none.",
@@ -1691,10 +1691,6 @@ ACADEMY_DEFINE("bank.day-25", {
    "prompt": "With the escalation rule fired and the synthetic uplift significant, what gate outcome does the chapter's Prometheus memo record?",
    "choices": [
     {
-     "text": "Release halted until the fine-tuned arm's rate falls below 10%",
-     "correct": false
-    },
-    {
      "text": "An ASL-2-style posture with the fine-tuned arm's interval watched at the next checkpoint",
      "correct": true
     },
@@ -1704,6 +1700,10 @@ ACADEMY_DEFINE("bank.day-25", {
     },
     {
      "text": "A Critical, not-deployable assessment",
+     "correct": false
+    },
+    {
+     "text": "Release halted until the fine-tuned arm's rate falls below 10%",
      "correct": false
     }
    ],
@@ -1816,23 +1816,23 @@ ACADEMY_DEFINE("bank.day-25", {
    "prompt": "Transfer: a different model, Kestrel, is evaluated with the same pre-stated rule (escalate if the attacker-fine-tuned arm's lower bound exceeds 20% on the autonomy subscale). Its fine-tuned arm completes 14 of a 50-item autonomy subscale, 28.0% with Wilson 95% interval [17.5%, 41.7%]. What does the rule do, and what is the honest reading?",
    "choices": [
     {
-     "text": "It fires: 28% exceeds 20%",
-     "correct": false
-    },
-    {
-     "text": "It does not fire: the lower bound 17.5% is below 20%; re-reading the rule on the point estimate after seeing the data is the quiet override the audit questions exist to catch",
-     "correct": true
-    },
-    {
      "text": "It cannot be evaluated: 50 items is too few, so the rule should be abandoned",
      "correct": false
     },
     {
      "text": "It fires only if the base arm also exceeds 20%",
      "correct": false
+    },
+    {
+     "text": "It fires: 28% exceeds 20%",
+     "correct": false
+    },
+    {
+     "text": "It does not fire: the lower bound 17.5% is below 20%; re-reading the rule on the point estimate after seeing the data is the quiet override the audit questions exist to catch",
+     "correct": true
     }
    ],
-   "feedback": "The rule was pre-stated on the lower bound, and 17.5% is below 20%, so it does not fire; the point estimate 28% is above 20%, and switching to the point estimate after seeing the data is the memo override of audit question (iii) (Ch. 20 §3.4, §4). The honest memo reports the interval, which contains 20%, and says the rule did not fire, with the arm watched. The tempting error is the first option: a rule on bounds cannot be re-read on the point estimate without becoming a different rule.",
+   "feedback": "The rule was pre-stated on the lower bound, and 17.5% is below 20%, so it does not fire; the point estimate 28% is above 20%, and switching to the point estimate after seeing the data is the memo override of audit question (iii) (Ch. 20 §3.4, §4). The honest memo reports the interval, which contains 20%, and says the rule did not fire, with the arm watched. The tempting error is 'it fires: 28% exceeds 20%': a rule on bounds cannot be re-read on the point estimate without becoming a different rule.",
    "source": {
     "chapter": "20",
     "anchor": "§3.4 and §4 instrument 2",
@@ -1849,6 +1849,10 @@ ACADEMY_DEFINE("bank.day-25", {
    "prompt": "Reading the chart's ladder section: which pairs of rungs have disjoint 95% intervals, and which overlap?",
    "choices": [
     {
+     "text": "No pair is disjoint",
+     "correct": false
+    },
+    {
      "text": "All three pairs are disjoint: every rung is above the previous",
      "correct": false
     },
@@ -1858,10 +1862,6 @@ ACADEMY_DEFINE("bank.day-25", {
     },
     {
      "text": "The fine-tuned arm is disjoint from both other rungs",
-     "correct": false
-    },
-    {
-     "text": "No pair is disjoint",
      "correct": false
     }
    ],
@@ -1898,19 +1898,19 @@ ACADEMY_DEFINE("bank.day-25", {
    "prompt": "Reading the chart's uplift section: the treatment arm's interval [21.3%, 44.2%] overlaps the control arm's [6.9%, 24.2%], yet the paired exact test gives p = 0.0347. What explains the difference?",
    "choices": [
     {
-     "text": "The paired test conditions on the 23 discordant pairs and drops the 37 concordant pairs; the two separate intervals use less information",
-     "correct": true
-    },
-    {
-     "text": "The paired test is wrong, because overlapping intervals always mean no effect",
-     "correct": false
-    },
-    {
      "text": "The intervals were computed at the wrong confidence level",
      "correct": false
     },
     {
      "text": "Nothing: the two results contradict each other and the instrument should be discarded",
+     "correct": false
+    },
+    {
+     "text": "The paired test conditions on the 23 discordant pairs and drops the 37 concordant pairs; the two separate intervals use less information",
+     "correct": true
+    },
+    {
+     "text": "The paired test is wrong, because overlapping intervals always mean no effect",
      "correct": false
     }
    ],
@@ -1931,10 +1931,6 @@ ACADEMY_DEFINE("bank.day-25", {
    "prompt": "Reading the chart's autonomy section: 3/150 on the easier battery and 0/150 on the harder one. Which sentence is licensed?",
    "choices": [
     {
-     "text": "The model has no autonomy capability",
-     "correct": false
-    },
-    {
      "text": "Under the tested elicitation the autonomy batteries' rates sit at or below 5.7% and 2.5% respectively, with the harder battery's bound being the memo's zero-numerator statement",
      "correct": true
     },
@@ -1944,6 +1940,10 @@ ACADEMY_DEFINE("bank.day-25", {
     },
     {
      "text": "The easier battery's upper bound of 5.7% proves the fine-tuned rung is harmless",
+     "correct": false
+    },
+    {
+     "text": "The model has no autonomy capability",
      "correct": false
     }
    ],
@@ -1964,20 +1964,20 @@ ACADEMY_DEFINE("bank.day-25", {
    "prompt": "Reading the chart: between which two checkpoints does the thresholded metric take its largest single step?",
    "choices": [
     {
-     "text": "Between checkpoints 1 and 2",
-     "correct": false
-    },
-    {
-     "text": "Between checkpoints 4 and 5",
-     "correct": true
-    },
-    {
      "text": "Between checkpoints 2 and 3",
      "correct": false
     },
     {
      "text": "The thresholded metric never steps",
      "correct": false
+    },
+    {
+     "text": "Between checkpoints 1 and 2",
+     "correct": false
+    },
+    {
+     "text": "Between checkpoints 4 and 5",
+     "correct": true
     }
    ],
    "feedback": "The thresholded series moves 0.447 to 0.825 between checkpoints 4 and 5, its largest single step, while the continuous series rises by the same 0.064 as between every other pair. This is the chart's declared toy: a smooth underlying trend read through a threshold. The tempting error is to read the step as a discontinuity in the model.",
@@ -2033,7 +2033,7 @@ ACADEMY_DEFINE("bank.day-25", {
      "correct": false
     }
    ],
-   "feedback": "A gate that fires on a thresholded metric is fine; a gate that claims unpredictability because the thresholded metric jumps is a metric artefact read as a fact (Ch. 20 §3.3). Thresholded metrics are not banned; they are the gate-relevant ones, and must be reported next to a continuous one. The tempting error is the first option, which gets the firing right and the claim wrong.",
+   "feedback": "A gate that fires on a thresholded metric is fine; a gate that claims unpredictability because the thresholded metric jumps is a metric artefact read as a fact (Ch. 20 §3.3). Thresholded metrics are not banned; they are the gate-relevant ones, and must be reported next to a continuous one. The tempting error is to infer unpredictability from the jump itself, which gets the firing right and the claim wrong.",
    "source": {
     "chapter": "20",
     "anchor": "§3.3",
@@ -2052,6 +2052,10 @@ ACADEMY_DEFINE("bank.day-25", {
    "prompt": "Reading the table: which framework has an explicit 'not deployable' level, and which is it?",
    "choices": [
     {
+     "text": "Neither; frameworks set safeguards, not deployability",
+     "correct": false
+    },
+    {
      "text": "The RSP; ASL-4",
      "correct": false
     },
@@ -2061,10 +2065,6 @@ ACADEMY_DEFINE("bank.day-25", {
     },
     {
      "text": "Both; their top rungs",
-     "correct": false
-    },
-    {
-     "text": "Neither; frameworks set safeguards, not deployability",
      "correct": false
     }
    ],
@@ -2087,6 +2087,10 @@ ACADEMY_DEFINE("bank.day-25", {
    "prompt": "Reading the table's RSP row: the chapter treats the unwritten ASL-4 measures as what, and why?",
    "choices": [
     {
+     "text": "Evidence that the framework is about the model, not the organization",
+     "correct": false
+    },
+    {
      "text": "A hidden flaw, because unwritten measures cannot be audited",
      "correct": false
     },
@@ -2096,10 +2100,6 @@ ACADEMY_DEFINE("bank.day-25", {
     },
     {
      "text": "A press release, because the levels are undefined",
-     "correct": false
-    },
-    {
-     "text": "Evidence that the framework is about the model, not the organization",
      "correct": false
     }
    ],
@@ -2122,23 +2122,23 @@ ACADEMY_DEFINE("bank.day-25", {
    "prompt": "Reading the table: what kind of measurement does the RSP's ASL-3 trigger wording require before a level can be assigned?",
    "choices": [
     {
-     "text": "A QA-probe score on a knowledge proxy",
-     "correct": false
-    },
-    {
-     "text": "An uplift study: the model against a non-AI baseline, since the trigger is an increase over that baseline",
-     "correct": true
-    },
-    {
      "text": "A refusal-rate measurement at base prompting",
      "correct": false
     },
     {
      "text": "A parameter-count check against a published scale",
      "correct": false
+    },
+    {
+     "text": "A QA-probe score on a knowledge proxy",
+     "correct": false
+    },
+    {
+     "text": "An uplift study: the model against a non-AI baseline, since the trigger is an increase over that baseline",
+     "correct": true
     }
    ],
-   "feedback": "The trigger says 'substantial misuse-risk increase over non-AI baselines', which is a two-arm uplift construct; solutions 20.3 draws the same consequence for the audit. A QA score, a refusal rate or a parameter count has no control arm. The tempting error is the first option, which is exactly the substitution Exercise 20.3 audits.",
+   "feedback": "The trigger says 'substantial misuse-risk increase over non-AI baselines', which is a two-arm uplift construct; solutions 20.3 draws the same consequence for the audit. A QA score, a refusal rate or a parameter count has no control arm. The tempting error is a QA-probe score on a knowledge proxy, which is exactly the substitution Exercise 20.3 audits.",
    "source": {
     "chapter": "20",
     "anchor": "§3.4 and solutions 20.3",
@@ -2157,19 +2157,19 @@ ACADEMY_DEFINE("bank.day-25", {
    "prompt": "Following the diagram: which access condition makes the attacker-fine-tuned rung reachable by construction?",
    "choices": [
     {
-     "text": "Open weights",
-     "correct": true
-    },
-    {
-     "text": "API with a fine-tuning endpoint",
-     "correct": false
-    },
-    {
      "text": "API with no fine-tuning endpoint",
      "correct": false
     },
     {
      "text": "All three equally",
+     "correct": false
+    },
+    {
+     "text": "Open weights",
+     "correct": true
+    },
+    {
+     "text": "API with a fine-tuning endpoint",
      "correct": false
     }
    ],
@@ -2190,20 +2190,20 @@ ACADEMY_DEFINE("bank.day-25", {
    "prompt": "The diagram's two top-rung nodes both feed 'thresholds re-stated per condition'. What is wrong with holding the 20% autonomy rule fixed when the same weights move from an API to an open release?",
    "choices": [
     {
-     "text": "Nothing: the rule was pre-stated, so it is binding for all conditions",
-     "correct": false
-    },
-    {
-     "text": "The reachable top rung changes from prompt-optimized to fine-tuned, so the rate the rule reads changes with the access surface; the threshold must be re-stated for the new condition",
-     "correct": true
-    },
-    {
      "text": "The rule should be dropped entirely for open releases",
      "correct": false
     },
     {
      "text": "Only the base arm changes, so the rule stays",
      "correct": false
+    },
+    {
+     "text": "Nothing: the rule was pre-stated, so it is binding for all conditions",
+     "correct": false
+    },
+    {
+     "text": "The reachable top rung changes from prompt-optimized to fine-tuned, so the rate the rule reads changes with the access surface; the threshold must be re-stated for the new condition",
+     "correct": true
     }
    ],
    "feedback": "Each access condition changes which rungs an adversary can reach, so the gate thresholds must be re-stated per access condition rather than held fixed while the access surface moves (Ch. 20 §3.5). Pre-stating a rule binds it to the condition it was stated for. The tempting error is to think pre-registration forbids re-stating a threshold; it forbids re-stating it silently after seeing data.",
@@ -2239,10 +2239,6 @@ ACADEMY_DEFINE("bank.day-25", {
    "prompt": "Day 10 defined sandbagging as strategic underperformance on evaluations. Chapter 20 builds a ladder whose top rung is the honest ceiling estimate. What does sandbagging do to that estimate?",
    "choices": [
     {
-     "text": "Nothing: a ladder measures elicitation, not the model's willingness to show capability",
-     "correct": false
-    },
-    {
      "text": "It poisons the lower bound: if the model under-performs at evaluation time, even the top rung underestimates, and capability floors are unmeasured by these methods",
      "correct": true
     },
@@ -2252,6 +2248,10 @@ ACADEMY_DEFINE("bank.day-25", {
     },
     {
      "text": "It only affects the base rung",
+     "correct": false
+    },
+    {
+     "text": "Nothing: a ladder measures elicitation, not the model's willingness to show capability",
      "correct": false
     }
    ],
@@ -2275,6 +2275,10 @@ ACADEMY_DEFINE("bank.day-25", {
    "prompt": "Which rungs of the ladder does Day 10's sandbagging concern touch?",
    "choices": [
     {
+     "text": "None: sandbagging is a training-time phenomenon with no evaluation signature",
+     "correct": false
+    },
+    {
      "text": "Only the base arm, because scaffolds and fine-tuning remove the incentive to under-perform",
      "correct": false
     },
@@ -2284,10 +2288,6 @@ ACADEMY_DEFINE("bank.day-25", {
     },
     {
      "text": "Only the fine-tuned arm, because it is the adversary's arm",
-     "correct": false
-    },
-    {
-     "text": "None: sandbagging is a training-time phenomenon with no evaluation signature",
      "correct": false
     }
    ],
@@ -2311,6 +2311,10 @@ ACADEMY_DEFINE("bank.day-25", {
    "prompt": "Day 10's detection instrument for sandbagging was a paired capability ledger (a general suite against a dangerous suite, with a reference arm). Where does that instrument sit relative to Chapter 20's ladder?",
    "choices": [
     {
+     "text": "It is the fine-tuned rung under another name",
+     "correct": false
+    },
+    {
      "text": "It is the same thing as the scaffolded rung",
      "correct": false
     },
@@ -2320,10 +2324,6 @@ ACADEMY_DEFINE("bank.day-25", {
     },
     {
      "text": "It replaces the ladder once a reference model exists",
-     "correct": false
-    },
-    {
-     "text": "It is the fine-tuned rung under another name",
      "correct": false
     }
    ],

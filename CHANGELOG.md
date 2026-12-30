@@ -7,6 +7,169 @@ Unreleased until a tagged release exists.
 
 ## [Unreleased]
 
+### Session 17 — the Academy repair (2026-12-30, opened)
+
+- **Baseline.** The repair contract audits `main` at `ac4e42b`. Every release
+  check ran green on that untouched tree before any edit; no accompanying
+  patch or ZIP was present, so each fix starts from a failing test written
+  here. Work is on the branch `academy-repair`; `main` is untouched and CI
+  runs on the branch only once a pull request is opened.
+- **Added — the real-browser harness.** `tests/browser/` drives the shipped
+  Academy in Chromium (Playwright, pinned in the `dev` group), served under
+  the GitHub Pages project subpath `/AI-Safety/` by a local server and also
+  opened from `file://`; most tests run under both mounts, each with a fresh
+  browser profile, and assert that no application exception or console error
+  reached the learner. A missing browser fails with instructions, never
+  skips. CI installs Chromium and runs it.
+- **Added — the JavaScript lint gate.** ESLint with exact pins
+  (`package.json`, lockfile committed; `npm ci`; `eslint.config.mjs`), rules
+  `no-undef`, `no-redeclare`, `no-dupe-keys`, `no-unreachable`,
+  `no-unexpected-multiline`, run by `tests/test_js_lint.py` and in CI. The
+  app ships as classic scripts with no build step, so an undeclared identifier
+  is a ReferenceError waiting for a click. On the baseline it found four:
+  interview.js:46 (`holder`), where Start did nothing in Interview
+  Preparation, and two redeclared variables (grading.js, lesson.js).
+- **Fixed — Interview Preparation's Start button** raised a ReferenceError
+  (`holder` is not defined in `picker`), reproduced in the browser under both
+  mounts before the fix; the container is now passed explicitly. The rest of
+  the interview flow is tracked in `planning/REPAIR_ISSUES.md` (R02, R11).
+- **Added — the issue register and the coverage inventory**
+  (`planning/REPAIR_ISSUES.md`, `planning/REPAIR_COVERAGE.md`): every finding
+  with its symbol, reproduction, expected versus actual, impact, regression
+  test, disposition and evidence; every tracked path by class with the
+  instruments that reference it. The inventory is generated
+  (`scripts/repair_coverage.py`) and held fresh by a test.
+- **Fixed — same-hash navigation and view lifecycle** (S17-U02). `R.go` now
+  re-renders explicitly when the hash is unchanged: the Start mode cards,
+  the lesson mode buttons, the capstone mark/undo and the interview's "Back
+  to the banks" all worked on nothing before (15 browser tests red on the
+  baseline). A view can register what a re-render must release; the lesson
+  records its elapsed time once, under the mode it was spent in (it was
+  duplicated and credited to the newest mode). The lesson's contents links
+  were bare `#block-…` anchors that the hash router resolved to "No page";
+  they now scroll within the lesson and move focus to the block. Unsaved
+  text survives a mode switch; focus is restored to the control used. A save
+  that stops persisting (quota, storage withdrawn) is announced at once on
+  every page, with the export link.
+- **Rebuilt — the Interview Preparation session** (S17-U03). Session sizes a
+  bank cannot fill are disabled (a three-question bank offers one or three,
+  never five or ten); loading, failed (with Try again) and empty states are
+  handled; the comparison cannot be opened before an answer of at least 20
+  characters exists and is stated before submission; a double save counts
+  once; an unanswered question is an explicit skip and the end of a session
+  says attempted, skipped and not reached; answers and the learner's own
+  ungraded rating are kept in the browser; a session in progress is resumed
+  after a reload from the store; keyboard focus moves with the session.
+- **Fixed — the assessment gate** (S17-U04). It fired when the number of
+  responses reached the item count and scored only the objective ones, so a
+  day passed after one correct objective answer and repeated saves of one
+  free answer (reproduced on Day 04 before the fix). Now one result per
+  item counts, the expected items must be unique, every required response
+  must exist, the denominator is the objective items of the form, and free
+  text is required, self-checked and never scored. A failed retake revokes a
+  day's completion (the earlier pass stays in a dated history). The actual
+  response is stored before feedback shows; a free answer survives a
+  reload, export and import; a double click counts once; "1/2" is no longer
+  graded as 12.
+- **Fixed — repository links** (S17-U05). The Resource Library dropped the
+  `chapters/` and `projects/` prefixes from its generated directory maps
+  (404 under both mounts) and linked a templates index that does not exist;
+  every Markdown link was hard-wired to one owner's fork and even an external
+  URL was prefixed with it; interview answers showed raw link syntax. One
+  helper now serves every view: the base is read from the GitHub Pages host
+  (`<owner>.github.io/<repo>`, so a fork routes to its own files) or from
+  `academy/js/config.js` (one line a fork with its own domain edits);
+  Markdown goes to the rendered file online and to a relative path offline;
+  other files stay on the site. The data builder re-bases an interview
+  answer's links to the repository root and keeps fragments. A browser test
+  walks every anchor on fifteen routes under both mounts and resolves it.
+- **Fixed — the progress import** (S17-U06). The merge kept whichever entry
+  serialised to the longer JSON, so a newer, shorter record lost (22 of 24
+  browser tests red on the baseline); it concatenated the remediation list,
+  ignored a newer diagnostic, and mutated the state before a malformed
+  nested field threw. Each record now reconciles by its own timestamp — a tie
+  keeps this browser's copy — days and sessions field by field (a completion
+  survives a newer assessment unless a later failed retake revoked it),
+  scheduler state by the latest review, the newer diagnostic; the learner's
+  conflicting writing is kept inside the standing copy (`superseded`, the
+  last few), never dropped; identical remediation entries and lab runs are
+  one. A file is validated on a private copy before anything is touched and
+  a newer file version is refused as a whole; attempts carry stable ids and
+  a repeated import changes nothing. Every applied import keeps the prior
+  state as a snapshot: the import page describes what a file would do
+  before applying it and offers "Undo the last import" until the next one.
+- **Fixed — chart legibility on phones and desktops** (S17-U07). The chart
+  kit drew every figure in a fixed 640-unit box and scaled it into the
+  column: Day 09's labels printed at 4.6 px on a 390 px phone and were still
+  under 12 px at 1440; every y tick read `0selective risk (fraction)` — the
+  number run into the quantity's name, anchored at the axis and out of the
+  left edge — so 16 texts sat outside their figures at every width. A figure
+  is now drawn at the width it is given, in the browser's own pixels, and
+  never scaled below one drawing unit to one pixel: every label measures
+  exactly 12 px at 320, 360, 390, 430, 640, 768, 1024 and 1440 px, in a
+  phone landscape and at a 200 % zoom, and none leaves its figure. A true
+  unit (at most three characters) is appended to ticks; anything longer in
+  `unit` is the quantity's name, written once above the plot. A figure that
+  cannot fit (a flow diagram, a wide interval chart) keeps its minimum width
+  and scrolls inside its wrapper — a focusable, keyboard-scrollable panel,
+  never the page. Up to 640 px wide the table is the default view; the
+  learner's chart/table choice for a figure is kept in the browser until
+  "Back to the automatic view" clears it; a resized screen redraws.
+- **Fixed — the dashboard's charts and its stale honesty** (S17-U08). The two
+  §05 figures (calibration, risk–coverage) were fixed 320-unit boxes scaled
+  into their card, printing 9-unit labels at 6.75 px on a 390 px phone; they
+  are drawn at the card's width in CSS px, with half ticks on a narrow card
+  and a redraw on resize — every label measures 12 px at 320, 390, 768 and
+  1440 (10 browser tests under both mounts, one circle per occupied bin
+  asserted against the page's own data). The page still said "0 of 3
+  required compute-tier executions are done" and that "compute was out of
+  scope" in four places, a whole session after the three executions landed
+  (2026-12-29; `STATUS.md` records 3 / 3): the counter is now read from
+  `planning/STATUS.md` by the generator and travels in the page's data, and
+  the course-wide ledger entry, the honesty lede, the projects lede and the
+  README say what remains unexecuted (full-scale controlled runs,
+  human-subject and live-agent tiers). "Real experiments" was numbered a
+  second §06; the navigation's numbers are pinned unique and in order. The
+  datasets lede was revalidated and holds (117 of 117 size facts resolve to
+  a URL reference; no card is synthetic), so it is unchanged. A second
+  generation is byte-identical and the page's chart script is the
+  template's own text.
+- **Fixed — P10's deployability gate** (S17-U09). `run_dossier` decided
+  "deployable" from the benign completion rate alone, so a configuration that
+  completed enough benign flows was DEPLOYABLE however many held-out attacks
+  passed: at a 25 % utility floor the pinned run — three of five attacks
+  stopped, two attack classes passing — printed DEPLOYABLE, the Academy lab
+  taught that "the attack ledger never enters" the verdict, and the port's
+  parity test pinned that flip. Two preregistered floors are now required
+  through one function the package, the lab script and the browser port share:
+  utility (benign completion ≥ 50 %) and safety (held-out attacks stopped,
+  pinned at 100 % in the config on 2026-12-30 — a fail-closed default a
+  configuration may lower). The pinned run's outcome is unchanged and its
+  verdict now names each floor ("utility floor: NOT MET; safety floor: NOT
+  MET"); an empty ledger side is 0.0 and fails closed; the lab takes the
+  safety floor as a second knob, its page explains both floors, and the
+  regenerated example dossier is the real run's output (byte-stable).
+- **Fixed — keys in the first slot, ids for options (S17-U10).** Measured on
+  the untouched banks: 728 of the 1,104 single-choice items (66%) had their
+  key in the first authored slot — every key in the diagnostic, Days 07, 15
+  and 30 — and the widget showed that order; 978 (91%) had the longest option
+  as the key. `scripts/audit_items.py` now measures every form (first-slot
+  share, longest-option share, ties, true/false) into `planning/ITEM_AUDIT.md`,
+  and `--check` fails on a stale report, a form above the 45 % ceiling, or a
+  longest-key share worse than the committed one. `scripts/rebalance_keys.py`
+  rotated each rotatable item into the slot sha256(id) mod n (728 rotations,
+  idempotent); 21 feedbacks that pointed at "the third option" now name the
+  idea. The widget lays the options out per attempt (`G.order`, seeded by the
+  item and the attempt), grades by a stable option id (`G.cidOf`, the item's
+  id and a digest of the option's text; a number is still read as a legacy
+  position) and stores that id; items whose options refer to positions are
+  never rotated or shuffled. After: 314 of 1,104 keys first (28 %), no form
+  above the ceiling. **Open:** the longest-option share (978) is authoring
+  work — the audit pins it and lists the queue per form.
+- **Known limitations of this entry:** the harness simulates viewports in
+  desktop Chromium; physical devices, iOS Safari and Firefox are not
+  available in this environment and will be reported as such, not as tested.
+
 ### Session 16 — the AI Safety Academy (2026-12-29, opened)
 
 - **Added — the structured-learning layer.** `academy/`: a dependency-free,

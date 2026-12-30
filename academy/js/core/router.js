@@ -42,10 +42,76 @@
     return null;
   };
 
-  R.go = function (path) { global.location.hash = '#' + path; };
+  // Navigating to the page you are already on is a re-render, not a no-op:
+  // assigning the same hash fires no hashchange (on the baseline every
+  // "return to this page" control did nothing). A view may name the control
+  // to focus afterwards (data-rf) and whether unsaved text is carried over.
+  R.go = function (path, opts) {
+    var target = '#' + path;
+    if (global.location.hash === target || R.parse(global.location.hash) === path) {
+      render(opts);
+      return;
+    }
+    global.location.hash = target;
+  };
+  R.rerender = function (opts) { render(opts); };
 
-  function render() {
+  // What the current view must release before the next render: timers,
+  // listeners, time recorders. Registered per render, run before every
+  // render (and on pagehide, so time spent is not lost on close).
+  var disposers = [];
+  R.onDispose = function (fn) { if (typeof fn === 'function') disposers.push(fn); };
+  function release() {
+    var list = disposers;
+    disposers = [];
+    list.forEach(function (fn) { try { fn(); } catch (e) { /* a failing cleanup must not block navigation */ } });
+  }
+
+  // Unsaved text: kept across a re-render of the same page (a mode switch
+  // rebuilds the lesson), keyed by the field's id, and only restored into an
+  // empty enabled field. In memory for this page session only.
+  var drafts = {};
+  function captureDrafts(root) {
+    var fields = root.querySelectorAll('textarea, input[type="text"], input[inputmode="decimal"]');
+    for (var i = 0; i < fields.length; i++) {
+      var f = fields[i];
+      if (f.id && f.value && !f.disabled) drafts[f.id] = f.value;
+    }
+  }
+  function restoreDrafts(root) {
+    var fields = root.querySelectorAll('textarea, input[type="text"], input[inputmode="decimal"]');
+    for (var i = 0; i < fields.length; i++) {
+      var f = fields[i];
+      if (f.id && drafts[f.id] && !f.value && !f.disabled) f.value = drafts[f.id];
+    }
+  }
+
+  // A named control is focused when it exists now; a view that builds its
+  // content after an asynchronous load calls R.restoreFocus(root) and the
+  // pending key is honoured there (before, focus fell back to the landmark
+  // whenever the control was a few milliseconds late).
+  var pendingFocus = null;
+  function focusAfter(key) {
+    var target = key ? main.querySelector('[data-rf="' + key + '"]:not([disabled])') : null;
+    pendingFocus = key && !target ? key : null;
+    if (!target) target = main;
+    try { target.focus(); } catch (e) { /* ignore */ }
+  }
+  function restoreFocus(root) {
+    if (!pendingFocus) return false;
+    var target = root.querySelector('[data-rf="' + pendingFocus + '"]:not([disabled])');
+    if (!target) return false;
+    pendingFocus = null;
+    try { target.focus({ preventScroll: true }); target.scrollIntoView({ block: 'nearest' }); } catch (e) { /* ignore */ }
+    return true;
+  }
+
+  function render(opts) {
+    opts = opts || {};
     if (!main) return;
+    var keep = opts.drafts !== false;
+    if (keep) captureDrafts(main);
+    release();
     var path = R.parse();
     var hit = R.resolve(path);
     U.clear(main);
@@ -62,9 +128,10 @@
       document.title = 'Not found — AI Safety Academy';
     }
     if (node) main.appendChild(node);
+    if (keep) restoreDrafts(main);
     R.announce(document.title);
-    try { main.focus(); } catch (e) { /* ignore */ }
-    global.scrollTo(0, 0);
+    focusAfter(opts.focus);
+    if (!opts.keepScroll) global.scrollTo(0, 0);
     R.last = path;
     (R.onRoute || []).forEach(function (fn) { fn(path, hit); });
   }
@@ -77,9 +144,14 @@
 
   R.start = function (mountId) {
     main = U.byid(mountId || 'main');
-    global.addEventListener('hashchange', render);
+    global.addEventListener('hashchange', function () { render(); });
+    global.addEventListener('pagehide', release);
     render();
   };
+  R.drafts = drafts;
+  // a view that builds content after the render (data loads) runs this on it
+  R.restoreDrafts = restoreDrafts;
+  R.restoreFocus = restoreFocus;
 
   // Link helper that renders a hash link with a plain-text label.
   R.link = function (path, text, cls) { return U.el('a', { href: '#' + path, class: cls || 'link' }, text); };

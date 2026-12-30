@@ -204,3 +204,46 @@ def test_academy_section_tracks_the_academy_data() -> None:
         day = f"day-{d['number']:02d}"
         on_disk = (lessons_dir / f"{day}.js").exists() and (banks_dir / f"{day}.js").exists()
         assert d["available"] == on_disk, day
+
+
+def test_the_compute_tier_counter_is_read_from_status_not_typed() -> None:
+    """The page states the compute-tier count that planning/STATUS.md records.
+    A typed "0 of 3" stayed on the page for a whole session after the three
+    executions had landed (2026-12-29): the number now travels with the data."""
+    status = (REPO_ROOT / "planning" / "STATUS.md").read_text(encoding="utf-8")
+    m = re.search(r"Real local-model experiments executed: \*\*(\d+) / (\d+)\*\*", status)
+    assert m, "STATUS.md carries the counter"
+    done, of = int(m.group(1)), int(m.group(2))
+    data = build_dashboard._compute_tier()
+    assert data == {"done": done, "of": of}
+    page = (REPO_ROOT / "index.html").read_text(encoding="utf-8")
+    assert f'"compute_tier":{{"done":{done},"of":{of}}}' in re.sub(r"\s", "", page)
+    assert "0 of 3" not in page and "0 of the 3" not in page
+    assert "compute was out of scope" not in page
+    course = [h for h in data and build_dashboard.NOT_EXECUTED if h["id"] == "course-wide"]
+    assert course and "WERE run" in course[0]["what"], course
+
+
+def test_navigation_numbers_are_unique_and_in_order() -> None:
+    """Every section number appears once in the navigation, in page order —
+    "Real experiments" was numbered a second §06."""
+    page = (REPO_ROOT / "index.html").read_text(encoding="utf-8")
+    nav = page[page.index('<nav class="toc"') if '<nav class="toc"' in page else 0 :]
+    numbers = re.findall(r'<span class="n">§(\d\d)</span>', nav)
+    assert numbers == [f"{i:02d}" for i in range(len(numbers))], numbers
+    labels = re.findall(r'<span class="n">§\d\d</span>([^<]+)</a>', nav)
+    assert len(set(labels)) == len(labels), labels
+
+
+def test_generation_is_idempotent_and_the_page_carries_the_template() -> None:
+    """A second generation from the same inputs is byte-identical, and the
+    page's chart script is the template's own text (no drift between the
+    hand-edited template and the shipped page)."""
+    first = build_dashboard.render(build_dashboard.build_data())
+    second = build_dashboard.render(build_dashboard.build_data())
+    assert first == second
+    template = (REPO_ROOT / "scripts" / "dashboard_template.html").read_text(encoding="utf-8")
+    start = template.index("/* ---------- §05 experiment charts (real data) ---------- */")
+    end = template.index("/* ---------- §02 honesty ---------- */")
+    assert template[start:end] in first
+    assert 'id="computeTierDone"' in first and "§05</span>Real experiments" in first

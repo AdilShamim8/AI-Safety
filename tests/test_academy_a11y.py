@@ -98,7 +98,13 @@ def test_charts_are_labelled_and_have_a_table_view() -> None:
 
 def test_phone_layout_rules_exist() -> None:
     assert "@media (max-width: 640px)" in CSS
-    assert ".viz-svg { max-width: 100%;" in CSS
+    # a figure never widens a phone page and never shrinks its text: it is
+    # drawn at the width it is given (12 px labels) and scrolls inside its
+    # wrapper when it is wider. max-width on the SVG itself (the session-16
+    # rule) kept the page narrow by scaling the figure — labels at 4.6 px.
+    assert ".viz-scroll { max-width: 100%; overflow-x: auto;" in CSS
+    assert ".viz-svg { display: block; box-sizing: content-box; max-width: none;" in CSS
+    assert ".viz-axis { font: 12px" in CSS and ".viz-node-label { font: 12px" in CSS
     assert "pre.commands { white-space: pre-wrap; word-break: break-word; }" in CSS
     assert ".io-json { max-width: 100%; overflow-x: auto;" in CSS
     assert ".lab-form select { width: 100%; max-width: 100%;" in CSS

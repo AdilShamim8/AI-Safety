@@ -11,9 +11,12 @@ const multi = { id: 'm', type: 'multi', choices: [{ text: 'a', correct: true }, 
 const numeric = { id: 'n', type: 'numeric', answer: 0.07, tolerance: 0.005, unit: '' };
 const short = { id: 's', type: 'short', accept: ['reward model', 'preference model', 'rm'] };
 
-test('single-choice items are graded by the chosen index only', () => {
+test('single-choice items are graded by the chosen option id (a number is a legacy position)', () => {
   const { grading: G } = engine();
-  assert.strictEqual(G.grade(mc, 1).correct, true);
+  assert.strictEqual(G.grade(mc, G.cidOf(mc, 1)).correct, true, 'the key, by id');
+  assert.strictEqual(G.grade(mc, G.cidOf(mc, 0)).correct, false, 'a distractor, by id');
+  assert.strictEqual(G.grade(mc, 'x.no-such-option').correct, false, 'an id the item does not have');
+  assert.strictEqual(G.grade(mc, 1).correct, true, 'a legacy position');
   assert.strictEqual(G.grade(mc, 0).correct, false);
   assert.strictEqual(G.grade(mc, 7).correct, false, 'out of range is simply wrong');
   assert.strictEqual(G.grade(mc, 1).expected, 1);

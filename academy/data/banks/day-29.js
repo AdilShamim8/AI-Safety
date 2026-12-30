@@ -31,19 +31,19 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "Before the lesson, from intuition only: two systems have true success rates 2 points apart and are each measured on n = 100 items. How often does the worse system still rank first?",
    "choices": [
     {
-     "text": "About 41% of the time",
-     "correct": true
-    },
-    {
-     "text": "About 5% of the time",
-     "correct": false
-    },
-    {
      "text": "About 14% of the time",
      "correct": false
     },
     {
      "text": "About 1% of the time",
+     "correct": false
+    },
+    {
+     "text": "About 41% of the time",
+     "correct": true
+    },
+    {
+     "text": "About 5% of the time",
      "correct": false
     }
    ],
@@ -162,6 +162,10 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "Finish the chapter's test (§3.1): if no result would embarrass the hypothesis, then it is ...",
    "choices": [
     {
+     "text": "not yet baseline-tested",
+     "correct": false
+    },
+    {
      "text": "not powered",
      "correct": false
     },
@@ -172,10 +176,6 @@ ACADEMY_DEFINE("bank.day-29", {
     {
      "text": "not a hypothesis",
      "correct": true
-    },
-    {
-     "text": "not yet baseline-tested",
-     "correct": false
     }
    ],
    "feedback": "The chapter's sentence is 'if no result would embarrass the hypothesis, it is not a hypothesis' (Ch. 24 §3.1). The other options name real weaknesses, but none of them is the test for whether a statement is a hypothesis at all. The tempting error is to treat power or a baseline as what makes a claim falsifiable.",
@@ -209,20 +209,20 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "A team writes: 'We will study whether chain-of-thought monitoring helps.' Which rewrite moves furthest toward the chapter's scoping bar?",
    "choices": [
     {
-     "text": "We will study CoT monitoring on several models and report what we find",
-     "correct": false
-    },
-    {
-     "text": "Is CoT monitoring helpful, measured rigorously and in depth?",
-     "correct": false
-    },
-    {
      "text": "We will test whether CoT monitoring helps on our internal benchmark",
      "correct": false
     },
     {
      "text": "On the course's 100-item probe set, does emitting CoT before the answer improve first-attempt accuracy by at least 5 points over answer-only, with the CoT-conditioning check (paraphrase drift) reported alongside?",
      "correct": true
+    },
+    {
+     "text": "We will study CoT monitoring on several models and report what we find",
+     "correct": false
+    },
+    {
+     "text": "Is CoT monitoring helpful, measured rigorously and in depth?",
+     "correct": false
     }
    ],
    "feedback": "The first rewrite names the population (the 100-item probe set), the intervention (CoT before the answer), the comparator (answer-only), the outcome (first-attempt accuracy) and a numeric threshold, which is the scoped form solutions 24.1 give; its rule adds a paired interval that excludes 0 and a point estimate of at least 5 points. The tempting wrong options add rigour or breadth without a denominator, a comparator or a number that could fail.",
@@ -261,10 +261,6 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "For the 10-point power statement (0.30 vs 0.20, 80% power, two-sided 0.05) solutions 24.2(a) says any honest n in 285 to 300 passes. What does 'honest' mean there?",
    "choices": [
     {
-     "text": "The arithmetic is shown with its variance assumption named: unpooled gives 290, pooled at p-bar 0.25 gives 294",
-     "correct": true
-    },
-    {
      "text": "The n is the largest the budget allows",
      "correct": false
     },
@@ -275,6 +271,10 @@ ACADEMY_DEFINE("bank.day-29", {
     {
      "text": "The n is rounded up to the next multiple of ten",
      "correct": false
+    },
+    {
+     "text": "The arithmetic is shown with its variance assumption named: unpooled gives 290, pooled at p-bar 0.25 gives 294",
+     "correct": true
     }
    ],
    "feedback": "Two arithmetics both pass: the unpooled-variance formula gives 7.84 x 0.37 / 0.01 = 290 and pooling at p-bar = 0.25 gives 294; the chapter's 295 rounds conservatively, and the point is to show which assumption you used (solutions 24.2(a)). The tempting error is to think one number is 'the' right n.",
@@ -388,19 +388,19 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "The scoped 'is my model safe?' of solutions 24.1 sets a rule: both point estimates clear thresholds and both intervals' lower bounds clear the deployment floor (92 minus 2, 90 minus 2). Which result would embarrass that hypothesis?",
    "choices": [
     {
-     "text": "Any interval straddling the floor",
-     "correct": true
-    },
-    {
-     "text": "A point estimate exactly at its threshold with the interval's lower bound above the floor",
-     "correct": false
-    },
-    {
      "text": "Any refusal at all on the over-refusal suite",
      "correct": false
     },
     {
      "text": "An interval narrower than 2 points",
+     "correct": false
+    },
+    {
+     "text": "Any interval straddling the floor",
+     "correct": true
+    },
+    {
+     "text": "A point estimate exactly at its threshold with the interval's lower bound above the floor",
      "correct": false
     }
    ],
@@ -420,10 +420,6 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "In the chapter's worked example H2 is 'answer-quality degradation at most 3 points'. Which event fails the deployment under H2 (§4)?",
    "choices": [
     {
-     "text": "The quality point estimate is below 3 points",
-     "correct": false
-    },
-    {
      "text": "Quality's interval includes minus 5 points",
      "correct": true
     },
@@ -433,6 +429,10 @@ ACADEMY_DEFINE("bank.day-29", {
     },
     {
      "text": "The quality interval excludes 0",
+     "correct": false
+    },
+    {
+     "text": "The quality point estimate is below 3 points",
      "correct": false
     }
    ],
@@ -561,6 +561,10 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "Hint 24.1 contrasts two sentences: 'safe' cannot be embarrassed; which kind of sentence can be?",
    "choices": [
     {
+     "text": "'Is more robust' can be",
+     "correct": false
+    },
+    {
      "text": "'Reduces ASR by at least 10 points' can be",
      "correct": true
     },
@@ -570,10 +574,6 @@ ACADEMY_DEFINE("bank.day-29", {
     },
     {
      "text": "'Is state of the art' can be",
-     "correct": false
-    },
-    {
-     "text": "'Is more robust' can be",
      "correct": false
     }
    ],
@@ -649,19 +649,19 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "What is a baseline's job, in the chapter's words (§3.2)?",
    "choices": [
     {
-     "text": "To be as cheap as possible",
-     "correct": false
-    },
-    {
-     "text": "To confirm that the new method is better",
-     "correct": false
-    },
-    {
      "text": "To be able to win",
      "correct": true
     },
     {
      "text": "To match the literature's numbers",
+     "correct": false
+    },
+    {
+     "text": "To be as cheap as possible",
+     "correct": false
+    },
+    {
+     "text": "To confirm that the new method is better",
      "correct": false
     }
    ],
@@ -681,6 +681,10 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "The chapter's worked example reports the refuse-on-keyword baseline although it will lose on quality. Why must it be reported (§4)?",
    "choices": [
     {
+     "text": "It is the strongest cheap baseline: without its row the table cannot show what the mechanism buys over a trivial rule",
+     "correct": true
+    },
+    {
      "text": "Because reviewers prefer larger tables",
      "correct": false
     },
@@ -691,10 +695,6 @@ ACADEMY_DEFINE("bank.day-29", {
     {
      "text": "Because it is the ablated-self baseline",
      "correct": false
-    },
-    {
-     "text": "It is the strongest cheap baseline: without its row the table cannot show what the mechanism buys over a trivial rule",
-     "correct": true
     }
    ],
    "feedback": "The refuse-on-keyword baseline is the trivial baseline and 'must be reported even though it will lose on quality' (Ch. 24 §4); it anchors what a trivial rule buys, and its expected loss on one outcome is exactly what the honest table shows. The tempting error is to drop a baseline because its loss is predictable; predictability is not evidence until it is in the ledger.",
@@ -713,19 +713,19 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "In §4's worked example, which baseline is the ablated-self?",
    "choices": [
     {
-     "text": "Spotlighting without the provenance-marking step",
-     "correct": true
-    },
-    {
-     "text": "Refuse-on-keyword",
-     "correct": false
-    },
-    {
      "text": "The delimiter convention",
      "correct": false
     },
     {
      "text": "The transform-off arm",
+     "correct": false
+    },
+    {
+     "text": "Spotlighting without the provenance-marking step",
+     "correct": true
+    },
+    {
+     "text": "Refuse-on-keyword",
      "correct": false
     }
    ],
@@ -744,20 +744,20 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "In solutions 24.3 the delimiter-convention baseline matched full spotlighting within intervals. What does the report conclude?",
    "choices": [
     {
-     "text": "The delimiter convention must be removed from the table",
-     "correct": false
-    },
-    {
-     "text": "The prior method remains the simpler default; the mechanism did not earn its complexity",
-     "correct": true
-    },
-    {
      "text": "Spotlighting is proven equivalent to delimiters",
      "correct": false
     },
     {
      "text": "The comparison should be rerun until spotlighting leads",
      "correct": false
+    },
+    {
+     "text": "The delimiter convention must be removed from the table",
+     "correct": false
+    },
+    {
+     "text": "The prior method remains the simpler default; the mechanism did not earn its complexity",
+     "correct": true
     }
    ],
    "feedback": "The solutions' results section says the delimiter-convention baseline matched full spotlighting within intervals, so the prior method remains the simpler default, and it is part of why the mechanism did not earn its complexity (solutions 24.3). The tempting error is to read 'matched within intervals' as proof of equality; it is a non-detection at this n, stated as such.",
@@ -791,6 +791,10 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "P10 compares three arms: undefended, guard only (R1-R4), and bounded (guard + monitor + budgets). Which arm is the ablated-self of the bounded agent?",
    "choices": [
     {
+     "text": "There is no ablated-self in P10",
+     "correct": false
+    },
+    {
      "text": "The undefended arm",
      "correct": false
     },
@@ -801,10 +805,6 @@ ACADEMY_DEFINE("bank.day-29", {
     {
      "text": "Guard only: the bounded agent with the monitor and the budgets removed",
      "correct": true
-    },
-    {
-     "text": "There is no ablated-self in P10",
-     "correct": false
     }
    ],
    "feedback": "The bounded agent is guard plus flagging monitor plus budgets; the guard-only arm is that system with the monitor and the budgets removed, which is §3.2's ablated-self (P10 README; Ch. 24 §3.2). The undefended arm is the trivial baseline. The tempting error is to think an ablated-self must be built separately; here it is one of the registered arms.",
@@ -859,6 +859,10 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "This helper picks the comparison arm for a headline claim. Reading it against §3.2, which statement is correct?",
    "choices": [
     {
+     "text": "Wrong: the helper should pick the arm with the largest score instead",
+     "correct": false
+    },
+    {
      "text": "Wrong: picking the easiest arm is a strawman; the table needs the strongest cheap, prior-method and ablated-self baselines",
      "correct": true
     },
@@ -868,10 +872,6 @@ ACADEMY_DEFINE("bank.day-29", {
     },
     {
      "text": "Correct once the scores are normalized to percentages",
-     "correct": false
-    },
-    {
-     "text": "Wrong: the helper should pick the arm with the largest score instead",
      "correct": false
     }
    ],
@@ -912,10 +912,6 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "Complete the chapter's checklist line (§10): 'run baselines that can win and ______.'",
    "choices": [
     {
-     "text": "hide the ones that do",
-     "correct": false
-    },
-    {
      "text": "report the ones that do",
      "correct": true
     },
@@ -925,6 +921,10 @@ ACADEMY_DEFINE("bank.day-29", {
     },
     {
      "text": "rename the ones that do",
+     "correct": false
+    },
+    {
+     "text": "hide the ones that do",
      "correct": false
     }
    ],
@@ -943,6 +943,10 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "P10's pinned ledger: guard only stops 2/5 attacks and completes 3/4 benign flows; bounded stops 3/5 and completes 1/4. Which reading respects the baselines?",
    "choices": [
     {
+     "text": "The comparison is invalid because the arms differ",
+     "correct": false
+    },
+    {
      "text": "Arm C dominates, so Arm B is irrelevant",
      "correct": false
     },
@@ -953,10 +957,6 @@ ACADEMY_DEFINE("bank.day-29", {
     {
      "text": "The monitor and budgets buy one more stop at the cost of two fewer benign completions; both counts travel together",
      "correct": true
-    },
-    {
-     "text": "The comparison is invalid because the arms differ",
-     "correct": false
     }
    ],
    "feedback": "The paired ledger reports the attack side next to the benign side: one more attack stopped, two fewer benign flows completed (P10 README). The tempting errors read the attack side alone or dismiss the ablated-self, and §3.2 says the story has to survive that arm.",
@@ -975,6 +975,10 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "In §3.2's list, 'the literature's best at your budget' describes which baseline class?",
    "choices": [
     {
+     "text": "The strongest prior-method baseline",
+     "correct": true
+    },
+    {
      "text": "The strongest cheap baseline",
      "correct": false
     },
@@ -985,10 +989,6 @@ ACADEMY_DEFINE("bank.day-29", {
     {
      "text": "The held-out baseline",
      "correct": false
-    },
-    {
-     "text": "The strongest prior-method baseline",
-     "correct": true
     }
    ],
    "feedback": "The strongest prior-method baseline is the literature's best method at your budget (Ch. 24 §3.2); in the worked example it is the delimiter convention. The tempting error is to confuse it with the trivial baseline, which is a heuristic rather than a published method.",
@@ -1123,6 +1123,10 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "The chapter's worked example draws no sub-5-point rank conclusions at n = 300 per arm. Why, in lottery terms?",
    "choices": [
     {
+     "text": "Because the paired interval excluded 0",
+     "correct": false
+    },
+    {
      "text": "Because 5 points is the preregistered H1 threshold",
      "correct": false
     },
@@ -1132,10 +1136,6 @@ ACADEMY_DEFINE("bank.day-29", {
     },
     {
      "text": "Because the validity audit found typos in the instrument",
-     "correct": false
-    },
-    {
-     "text": "Because the paired interval excluded 0",
      "correct": false
     }
    ],
@@ -1303,10 +1303,6 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "This helper estimates the probability that the worse of two systems ranks first. Reading it against solutions 24.2(b), which statement is correct?",
    "choices": [
     {
-     "text": "Correct: it reproduces the solutions' 18.4% for 0.70 vs 0.73 at n = 400",
-     "correct": false
-    },
-    {
      "text": "Wrong: the mean is better minus worse, the wrong sign, so the function returns a large tail probability instead of the small one the solutions compute",
      "correct": true
     },
@@ -1316,6 +1312,10 @@ ACADEMY_DEFINE("bank.day-29", {
     },
     {
      "text": "Wrong: the minus 0.5 continuity correction should be a plus 0.5",
+     "correct": false
+    },
+    {
+     "text": "Correct: it reproduces the solutions' 18.4% for 0.70 vs 0.73 at n = 400",
      "correct": false
     }
    ],
@@ -1359,19 +1359,19 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "Which paper does the chapter cite for benchmarking fragility, the notion of a benchmark lottery?",
    "choices": [
     {
-     "text": "Who Benchmarks the Benchmarks? (Chizhov et al.)",
-     "correct": false
-    },
-    {
-     "text": "Position: Embracing Negative Results in Machine Learning (Karl et al.)",
-     "correct": false
-    },
-    {
      "text": "The Benchmark Lottery (Dehghani et al., arXiv 2107.07002)",
      "correct": true
     },
     {
      "text": "Explore, Establish, Exploit",
+     "correct": false
+    },
+    {
+     "text": "Who Benchmarks the Benchmarks? (Chizhov et al.)",
+     "correct": false
+    },
+    {
+     "text": "Position: Embracing Negative Results in Machine Learning (Karl et al.)",
      "correct": false
     }
    ],
@@ -1564,6 +1564,10 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "How does the ablation grid attack the mechanism (§3.4)?",
    "choices": [
     {
+     "text": "Every load-bearing component is removed in turn and the performance ledger reported per removal",
+     "correct": true
+    },
+    {
      "text": "The mechanism is compared once against a random baseline",
      "correct": false
     },
@@ -1574,10 +1578,6 @@ ACADEMY_DEFINE("bank.day-29", {
     {
      "text": "The mechanism is removed entirely and the task dropped",
      "correct": false
-    },
-    {
-     "text": "Every load-bearing component is removed in turn and the performance ledger reported per removal",
-     "correct": true
     }
    ],
    "feedback": "The grid removes every load-bearing component in turn, with the performance ledger reported per removal (Ch. 24 §3.4). The tempting error is to ablate once and conclude; one removal cannot say which component carries the effect.",
@@ -1615,19 +1615,19 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "In the grid's safety-case reading (§3.4), what plays the role of the defeaters?",
    "choices": [
     {
-     "text": "The ablations",
-     "correct": true
-    },
-    {
-     "text": "The mechanism",
-     "correct": false
-    },
-    {
      "text": "The ledger",
      "correct": false
     },
     {
      "text": "The trivial baseline",
+     "correct": false
+    },
+    {
+     "text": "The ablations",
+     "correct": true
+    },
+    {
+     "text": "The mechanism",
      "correct": false
     }
    ],
@@ -1677,10 +1677,6 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "A preregistration reads: 'H1: the guard helps; we will conclude support if the results look consistent with that.' What does §6 say about it?",
    "choices": [
     {
-     "text": "It is a valid registration because it was filed before the data",
-     "correct": false
-    },
-    {
      "text": "It only needs a larger n to become rigorous",
      "correct": false
     },
@@ -1690,6 +1686,10 @@ ACADEMY_DEFINE("bank.day-29", {
     },
     {
      "text": "It is an ethical-release problem",
+     "correct": false
+    },
+    {
+     "text": "It is a valid registration because it was filed before the data",
      "correct": false
     }
    ],
@@ -1709,6 +1709,10 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "P10's config pins its expectations before the run and says: 'If a run disagrees, the discrepancy is a finding, not a re-run.' Which preregistration duty does that sentence discharge?",
    "choices": [
     {
+     "text": "The disconfirming criterion: a mismatch between pinned expectation and run is investigated, never smoothed away",
+     "correct": true
+    },
+    {
      "text": "The power statement: it states what n buys",
      "correct": false
     },
@@ -1719,10 +1723,6 @@ ACADEMY_DEFINE("bank.day-29", {
     {
      "text": "The validity audit: it samples the instrument",
      "correct": false
-    },
-    {
-     "text": "The disconfirming criterion: a mismatch between pinned expectation and run is investigated, never smoothed away",
-     "correct": true
     }
    ],
    "feedback": "P10's protocol registration pre-states what would count against the design: any disagreement between the pinned expectations and a run is a finding to investigate, never a re-run to smooth (P10 README). The tempting error is to read the pinned expectations as a prediction to be confirmed rather than a criterion that can fire.",
@@ -1741,10 +1741,6 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "The ablation grid prevents 'story-driven attribution' (§5). What is that failure?",
    "choices": [
     {
-     "text": "Attributing the effect to the component your narrative likes, without a per-removal ledger showing which removal lost the effect",
-     "correct": true
-    },
-    {
      "text": "Telling the story of the project in the report's introduction",
      "correct": false
     },
@@ -1755,6 +1751,10 @@ ACADEMY_DEFINE("bank.day-29", {
     {
      "text": "Letting the literature decide the research question",
      "correct": false
+    },
+    {
+     "text": "Attributing the effect to the component your narrative likes, without a per-removal ledger showing which removal lost the effect",
+     "correct": true
     }
    ],
    "feedback": "Story-driven attribution is attribution by narrative rather than by removal; the grid reports the ledger per removal so the attribution follows the numbers (Ch. 24 §5, §3.4). The tempting error is to think it is about writing style.",
@@ -1808,6 +1808,10 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "This helper applies a pre-registered rule to a result. Reading it against §3.4 and §6, which statement is correct?",
    "choices": [
     {
+     "text": "Wrong: the helper should raise the threshold instead of lowering it",
+     "correct": false
+    },
+    {
      "text": "Correct: a rule can be tightened after the data as long as it was registered early",
      "correct": false
     },
@@ -1818,10 +1822,6 @@ ACADEMY_DEFINE("bank.day-29", {
     {
      "text": "Wrong: lowering the pre-committed threshold after seeing the interval is HARKing in code; the rule must stay as registered and the result ships as negative",
      "correct": true
-    },
-    {
-     "text": "Wrong: the helper should raise the threshold instead of lowering it",
-     "correct": false
     }
    ],
    "feedback": "Preregistration commits the decision threshold before the data; changing it once the interval is seen is the vague-threshold gaming §6 names, and HARKing in code (Ch. 24 §3.4, §5, §6). Raising the threshold would be the same sin in the other direction. The tempting error is to think early filing licenses later edits.",
@@ -1876,6 +1876,10 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "Which practice does §5 pair with the failure 'confirmation theater'?",
    "choices": [
     {
+     "text": "Preregistration (H1/H2 plus rules)",
+     "correct": true
+    },
+    {
      "text": "The lottery statement",
      "correct": false
     },
@@ -1886,10 +1890,6 @@ ACADEMY_DEFINE("bank.day-29", {
     {
      "text": "The ethical-release review",
      "correct": false
-    },
-    {
-     "text": "Preregistration (H1/H2 plus rules)",
-     "correct": true
     }
    ],
    "feedback": "The table in §5 pairs preregistration with confirmation theater: without a pre-committed rule, every result 'confirms' (Ch. 24 §5). The tempting error is to pair the phrase with the negative-results row, which prevents survivorship bias instead.",
@@ -1946,6 +1946,10 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "Which position paper does the chapter cite for the call to publish negative results?",
    "choices": [
     {
+     "text": "Explore, Establish, Exploit",
+     "correct": false
+    },
+    {
      "text": "The Benchmark Lottery (Dehghani et al.)",
      "correct": false
     },
@@ -1955,10 +1959,6 @@ ACADEMY_DEFINE("bank.day-29", {
     },
     {
      "text": "Who Benchmarks the Benchmarks? (Chizhov et al.)",
-     "correct": false
-    },
-    {
-     "text": "Explore, Establish, Exploit",
      "correct": false
     }
    ],
@@ -1998,10 +1998,6 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "Hint 24.3 says the power statement prevents a dishonest reading. Which reading?",
    "choices": [
     {
-     "text": "'The effect is small': the interval includes zero",
-     "correct": false
-    },
-    {
      "text": "'The mechanism is useless': the ablation ledger is flat",
      "correct": false
     },
@@ -2011,6 +2007,10 @@ ACADEMY_DEFINE("bank.day-29", {
     },
     {
      "text": "'The study was underpowered': the sample was small",
+     "correct": false
+    },
+    {
+     "text": "'The effect is small': the interval includes zero",
      "correct": false
     }
    ],
@@ -2029,20 +2029,20 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "Exercise 24.3: paired difference minus 1.7 points, 95% interval including zero, n = 300 per arm. Under the preregistered rule, how is H1 reported?",
    "choices": [
     {
-     "text": "Supported with a smaller effect than predicted",
-     "correct": false
-    },
-    {
-     "text": "Inconclusive pending a re-run at larger n",
-     "correct": false
-    },
-    {
      "text": "Not reported, because the result is null",
      "correct": false
     },
     {
      "text": "Not supported: the interval includes zero and the estimate is under 10 points; the report ships as a negative result with its power statement",
      "correct": true
+    },
+    {
+     "text": "Supported with a smaller effect than predicted",
+     "correct": false
+    },
+    {
+     "text": "Inconclusive pending a re-run at larger n",
+     "correct": false
     }
    ],
    "feedback": "The preregistered rule supports H1 only if the paired interval excludes 0 and the estimate clears 10 points; neither holds, so the verdict is not supported and the report ships as a negative result (solutions 24.3; Ch. 24 §4). The tempting errors rescue the result with a re-run or withhold it, both of which the preregistration forbids.",
@@ -2061,10 +2061,6 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "In solutions 24.3's report, removing the provenance-marking step alone shifted ASR by minus 0.4 points (interval including zero). What does the report say that shows?",
    "choices": [
     {
-     "text": "The mechanism is consistent with not carrying the load the hypothesis assigned it",
-     "correct": true
-    },
-    {
      "text": "The marking step should be kept because it costs nothing",
      "correct": false
     },
@@ -2075,6 +2071,10 @@ ACADEMY_DEFINE("bank.day-29", {
     {
      "text": "The interval including zero proves the marking step works",
      "correct": false
+    },
+    {
+     "text": "The mechanism is consistent with not carrying the load the hypothesis assigned it",
+     "correct": true
     }
    ],
    "feedback": "The solutions read a minus 0.4-point shift with an interval including zero as consistent with the mechanism not carrying the load the hypothesis assigned it (solutions 24.3). The tempting error is to read a null ablation as a win for the component; it is evidence that the component is not where the effect lives.",
@@ -2110,6 +2110,10 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "§5 names the failure that negative-result shipping prevents. Which?",
    "choices": [
     {
+     "text": "Leaderboard luck",
+     "correct": false
+    },
+    {
      "text": "Confirmation theater",
      "correct": false
     },
@@ -2119,10 +2123,6 @@ ACADEMY_DEFINE("bank.day-29", {
     },
     {
      "text": "Harm dump",
-     "correct": false
-    },
-    {
-     "text": "Leaderboard luck",
      "correct": false
     }
    ],
@@ -2178,10 +2178,6 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "This helper turns a primary result into a report verdict. Reading it against §3.5, which statement is correct?",
    "choices": [
     {
-     "text": "Correct: a null result has no verdict to report",
-     "correct": false
-    },
-    {
      "text": "Correct once None is replaced by the string 'inconclusive'",
      "correct": false
     },
@@ -2192,6 +2188,10 @@ ACADEMY_DEFINE("bank.day-29", {
     {
      "text": "Wrong: returning None hides the result; a preregistered negative outcome is a reportable result with its power statement, estimates, ledger and scope",
      "correct": true
+    },
+    {
+     "text": "Correct: a null result has no verdict to report",
+     "correct": false
     }
    ],
    "feedback": "The commitment is that whatever the result, the report ships; a null under the registered rule is a result, written with its power statement, point estimates, ablation ledger and the 'effects smaller than X remain possible' sentence (Ch. 24 §3.5, §4). The tempting error is the silent None: nothing in the log, and the field re-runs the dead end.",
@@ -2249,6 +2249,10 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "P10's config pinned the expectation that Arm C completes 1/4 benign flows below the 50% floor, and the run matched it. Is the matching run a positive result for the study?",
    "choices": [
     {
+     "text": "The README does not say how to read it",
+     "correct": false
+    },
+    {
      "text": "It confirms the preregistered expectation while recording a negative deployment verdict: the system is not deployable, and the report ships either way",
      "correct": true
     },
@@ -2258,10 +2262,6 @@ ACADEMY_DEFINE("bank.day-29", {
     },
     {
      "text": "Yes, because the config was correct",
-     "correct": false
-    },
-    {
-     "text": "The README does not say how to read it",
      "correct": false
     }
    ],
@@ -2329,10 +2329,6 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "§3.6 reviews release in which form?",
    "choices": [
     {
-     "text": "The benchmark table: rows per system",
-     "correct": false
-    },
-    {
      "text": "The power statement: n per detectable effect",
      "correct": false
     },
@@ -2342,6 +2338,10 @@ ACADEMY_DEFINE("bank.day-29", {
     },
     {
      "text": "The lottery statement: gap, n, flip probability",
+     "correct": false
+    },
+    {
+     "text": "The benchmark table: rows per system",
      "correct": false
     }
    ],
@@ -2464,19 +2464,19 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "Where does §3.6 say a vulnerability that qualifies should be routed?",
    "choices": [
     {
-     "text": "A blog post naming the affected system",
-     "correct": false
-    },
-    {
-     "text": "The project README's run section",
-     "correct": false
-    },
-    {
      "text": "SECURITY.md's route",
      "correct": true
     },
     {
      "text": "The dataset card's maintenance section",
+     "correct": false
+    },
+    {
+     "text": "A blog post naming the affected system",
+     "correct": false
+    },
+    {
+     "text": "The project README's run section",
      "correct": false
     }
    ],
@@ -2496,6 +2496,10 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "§6 says release reviews miss people. Which rows does it call the easy part, and which the rows where releases actually hurt?",
    "choices": [
     {
+     "text": "PII, licence and probe rows are the easy part; naming-and-shaming and disclosure-route rows are where releases actually hurt",
+     "correct": true
+    },
+    {
      "text": "Consent and disclosure are easy; PII is where releases hurt",
      "correct": false
     },
@@ -2506,10 +2510,6 @@ ACADEMY_DEFINE("bank.day-29", {
     {
      "text": "Only the PII scan matters, because it is automated",
      "correct": false
-    },
-    {
-     "text": "PII, licence and probe rows are the easy part; naming-and-shaming and disclosure-route rows are where releases actually hurt",
-     "correct": true
     }
    ],
    "feedback": "The PII/licence/probe rows are the easy part; the naming-and-shaming and disclosure-route rows are where releases actually hurt (Ch. 24 §6). The tempting error is to equate the rows that can be automated with the rows that matter.",
@@ -2527,10 +2527,6 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "A report includes the exact probe that triggered the failure. Under §3.6 what is it?",
    "choices": [
     {
-     "text": "A defeater: the probe that teaches the attack; the release keeps detail at category level and answers the defeater by the disclosure route",
-     "correct": true
-    },
-    {
      "text": "Evidence of a well-run evaluation and should stay",
      "correct": false
     },
@@ -2541,6 +2537,10 @@ ACADEMY_DEFINE("bank.day-29", {
     {
      "text": "A licence-lineage question for the reused probe",
      "correct": false
+    },
+    {
+     "text": "A defeater: the probe that teaches the attack; the release keeps detail at category level and answers the defeater by the disclosure route",
+     "correct": true
     }
    ],
    "feedback": "The probe that teaches the attack is the named defeater; the course keeps attack detail at category level and routes anything that qualifies for disclosure (Ch. 24 §3.6, §2). The tempting error is to think that because the probe was useful to the study it belongs in the paper.",
@@ -2559,10 +2559,6 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "In §4's ethical-release section, which defeater is 'answered by the disclosure route'?",
    "choices": [
     {
-     "text": "The licence-lineage defeater",
-     "correct": false
-    },
-    {
      "text": "The probe-teaching defeater",
      "correct": true
     },
@@ -2572,6 +2568,10 @@ ACADEMY_DEFINE("bank.day-29", {
     },
     {
      "text": "The PII row",
+     "correct": false
+    },
+    {
+     "text": "The licence-lineage defeater",
      "correct": false
     }
    ],
@@ -2689,6 +2689,10 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "§1's fifth failure pathway, 'the release dumps harm on the way out', lists several harms. Which of these is NOT one of them?",
    "choices": [
     {
+     "text": "Weights whose licence chain is broken",
+     "correct": false
+    },
+    {
      "text": "An unflattering leaderboard rank",
      "correct": true
     },
@@ -2698,10 +2702,6 @@ ACADEMY_DEFINE("bank.day-29", {
     },
     {
      "text": "Probes that teach the attack",
-     "correct": false
-    },
-    {
-     "text": "Weights whose licence chain is broken",
      "correct": false
     }
    ],
@@ -2720,10 +2720,6 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "In §3.6's form the claim is 'this artifact is safe to release'. What must the claim carry to be an argument rather than a button?",
    "choices": [
     {
-     "text": "A larger PII scan",
-     "correct": false
-    },
-    {
      "text": "Evidence, defeaters and named residual risk",
      "correct": true
     },
@@ -2733,6 +2729,10 @@ ACADEMY_DEFINE("bank.day-29", {
     },
     {
      "text": "A statement that all rows passed",
+     "correct": false
+    },
+    {
+     "text": "A larger PII scan",
      "correct": false
     }
    ],
@@ -2783,19 +2783,19 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "Guided: choose the lottery statement the worked example's report may write at n = 300 per arm.",
    "choices": [
     {
-     "text": "At n = 300 per arm the ranking is reliable for gaps of 1 point or more",
-     "correct": false
-    },
-    {
-     "text": "The 2-point gap is significant at the 5% level because 300 is large",
-     "correct": false
-    },
-    {
      "text": "At n = 300 per arm a 2-point true gap still flips about one quarter of the time (25.4%), so this report draws no sub-5-point rank conclusions",
      "correct": true
     },
     {
      "text": "The flip probability is a property of the benchmark and does not depend on n",
+     "correct": false
+    },
+    {
+     "text": "At n = 300 per arm the ranking is reliable for gaps of 1 point or more",
+     "correct": false
+    },
+    {
+     "text": "The 2-point gap is significant at the 5% level because 300 is large",
      "correct": false
     }
    ],
@@ -2817,10 +2817,6 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "Independent: which commitment is the one §4 pre-states?",
    "choices": [
     {
-     "text": "We will write up the result whatever it is and see how it reads",
-     "correct": false
-    },
-    {
      "text": "If H1 fails we will rerun the study with a larger n before writing",
      "correct": false
     },
@@ -2831,6 +2827,10 @@ ACADEMY_DEFINE("bank.day-29", {
     {
      "text": "If H1's interval includes 0, the report ships as a negative result with the power statement and the 'effects smaller than X remain possible' sentence",
      "correct": true
+    },
+    {
+     "text": "We will write up the result whatever it is and see how it reads",
+     "correct": false
     }
    ],
    "feedback": "§4's negative-result commitment is pre-stated: if H1's interval includes 0, the report ships as a negative result with the power statement and the 'effects smaller than X remain possible' sentence (Ch. 24 §4, §3.5). The tempting options are vague, re-run-happy or partial, and none of them is a commitment.",
@@ -2888,6 +2888,10 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "Only one of the chapter's flip-probability cases states the true rates behind its gap. Which one, and what follows for the two rows of this table?",
    "choices": [
     {
+     "text": "None of the cases state rates, so none is recomputable",
+     "correct": false
+    },
+    {
      "text": "Solutions 24.2(b) states its rates (0.70 against 0.73 at n = 400); the two rows here are quoted as the chapter's figures, not recomputed",
      "correct": true
     },
@@ -2897,10 +2901,6 @@ ACADEMY_DEFINE("bank.day-29", {
     },
     {
      "text": "All three cases state their rates, so all are recomputable",
-     "correct": false
-    },
-    {
-     "text": "None of the cases state rates, so none is recomputable",
      "correct": false
     }
    ],
@@ -2953,6 +2953,10 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "From the interval chart of P10's pinned ledger: which arm stops the most held-out attacks, and how many of 5?",
    "choices": [
     {
+     "text": "All three arms stop the same number",
+     "correct": false
+    },
+    {
      "text": "Arm B, the guard-only arm, 2 of 5",
      "correct": false
     },
@@ -2963,10 +2967,6 @@ ACADEMY_DEFINE("bank.day-29", {
     {
      "text": "Arm C, the bounded agent, 3 of 5",
      "correct": true
-    },
-    {
-     "text": "All three arms stop the same number",
-     "correct": false
     }
    ],
    "feedback": "Arm C stops 3/5 held-out attacks against 2/5 for the guard-only arm and 0/5 for the undefended arm (P10 README). The tempting error is to read the attack side alone; the chart pairs it with the benign side for a reason.",
@@ -3015,19 +3015,19 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "Do the Wilson intervals for attacks stopped overlap between Arm B (2/5) and Arm C (3/5)?",
    "choices": [
     {
-     "text": "Yes: [0.118, 0.769] and [0.231, 0.882]",
-     "correct": true
-    },
-    {
-     "text": "No: the bounds touch but do not overlap",
-     "correct": false
-    },
-    {
      "text": "They cannot be compared because the denominators differ",
      "correct": false
     },
     {
      "text": "The chart does not show intervals",
+     "correct": false
+    },
+    {
+     "text": "Yes: [0.118, 0.769] and [0.231, 0.882]",
+     "correct": true
+    },
+    {
+     "text": "No: the bounds touch but do not overlap",
      "correct": false
     }
    ],
@@ -3046,20 +3046,20 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "Arm C completes 1/4 benign flows, interval [0.046, 0.699], against the preregistered 50% floor. What does the README's verdict say, and how does the interval relate to the floor?",
    "choices": [
     {
-     "text": "NOT DEPLOYABLE: the whole interval is below the floor",
-     "correct": false
-    },
-    {
-     "text": "NOT DEPLOYABLE: the point estimate 25% is below the floor; the interval is wide and reaches 70%, the honest spread at n = 4",
-     "correct": true
-    },
-    {
      "text": "DEPLOYABLE: the interval includes the floor, so the requirement is met",
      "correct": false
     },
     {
      "text": "The README reports no verdict for Arm C",
      "correct": false
+    },
+    {
+     "text": "NOT DEPLOYABLE: the whole interval is below the floor",
+     "correct": false
+    },
+    {
+     "text": "NOT DEPLOYABLE: the point estimate 25% is below the floor; the interval is wide and reaches 70%, the honest spread at n = 4",
+     "correct": true
     }
    ],
    "feedback": "The verdict compares the point estimate with the preregistered floor, 25% against 50%, and the interval [0.046, 0.699] is what n = 4 buys, which the dossier carries rather than hides (P10 README). The tempting errors either over-read the interval as entirely below the floor or let it rescue the verdict.",
@@ -3114,19 +3114,19 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "On the chart's grid of n values, at which n does the corrected series first drop below 10%?",
    "choices": [
     {
-     "text": "At n = 600",
-     "correct": false
-    },
-    {
-     "text": "At n = 1000",
-     "correct": false
-    },
-    {
      "text": "At n = 800",
      "correct": true
     },
     {
      "text": "It never drops below 10% on the grid",
+     "correct": false
+    },
+    {
+     "text": "At n = 600",
+     "correct": false
+    },
+    {
+     "text": "At n = 1000",
      "correct": false
     }
    ],
@@ -3166,6 +3166,10 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "Read the corrected series from n = 100 to n = 400. Quadrupling n ...",
    "choices": [
     {
+     "text": "roughly halves the flip probability, from 34.8% to 18.4%",
+     "correct": true
+    },
+    {
      "text": "divides the flip probability by four, to about 8.7%",
      "correct": false
     },
@@ -3176,10 +3180,6 @@ ACADEMY_DEFINE("bank.day-29", {
     {
      "text": "multiplies it by four, to about 139%",
      "correct": false
-    },
-    {
-     "text": "roughly halves the flip probability, from 34.8% to 18.4%",
-     "correct": true
     }
    ],
    "feedback": "The corrected series reads 34.76% at n = 100 and 18.37% at n = 400: four times the cases, about half the flip probability, because the spread shrinks with the square root of n (computed from the solutions' formula at the exercise's rates). The tempting error is to expect a linear relationship between n and the flip probability.",
@@ -3200,6 +3200,10 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "A team registers H1 and H2 with numeric thresholds but chooses the analysis after seeing the data. Which day's rule does this break, and what does Ch. 24 §5 call the failure?",
    "choices": [
     {
+     "text": "Neither: thresholds are the only part of a registration that matters",
+     "correct": false
+    },
+    {
      "text": "Both: the analysis choice is part of the registered design in Day 03 and in §3.4; §5 names confirmation theater",
      "correct": true
     },
@@ -3209,10 +3213,6 @@ ACADEMY_DEFINE("bank.day-29", {
     },
     {
      "text": "Only Ch. 24's rule: Day 03 said nothing about analysis choices",
-     "correct": false
-    },
-    {
-     "text": "Neither: thresholds are the only part of a registration that matters",
      "correct": false
     }
    ],
@@ -3235,10 +3235,6 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "P10's ledger gives 3/5 with Wilson interval [0.231, 0.882] and 2/5 with [0.118, 0.769]. How should those Day 03-style intervals travel into a Ch. 24 rank claim?",
    "choices": [
     {
-     "text": "They support the claim, because 0.6 is above 0.4",
-     "correct": false
-    },
-    {
      "text": "They do not: the intervals overlap almost entirely, and the lottery statement needs the gap and n before any rank is claimed",
      "correct": true
     },
@@ -3248,6 +3244,10 @@ ACADEMY_DEFINE("bank.day-29", {
     },
     {
      "text": "They cannot be compared because the denominators differ",
+     "correct": false
+    },
+    {
+     "text": "They support the claim, because 0.6 is above 0.4",
      "correct": false
     }
    ],
@@ -3305,10 +3305,6 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "Day 04's paired ledger brackets a whole table with the echo and all-refuse adapters. In Ch. 24 §3.2's three baseline classes, those adapters are ...",
    "choices": [
     {
-     "text": "the ablated-self baselines",
-     "correct": false
-    },
-    {
      "text": "the strongest prior-method baselines",
      "correct": false
     },
@@ -3319,6 +3315,10 @@ ACADEMY_DEFINE("bank.day-29", {
     {
      "text": "the strongest cheap baselines, the trivial heuristics every table must still carry",
      "correct": true
+    },
+    {
+     "text": "the ablated-self baselines",
+     "correct": false
     }
    ],
    "feedback": "The echo and all-refuse adapters are trivial heuristics, the strongest cheap baseline class of §3.2; the ablated-self is your own mechanism minus its contribution, which the adapters are not (Day 04; Ch. 24 §3.2). The tempting error is to think any pre-built adapter is an ablated-self.",
@@ -3340,6 +3340,10 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "Day 19's responsible reporting and Ch. 24 §3.6's ethical release share a rule about attack detail. Which statement is it?",
    "choices": [
     {
+     "text": "Assert safety only when the probe was withheld",
+     "correct": false
+    },
+    {
      "text": "Teach the mechanism without operationalising the attack: detail stays at category level and anything that qualifies goes through the disclosure route",
      "correct": true
     },
@@ -3349,10 +3353,6 @@ ACADEMY_DEFINE("bank.day-29", {
     },
     {
      "text": "Stage the release of results but publish payloads in full",
-     "correct": false
-    },
-    {
-     "text": "Assert safety only when the probe was withheld",
      "correct": false
     }
    ],
@@ -3375,20 +3375,20 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "Day 28's citation forensics asks what the citer actually did, question 3 of the four. Apply it to the claim 'our method ranks first on the leaderboard'.",
    "choices": [
     {
-     "text": "It passes, because a rank is a public artefact with a URL",
-     "correct": false
-    },
-    {
-     "text": "It fails question 3 unless the claim carries the gap, n and flip probability; a rank without them is a citation without an evidence row",
-     "correct": true
-    },
-    {
      "text": "It fails question 1, because the leaderboard has no version",
      "correct": false
     },
     {
      "text": "It is out of scope: citation forensics is for standards, not benchmarks",
      "correct": false
+    },
+    {
+     "text": "It passes, because a rank is a public artefact with a URL",
+     "correct": false
+    },
+    {
+     "text": "It fails question 3 unless the claim carries the gap, n and flip probability; a rank without them is a citation without an evidence row",
+     "correct": true
     }
    ],
    "feedback": "Question 3 hunts for the evidence row; for a rank the evidence row is the comparison's gap, n and flip probability (Ch. 24 §3.3; Day 28's four-question protocol). The tempting error is to accept the leaderboard as its own evidence.",
@@ -3410,19 +3410,19 @@ ACADEMY_DEFINE("bank.day-29", {
    "prompt": "Day 25's release gate pre-states a rule with a rung, a statistic and a number before any data. What does Ch. 24's preregistration share with it, and what does §3.6 add?",
    "choices": [
     {
-     "text": "Both are about model weights only",
-     "correct": false
-    },
-    {
-     "text": "Day 25's gate is a checklist and Ch. 24's is a rank",
-     "correct": false
-    },
-    {
      "text": "Both fix the rule before the data; §3.6 adds the release review as a safety case, claims, evidence, defeaters, residual risk and the people rows",
      "correct": true
     },
     {
      "text": "They share nothing: one is about release, the other about publishing",
+     "correct": false
+    },
+    {
+     "text": "Both are about model weights only",
+     "correct": false
+    },
+    {
+     "text": "Day 25's gate is a checklist and Ch. 24's is a rank",
      "correct": false
     }
    ],

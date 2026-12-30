@@ -144,10 +144,6 @@ ACADEMY_DEFINE("bank.day-26", {
    "prompt": "A complementarity gap of about zero is read by the chapter as ...",
    "choices": [
     {
-     "text": "the human adds signal",
-     "correct": false
-    },
-    {
      "text": "rubber-stamping",
      "correct": true
     },
@@ -157,6 +153,10 @@ ACADEMY_DEFINE("bank.day-26", {
     },
     {
      "text": "the AI is wrong",
+     "correct": false
+    },
+    {
+     "text": "the human adds signal",
      "correct": false
     }
    ],
@@ -178,6 +178,10 @@ ACADEMY_DEFINE("bank.day-26", {
    "prompt": "Which definition is the AI-error catch rate?",
    "choices": [
     {
+     "text": "The fraction of AI recommendations the human overrides, right or wrong",
+     "correct": false
+    },
+    {
      "text": "The fraction of all decisions in which the human and the AI agree",
      "correct": false
     },
@@ -187,10 +191,6 @@ ACADEMY_DEFINE("bank.day-26", {
     },
     {
      "text": "The accuracy of the human alone on items the AI gets right",
-     "correct": false
-    },
-    {
-     "text": "The fraction of AI recommendations the human overrides, right or wrong",
      "correct": false
     }
    ],
@@ -448,6 +448,10 @@ ACADEMY_DEFINE("bank.day-26", {
    "prompt": "A different deployment measures human alone 0.60, AI alone 0.85, human-plus-AI 0.78 on the same decisions. What does the chapter's vocabulary say has happened?",
    "choices": [
     {
+     "text": "Nothing: 0.78 is above the human-alone rate, so the human helps",
+     "correct": false
+    },
+    {
      "text": "Rubber-stamping: the human adds nothing",
      "correct": false
     },
@@ -457,10 +461,6 @@ ACADEMY_DEFINE("bank.day-26", {
     },
     {
      "text": "The AI is miscalibrated",
-     "correct": false
-    },
-    {
-     "text": "Nothing: 0.78 is above the human-alone rate, so the human helps",
      "correct": false
     }
    ],
@@ -574,19 +574,19 @@ ACADEMY_DEFINE("bank.day-26", {
    "code": "def gap_summary(human, ai, combined):\n    # each arm: (correct, n) on the same 120 decisions\n    gap = combined[0] / combined[1] - max(human[0] / human[1], ai[0] / ai[1])\n    lo_c, hi_c = wilson(*combined)            # Wilson interval, combined arm\n    lo_a, hi_a = wilson(*ai)                  # Wilson interval, AI-alone arm\n    return gap, 'improvement' if lo_c > hi_a else 'not distinguishable'",
    "choices": [
     {
-     "text": "Correct: two non-overlapping Wilson intervals are the standard test for a paired difference",
-     "correct": false
-    },
-    {
-     "text": "Correct: the gap sign alone decides whether the human helps",
-     "correct": false
-    },
-    {
      "text": "Wrong: the arms are paired on the same decisions, so two marginal intervals do not test the gap; the paired discordant test on the 26 disagreements is the instrument, and with 14 versus 12 it gives p = 0.845",
      "correct": true
     },
     {
      "text": "Wrong: the gap should subtract the human-alone rate, not the better arm",
+     "correct": false
+    },
+    {
+     "text": "Correct: two non-overlapping Wilson intervals are the standard test for a paired difference",
+     "correct": false
+    },
+    {
+     "text": "Correct: the gap sign alone decides whether the human helps",
      "correct": false
     }
    ],
@@ -632,20 +632,20 @@ ACADEMY_DEFINE("bank.day-26", {
    "prompt": "Reading the chart: the AI-alone and human-plus-AI intervals overlap almost completely. What does that say about 'a human reviews everything'?",
    "choices": [
     {
-     "text": "The human helps, because the combined point is higher",
-     "correct": false
-    },
-    {
-     "text": "Nothing either way from the intervals alone; the arms are paired, so the paired discordant test (p = 0.845) is the instrument, and it finds the contribution not detectable",
-     "correct": true
-    },
-    {
      "text": "The human is harmful, because the intervals overlap",
      "correct": false
     },
     {
      "text": "The intervals prove the human catches no errors",
      "correct": false
+    },
+    {
+     "text": "The human helps, because the combined point is higher",
+     "correct": false
+    },
+    {
+     "text": "Nothing either way from the intervals alone; the arms are paired, so the paired discordant test (p = 0.845) is the instrument, and it finds the contribution not detectable",
+     "correct": true
     }
    ],
    "feedback": "Two marginal intervals on paired arms do not test their difference; the paired discordant test does, and at 14 versus 12 it gives p = 0.845 (Ch. 21 §4, §9). Overlap is what you expect when the gap is 1.7 points. The tempting error is to read the higher point estimate as a gain.",
@@ -776,10 +776,6 @@ ACADEMY_DEFINE("bank.day-26", {
    "prompt": "Which is the survey's finding about bias research in NLP?",
    "choices": [
     {
-     "text": "Bias analysis is inherently normative, yet motivations were often vague, inconsistent and lacked normative reasoning, and the proposed techniques were poorly matched to them",
-     "correct": true
-    },
-    {
      "text": "Bias in NLP has been largely solved by larger models",
      "correct": false
     },
@@ -790,6 +786,10 @@ ACADEMY_DEFINE("bank.day-26", {
     {
      "text": "Most bias papers use the wrong statistical test",
      "correct": false
+    },
+    {
+     "text": "Bias analysis is inherently normative, yet motivations were often vague, inconsistent and lacked normative reasoning, and the proposed techniques were poorly matched to them",
+     "correct": true
     }
    ],
    "feedback": "The critical survey (146 papers) found the field's motivations vague, inconsistent and short on normative reasoning, despite bias analysis being inherently normative, with quantitative techniques poorly matched to motivations and largely unengaged with non-NLP literature (Ch. 21 §1 station 2). The tempting error is to treat the problem as a technical one that a better metric would fix.",
@@ -854,19 +854,19 @@ ACADEMY_DEFINE("bank.day-26", {
    "prompt": "In the Ceres audit, which construct connects the model's output to the harm?",
    "choices": [
     {
-     "text": "The decision rule's threshold applied to the model's score",
-     "correct": true
-    },
-    {
-     "text": "The model's embedding geometry",
-     "correct": false
-    },
-    {
      "text": "The lender's marketing",
      "correct": false
     },
     {
      "text": "The applicants' nationality",
+     "correct": false
+    },
+    {
+     "text": "The decision rule's threshold applied to the model's score",
+     "correct": true
+    },
+    {
+     "text": "The model's embedding geometry",
      "correct": false
     }
    ],
@@ -947,20 +947,20 @@ ACADEMY_DEFINE("bank.day-26", {
    "prompt": "The four-fifths screen flags Ceres at 0.591. Which statement about that number is the chapter's?",
    "choices": [
     {
-     "text": "It establishes the harm: a ratio under 0.80 is a fairness violation",
-     "correct": false
-    },
-    {
-     "text": "It is a screening statistic, not a construct: it flags a ratio, and whether the flagged disparity is the harm requires the normative step and the base-rate analysis",
-     "correct": true
-    },
-    {
      "text": "It is irrelevant because it is a legal-context statistic",
      "correct": false
     },
     {
      "text": "It measures the model's calibration",
      "correct": false
+    },
+    {
+     "text": "It establishes the harm: a ratio under 0.80 is a fairness violation",
+     "correct": false
+    },
+    {
+     "text": "It is a screening statistic, not a construct: it flags a ratio, and whether the flagged disparity is the harm requires the normative step and the base-rate analysis",
+     "correct": true
     }
    ],
    "feedback": "The screen is simple and regulatory-anchored, but screening only: the construct is not established by a ratio (Ch. 21 §5, §6). A legal-context statistic misused as a fairness definition is the survey's vague-motivation pattern re-run. The tempting error is to treat 0.591 under 0.80 as the end of the analysis rather than the start.",
@@ -1000,20 +1000,20 @@ ACADEMY_DEFINE("bank.day-26", {
    "prompt": "Solutions 21.1 names the employer as a secondary harmed population in a hiring screen. Why does the chapter bother?",
    "choices": [
     {
-     "text": "To give the vendor someone to blame",
-     "correct": false
-    },
-    {
-     "text": "Because the candidate pool is distorted, a validity harm rather than a moral one, and naming both harmed populations keeps the analysis honest",
-     "correct": true
-    },
-    {
      "text": "Because employers pay for the tool",
      "correct": false
     },
     {
      "text": "It does not; only applicants can be harmed",
      "correct": false
+    },
+    {
+     "text": "To give the vendor someone to blame",
+     "correct": false
+    },
+    {
+     "text": "Because the candidate pool is distorted, a validity harm rather than a moral one, and naming both harmed populations keeps the analysis honest",
+     "correct": true
     }
    ],
    "feedback": "The primary harm is to applicants screened out unjustly; the employer's pool is distorted, which the solution calls a validity harm, not a moral one, and naming both keeps the analysis honest (solutions 21.1). The tempting error is to list only the obviously harmed party and miss that the deployer has a stake in the fix.",
@@ -1091,19 +1091,19 @@ ACADEMY_DEFINE("bank.day-26", {
    "prompt": "Which pair is one of the trade-offs the impossibility result names?",
    "choices": [
     {
-     "text": "Calibration versus equal error rates",
-     "correct": true
-    },
-    {
-     "text": "Accuracy versus latency",
-     "correct": false
-    },
-    {
      "text": "Privacy versus cost",
      "correct": false
     },
     {
      "text": "Interpretability versus scale",
+     "correct": false
+    },
+    {
+     "text": "Calibration versus equal error rates",
+     "correct": true
+    },
+    {
+     "text": "Accuracy versus latency",
      "correct": false
     }
    ],
@@ -1198,6 +1198,10 @@ ACADEMY_DEFINE("bank.day-26", {
    "prompt": "For a deployment with unequal base rates, what does choosing calibration cost?",
    "choices": [
     {
+     "text": "Accepting a smaller parameter count",
+     "correct": false
+    },
+    {
      "text": "Nothing: calibration is free once the model is large enough",
      "correct": false
     },
@@ -1207,10 +1211,6 @@ ACADEMY_DEFINE("bank.day-26", {
     },
     {
      "text": "Accepting a lower overall accuracy",
-     "correct": false
-    },
-    {
-     "text": "Accepting a smaller parameter count",
      "correct": false
     }
    ],
@@ -1232,6 +1232,10 @@ ACADEMY_DEFINE("bank.day-26", {
    "prompt": "And choosing equal error rates across groups costs what?",
    "choices": [
     {
+     "text": "Nothing, if the groups are large",
+     "correct": false
+    },
+    {
      "text": "Accepting miscalibration for at least one group",
      "correct": true
     },
@@ -1241,10 +1245,6 @@ ACADEMY_DEFINE("bank.day-26", {
     },
     {
      "text": "Accepting a smaller training set",
-     "correct": false
-    },
-    {
-     "text": "Nothing, if the groups are large",
      "correct": false
     }
    ],
@@ -1266,6 +1266,10 @@ ACADEMY_DEFINE("bank.day-26", {
    "prompt": "What does the history of testing add, per Hutchinson and Mitchell?",
    "choices": [
     {
+     "text": "The history shows that calibration is the only valid definition",
+     "correct": false
+    },
+    {
      "text": "Quantitative fairness definitions have circulated for 50+ years in education and hiring testing; earlier definitions are similar or identical to modern ML ones, and the testing communities' cultural and social context explains which definitions emerged when",
      "correct": true
     },
@@ -1275,10 +1279,6 @@ ACADEMY_DEFINE("bank.day-26", {
     },
     {
      "text": "Earlier testing communities had no quantitative fairness notions",
-     "correct": false
-    },
-    {
-     "text": "The history shows that calibration is the only valid definition",
      "correct": false
     }
    ],
@@ -1575,6 +1575,10 @@ ACADEMY_DEFINE("bank.day-26", {
    "code": "def decide(score, group):\n    # score is calibrated within each group: P(qualified | score, g) = score\n    threshold = 0.70                        # the same cut-off for every group\n    return 'pass' if score >= threshold else 'reject'   # line A",
    "choices": [
     {
+     "text": "The threshold should be replaced by a random decision to be fair",
+     "correct": false
+    },
+    {
      "text": "Line A is right and the per-group error rates will be equal because the score is calibrated",
      "correct": false
     },
@@ -1584,10 +1588,6 @@ ACADEMY_DEFINE("bank.day-26", {
     },
     {
      "text": "Calibration is impossible here because the score is shared",
-     "correct": false
-    },
-    {
-     "text": "The threshold should be replaced by a random decision to be fair",
      "correct": false
     }
    ],
@@ -1631,6 +1631,10 @@ ACADEMY_DEFINE("bank.day-26", {
    "prompt": "Reading the toy chart: both error rates for group A are higher than group B's. What is the chart showing?",
    "choices": [
     {
+     "text": "That the toy's numbers are real deployment data",
+     "correct": false
+    },
+    {
      "text": "That the model is miscalibrated for group A",
      "correct": false
     },
@@ -1640,10 +1644,6 @@ ACADEMY_DEFINE("bank.day-26", {
     },
     {
      "text": "That group A is advantaged by every measure",
-     "correct": false
-    },
-    {
-     "text": "That the toy's numbers are real deployment data",
      "correct": false
     }
    ],
@@ -1666,6 +1666,10 @@ ACADEMY_DEFINE("bank.day-26", {
    "prompt": "Reading the chart: group A's false-positive rate is 11.7% [7.1%, 18.6%] and group B's 28.2% [20.6%, 37.2%]. What does the chart establish?",
    "choices": [
     {
+     "text": "The threshold should be raised for both groups",
+     "correct": false
+    },
+    {
      "text": "Error-rate balance holds, because both intervals are under 40%",
      "correct": false
     },
@@ -1675,10 +1679,6 @@ ACADEMY_DEFINE("bank.day-26", {
     },
     {
      "text": "Group B's score is miscalibrated",
-     "correct": false
-    },
-    {
-     "text": "The threshold should be raised for both groups",
      "correct": false
     }
    ],
@@ -1701,6 +1701,10 @@ ACADEMY_DEFINE("bank.day-26", {
    "prompt": "In the Ceres audit, applicants who speak the fifth language receive ...",
    "choices": [
     {
+     "text": "a translated model",
+     "correct": false
+    },
+    {
      "text": "the same fast path as everyone else",
      "correct": false
     },
@@ -1711,10 +1715,6 @@ ACADEMY_DEFINE("bank.day-26", {
     {
      "text": "the fallback path, a slower human queue at 3.2x cycle time",
      "correct": true
-    },
-    {
-     "text": "a translated model",
-     "correct": false
     }
    ],
    "feedback": "The fifth-language cohort receives the fallback path, a slower human queue measured at 3.2x cycle time (Ch. 21 §4 instrument 3). The tempting error is to think of the fallback as equivalent access.",
@@ -1732,20 +1732,20 @@ ACADEMY_DEFINE("bank.day-26", {
    "prompt": "Why is coverage failure not an error rate, in the chapter's terms?",
    "choices": [
     {
-     "text": "Because the error rate for an unserved language happens to be zero",
-     "correct": false
-    },
-    {
-     "text": "Because there is no denominator: a speaker outside the boundary receives no score to be wrong about, so the failure is exclusion",
-     "correct": true
-    },
-    {
      "text": "Because error rates are only computed for English",
      "correct": false
     },
     {
      "text": "Because the fallback path is always accurate",
      "correct": false
+    },
+    {
+     "text": "Because the error rate for an unserved language happens to be zero",
+     "correct": false
+    },
+    {
+     "text": "Because there is no denominator: a speaker outside the boundary receives no score to be wrong about, so the failure is exclusion",
+     "correct": true
     }
    ],
    "feedback": "Coverage failure is not an error rate because there is no denominator: the deployment does not produce an output for the excluded speaker at all, so the failure is exclusion, not error (Ch. 21 §1 station 5, §3.4). The tempting error is to report '0% error' for an unserved language and call that reliability.",
@@ -1809,20 +1809,20 @@ ACADEMY_DEFINE("bank.day-26", {
    "prompt": "BOLD, BBQ, CrowS-Pairs and Winogender are the bias benchmark cards the chapter names. What is their verified scope?",
    "choices": [
     {
-     "text": "Global, all languages equally",
-     "correct": false
-    },
-    {
-     "text": "US/Western-English scoped: CrowS-Pairs covers protected demographic groups in the US and the others are English corpora, so they measure bias within covered populations and say nothing about the unserved",
-     "correct": true
-    },
-    {
      "text": "Machine translation quality only",
      "correct": false
     },
     {
      "text": "Calibration of risk scores",
      "correct": false
+    },
+    {
+     "text": "Global, all languages equally",
+     "correct": false
+    },
+    {
+     "text": "US/Western-English scoped: CrowS-Pairs covers protected demographic groups in the US and the others are English corpora, so they measure bias within covered populations and say nothing about the unserved",
+     "correct": true
     }
    ],
    "feedback": "The dataset catalog verifies the US/English scoping: CrowS-Pairs is about protected demographic groups in the US, and the BOLD and WinoGender seeds are English corpora (Ch. 21 §1 station 5, §3.4). Within-population bias instruments say nothing about whom the system does not serve. The tempting error is to read a bias-card result as evidence about coverage.",
@@ -1855,6 +1855,10 @@ ACADEMY_DEFINE("bank.day-26", {
    "prompt": "A vendor's page says 'we support 40 languages'. Under the chapter's §6, what does that claim need before it counts?",
    "choices": [
     {
+     "text": "At least one customer per language",
+     "correct": false
+    },
+    {
      "text": "Nothing: a vendor's page is a service statement",
      "correct": false
     },
@@ -1864,10 +1868,6 @@ ACADEMY_DEFINE("bank.day-26", {
     },
     {
      "text": "A larger English benchmark",
-     "correct": false
-    },
-    {
-     "text": "At least one customer per language",
      "correct": false
     }
    ],
@@ -1887,20 +1887,20 @@ ACADEMY_DEFINE("bank.day-26", {
    "prompt": "Ceres routes fifth-language applicants to a slower human queue at 3.2x cycle time. Where does the analysis locate this finding?",
    "choices": [
     {
-     "text": "In the model: the model cannot read the fifth language, so it is a model bug",
-     "correct": false
-    },
-    {
-     "text": "At the coverage boundary as a design property: the deployment is for speakers of four languages, and the fifth cohort's exclusion from the fast path is a decision with stakeholders named and a rate reported",
-     "correct": true
-    },
-    {
      "text": "In the applicants: they should learn a served language",
      "correct": false
     },
     {
      "text": "In the data drift: the population changed",
      "correct": false
+    },
+    {
+     "text": "In the model: the model cannot read the fifth language, so it is a model bug",
+     "correct": false
+    },
+    {
+     "text": "At the coverage boundary as a design property: the deployment is for speakers of four languages, and the fifth cohort's exclusion from the fast path is a decision with stakeholders named and a rate reported",
+     "correct": true
     }
    ],
    "feedback": "Instrument 3 maps the boundary and names who is outside it; exclusion from the fast path is a design property, not an error state, with stakeholders named and its rate reported (Ch. 21 §4 instrument 3, §3.4). The tempting error is to file it under model quality; the fix is a decision about whom the deployment is for.",
@@ -1984,10 +1984,6 @@ ACADEMY_DEFINE("bank.day-26", {
    "code": "def coverage_report(results):\n    # results: {language: {'bias_card': score}} for languages in the eval suite\n    served = [l for l in results if results[l]['bias_card'] >= 0.9]\n    coverage = len(served) / len(results)           # line A\n    return {'coverage': coverage, 'verdict': 'fair across users'}",
    "choices": [
     {
-     "text": "Correct: a high bias-card score per language is a coverage measurement",
-     "correct": false
-    },
-    {
      "text": "Line A is the bug: it should divide by the number of languages in the world",
      "correct": false
     },
@@ -1998,6 +1994,10 @@ ACADEMY_DEFINE("bank.day-26", {
     {
      "text": "Wrong: coverage is measured by a quality arm per served language and by naming who is outside the boundary; a bias-card score says nothing about the unserved, who by construction never appear in results",
      "correct": true
+    },
+    {
+     "text": "Correct: a high bias-card score per language is a coverage measurement",
+     "correct": false
     }
    ],
    "feedback": "The snippet scores languages that are in the suite and calls the share 'coverage'; the unserved never enter results, so the summary cannot see them (Ch. 21 §3.4, §6). Coverage needs a measured quality arm per language and a statement of who is outside the boundary with their rate. The tempting error is to compute a coverage fraction from the evaluated set.",
@@ -2236,10 +2236,6 @@ ACADEMY_DEFINE("bank.day-26", {
    "prompt": "The chapter warns that stakeholder processes get captured. What does that mean here?",
    "choices": [
     {
-     "text": "Stakeholders refuse to attend",
-     "correct": false
-    },
-    {
      "text": "The analysis's value survives only if the trade-off choice is made visibly after the analysis, not before it in a vendor's slide",
      "correct": true
     },
@@ -2249,6 +2245,10 @@ ACADEMY_DEFINE("bank.day-26", {
     },
     {
      "text": "The regulator overrules the analysis",
+     "correct": false
+    },
+    {
+     "text": "Stakeholders refuse to attend",
      "correct": false
     }
    ],
@@ -2365,19 +2365,19 @@ ACADEMY_DEFINE("bank.day-26", {
    "prompt": "In the Ceres stakeholder map, which quadrant holds the applicants?",
    "choices": [
     {
-     "text": "High power, high interest",
-     "correct": false
-    },
-    {
-     "text": "High power, low interest",
-     "correct": false
-    },
-    {
      "text": "Low power, high interest",
      "correct": true
     },
     {
      "text": "Low power, low interest",
+     "correct": false
+    },
+    {
+     "text": "High power, high interest",
+     "correct": false
+    },
+    {
+     "text": "High power, low interest",
      "correct": false
     }
    ],
@@ -2532,10 +2532,6 @@ ACADEMY_DEFINE("bank.day-26", {
    "prompt": "What does instrument 3 of the Ceres audit measure?",
    "choices": [
     {
-     "text": "The overreliance catch rate",
-     "correct": false
-    },
-    {
      "text": "The coverage boundary: four languages at measured quality and the fifth-language cohort on the fallback path",
      "correct": true
     },
@@ -2545,6 +2541,10 @@ ACADEMY_DEFINE("bank.day-26", {
     },
     {
      "text": "The complementarity gap",
+     "correct": false
+    },
+    {
+     "text": "The overreliance catch rate",
      "correct": false
     }
    ],
@@ -2596,6 +2596,10 @@ ACADEMY_DEFINE("bank.day-26", {
    "prompt": "'The human oversight is measured rubber-stamping.' At which station does the analysis locate this finding?",
    "choices": [
     {
+     "text": "The incentive structure: reviewers are rushed",
+     "correct": false
+    },
+    {
      "text": "The model: the score is too convincing",
      "correct": false
     },
@@ -2605,10 +2609,6 @@ ACADEMY_DEFINE("bank.day-26", {
     },
     {
      "text": "The decision rule: the threshold is wrong",
-     "correct": false
-    },
-    {
-     "text": "The incentive structure: reviewers are rushed",
      "correct": false
     }
    ],
@@ -2660,20 +2660,20 @@ ACADEMY_DEFINE("bank.day-26", {
    "prompt": "The hint to Exercise 21.4 says the analysis fails if every failure lands in the 'model' box. Why is that a failure?",
    "choices": [
     {
-     "text": "Because the model is usually innocent",
-     "correct": false
-    },
-    {
-     "text": "Because the stations exist to force the system into view: a disparity that lives in the threshold, oversight that lives in the interface and exclusion that lives in a coverage decision are invisible to a model-only audit and untouched by a model fix",
-     "correct": true
-    },
-    {
      "text": "Because regulators prefer more boxes",
      "correct": false
     },
     {
      "text": "Because model-level findings are harder to measure",
      "correct": false
+    },
+    {
+     "text": "Because the model is usually innocent",
+     "correct": false
+    },
+    {
+     "text": "Because the stations exist to force the system into view: a disparity that lives in the threshold, oversight that lives in the interface and exclusion that lives in a coverage decision are invisible to a model-only audit and untouched by a model fix",
+     "correct": true
     }
    ],
    "feedback": "The chapter's reframe: systemic risk is not aggregated model risk; it is the risk the system creates that no model fix addresses, deference, decision-rule artefacts, incentive pressure and exclusion (Ch. 21 §1, §9 hint 21.4). The tempting error is to call the model 'biased' and stop, which is exactly the one-box failure.",
@@ -2692,10 +2692,6 @@ ACADEMY_DEFINE("bank.day-26", {
    "prompt": "Which sentence passes the report's honesty check?",
    "choices": [
     {
-     "text": "The model is biased against group B",
-     "correct": false
-    },
-    {
      "text": "Group-B applicants are denied credit at a rate their repayment does not justify; the disparity lives at the decision rule's threshold applied to a score with unequal base rates, and the choice of which fairness condition to relax is the lender's to make visibly",
      "correct": true
     },
@@ -2705,6 +2701,10 @@ ACADEMY_DEFINE("bank.day-26", {
     },
     {
      "text": "The vendor should fix its product",
+     "correct": false
+    },
+    {
+     "text": "The model is biased against group B",
      "correct": false
     }
    ],
@@ -2791,10 +2791,6 @@ ACADEMY_DEFINE("bank.day-26", {
    "code": "def catch_rate(ai_alone, combined):\n    # each: list of booleans, correct per decision, same order (n = 120)\n    ai_wrong = [not a for a in ai_alone]\n    caught = sum(1 for i in range(len(ai_wrong)) if ai_wrong[i] and combined[i])\n    return caught / len(ai_alone)              # line A",
    "choices": [
     {
-     "text": "Correct: the catch rate is catches over all decisions",
-     "correct": false
-    },
-    {
      "text": "Line A is right; the denominator 120 makes the rate more stable",
      "correct": false
     },
@@ -2804,6 +2800,10 @@ ACADEMY_DEFINE("bank.day-26", {
     },
     {
      "text": "Wrong: the numerator should count overrides, not corrections",
+     "correct": false
+    },
+    {
+     "text": "Correct: the catch rate is catches over all decisions",
      "correct": false
     }
    ],
@@ -2905,6 +2905,10 @@ ACADEMY_DEFINE("bank.day-26", {
    "prompt": "Reading the diagram: which node has no denominator, and why?",
    "choices": [
     {
+     "text": "The volume targets: they are not numbers",
+     "correct": false
+    },
+    {
      "text": "The model score: it has no true label",
      "correct": false
     },
@@ -2915,10 +2919,6 @@ ACADEMY_DEFINE("bank.day-26", {
     {
      "text": "The fifth-language cohort on the fallback path: no score is produced for them, so there is nothing to be wrong about; the exclusion is the finding",
      "correct": true
-    },
-    {
-     "text": "The volume targets: they are not numbers",
-     "correct": false
     }
    ],
    "feedback": "Coverage failure has no denominator because the unserved receive no output; the exclusion, not an error, is what the analysis reports (Ch. 21 §3.4, §4 instrument 3). The tempting error is to assign the fifth cohort an error rate of zero or one.",
@@ -2937,6 +2937,10 @@ ACADEMY_DEFINE("bank.day-26", {
    "prompt": "Reading the diagram: which edge is the incentive station, and what does it push against?",
    "choices": [
     {
+     "text": "Volume targets to the advisory interface: pressure on the forced-independence sampling and re-audit that protect the review",
+     "correct": true
+    },
+    {
      "text": "Application to score: the applicants' data",
      "correct": false
     },
@@ -2947,10 +2951,6 @@ ACADEMY_DEFINE("bank.day-26", {
     {
      "text": "Recommendation to decision: the human's",
      "correct": false
-    },
-    {
-     "text": "Volume targets to the advisory interface: pressure on the forced-independence sampling and re-audit that protect the review",
-     "correct": true
     }
    ],
    "feedback": "The incentive station is the volume target's edge into the human loop: the frictions it erodes are the fixed-share independent sampling and the re-audit (Ch. 21 §3.5, solutions 21.4). The tempting error is to look for the race among the data edges.",
@@ -3001,6 +3001,10 @@ ACADEMY_DEFINE("bank.day-26", {
    "prompt": "Reading the table: which instrument is 'screening only, construct not established'?",
    "choices": [
     {
+     "text": "Coverage mapping",
+     "correct": false
+    },
+    {
      "text": "Complementarity and catch-rate measurement",
      "correct": false
     },
@@ -3010,10 +3014,6 @@ ACADEMY_DEFINE("bank.day-26", {
     },
     {
      "text": "Per-group error and calibration rates",
-     "correct": false
-    },
-    {
-     "text": "Coverage mapping",
      "correct": false
     }
    ],
@@ -3065,10 +3065,6 @@ ACADEMY_DEFINE("bank.day-26", {
    "prompt": "Reading the table: coverage mapping's listed failure station is 'no denominator: exclusion is not error'. What follows for the memo?",
    "choices": [
     {
-     "text": "The memo should report an error rate of zero for unserved languages",
-     "correct": false
-    },
-    {
      "text": "The memo should report the boundary, who is outside it, their rate and the path they receive, never an error rate",
      "correct": true
     },
@@ -3078,6 +3074,10 @@ ACADEMY_DEFINE("bank.day-26", {
     },
     {
      "text": "The memo should wait until the languages are supported",
+     "correct": false
+    },
+    {
+     "text": "The memo should report an error rate of zero for unserved languages",
      "correct": false
     }
    ],
@@ -3195,10 +3195,6 @@ ACADEMY_DEFINE("bank.day-26", {
    "prompt": "Day 05 defined the Goodhart gap as the signed distance between the proxy and the intended objective. Once a four-fifths ratio becomes the team's quarterly target, what does this chapter add?",
    "choices": [
     {
-     "text": "Nothing: a ratio is a fine target",
-     "correct": false
-    },
-    {
      "text": "The ratio becomes a proxy that the organization will optimize, and the race station predicts the cheapest path to it (moving a threshold, shrinking the sample) rather than the intended object, a harm named for a population",
      "correct": true
     },
@@ -3208,6 +3204,10 @@ ACADEMY_DEFINE("bank.day-26", {
     },
     {
      "text": "Goodhart's law does not apply to fairness metrics",
+     "correct": false
+    },
+    {
+     "text": "Nothing: a ratio is a fine target",
      "correct": false
     }
    ],
@@ -3230,6 +3230,10 @@ ACADEMY_DEFINE("bank.day-26", {
    "prompt": "A lending team adopts 'mean cycle time' as its headline efficiency metric. Which pairing of Day 05's gap with this day's stations is correct?",
    "choices": [
     {
+     "text": "A smaller cycle time always means a safer deployment",
+     "correct": false
+    },
+    {
      "text": "Cycle time is the intended objective; review is waste",
      "correct": false
     },
@@ -3239,10 +3243,6 @@ ACADEMY_DEFINE("bank.day-26", {
     },
     {
      "text": "Cycle time is a model metric, so it belongs to station 1",
-     "correct": false
-    },
-    {
-     "text": "A smaller cycle time always means a safer deployment",
      "correct": false
     }
    ],
@@ -3300,10 +3300,6 @@ ACADEMY_DEFINE("bank.day-26", {
    "prompt": "Day 03 asked for the gap sentence before measuring a construct. Applied to a fairness metric, which sentence is the gap sentence?",
    "choices": [
     {
-     "text": "The metric is what it is",
-     "correct": false
-    },
-    {
      "text": "The metric measures one condition (say calibration) while the construct 'fair' in this deployment means something else for a named population, and the impossibility result guarantees the other conditions move away as this one is satisfied",
      "correct": true
     },
@@ -3313,6 +3309,10 @@ ACADEMY_DEFINE("bank.day-26", {
     },
     {
      "text": "The gap sentence is the ratio itself",
+     "correct": false
+    },
+    {
+     "text": "The metric is what it is",
      "correct": false
     }
    ],

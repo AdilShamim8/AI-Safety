@@ -20,6 +20,12 @@ All five run in CI on every push. A commit whose fifth command was not
 run is a commit whose dashboard lies — the page is generated, never
 hand-maintained.
 
+Two development-only prerequisites (session 17): the Academy's real-browser
+tests need Chromium once per machine (`uv run playwright install chromium`)
+and its JavaScript lint gate needs the pinned tools (`npm ci`). Without them
+those suites fail with instructions rather than skip — a skipped suite is an
+unverified one.
+
 ## What to do when you change X
 
 | You changed | You must also |
@@ -366,6 +372,76 @@ dashboard rendering for the two new layers, integrity tests for them,
 the beginner README rewrite, and selections cross-links from
 START_HERE. Recorded in download/session-14-delivery-record.md with
 entry points; nothing was padded to reach a number.
+
+## The Academy's browser suite and JavaScript lint (session 17, the repair)
+
+- `tests/browser/` — Playwright (pinned in the `dev` group) drives the real
+  files in Chromium, served the way GitHub Pages serves them, under the
+  project subpath `/AI-Safety/` (`conftest.py` starts the local server), and
+  also opened from `file://`; most tests run under both mounts. Each test
+  gets a fresh browser profile; `page.errors` collects every application
+  exception and console error, and tests assert it is empty. Run:
+  `uv run pytest tests/browser`. Write the failing browser test before the
+  fix and record the failure in the issue register
+  (`planning/REPAIR_ISSUES.md`).
+- `tests/test_js_lint.py` — the lint gate: ESLint, exact pins in
+  `package.json` (lockfile committed; `npm ci`), config `eslint.config.mjs`.
+  The app ships as classic scripts with no build step, so `no-undef` is the
+  rule that matters: on the baseline it found interview.js:46, where Start
+  did nothing. A missing install fails the gate with instructions.
+- Neither is part of the shipped app: `node_modules/` is ignored, and the
+  Academy loads no third-party code (THIRD_PARTY_NOTICES.md).
+- Repository links: one helper, `U.repoUrl(path)` in `academy/js/core/util.js`,
+  takes a repository-relative path. Online, Markdown opens the rendered file on
+  the deploying fork (read from the Pages host `<owner>.github.io/<repo>`),
+  other files open as the site serves them; offline they are relative paths.
+  A fork with its own domain edits `academy/js/config.js` once. Never write a
+  raw `../chapters/…` href in a view; `tests/browser/test_links.py` walks every
+  anchor on the main routes under both mounts and resolves it.
+- The dashboard's two §05 figures (`scripts/dashboard_template.html`, the
+  script under "§05 experiment charts") are drawn at the card's width in CSS
+  px with `viewBox`, `width` and `height` set at draw time, text 12 px, and
+  redrawn on `resize`; measure a rotated label's scale along its own axis
+  (`Math.hypot(ctm.a, ctm.b)` — a −90° label has `ctm.a` = 0). The
+  compute-tier counter on the page is read from `planning/STATUS.md` by the
+  generator (`_compute_tier`) and filled from the page data by the script:
+  never type a count into the template or the generator — a typed "0 of 3"
+  stayed there for a whole session. `tests/test_dashboard.py` pins the
+  counter, the navigation's numbering and an idempotent second generation.
+- Progress import (`academy/js/core/store.js`): a merge reconciles each
+  record by its own timestamp, never by the length of its JSON; days and
+  sessions reconcile field by field; conflicting learner writing is kept in
+  the standing copy's `superseded`. A file is validated on a private copy
+  before any mutation; a newer file version is refused. Every applied import
+  keeps the prior state as a snapshot (`undoImport`, one level, until the
+  next import) and the import page previews a file before applying it. When
+  you add a state field with its own timestamp, give it a rule in `stampOf`
+  (or a field reconciler) and a case in `tests/browser/test_store.py`.
+- Item keys and option ids (`scripts/audit_items.py`,
+  `scripts/rebalance_keys.py`, `academy/js/core/grading.js`): a bank's keys
+  must not sit in the first slot above 45 % of its single-choice items, and its
+  longest-option key share may only fall (`uv run python scripts/audit_items.py
+  --check`; the report `planning/ITEM_AUDIT.md` is generated, `--write` after
+  an authored change). When a bank is added or edited, run
+  `uv run python scripts/rebalance_keys.py --write` (idempotent: a key's slot
+  is sha256(item id) mod n). An option's id is a digest of its text, so no
+  item may repeat an option's text; a response is that id (a number in an old
+  export is its position). An item whose options refer to positions, or whose
+  prompt, feedback, misconception or an option's `why` does ("the second
+  option"), keeps its authored order: write the idea, not the slot. The
+  pattern is duplicated in the tool and in `grading.js` — change both.
+- Figures (`academy/js/viz/charts.js`, session 17): every figure is drawn in
+  CSS px at the width its host has, with `width`/`height` attributes and
+  `box-sizing: content-box` — never a fixed viewBox scaled to the column, and
+  never `max-width: 100%` on the SVG (either scales the text). Text is 12 px
+  or more by measurement; wrap, thin or ellipsize a label to keep it inside
+  the figure; measure text with the kit's `textWidth` (bold for `.viz-head`).
+  `data.unit` holds a true unit (at most three characters, appended to the
+  ticks) or the quantity's name (written once above the plot) — never both
+  roles in one string. The table is the default view up to 640 px of host
+  width; a choice is kept per figure under `settings.vizViews` (give a
+  lesson's figure a `key`). `tests/browser/test_charts.py` measures every
+  label at eight widths; extend it when a kind or a field is added.
 
 ## The Academy (session 16, 2026-12-29) — generated data, validator and gate
 

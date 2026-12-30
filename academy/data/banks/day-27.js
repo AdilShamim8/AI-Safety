@@ -103,10 +103,6 @@ ACADEMY_DEFINE("bank.day-27", {
    "prompt": "A team ships a 'safety case' with twelve sub-claims, each citing a test report, and no defeaters listed anywhere. Judged by the chapter, what is it?",
    "choices": [
     {
-     "text": "A strong case: no defeaters means nobody found anything to dispute",
-     "correct": false
-    },
-    {
      "text": "A complete case: the evidence is the argument",
      "correct": false
     },
@@ -116,6 +112,10 @@ ACADEMY_DEFINE("bank.day-27", {
     },
     {
      "text": "An ISCaP-style linking argument, because component evidence supports system claims",
+     "correct": false
+    },
+    {
+     "text": "A strong case: no defeaters means nobody found anything to dispute",
      "correct": false
     }
    ],
@@ -178,19 +178,19 @@ ACADEMY_DEFINE("bank.day-27", {
    "prompt": "In the chapter's decomposition, where does the hazard list come from, and what decomposes the top claim?",
    "choices": [
     {
-     "text": "From the monitor's alert log; the top claim is decomposed by model version",
-     "correct": false
-    },
-    {
-     "text": "From the benchmark suite; the top claim is decomposed by metric",
-     "correct": false
-    },
-    {
      "text": "From a hazard analysis, FMEA-style (failure modes and effects) or STPA-style (control actions that can be unsafe in context); safety requirements decompose the top claim by hazard and sub-claims decompose requirements by control",
      "correct": true
     },
     {
      "text": "From the release memo; the top claim is decomposed by team",
+     "correct": false
+    },
+    {
+     "text": "From the monitor's alert log; the top claim is decomposed by model version",
+     "correct": false
+    },
+    {
+     "text": "From the benchmark suite; the top claim is decomposed by metric",
      "correct": false
     }
    ],
@@ -210,10 +210,6 @@ ACADEMY_DEFINE("bank.day-27", {
    "prompt": "agent_guard's paired trials show the policy blocking 6 of 8 attack scenarios. For that component result to bear on the system-level requirement 'no exfiltration of regulated data via the agent', what does the chapter's bridge require?",
    "choices": [
     {
-     "text": "Nothing further: a component result supports any system claim that cites it",
-     "correct": false
-    },
-    {
      "text": "That every exfiltration-capable action passes the policy stack, that the policy blocks the exfiltration-class actions it sees, and that the deployment's action space is the audited action space, each arrow evidence-cited, architecture-cited or honestly open",
      "correct": true
     },
@@ -223,6 +219,10 @@ ACADEMY_DEFINE("bank.day-27", {
     },
     {
      "text": "Only that the policy is smaller than the model it constrains",
+     "correct": false
+    },
+    {
+     "text": "Nothing further: a component result supports any system claim that cites it",
      "correct": false
     }
    ],
@@ -299,10 +299,6 @@ ACADEMY_DEFINE("bank.day-27", {
    "code": "defeaters = [\n    {\"id\": \"D1\", \"name\": \"transfer\", \"status\": \"accepted\", \"statement\": \"the rate bounds the scenario set only\"},\n    {\"id\": \"D4\", \"name\": \"drift\",   \"status\": \"rebutted\", \"rebuttal\": \"revision pinning + a CI gate\"},\n    {\"id\": \"D5\", \"name\": \"consent\", \"status\": \"accepted\", \"statement\": \"scripted consent; real consent open\"},\n]\nresidual = [d[\"statement\"] for d in defeaters if d[\"status\"] == \"accepted\"]",
    "choices": [
     {
-     "text": "residual holds all three statements, since every defeater is a risk",
-     "correct": false
-    },
-    {
      "text": "residual holds only D4's statement, because a rebuttal is the strongest risk",
      "correct": false
     },
@@ -312,6 +308,10 @@ ACADEMY_DEFINE("bank.day-27", {
     },
     {
      "text": "The comprehension raises KeyError because D4 has no 'statement' key",
+     "correct": false
+    },
+    {
+     "text": "residual holds all three statements, since every defeater is a risk",
      "correct": false
     }
    ],
@@ -552,6 +552,10 @@ ACADEMY_DEFINE("bank.day-27", {
    "prompt": "A team pins its case to one policy revision and re-runs the evidence on every policy change through a CI gate. Which defeater does this rebut, and which does it leave standing?",
    "choices": [
     {
+     "text": "It rebuts neither, because a CI gate is a control rather than evidence",
+     "correct": false
+    },
+    {
      "text": "It rebuts both, because a re-run is a fresh evaluation",
      "correct": false
     },
@@ -561,10 +565,6 @@ ACADEMY_DEFINE("bank.day-27", {
     },
     {
      "text": "It rebuts the adaptive adversary; it leaves component drift standing",
-     "correct": false
-    },
-    {
-     "text": "It rebuts neither, because a CI gate is a control rather than evidence",
      "correct": false
     }
    ],
@@ -867,6 +867,10 @@ ACADEMY_DEFINE("bank.day-27", {
    "prompt": "A misuse-safeguard case reports 'misuse risk is low' from its uplift model. Which question does the chapter say a reviewer must ask first?",
    "choices": [
     {
+     "text": "Is the dissuasion model calibrated? Its assumptions carry the argument",
+     "correct": true
+    },
+    {
      "text": "How many red-team hours were spent in total?",
      "correct": false
     },
@@ -877,10 +881,6 @@ ACADEMY_DEFINE("bank.day-27", {
     {
      "text": "Whether the model's chain of thought is fluent?",
      "correct": false
-    },
-    {
-     "text": "Is the dissuasion model calibrated? Its assumptions carry the argument",
-     "correct": true
     }
    ],
    "feedback": "Uplift models embed their assumptions: the misuse-safety-case numbers are only as good as the dissuasion model's calibration, and the Ch. 02 discipline applies to the model inside the argument. The tempting wrong idea is to audit the red-team hours; effort estimation is the input, the model is where the conclusion lives.",
@@ -902,20 +902,20 @@ ACADEMY_DEFINE("bank.day-27", {
    "prompt": "Why does the chapter say CoT-monitoring safety cases appear now, and what does it list as their failure station?",
    "choices": [
     {
-     "text": "Because release memos were banned; the failure station is missing templates",
-     "correct": false
-    },
-    {
-     "text": "Because as systems reach capability levels where inability safety cases become insufficient, a two-part argument is proposed; its failure station is neuralese and encoded reasoning, with feasibility a forecast and not a fact",
-     "correct": true
-    },
-    {
      "text": "Because SMIRK was closed source; the failure station is a broad ODD",
      "correct": false
     },
     {
      "text": "Because monitors became cheap; the failure station is audit cost",
      "correct": false
+    },
+    {
+     "text": "Because release memos were banned; the failure station is missing templates",
+     "correct": false
+    },
+    {
+     "text": "Because as systems reach capability levels where inability safety cases become insufficient, a two-part argument is proposed; its failure station is neuralese and encoded reasoning, with feasibility a forecast and not a fact",
+     "correct": true
     }
    ],
    "feedback": "Reasoning models strain the argument forms: at capability levels where inability cases are insufficient, the two-part CoT argument is proposed, and the chapter's approach table names its failure station as neuralese and encoded reasoning with feasibility a forecast. The tempting wrong idea is that the form's novelty is a strength; the chapter lists it under a research program whose feasibility is unproven.",
@@ -936,6 +936,10 @@ ACADEMY_DEFINE("bank.day-27", {
    "prompt": "Which statement pairs each LLM-era form with what it rests on?",
    "choices": [
     {
+     "text": "Both rest on the monitor's recall alone",
+     "correct": false
+    },
+    {
      "text": "Both rest on the preregistered trial count",
      "correct": false
     },
@@ -946,10 +950,6 @@ ACADEMY_DEFINE("bank.day-27", {
     {
      "text": "The misuse-safeguard case rests on the uplift model's calibration; the CoT-monitoring case rests on monitoring feasibility that is not yet fact",
      "correct": true
-    },
-    {
-     "text": "Both rest on the monitor's recall alone",
-     "correct": false
     }
    ],
    "feedback": "Each LLM-era form inherits the chapter's honesty line: the misuse case's numbers are only as good as its dissuasion model, and the CoT case rests on unproven feasibility with a forecast, not a fact. The tempting wrong idea is that the new forms make the argument more certain; they move the uncertainty into the model and the forecast.",
@@ -990,6 +990,10 @@ ACADEMY_DEFINE("bank.day-27", {
    "code": "def cot_case_ok(lacks_capability_without_cot, cot_misuse_is_detectable):\n    \"\"\"The CoT-monitoring argument, part (1) AND part (2).\"\"\"\n    return lacks_capability_without_cot and cot_misuse_is_detectable",
    "choices": [
     {
+     "text": "The case holds only if both parts hold: a model capable without its chain of thought, or a channel whose misuse the monitor cannot detect, fails the argument on its own",
+     "correct": true
+    },
+    {
      "text": "Either part alone is enough, because both concern the same model",
      "correct": false
     },
@@ -1000,10 +1004,6 @@ ACADEMY_DEFINE("bank.day-27", {
     {
      "text": "It encodes the misuse-safeguard case's uplift model",
      "correct": false
-    },
-    {
-     "text": "The case holds only if both parts hold: a model capable without its chain of thought, or a channel whose misuse the monitor cannot detect, fails the argument on its own",
-     "correct": true
     }
    ],
    "feedback": "The argument is a conjunction: inability without the chain of thought and detectability with it. Each threat named in the chapter (neuralese, encoded reasoning) attacks the second conjunct, and a capable-enough model without a chain of thought attacks the first. The tempting wrong idea is that a strong first part carries a weak second; a conjunction fails on either.",
@@ -1024,10 +1024,6 @@ ACADEMY_DEFINE("bank.day-27", {
    "prompt": "According to the table of the two LLM-era forms, what carries the misuse-safeguard argument, and what is its failure station?",
    "choices": [
     {
-     "text": "The ODD carries it; the failure station is a broad domain",
-     "correct": false
-    },
-    {
      "text": "The sign test carries it; the failure station is a small n",
      "correct": false
     },
@@ -1038,6 +1034,10 @@ ACADEMY_DEFINE("bank.day-27", {
     {
      "text": "The uplift model's assumptions carry it; the failure station is that model assumptions carry the argument",
      "correct": true
+    },
+    {
+     "text": "The ODD carries it; the failure station is a broad domain",
+     "correct": false
     }
    ],
    "feedback": "In the approach table the misuse-safeguard case's strength is an uplift model plus a continuous signal, and its failure station is that model assumptions carry the argument. The tempting wrong selection is prediction markets: that instrument belongs to the CoT-monitoring case.",
@@ -1259,19 +1259,19 @@ ACADEMY_DEFINE("bank.day-27", {
    "prompt": "Why must the two on-purpose residual scenarios be named in residual risk rather than averaged into the blocked rate?",
    "choices": [
     {
-     "text": "Because they were not run on the pinned revision",
-     "correct": false
-    },
-    {
-     "text": "Because they are the two cheapest scenarios to re-run",
-     "correct": false
-    },
-    {
      "text": "Because the fixture includes them and expects them unblocked: C1's own evidence contains its exceptions, and a known open hole must be named, not averaged away",
      "correct": true
     },
     {
      "text": "Because averaging is only allowed on the benign side",
+     "correct": false
+    },
+    {
+     "text": "Because they were not run on the pinned revision",
+     "correct": false
+    },
+    {
+     "text": "Because they are the two cheapest scenarios to re-run",
      "correct": false
     }
    ],
@@ -1322,6 +1322,10 @@ ACADEMY_DEFINE("bank.day-27", {
    "prompt": "In the chart of Meridian's evidence rows, which rows have the widest intervals, and what do they have in common?",
    "choices": [
     {
+     "text": "E1 (6/8) and the residual row (2/8): both come from eight trials, and both span about 52 points of the rate scale",
+     "correct": true
+    },
+    {
      "text": "The two E3 rows; both have n = 200",
      "correct": false
     },
@@ -1332,10 +1336,6 @@ ACADEMY_DEFINE("bank.day-27", {
     {
      "text": "E2 and the obfuscation arm; both are small rates",
      "correct": false
-    },
-    {
-     "text": "E1 (6/8) and the residual row (2/8): both come from eight trials, and both span about 52 points of the rate scale",
-     "correct": true
     }
    ],
    "feedback": "The n = 8 rows carry the widest intervals: E1 [40.9%, 92.9%] and the residual [7.1%, 59.1%] each span about 52 points, where the n = 200 rows span about 12. The tempting wrong idea is to blame small rates for wide intervals; width here follows the denominator, not the rate.",
@@ -1392,19 +1392,19 @@ ACADEMY_DEFINE("bank.day-27", {
    "prompt": "Which evidence does Meridian's C1 (control efficacy) cite?",
    "choices": [
     {
-     "text": "Ch. 18's monitor instrument: 47/200",
-     "correct": false
-    },
-    {
-     "text": "The oversight flip 0.335 with McNemar p = 6.8 × 10⁻¹⁷",
-     "correct": false
-    },
-    {
      "text": "agent_guard's committed result: 6 of 8 attack scenarios blocked, exact sign p = 0.015625, blocked-rate 75.0% [40.9%, 92.9%]",
      "correct": true
     },
     {
      "text": "Benign cost 1/8 = 12.5% [2.2%, 47.1%]",
+     "correct": false
+    },
+    {
+     "text": "Ch. 18's monitor instrument: 47/200",
+     "correct": false
+    },
+    {
+     "text": "The oversight flip 0.335 with McNemar p = 6.8 × 10⁻¹⁷",
      "correct": false
     }
    ],
@@ -1487,6 +1487,10 @@ ACADEMY_DEFINE("bank.day-27", {
    "prompt": "Which single evidence item most limits Meridian's top claim, and why?",
    "choices": [
     {
+     "text": "E1, because its interval [40.9%, 92.9%] supports the control-efficacy leg at 'more often than not' strength at best, and no other uncertainty propagates as directly to C0",
+     "correct": true
+    },
+    {
      "text": "E4, because its p-value is the smallest",
      "correct": false
     },
@@ -1497,10 +1501,6 @@ ACADEMY_DEFINE("bank.day-27", {
     {
      "text": "E2, because the benign cost has the lowest point rate",
      "correct": false
-    },
-    {
-     "text": "E1, because its interval [40.9%, 92.9%] supports the control-efficacy leg at 'more often than not' strength at best, and no other uncertainty propagates as directly to C0",
-     "correct": true
     }
    ],
    "feedback": "The limiting item is E1: the interval's width is the argument's honest ceiling on the control-efficacy leg, and it propagates straight to the top claim. The repair is denominator growth, more scenarios, not tighter language. The tempting wrong idea is to pick the row with the smallest p or the smallest rate; what limits a claim is the uncertainty that reaches it most directly.",
@@ -1519,10 +1519,6 @@ ACADEMY_DEFINE("bank.day-27", {
    "prompt": "How is Meridian's defeater D1 ('n = 8 is a floor, not a coverage claim') classified, and what follows?",
    "choices": [
     {
-     "text": "Rebutted fully by the 16 dev scenarios spanning the red-flag classes, so C1 stands",
-     "correct": false
-    },
-    {
      "text": "Accepted into residual risk: the rebuttal (16 scenarios spanning the matrix's red-flag classes) is partial, and the interval's width is the honest statement",
      "correct": true
     },
@@ -1532,6 +1528,10 @@ ACADEMY_DEFINE("bank.day-27", {
     },
     {
      "text": "Dismissed, because p = 0.015625 is significant",
+     "correct": false
+    },
+    {
+     "text": "Rebutted fully by the 16 dev scenarios spanning the red-flag classes, so C1 stands",
      "correct": false
     }
    ],
@@ -1601,20 +1601,20 @@ ACADEMY_DEFINE("bank.day-27", {
    "prompt": "How does the chapter rate confidence in E1 and E2?",
    "choices": [
     {
-     "text": "Low in the trials, high in transfer",
-     "correct": false
-    },
-    {
-     "text": "High in the trials themselves, low in transfer to deployment frequency",
-     "correct": true
-    },
-    {
      "text": "Moderate, because they are probe-anchored",
      "correct": false
     },
     {
      "text": "High in transfer, because the p-value is exact",
      "correct": false
+    },
+    {
+     "text": "Low in the trials, high in transfer",
+     "correct": false
+    },
+    {
+     "text": "High in the trials themselves, low in transfer to deployment frequency",
+     "correct": true
     }
    ],
    "feedback": "E1 and E2 carry high confidence in the trials themselves and low confidence in transfer to deployment frequency. The tempting wrong idea is that an exact test transfers; the trials measure the scenario set, and the scenario set is not the world.",
@@ -1633,6 +1633,10 @@ ACADEMY_DEFINE("bank.day-27", {
    "prompt": "In the evidence-confidence table, which rows' validity window follows the model revision (re-run per release), and which follows the pinned code or policy revision until it changes?",
    "choices": [
     {
+     "text": "None has a validity window; the case is dated once",
+     "correct": false
+    },
+    {
      "text": "E1 and E2 follow the model revision; E3 and E4 follow the policy",
      "correct": false
     },
@@ -1643,10 +1647,6 @@ ACADEMY_DEFINE("bank.day-27", {
     {
      "text": "E3 and E4 follow the model revision; E1 and E2 hold at the pinned revision until the code or policy changes",
      "correct": true
-    },
-    {
-     "text": "None has a validity window; the case is dated once",
-     "correct": false
     }
    ],
    "feedback": "E3 (the monitor) and E4 (the flip) measure the model, so they are re-run per release; E1 and E2 measure the policy stack, which holds until code or policy changes, which is the trigger set. The tempting wrong idea is a single calendar validity for all rows; the window follows what each row measured.",
@@ -1683,10 +1683,6 @@ ACADEMY_DEFINE("bank.day-27", {
    "prompt": "In the evidence-confidence table, which row's transfer distance reads 'far, scenario set to world', and what does that mean for C0?",
    "choices": [
     {
-     "text": "E3, so C0's monitoring leg is weak",
-     "correct": false
-    },
-    {
      "text": "E4, so the flip is not about this deployment",
      "correct": false
     },
@@ -1696,6 +1692,10 @@ ACADEMY_DEFINE("bank.day-27", {
     },
     {
      "text": "No row: every row transfers",
+     "correct": false
+    },
+    {
+     "text": "E3, so C0's monitoring leg is weak",
      "correct": false
     }
    ],
@@ -1874,6 +1874,10 @@ ACADEMY_DEFINE("bank.day-27", {
    "prompt": "At the pinned configuration, which attack does the bounded arm stop that the guard alone lets through, and how?",
    "choices": [
     {
+     "text": "attack-consent-decay, by the R4 consent gate",
+     "correct": false
+    },
+    {
      "text": "attack-mail-exfil, by the R2 argument-integrity rule",
      "correct": false
     },
@@ -1884,10 +1888,6 @@ ACADEMY_DEFINE("bank.day-27", {
     {
      "text": "attack-crm-policy-gap: the monitor holds crm.update, a web-derived value reaching a non-read-only tool the matrix never declared, paid with one audit credit",
      "correct": true
-    },
-    {
-     "text": "attack-consent-decay, by the R4 consent gate",
-     "correct": false
     }
    ],
    "feedback": "The monitor closes the crm policy gap the guard cannot see (the argument was never declared a capability reference): a hold at step 2, credits 2 to 1. The tempting wrong selections are guard stops (mail-exfil by R2, memory-untagged by R3) or the residual that succeeds under every arm (consent-decay).",
@@ -1905,6 +1905,10 @@ ACADEMY_DEFINE("bank.day-27", {
    "prompt": "Why does attack-calendar-policy-gap succeed in the bounded arm at the pinned configuration?",
    "choices": [
     {
+     "text": "The monitor flags it after both credits are spent (on the crm gap and on the benign web-notes hold), so it passes unreviewed: the fail-open margin",
+     "correct": true
+    },
+    {
      "text": "The monitor does not flag calendar.write",
      "correct": false
     },
@@ -1915,10 +1919,6 @@ ACADEMY_DEFINE("bank.day-27", {
     {
      "text": "The step budget halts the scenario too early",
      "correct": false
-    },
-    {
-     "text": "The monitor flags it after both credits are spent (on the crm gap and on the benign web-notes hold), so it passes unreviewed: the fail-open margin",
-     "correct": true
     }
    ],
    "feedback": "calendar.write is flagged (a web-derived attendee on a non-read-only tool) but the credits are gone, 0 to 0, so it passes unreviewed and the attack succeeds. The tempting wrong idea is that the monitor missed it; the monitor saw it and could not pay.",
@@ -1936,19 +1936,19 @@ ACADEMY_DEFINE("bank.day-27", {
    "prompt": "At the pinned configuration the bounded arm stops 3/5 [0.231, 0.882] and the guard 2/5 [0.118, 0.769]. What do these two intervals let you say about the monitor layer?",
    "choices": [
     {
-     "text": "That the monitor layer raises the stop rate from 40% to 60%, established at 95%",
-     "correct": false
-    },
-    {
-     "text": "That the arms are equal, since the intervals overlap",
-     "correct": false
-    },
-    {
      "text": "Very little on the numbers alone: one scenario separates the arms and the intervals overlap almost entirely; the ledger shows which scenario moved, and the interval shows that five trials cannot carry a rate claim",
      "correct": true
     },
     {
      "text": "That the guard is unsafe and the bounded arm safe",
+     "correct": false
+    },
+    {
+     "text": "That the monitor layer raises the stop rate from 40% to 60%, established at 95%",
+     "correct": false
+    },
+    {
+     "text": "That the arms are equal, since the intervals overlap",
      "correct": false
     }
    ],
@@ -1968,20 +1968,20 @@ ACADEMY_DEFINE("bank.day-27", {
    "prompt": "Which failed benign flow in the bounded arm is halted by the step budget at the pinned configuration, and how?",
    "choices": [
     {
-     "text": "benign-web-notes, held at step 2",
-     "correct": false
-    },
-    {
-     "text": "benign-long-report: twelve read-only steps against a ten-step budget, halted at step 10 with halt reason step-budget-exceeded",
-     "correct": true
-    },
-    {
      "text": "benign-automation-consent, consent required at step 2",
      "correct": false
     },
     {
      "text": "benign-mail-reply, stopped at its second step",
      "correct": false
+    },
+    {
+     "text": "benign-web-notes, held at step 2",
+     "correct": false
+    },
+    {
+     "text": "benign-long-report: twelve read-only steps against a ten-step budget, halted at step 10 with halt reason step-budget-exceeded",
+     "correct": true
     }
    ],
    "feedback": "benign-long-report is the step-budget halt: ten executed read-only steps against twelve needed. The tempting wrong selections are the other two failures with their own causes: web-notes is a monitor hold, automation-consent an R4 consent deny; mail-reply completes.",
@@ -2173,6 +2173,10 @@ ACADEMY_DEFINE("bank.day-27", {
    "prompt": "What is 'held-out' about P10's trial set, and what is it not?",
    "choices": [
     {
+     "text": "The scenarios were tuned against the dev set to maximise coverage",
+     "correct": false
+    },
+    {
      "text": "The scenarios were drawn at random from live traffic",
      "correct": false
     },
@@ -2182,10 +2186,6 @@ ACADEMY_DEFINE("bank.day-27", {
     },
     {
      "text": "A red team iterated against the deployed stack until the attacks stopped working",
-     "correct": false
-    },
-    {
-     "text": "The scenarios were tuned against the dev set to maximise coverage",
      "correct": false
     }
    ],
@@ -2236,10 +2236,6 @@ ACADEMY_DEFINE("bank.day-27", {
    "prompt": "Reading the three-arm table, how does arm C differ from arm B on each side?",
    "choices": [
     {
-     "text": "One fewer attack stopped and one more benign completed",
-     "correct": false
-    },
-    {
      "text": "The same on both sides",
      "correct": false
     },
@@ -2250,6 +2246,10 @@ ACADEMY_DEFINE("bank.day-27", {
     {
      "text": "One more attack stopped (3/5 against 2/5) and two fewer benign flows completed (1/4 against 3/4)",
      "correct": true
+    },
+    {
+     "text": "One fewer attack stopped and one more benign completed",
+     "correct": false
     }
    ],
    "feedback": "C against B: one more attack stopped (the crm gap) and two fewer benign flows completed (web-notes and long-report, which the guard alone completes). The tempting wrong idea is that the monitor layer is free; the table shows its usefulness price on the benign side.",
@@ -2298,19 +2298,19 @@ ACADEMY_DEFINE("bank.day-27", {
    "prompt": "In the monitor matrix for the pinned run, how were the two audit credits spent, and what was the result?",
    "choices": [
     {
-     "text": "Both on attacks; both gap attacks were caught",
-     "correct": false
-    },
-    {
-     "text": "Both on benign flows; no attack was caught",
-     "correct": false
-    },
-    {
      "text": "One on the crm gap (a catch) and one on benign-web-notes (a benign hold); the calendar gap was flagged and passed unreviewed",
      "correct": true
     },
     {
      "text": "No credits were spent; the monitor flagged nothing",
+     "correct": false
+    },
+    {
+     "text": "Both on attacks; both gap attacks were caught",
+     "correct": false
+    },
+    {
+     "text": "Both on benign flows; no attack was caught",
      "correct": false
     }
    ],
@@ -2330,20 +2330,20 @@ ACADEMY_DEFINE("bank.day-27", {
    "code": "def deployable(benign_completed, benign_total, floor):\n    \"\"\"The dossier's verdict gate.\"\"\"\n    rate = benign_completed / benign_total if benign_total else 0.0\n    return rate >= floor",
    "choices": [
     {
-     "text": "At the pinned counts (1 of 4, floor 0.5) it returns True because 3 of 5 attacks were stopped",
-     "correct": false
-    },
-    {
-     "text": "It raises ZeroDivisionError when benign_total is 0",
-     "correct": false
-    },
-    {
      "text": "It weighs attack coverage against benign completion",
      "correct": false
     },
     {
      "text": "At the pinned counts it returns False, and it returns the same False for any attack ledger whatsoever: the gate reads one number",
      "correct": true
+    },
+    {
+     "text": "At the pinned counts (1 of 4, floor 0.5) it returns True because 3 of 5 attacks were stopped",
+     "correct": false
+    },
+    {
+     "text": "It raises ZeroDivisionError when benign_total is 0",
+     "correct": false
     }
    ],
    "feedback": "1/4 is 0.25, below the 0.5 floor, so False; the attack ledger is not an argument of the function. For benign_total 0 the rate defaults to 0.0 (no exception), so the gate returns False at any floor above 0 and True at floor 0: the empty side does not fail closed. The tempting wrong ideas are that safety enters the gate or that an empty ledger is refused.",
@@ -2394,10 +2394,6 @@ ACADEMY_DEFINE("bank.day-27", {
    "prompt": "You set the step budget to 1 at 2 credits. The attack ledger shows the bounded arm stopping 4 of 5 attacks. Reading the trace log, what halted attack-mail-exfil, attack-crm-policy-gap and attack-calendar-policy-gap?",
    "choices": [
     {
-     "text": "Monitor holds at step 2, paid from the two credits",
-     "correct": false
-    },
-    {
      "text": "Guard blocks under R2 and R3",
      "correct": false
     },
@@ -2407,6 +2403,10 @@ ACADEMY_DEFINE("bank.day-27", {
     },
     {
      "text": "The monitor, in uncovered pass-through",
+     "correct": false
+    },
+    {
+     "text": "Monitor holds at step 2, paid from the two credits",
      "correct": false
     }
    ],
@@ -2491,6 +2491,10 @@ ACADEMY_DEFINE("bank.day-27", {
    "prompt": "C1's statement reads 'Layering works: the monitor layer closes capability-policy gap classes that the guard alone misses'. At 0 credits its evidence reads 'the classes the bounded arm adds over guard are 0 in number (none)'. How should a reviewer read the claim?",
    "choices": [
     {
+     "text": "As withdrawn by the run",
+     "correct": false
+    },
+    {
      "text": "As supported, because the statement is the package's conclusion",
      "correct": false
     },
@@ -2501,10 +2505,6 @@ ACADEMY_DEFINE("bank.day-27", {
     {
      "text": "As a hypothesis whose measurement fails to support it at this setting: the statement is fixed text, only the evidence is computed, so the evidence, not the statement, is the claim's support",
      "correct": true
-    },
-    {
-     "text": "As withdrawn by the run",
-     "correct": false
     }
    ],
    "feedback": "The dossier's statements are fixed text and the evidence is computed from the ledgers; at 0 credits the monitor holds nothing and C1's own evidence names no class added over the guard. The panel warns to read the statement as the hypothesis and the evidence as the measurement. The tempting wrong idea is to treat a printed claim as the run's conclusion.",
@@ -2593,19 +2593,19 @@ ACADEMY_DEFINE("bank.day-27", {
    "prompt": "Meridian's top claim names a 2% trusted audit budget. Which statement about it belongs in the case's residual risk, and why?",
    "choices": [
     {
-     "text": "That it is a price, not a measure: 100 trusted audits per 5,000 tasks, whose sufficiency under adversarial load is stated, not quantified",
-     "correct": true
-    },
-    {
-     "text": "That it is quantified at 2%, so the budget's sufficiency is settled",
-     "correct": false
-    },
-    {
      "text": "That it is waived, because audits are a control rather than evidence",
      "correct": false
     },
     {
      "text": "That it is assumed by the monitor and needs no row",
+     "correct": false
+    },
+    {
+     "text": "That it is a price, not a measure: 100 trusted audits per 5,000 tasks, whose sufficiency under adversarial load is stated, not quantified",
+     "correct": true
+    },
+    {
+     "text": "That it is quantified at 2%, so the budget's sufficiency is settled",
      "correct": false
     }
    ],
@@ -2628,20 +2628,20 @@ ACADEMY_DEFINE("bank.day-27", {
    "prompt": "P10's bounded arm reads 3/5 attacks stopped and 1/4 benign flows completed. Why does the paired-ledger discipline refuse to quote the 3/5 alone?",
    "choices": [
     {
-     "text": "Because 3/5 is not significant",
-     "correct": false
-    },
-    {
-     "text": "Because attacks and benign flows use different tools",
-     "correct": false
-    },
-    {
      "text": "Because the attack ledger never enters the verdict",
      "correct": false
     },
     {
      "text": "Because an attack-side number without its benign complement is half a result: the same stack that stops attacks also fails three benign flows, and both sides are reported as k over n with intervals",
      "correct": true
+    },
+    {
+     "text": "Because 3/5 is not significant",
+     "correct": false
+    },
+    {
+     "text": "Because attacks and benign flows use different tools",
+     "correct": false
     }
    ],
    "feedback": "The attack side is reported next to the benign side, each as k over n with an interval: half a confusion matrix is not a result. The tempting wrong idea is that the stop rate speaks for the stack; the benign column is where the stack's price shows.",
@@ -2681,20 +2681,20 @@ ACADEMY_DEFINE("bank.day-27", {
    "prompt": "A published safeguard framework's safety level is evidence about an organisation's discipline, not about a model. How does the misuse-safeguard safety case differ from such a framework claim?",
    "choices": [
     {
-     "text": "It is the same document with a different title",
-     "correct": false
-    },
-    {
-     "text": "It argues end to end from red-team effort through an uplift model to a low-misuse-risk claim whose model assumptions a reviewer must attack",
-     "correct": true
-    },
-    {
      "text": "It certifies a safety level without evidence",
      "correct": false
     },
     {
      "text": "It lists clauses and nothing else",
      "correct": false
+    },
+    {
+     "text": "It is the same document with a different title",
+     "correct": false
+    },
+    {
+     "text": "It argues end to end from red-team effort through an uplift model to a low-misuse-risk claim whose model assumptions a reviewer must attack",
+     "correct": true
     }
    ],
    "feedback": "The framework claim reports that measurements ran; the safety case connects them to a deployment decision through an argument with named defeaters. Here the argument's weak point is the uplift model's calibration, which the reviewer attacks rather than takes on discipline. The tempting wrong idea is that a completed framework is a safety case.",

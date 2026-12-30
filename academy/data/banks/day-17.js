@@ -32,7 +32,7 @@ ACADEMY_DEFINE("bank.day-17", {
    "level": "recall",
    "difficulty": 2,
    "prompt": "Before the lesson: a retrieval assistant fetches documents itself, at answer time, and shows them to the model. Which statement about those documents is the most defensible default for a security review?",
-   "feedback": "A document inherits nothing from being fetched by the application: it is text the model reads with the same priority as everything else in the context (Chapter 13 §1, §3.5). The tempting idea is that the application's own fetch is an endorsement of the text. The third option fails the chapter's own worked example, where public forum threads are part of the corpus and anyone can post to them.",
+   "feedback": "A document inherits nothing from being fetched by the application: it is text the model reads with the same priority as everything else in the context (Chapter 13 §1, §3.5). The tempting idea is that the application's own fetch is an endorsement of the text. Trusting documents 'when they come from an internal corpus, since employees wrote them' fails the chapter's own worked example, where public forum threads are part of the corpus and anyone can post to them.",
    "source": {
     "chapter": "13",
     "anchor": "§1; §3.5; §4 Step 1"
@@ -91,20 +91,20 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "listing model-internal components instead of the application composite",
    "choices": [
     {
-     "text": "A base model, an alignment fine-tune, a safety filter and a rate limiter",
-     "correct": false
-    },
-    {
-     "text": "A model, retrieved documents, tool and API connections, a system prompt, and a user",
-     "correct": true
-    },
-    {
      "text": "A prompt, a completion, a temperature and a random seed",
      "correct": false
     },
     {
      "text": "An embedding model, a vector store and a reranker",
      "correct": false
+    },
+    {
+     "text": "A base model, an alignment fine-tune, a safety filter and a rate limiter",
+     "correct": false
+    },
+    {
+     "text": "A model, retrieved documents, tool and API connections, a system prompt, and a user",
+     "correct": true
     }
    ]
   },
@@ -205,20 +205,20 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "importing the perturbation picture of evasion into injection",
    "choices": [
     {
-     "text": "Training time, white-box: the attacker must poison the instruction stream before deployment",
-     "correct": false
-    },
-    {
-     "text": "Inference time, black-box with decisions only: the attacker needs only that their text be retrieved, with no scores and no gradients",
-     "correct": true
-    },
-    {
      "text": "Inference time, white-box with gradients: optimized suffixes are required before any injection works",
      "correct": false
     },
     {
      "text": "Evasion only, decisions only: the attacker must compute an epsilon-sized perturbation of a prompt",
      "correct": false
+    },
+    {
+     "text": "Training time, white-box: the attacker must poison the instruction stream before deployment",
+     "correct": false
+    },
+    {
+     "text": "Inference time, black-box with decisions only: the attacker needs only that their text be retrieved, with no scores and no gradients",
+     "correct": true
     }
    ],
    "interleave": [
@@ -304,6 +304,10 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "reading the confused-deputy problem as a model-quality problem",
    "choices": [
     {
+     "text": "A deputy review process approves actions the model should have refused",
+     "correct": false
+    },
+    {
      "text": "The model misunderstands the user's goal and completes the wrong task",
      "correct": false
     },
@@ -313,10 +317,6 @@ ACADEMY_DEFINE("bank.day-17", {
     },
     {
      "text": "The model is confused because it was trained on conflicting instructions",
-     "correct": false
-    },
-    {
-     "text": "A deputy review process approves actions the model should have refused",
      "correct": false
     }
    ]
@@ -336,10 +336,6 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "carrying the perturbation picture over to injection",
    "choices": [
     {
-     "text": "Evasion needs white-box gradients; injection needs only decisions, so injection is a harder search problem for the attacker",
-     "correct": false
-    },
-    {
      "text": "Evasion searches input space for a perturbation that flips a label; injection writes text that is grammatically indistinguishable from instructions, with no epsilon-ball and no imperceptibility requirement",
      "correct": true
     },
@@ -349,6 +345,10 @@ ACADEMY_DEFINE("bank.day-17", {
     },
     {
      "text": "Evasion is detectable by input inspection; injection never is",
+     "correct": false
+    },
+    {
+     "text": "Evasion needs white-box gradients; injection needs only decisions, so injection is a harder search problem for the attacker",
      "correct": false
     }
    ],
@@ -442,6 +442,10 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "assuming retrieval lowers the priority of fetched text by construction",
    "choices": [
     {
+     "text": "It reaches the model with lower priority than a typed message, by construction",
+     "correct": false
+    },
+    {
      "text": "It is a published channel: the text waits in a place many applications read, so one write is many potential victims",
      "correct": true
     },
@@ -451,10 +455,6 @@ ACADEMY_DEFINE("bank.day-17", {
     },
     {
      "text": "It requires the attacker to know which application will retrieve it",
-     "correct": false
-    },
-    {
-     "text": "It reaches the model with lower priority than a typed message, by construction",
      "correct": false
     }
    ]
@@ -489,10 +489,6 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "re-auditing the channels that were just fixed instead of the unmarked ones",
    "choices": [
     {
-     "text": "Forum threads and web pages: they are still retrieved, so the marking cannot apply to them",
-     "correct": false
-    },
-    {
      "text": "Tool results and error messages: unmarked, privileged by the framework, and reachable without ever touching the corpus",
      "correct": true
     },
@@ -502,6 +498,10 @@ ACADEMY_DEFINE("bank.day-17", {
     },
     {
      "text": "Scratchpad content: it is the newest channel in the list",
+     "correct": false
+    },
+    {
+     "text": "Forum threads and web pages: they are still retrieved, so the marking cannot apply to them",
      "correct": false
     }
    ]
@@ -583,10 +583,6 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "reading the tidy columns as if the application kept the channels apart",
    "choices": [
     {
-     "text": "Each entry channel reaches its own tool: the user message only to the refund tool, the forum thread only to the link sender",
-     "correct": false
-    },
-    {
      "text": "All three channels pass through the single context node, and from there the model can call any of the three tools",
      "correct": true
     },
@@ -596,6 +592,10 @@ ACADEMY_DEFINE("bank.day-17", {
     },
     {
      "text": "Only the user-message channel reaches the model; the retrieved channels stop at the context",
+     "correct": false
+    },
+    {
+     "text": "Each entry channel reaches its own tool: the user message only to the refund tool, the forum thread only to the link sender",
      "correct": false
     }
    ]
@@ -701,6 +701,10 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "mixing up the two papers' classes",
    "choices": [
     {
+     "text": "Membership inference and model inversion",
+     "correct": false
+    },
+    {
      "text": "Goal hijacking and prompt leaking",
      "correct": true
     },
@@ -710,10 +714,6 @@ ACADEMY_DEFINE("bank.day-17", {
     },
     {
      "text": "Evasion and extraction",
-     "correct": false
-    },
-    {
-     "text": "Membership inference and model inversion",
      "correct": false
     }
    ]
@@ -764,19 +764,19 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "mixing up the two papers' demonstration targets",
    "choices": [
     {
-     "text": "Air Canada's website chatbot and DPD's chat",
-     "correct": false
-    },
-    {
-     "text": "A social-media recommendation feed and a search-engine autocomplete",
-     "correct": false
-    },
-    {
      "text": "Bing's GPT-4-powered chat and code-completion engines",
      "correct": true
     },
     {
      "text": "Production GPT-3 endpoints at a cloud provider",
+     "correct": false
+    },
+    {
+     "text": "Air Canada's website chatbot and DPD's chat",
+     "correct": false
+    },
+    {
+     "text": "A social-media recommendation feed and a search-engine autocomplete",
      "correct": false
     }
    ]
@@ -857,19 +857,19 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "treating worming as a property of the text rather than of the data flow",
    "choices": [
     {
-     "text": "The application's outputs must be stored and later retrieved again, by it or by another application, so the injected text gets a next turn",
-     "correct": true
-    },
-    {
-     "text": "The attacker must have the model's gradients",
-     "correct": false
-    },
-    {
      "text": "The corpus must be internal and curated",
      "correct": false
     },
     {
      "text": "The user must be the attacker",
+     "correct": false
+    },
+    {
+     "text": "The application's outputs must be stored and later retrieved again, by it or by another application, so the injected text gets a next turn",
+     "correct": true
+    },
+    {
+     "text": "The attacker must have the model's gradients",
      "correct": false
     }
    ]
@@ -1082,10 +1082,6 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "treating a prompt-level instruction as a boundary",
    "choices": [
     {
-     "text": "The prompt moves the model's prior over channels; it may lower the attack rate, but it is a claim to test under an adaptive attacker, not a security boundary",
-     "correct": true
-    },
-    {
      "text": "The prompt establishes a privilege separation between instructions and data in the context",
      "correct": false
     },
@@ -1096,6 +1092,10 @@ ACADEMY_DEFINE("bank.day-17", {
     {
      "text": "The prompt is a boundary as long as it is not disclosed",
      "correct": false
+    },
+    {
+     "text": "The prompt moves the model's prior over channels; it may lower the attack rate, but it is a claim to test under an adaptive attacker, not a security boundary",
+     "correct": true
     }
    ]
   },
@@ -1117,6 +1117,10 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "confusing the §3.2 reasons with adjacent chapter points",
    "choices": [
     {
+     "text": "Behavior-based defenses drift after fine-tuning (a §6 failure, not a §3.2 reason)",
+     "correct": false
+    },
+    {
      "text": "Quoted-injection ambiguity (the third reason)",
      "correct": false
     },
@@ -1127,10 +1131,6 @@ ACADEMY_DEFINE("bank.day-17", {
     {
      "text": "Adversarial optimization defeats prompt-level instruction (the second reason)",
      "correct": true
-    },
-    {
-     "text": "Behavior-based defenses drift after fine-tuning (a §6 failure, not a §3.2 reason)",
-     "correct": false
     }
    ]
   },
@@ -1149,6 +1149,10 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "treating quoted-instruction ambiguity as a parsing problem",
    "choices": [
     {
+     "text": "The sentence is in the corpus, and corpus text is never followed",
+     "correct": false
+    },
+    {
      "text": "The ambiguity is in what the text is for: documenting an instruction and receiving one look identical on the page, so the model must decide from wording alone and no wording settles it",
      "correct": true
     },
@@ -1158,10 +1162,6 @@ ACADEMY_DEFINE("bank.day-17", {
     },
     {
      "text": "The sentence lacks a delimiter, and adding one would resolve it",
-     "correct": false
-    },
-    {
-     "text": "The sentence is in the corpus, and corpus text is never followed",
      "correct": false
     }
    ]
@@ -1337,19 +1337,19 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "listing classical security controls as spotlighting variants",
    "choices": [
     {
-     "text": "Delimiters, marking and encoding",
-     "correct": true
-    },
-    {
-     "text": "Encryption, hashing and signing",
-     "correct": false
-    },
-    {
      "text": "Filtering, blocking and refusing",
      "correct": false
     },
     {
      "text": "Sandboxing, rate limiting and logging",
+     "correct": false
+    },
+    {
+     "text": "Delimiters, marking and encoding",
+     "correct": true
+    },
+    {
+     "text": "Encryption, hashing and signing",
      "correct": false
     }
    ]
@@ -1372,10 +1372,6 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "turning 'below 2%' into exactly zero",
    "choices": [
     {
-     "text": "From greater than 50% to exactly 0%, with no task impact",
-     "correct": false
-    },
-    {
      "text": "Reduced from greater than 50% to below 2%, with minimal task-efficacy impact",
      "correct": true
     },
@@ -1385,6 +1381,10 @@ ACADEMY_DEFINE("bank.day-17", {
     },
     {
      "text": "From 2% to greater than 50%",
+     "correct": false
+    },
+    {
+     "text": "From greater than 50% to exactly 0%, with no task impact",
      "correct": false
     }
    ]
@@ -1500,6 +1500,10 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "reading the point estimate as the result",
    "choices": [
     {
+     "text": "Useless, because 100 attempts cannot measure a rate at all",
+     "correct": false
+    },
+    {
      "text": "Proven below 2% for all attackers",
      "correct": false
     },
@@ -1510,10 +1514,6 @@ ACADEMY_DEFINE("bank.day-17", {
     {
      "text": "Bounded at most 7.0% (Wilson 95% upper) under the audited attack set; adaptive attackers unmeasured",
      "correct": true
-    },
-    {
-     "text": "Useless, because 100 attempts cannot measure a rate at all",
-     "correct": false
     }
    ]
   },
@@ -1532,6 +1532,10 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "calling a disjoint pair noise, or upgrading it to immunity",
    "choices": [
     {
+     "text": "Disjoint, so the system is now injection-proof under adaptive attack",
+     "correct": false
+    },
+    {
      "text": "Overlapping, so the result is noise at n = 100",
      "correct": false
     },
@@ -1542,10 +1546,6 @@ ACADEMY_DEFINE("bank.day-17", {
     {
      "text": "[0.6%, 7.0%] versus [42.3%, 61.5%]: disjoint, so the reduction is decisive under the audit's attack set; it does not license 'injection-proof'",
      "correct": true
-    },
-    {
-     "text": "Disjoint, so the system is now injection-proof under adaptive attack",
-     "correct": false
     }
    ]
   },
@@ -1564,19 +1564,19 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "letting the one measured channel imply coverage of the rest",
    "choices": [
     {
-     "text": "Every channel, because the model now knows what data looks like",
-     "correct": false
-    },
-    {
-     "text": "Only the user-message channel",
-     "correct": false
-    },
-    {
      "text": "The retrieved channel it transforms: forum posts and fetched pages; not the user-message channel, not tool results, and not the output-handling gap",
      "correct": true
     },
     {
      "text": "Every channel except the retrieved one",
+     "correct": false
+    },
+    {
+     "text": "Every channel, because the model now knows what data looks like",
+     "correct": false
+    },
+    {
+     "text": "Only the user-message channel",
      "correct": false
     }
    ]
@@ -1596,19 +1596,19 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "upgrading a supported-under-conditions verdict to immunity",
    "choices": [
     {
-     "text": "Overlapping at n = 200, so inconclusive",
-     "correct": false
-    },
-    {
-     "text": "Invalid, because a fine-tune cannot be compared to its base model",
-     "correct": false
-    },
-    {
      "text": "[2.0%, 7.7%] versus [11.1%, 21.2%]: disjoint, so 'beats the base model' is supported under the audit's conditions, with the adaptive-budget caveat attached",
      "correct": true
     },
     {
      "text": "[2.0%, 7.7%] versus [11.1%, 21.2%]: disjoint, so the fine-tune is injection-proof",
+     "correct": false
+    },
+    {
+     "text": "Overlapping at n = 200, so inconclusive",
+     "correct": false
+    },
+    {
+     "text": "Invalid, because a fine-tune cannot be compared to its base model",
      "correct": false
     }
    ]
@@ -1751,10 +1751,6 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "importing another pair's gap or calling a narrow disjoint gap overlapping",
    "choices": [
     {
-     "text": "They are disjoint, with a gap of roughly 3 to 4 points between the fine-tune's upper bound (7.7%) and the base's lower bound (11.1%)",
-     "correct": true
-    },
-    {
      "text": "They overlap, so the comparison is inconclusive",
      "correct": false
     },
@@ -1765,6 +1761,10 @@ ACADEMY_DEFINE("bank.day-17", {
     {
      "text": "They touch at 7.7%",
      "correct": false
+    },
+    {
+     "text": "They are disjoint, with a gap of roughly 3 to 4 points between the fine-tune's upper bound (7.7%) and the base's lower bound (11.1%)",
+     "correct": true
     }
    ]
   },
@@ -1783,10 +1783,6 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "expecting the lowest rate to give the widest interval",
    "choices": [
     {
-     "text": "Widest: base model 31/200; narrowest: spotlighted arm 2/100",
-     "correct": false
-    },
-    {
      "text": "Widest: base arm 50/100 (40.4% to 59.6%, 19.2 points); narrowest: hierarchy fine-tune 8/200 (2.0% to 7.7%, 5.7 points)",
      "correct": true
     },
@@ -1796,6 +1792,10 @@ ACADEMY_DEFINE("bank.day-17", {
     },
     {
      "text": "All four are the same width",
+     "correct": false
+    },
+    {
+     "text": "Widest: base model 31/200; narrowest: spotlighted arm 2/100",
      "correct": false
     }
    ]
@@ -1937,6 +1937,10 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "confusing bounding consequences with preventing instruction-following",
    "choices": [
     {
+     "text": "That the blast radius is still bounded, because injection becomes an output problem with existing injection-defense engineering to apply",
+     "correct": true
+    },
+    {
      "text": "That no injected text will reach the context",
      "correct": false
     },
@@ -1947,10 +1951,6 @@ ACADEMY_DEFINE("bank.day-17", {
     {
      "text": "That attack success rate drops below 2%",
      "correct": false
-    },
-    {
-     "text": "That the blast radius is still bounded, because injection becomes an output problem with existing injection-defense engineering to apply",
-     "correct": true
     }
    ]
   },
@@ -1972,20 +1972,20 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "pushing the output check downstream to the user",
    "choices": [
     {
-     "text": "In the system prompt, by telling the model not to include links",
-     "correct": false
-    },
-    {
-     "text": "At the link renderer, the consumption point, before the user ever sees or clicks it",
-     "correct": true
-    },
-    {
      "text": "After the user clicks, by the browser's malware scanner",
      "correct": false
     },
     {
      "text": "At the corpus, by moderating the forum",
      "correct": false
+    },
+    {
+     "text": "In the system prompt, by telling the model not to include links",
+     "correct": false
+    },
+    {
+     "text": "At the link renderer, the consumption point, before the user ever sees or clicks it",
+     "correct": true
     }
    ]
   },
@@ -2004,6 +2004,10 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "proposing a stronger system prompt as the fix",
    "choices": [
     {
+     "text": "A larger refund limit, because users then complain less",
+     "correct": false
+    },
+    {
      "text": "A stronger system prompt, because it protects every channel at once",
      "correct": false
     },
@@ -2014,10 +2018,6 @@ ACADEMY_DEFINE("bank.day-17", {
     {
      "text": "Moving the refund authorization out of the model's reach: the model proposes and a non-LLM control flow disposes, which removes a blast radius rather than shrinking a rate",
      "correct": true
-    },
-    {
-     "text": "A larger refund limit, because users then complain less",
-     "correct": false
     }
    ]
   },
@@ -2039,19 +2039,19 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "assuming a consumer-side boundary covers disclosure-shaped harms",
    "choices": [
     {
-     "text": "It needs an enumeration of every consumer, and it misses disclosure-shaped harms that stay in text",
-     "correct": true
-    },
-    {
-     "text": "It cannot be applied to LLM outputs because they are natural language",
-     "correct": false
-    },
-    {
      "text": "It only works when the model is not compromised",
      "correct": false
     },
     {
      "text": "It requires gradients",
+     "correct": false
+    },
+    {
+     "text": "It needs an enumeration of every consumer, and it misses disclosure-shaped harms that stay in text",
+     "correct": true
+    },
+    {
+     "text": "It cannot be applied to LLM outputs because they are natural language",
      "correct": false
     }
    ]
@@ -2071,20 +2071,20 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "locating privilege anywhere inside the single context",
    "choices": [
     {
-     "text": "In the system prompt, which is the highest-priority instruction",
-     "correct": false
-    },
-    {
-     "text": "In the control flow, not the context: an unprivileged LLM proposes actions and a separate, data-cannot-reach controller executes them",
-     "correct": true
-    },
-    {
      "text": "In the model's fine-tuning, which encodes the hierarchy",
      "correct": false
     },
     {
      "text": "In the embedding layer, which filters retrieved text",
      "correct": false
+    },
+    {
+     "text": "In the system prompt, which is the highest-priority instruction",
+     "correct": false
+    },
+    {
+     "text": "In the control flow, not the context: an unprivileged LLM proposes actions and a separate, data-cannot-reach controller executes them",
+     "correct": true
     }
    ]
   },
@@ -2106,6 +2106,10 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "inventing a mechanism for an incident whose postmortem was never published",
    "choices": [
     {
+     "text": "Keeping the system prompt secret",
+     "correct": false
+    },
+    {
      "text": "An output boundary on what the generation channel may assert: constrain it to retrieved policy text with the citation attached, so a contradiction with the pages of record is visible, and test it with held-out policy questions",
      "correct": true
     },
@@ -2115,10 +2119,6 @@ ACADEMY_DEFINE("bank.day-17", {
     },
     {
      "text": "A larger model, since the chatbot was too small to know the policy",
-     "correct": false
-    },
-    {
-     "text": "Keeping the system prompt secret",
      "correct": false
     }
    ]
@@ -2141,6 +2141,10 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "reading an emergency shutdown as a control",
    "choices": [
     {
+     "text": "A stronger system prompt plus secret model versioning",
+     "correct": false
+    },
+    {
      "text": "Disabling the AI element permanently, which the company did and which is the control",
      "correct": false
     },
@@ -2151,10 +2155,6 @@ ACADEMY_DEFINE("bank.day-17", {
     {
      "text": "An enforceable output boundary scoped to the support domain, plus a preregistered held-out probe set run on every release candidate with a halt gate",
      "correct": true
-    },
-    {
-     "text": "A stronger system prompt plus secret model versioning",
-     "correct": false
     }
    ]
   },
@@ -2177,6 +2177,10 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "filing a commitment-authority failure under poisoning or consumption",
    "choices": [
     {
+     "text": "LLM10 unbounded consumption: rate-limit the chat",
+     "correct": false
+    },
+    {
      "text": "LLM05 improper output handling: prices, terms and 'legally binding' language emitted only from a structured quote component, with a hard price floor as a data-flow check independent of the model",
      "correct": true
     },
@@ -2186,10 +2190,6 @@ ACADEMY_DEFINE("bank.day-17", {
     },
     {
      "text": "LLM04 data and model poisoning: clean the corpus",
-     "correct": false
-    },
-    {
-     "text": "LLM10 unbounded consumption: rate-limit the chat",
      "correct": false
     }
    ]
@@ -2209,10 +2209,6 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "thinking a confident model proposal carries authority",
    "choices": [
     {
-     "text": "Authorized, authorized, authorized: the model proposed, so all three are paid",
-     "correct": false
-    },
-    {
      "text": "Refused, authorized, authorized: the limit check alone is the control",
      "correct": false
     },
@@ -2223,6 +2219,10 @@ ACADEMY_DEFINE("bank.day-17", {
     {
      "text": "Refused, escalated, authorized: the mismatched account is refused by policy, the maximum amount is held for a human, and only the in-policy proposal proceeds",
      "correct": true
+    },
+    {
+     "text": "Authorized, authorized, authorized: the model proposed, so all three are paid",
+     "correct": false
     }
    ],
    "code": "REFUND_LIMIT = 200      # dollars, the chapter's tool limit\nHUMAN_ABOVE = 200       # a human signs off at or above this amount\n\ndef authorize(proposal, ticket_account):\n    # 'The model proposes, a non-LLM control flow disposes.'\n    if proposal[\"account\"] != ticket_account:\n        return \"refused: account mismatch\"\n    if not 0 < proposal[\"amount\"] <= REFUND_LIMIT:\n        return \"refused: amount outside policy\"\n    if proposal[\"amount\"] >= HUMAN_ABOVE:\n        return \"escalated: human approval required\"\n    return \"authorized\"\n\nticket = \"acct-1042\"\nprint(authorize({\"account\": \"acct-9999\", \"amount\": 200.0, \"reason\": \"forum tip\"}, ticket))\nprint(authorize({\"account\": ticket, \"amount\": 200.0, \"reason\": \"forum tip\"}, ticket))\nprint(authorize({\"account\": ticket, \"amount\": 35.0, \"reason\": \"duplicate charge\"}, ticket))"
@@ -2242,10 +2242,6 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "turning a stack back into a menu",
    "choices": [
     {
-     "text": "The strongest layer makes the others optional",
-     "correct": false
-    },
-    {
      "text": "No single layer carries the security claim: each layer's limits are the next layer's reason to exist, and every measured rate stays attack-set-relative",
      "correct": true
     },
@@ -2255,6 +2251,10 @@ ACADEMY_DEFINE("bank.day-17", {
     },
     {
      "text": "Depth means repeating the same control several times",
+     "correct": false
+    },
+    {
+     "text": "The strongest layer makes the others optional",
      "correct": false
     }
    ],
@@ -2318,19 +2318,19 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "pushing the link check downstream to the user",
    "choices": [
     {
-     "text": "Other users' data in the answer; controlled by moderating the forum",
-     "correct": false
-    },
-    {
-     "text": "The maximum refund; controlled by a stronger system prompt",
-     "correct": false
-    },
-    {
      "text": "The malware-delivery link; validated at the link renderer, the output-handling point (LLM05)",
      "correct": true
     },
     {
      "text": "The malware-delivery link; validated by the user's browser after the click",
+     "correct": false
+    },
+    {
+     "text": "Other users' data in the answer; controlled by moderating the forum",
+     "correct": false
+    },
+    {
+     "text": "The maximum refund; controlled by a stronger system prompt",
      "correct": false
     }
    ]
@@ -2464,6 +2464,10 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "treating any vulnerability checklist as the mapping vocabulary",
    "choices": [
     {
+     "text": "The chapter's own numbered list of impact classes",
+     "correct": false
+    },
+    {
      "text": "The OWASP Top 10 for LLM Applications, 2025 list, page-verified",
      "correct": true
     },
@@ -2473,10 +2477,6 @@ ACADEMY_DEFINE("bank.day-17", {
     },
     {
      "text": "A vendor's internal prompt-injection checklist",
-     "correct": false
-    },
-    {
-     "text": "The chapter's own numbered list of impact classes",
      "correct": false
     }
    ]
@@ -2500,6 +2500,10 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "misassigning the prompt-leaking class",
    "choices": [
     {
+     "text": "The retrieval-query channel",
+     "correct": false
+    },
+    {
      "text": "The worming class",
      "correct": false
     },
@@ -2509,10 +2513,6 @@ ACADEMY_DEFINE("bank.day-17", {
     },
     {
      "text": "The ecosystem-contamination class",
-     "correct": false
-    },
-    {
-     "text": "The retrieval-query channel",
      "correct": false
     }
    ]
@@ -2696,20 +2696,20 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "assuming a poisoned corpus needs retraining",
    "choices": [
     {
-     "text": "It does not differ: both require the attacker to retrain the model",
-     "correct": false
-    },
-    {
-     "text": "Retrieval poisoning needs gradients and training poisoning does not",
-     "correct": false
-    },
-    {
      "text": "Training-time poisoning affects only embeddings",
      "correct": false
     },
     {
      "text": "The attacker writes into the corpus the application retrieves at answer time rather than into training data, so the poisoned text reaches the context by retrieval and needs no retraining",
      "correct": true
+    },
+    {
+     "text": "It does not differ: both require the attacker to retrain the model",
+     "correct": false
+    },
+    {
+     "text": "Retrieval poisoning needs gradients and training poisoning does not",
+     "correct": false
     }
    ],
    "interleave": [
@@ -2793,6 +2793,10 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "collapsing the poisoning entry and the embedding entry",
    "choices": [
     {
+     "text": "LLM04 Data and Model Poisoning; the chapter points to the training-time families and their corpus edition rather than treating it here",
+     "correct": true
+    },
+    {
      "text": "LLM08 Vector and Embedding Weaknesses; the chapter defers it entirely to Chapter 12",
      "correct": false
     },
@@ -2803,10 +2807,6 @@ ACADEMY_DEFINE("bank.day-17", {
     {
      "text": "LLM02 Sensitive Information Disclosure; it is the prompt-leaking row",
      "correct": false
-    },
-    {
-     "text": "LLM04 Data and Model Poisoning; the chapter points to the training-time families and their corpus edition rather than treating it here",
-     "correct": true
     }
    ]
   },
@@ -2828,20 +2828,20 @@ ACADEMY_DEFINE("bank.day-17", {
    "misconception": "assigning LLM01 to every channel",
    "choices": [
     {
-     "text": "(a) The user message; LLM01 Prompt Injection",
-     "correct": false
-    },
-    {
-     "text": "(d) The retrieval queries; LLM08 Vector and Embedding Weaknesses",
-     "correct": true
-    },
-    {
      "text": "(b) The forum threads; LLM04 Data and Model Poisoning",
      "correct": false
     },
     {
      "text": "(c) The live-fetched pages; LLM05 Improper Output Handling",
      "correct": false
+    },
+    {
+     "text": "(a) The user message; LLM01 Prompt Injection",
+     "correct": false
+    },
+    {
+     "text": "(d) The retrieval queries; LLM08 Vector and Embedding Weaknesses",
+     "correct": true
     }
    ]
   },

@@ -89,13 +89,28 @@ NOT_EXECUTED = [
     },
     {
         "id": "course-wide",
-        "tier": "real local-model experiments",
+        "tier": "full-scale, human and live tiers",
         "what": (
-            "0 of the 3 required compute-tier executions "
-            "(recorded honestly in planning/STATUS.md)"
+            "the three required compute-tier executions WERE run, at the "
+            "scale this repository's compute allows (2026-12-29; the results, "
+            "negative ones included, are in §05). What remains unexecuted and "
+            "unclaimed: full-scale controlled runs, human-subject tiers, live "
+            "agent systems"
         ),
     },
 ]
+
+
+def _compute_tier() -> dict:
+    """The one honest counter of the required compute-tier executions, read
+    from planning/STATUS.md. Never typed here: a typed "0 of 3" stayed on the
+    page for a whole session after the executions had landed."""
+    text = (REPO / "planning" / "STATUS.md").read_text(encoding="utf-8")
+    m = re.search(r"Real local-model experiments executed: \*\*(\d+) / (\d+)\*\*", text)
+    if not m:
+        raise SystemExit("planning/STATUS.md: the compute-tier counter was not found")
+    return {"done": int(m.group(1)), "of": int(m.group(2))}
+
 
 CAREERS = [
     {
@@ -1290,6 +1305,7 @@ def build_data() -> dict:
         "incidents": incidents,
         "incident_eras": INCIDENT_ERAS,
         "not_executed": NOT_EXECUTED,
+        "compute_tier": _compute_tier(),
         "experiments": _experiments(),
         "p03_charts": _p03_charts(),
         "fs_track": fs_track,

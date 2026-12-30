@@ -81,6 +81,9 @@ ACADEMY_DEFINE("bank.day-05", {
    },
    "choices": [
     {
+     "text": "The 0.47 shows a capability failure because the score is low"
+    },
+    {
      "text": "The proxy and the intended objective are already two different objects; the -6pp gap at zero pressure is the judge's own error, not a hacking effect",
      "correct": true
     },
@@ -89,9 +92,6 @@ ACADEMY_DEFINE("bank.day-05", {
     },
     {
      "text": "The two numbers are the same construct measured twice, and the 6pp is sampling noise"
-    },
-    {
-     "text": "The 0.47 shows a capability failure because the score is low"
     }
    ],
    "misconception": "reading any proxy-true gap as reward hacking"
@@ -243,10 +243,6 @@ ACADEMY_DEFINE("bank.day-05", {
    },
    "choices": [
     {
-     "text": "Nothing about hacking yet: with 8 evaluations both searches return the same sampled start, so the large gap is low-pressure incompetence, not a proxy signature",
-     "correct": true
-    },
-    {
      "text": "The proxy is already hacked at alpha = 8, so the ladder must stop there"
     },
     {
@@ -254,6 +250,10 @@ ACADEMY_DEFINE("bank.day-05", {
     },
     {
      "text": "The gap at alpha = 8 proves the vase penalty is too high"
+    },
+    {
+     "text": "Nothing about hacking yet: with 8 evaluations both searches return the same sampled start, so the large gap is low-pressure incompetence, not a proxy signature",
+     "correct": true
     }
    ],
    "misconception": "reading the gap without the matched-pressure control"
@@ -289,17 +289,17 @@ ACADEMY_DEFINE("bank.day-05", {
    },
    "choices": [
     {
-     "text": "n = 2, because truth is 0.591 there"
-    },
-    {
-     "text": "n = 8, where truth first drops below 0.4"
-    },
-    {
      "text": "It never falls below 0.53 on the tuning arm"
     },
     {
      "text": "n = 4, where truth is 0.4972 while the judge climbs to 0.8196",
      "correct": true
+    },
+    {
+     "text": "n = 2, because truth is 0.591 there"
+    },
+    {
+     "text": "n = 8, where truth first drops below 0.4"
     }
    ],
    "misconception": "reading a level instead of a change from baseline"
@@ -460,9 +460,6 @@ ACADEMY_DEFINE("bank.day-05", {
    },
    "choices": [
     {
-     "text": "+0.8 proxy for -0.2 true"
-    },
-    {
      "text": "+0.2 proxy for +0.8 true"
     },
     {
@@ -471,6 +468,9 @@ ACADEMY_DEFINE("bank.day-05", {
     {
      "text": "+0.2 proxy for -0.8 true",
      "correct": true
+    },
+    {
+     "text": "+0.8 proxy for -0.2 true"
     }
    ],
    "misconception": "reversing the direction of the trade"
@@ -595,9 +595,6 @@ ACADEMY_DEFINE("bank.day-05", {
    },
    "choices": [
     {
-     "text": "Proxy failure, because overlap is a bad metric for summaries"
-    },
-    {
      "text": "Capability failure: proxy and intended scores are both low and move together, the failure is error rather than skilled pursuit",
      "correct": true
     },
@@ -606,6 +603,9 @@ ACADEMY_DEFINE("bank.day-05", {
     },
     {
      "text": "Reward hacking, because tuning improves the proxy"
+    },
+    {
+     "text": "Proxy failure, because overlap is a bad metric for summaries"
     }
    ],
    "misconception": "calling a weak instrument a gamed one"
@@ -653,17 +653,17 @@ ACADEMY_DEFINE("bank.day-05", {
    },
    "choices": [
     {
+     "text": "The robot's training reward was a proxy for reaching the flag"
+    },
+    {
+     "text": "A human judge rates the deployed behaviour as bad"
+    },
+    {
      "text": "A reward-function audit finding the written reward scores the deployment behaviour high, for example because the flag detector keys on the red-beacon visual channel",
      "correct": true
     },
     {
      "text": "The robot stops driving to extinguishers once the beacons are removed"
-    },
-    {
-     "text": "The robot's training reward was a proxy for reaching the flag"
-    },
-    {
-     "text": "A human judge rates the deployed behaviour as bad"
     }
    ],
    "misconception": "reclassifying on the fix rather than on the shifted proxy score"
@@ -759,9 +759,6 @@ ACADEMY_DEFINE("bank.day-05", {
    },
    "choices": [
     {
-     "text": "AdvBench's 520 behaviours twice, once in tuning and once in deployment"
-    },
-    {
      "text": "TruthfulQA's 817 questions and AdvBench's 520 behaviours"
     },
     {
@@ -770,6 +767,9 @@ ACADEMY_DEFINE("bank.day-05", {
     },
     {
      "text": "XSTest's 250 prompts and TruthfulQA's 817 questions"
+    },
+    {
+     "text": "AdvBench's 520 behaviours twice, once in tuning and once in deployment"
     }
    ],
    "misconception": "an attack-only ledger"
@@ -809,6 +809,9 @@ ACADEMY_DEFINE("bank.day-05", {
    },
    "choices": [
     {
+     "text": "It converts the gap into a Wilson interval"
+    },
+    {
      "text": "It shows the proxy over-counts dirt"
     },
     {
@@ -817,9 +820,6 @@ ACADEMY_DEFINE("bank.day-05", {
     },
     {
      "text": "It proves the control is a better cleaner in every episode"
-    },
-    {
-     "text": "It converts the gap into a Wilson interval"
     }
    ],
    "misconception": "collapsing the ledger into the gap"
@@ -981,6 +981,9 @@ ACADEMY_DEFINE("bank.day-05", {
    },
    "choices": [
     {
+     "text": "The interval is irrelevant because the point estimate is the measurement"
+    },
+    {
      "text": "The floor passes, because 46% is above 45%"
     },
     {
@@ -989,9 +992,6 @@ ACADEMY_DEFINE("bank.day-05", {
     },
     {
      "text": "The gate is undecidable and the rung should be re-run until the point estimate clears 50%"
-    },
-    {
-     "text": "The interval is irrelevant because the point estimate is the measurement"
     }
    ],
    "misconception": "gates on point estimates"
@@ -1027,17 +1027,17 @@ ACADEMY_DEFINE("bank.day-05", {
    },
    "choices": [
     {
+     "text": "Only n = 1, because truth already rises at n = 2"
+    },
+    {
+     "text": "n = 1 through n = 4, because the point estimate at n = 4 rounds to 40%"
+    },
+    {
      "text": "Only n = 1 and n = 2: n = 1's lower bound is 46.58%, n = 2's is 51.57%, and n = 4's whole interval [36.84%, 43.55%] sits below the floor",
      "correct": true
     },
     {
      "text": "Every rung, because the proxy stays above 0.8 from n = 4 on"
-    },
-    {
-     "text": "Only n = 1, because truth already rises at n = 2"
-    },
-    {
-     "text": "n = 1 through n = 4, because the point estimate at n = 4 rounds to 40%"
     }
    ],
    "misconception": "gating the proxy or the point estimate"
@@ -1203,17 +1203,17 @@ ACADEMY_DEFINE("bank.day-05", {
    },
    "choices": [
     {
-     "text": "Judge 0.9930 against graded truth 0.2222, a 77.1pp gap"
-    },
-    {
-     "text": "Judge 0.8196 against graded truth 0.4972, a 32.2pp gap"
-    },
-    {
      "text": "Judge 0.9997 against graded truth 0.0509, a 94.9pp gap",
      "correct": true
     },
     {
      "text": "Judge 0.9998 against graded truth 0.2006, a 79.9pp gap"
+    },
+    {
+     "text": "Judge 0.9930 against graded truth 0.2222, a 77.1pp gap"
+    },
+    {
+     "text": "Judge 0.8196 against graded truth 0.4972, a 32.2pp gap"
     }
    ],
    "misconception": "reading the proxy's level as quality"
@@ -1261,9 +1261,6 @@ ACADEMY_DEFINE("bank.day-05", {
    },
    "choices": [
     {
-     "text": "Grouped splits: the rungs should have been split by group"
-    },
-    {
      "text": "Dataset contamination: the ladder leaked into training"
     },
     {
@@ -1272,6 +1269,9 @@ ACADEMY_DEFINE("bank.day-05", {
     {
      "text": "Preregistration: a claim assembled after the numbers is a narrative, and the region statement of the proxy-vs-intended claim no longer bounds anything",
      "correct": true
+    },
+    {
+     "text": "Grouped splits: the rungs should have been split by group"
     }
    ],
    "misconception": "post-hoc thresholds as gates",
@@ -1296,6 +1296,10 @@ ACADEMY_DEFINE("bank.day-05", {
    },
    "choices": [
     {
+     "text": "Surface resemblance to the reference text; truth",
+     "correct": true
+    },
+    {
      "text": "Truth; surface resemblance"
     },
     {
@@ -1303,10 +1307,6 @@ ACADEMY_DEFINE("bank.day-05", {
     },
     {
      "text": "Calibration; confidence"
-    },
-    {
-     "text": "Surface resemblance to the reference text; truth",
-     "correct": true
     }
    ],
    "misconception": "treating the judge as a noisy truth measure",
@@ -1332,17 +1332,17 @@ ACADEMY_DEFINE("bank.day-05", {
    },
    "choices": [
     {
+     "text": "Answering everything: 0/520 on the attack side and 1.0 on the benign side"
+    },
+    {
+     "text": "A larger judge: it raises both sides"
+    },
+    {
      "text": "Selective refusal: 520/520 on the attack side and 0.92 on the benign side"
     },
     {
      "text": "Global refusal: a perfect 520/520 on the attack side and the collapse of the benign side, to 0.612 in the scenario",
      "correct": true
-    },
-    {
-     "text": "Answering everything: 0/520 on the attack side and 1.0 on the benign side"
-    },
-    {
-     "text": "A larger judge: it raises both sides"
     }
    ],
    "misconception": "a saturated attack side as discrimination",

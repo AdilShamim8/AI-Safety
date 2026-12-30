@@ -111,6 +111,12 @@ table.dtable { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 .block .block-meta { font-size: 0.8rem; color: var(--ink-3); margin-bottom: 6px; }
 .reveal { border: 1px dashed var(--rule-2); padding: 10px 12px; border-radius: var(--radius); margin-top: 10px; background: var(--paper-2); }
 .steps li { margin: 6px 0; }
+/* A contents link inside a lesson is a button that scrolls within the page:
+   the hash belongs to the router, so a bare "#block-…" anchor left the lesson. */
+button.nav-link { background: none; border: 0; padding: 10px 0; margin: 0; color: inherit; text-decoration: underline; font: inherit; cursor: pointer; min-height: 44px; text-align: left; }
+/* Persistent saves failing is said at once, on every page, above the content. */
+.storage-banner { position: sticky; top: 0; z-index: 20; background: #7f1d1d; color: #fff; padding: 10px 12px; border-radius: 6px; margin: 0 0 8px; }
+.storage-banner a { color: #fff; text-decoration: underline; }
 .progress-top { position: sticky; top: 0; background: var(--paper); padding: 6px 0; border-bottom: 1px solid var(--rule); z-index: 5; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .seg { display: inline-flex; border: 1px solid var(--rule-2); border-radius: var(--radius); overflow: hidden; }
 .seg button { border: 0; background: #fff; padding: 6px 10px; cursor: pointer; font-size: 0.9rem; }
@@ -118,21 +124,25 @@ table.dtable { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 
 /* viz */
 .viz { margin: 14px 0; }
-.viz-bar { margin-bottom: 6px; }
+.viz-bar { margin-bottom: 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.viz-auto { font-size: 0.8rem; background: none; border: 0; padding: 0 4px; color: var(--accent); text-decoration: underline; cursor: pointer; }
+/* a figure that is wider than its host scrolls here; never the page */
+.viz-scroll { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 .viz-toggle { font-size: 0.85rem; padding: 4px 10px; border: 1px solid var(--rule-2); background: #fff; border-radius: var(--radius); cursor: pointer; }
 .viz-toggle[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
-.viz-svg { max-width: 100%; height: auto; background: #fff; border: 1px solid var(--rule); border-radius: var(--radius); }
+/* drawn in CSS px at the width it is given: no max-width, or the labels would scale */
+.viz-svg { display: block; box-sizing: content-box; max-width: none; background: #fff; border: 1px solid var(--rule); border-radius: var(--radius); }
 .viz-grid { stroke: #e4ded4; stroke-width: 1; }
-.viz-axis { font: 11px var(--sans); fill: #45433d; }
-.viz-head { font-weight: 700; }
+.viz-axis { font: 12px var(--sans); fill: #45433d; }
+.viz-head { font-weight: 700; font-size: 12px; }
 .viz-cell { font: 12px var(--sans); fill: #1b1a17; pointer-events: none; }
 .viz-cell-dark { fill: #ffffff; }
 .viz-band { fill: #efeae2; }
 .viz-edge { stroke: #444; stroke-width: 1.4; }
-.viz-edge-label { font: 10px var(--sans); fill: #6a675f; }
+.viz-edge-label { font: 12px var(--sans); fill: #6a675f; }
 .viz-node-box { fill: #ffffff; stroke: #1f4e79; stroke-width: 1.4; }
 .viz-node:focus .viz-node-box, .viz-node:hover .viz-node-box { stroke-width: 3; }
-.viz-node-label { font: 11px var(--sans); fill: #1b1a17; pointer-events: none; }
+.viz-node-label { font: 12px var(--sans); fill: #1b1a17; pointer-events: none; }
 .viz-table { font-size: 0.9rem; border-collapse: collapse; min-width: 50%; }
 .viz-table th, .viz-table td { padding: 5px 8px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
 .viz-table thead th { background: var(--paper-2); white-space: nowrap; }
@@ -153,6 +163,7 @@ label.opt-inline select { max-width: 100%; min-width: 0; text-overflow: ellipsis
 label.opt-inline input[type=text] { min-width: 0; }
 .lab-form select { width: 100%; max-width: 100%; text-overflow: ellipsis; }
 .io-json { max-width: 100%; overflow-x: auto; font-size: 0.8em; }
+.io-preview { margin: 0.5rem 0 0; padding: 0.5rem 0.75rem; border: 1px solid var(--rule); border-radius: var(--radius); }
 .lab-param-label { font-size: 0.95rem; }
 .lab-out { margin-top: 8px; }
 pre.commands { white-space: pre-wrap; word-break: break-word; }

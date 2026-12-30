@@ -1919,3 +1919,88 @@ verdict, interval, chart, tables and the saved artifact; Path, Mastery,
 Practice, Review and Portfolio re-rendered with that state). FIX-09 is the
 85th unit of the session by git; the 150-commit target remains NOT reached,
 and nothing was manufactured toward it.
+
+## Session 17 — the Academy repair (2026-12-30, opened)
+
+**Contract.** The repair contract of 2026-12-30 audits `main` at `ac4e42b`
+(the audit reference; HEAD when the session opened, with a clean tree). Its
+findings are treated as claims to revalidate against HEAD before anything is
+changed; each is recorded in `planning/REPAIR_ISSUES.md` with its symbol,
+minimal reproduction, expected versus actual, impact, regression test,
+disposition and evidence, and unresolved work stays listed there.
+
+**Baseline (every release check, on the untouched reference).** `git status`
+clean; `uv sync --frozen`; `validate_repo.py`, `audit_missing.py`,
+`validate_academy.py` clean; `uv run pytest -ra` 1028 passed and 3 skipped;
+`ruff check .` and `black --check .` clean; `node --test` 118 passed;
+`git diff --check` clean. Environmental, reported separately: the three
+skips are the ml group not installed (`test_model_runtime.py`) and two
+ml-gated tests whose artifacts were not downloaded
+(`test_p03ml_thresholds_analyze.py`, `test_p04ml.py`). **No accompanying ZIP
+or combined patch was present** in the workspace, so there was nothing to
+`git apply --check`; every fix is written from a failing test.
+
+**Where the work lives.** Branch `academy-repair` from `ac4e42b`; `main` is
+untouched and nothing is published, merged or pushed to it. CI triggers are
+push-to-`main` and `pull_request`, so on this branch the local full gate is
+the evidence until the owner opens a pull request. The brief's target of 500
+or more commits is not reachable with genuine units; nothing is manufactured
+toward it, and the real count is kept in the ledger below.
+
+**Instruments added in the first unit.** `tests/browser/` (Playwright, pinned
+in the `dev` group; Chromium; served under the Pages subpath `/AI-Safety/`
+and opened from `file://`; a missing browser is a failure with instructions,
+never a skip); `tests/test_js_lint.py` (ESLint, exact pins, `no-undef` first);
+`scripts/repair_coverage.py` → `planning/REPAIR_COVERAGE.md` (every tracked
+path by class, the instruments that reference it, manual-only classes), held
+fresh by `tests/test_repair_coverage.py`. The unit driver now pushes only to
+an explicit branch and refuses `main` without a separate allowance.
+
+**Session-17 unit ledger (branch `academy-repair`; every sha verified on the
+remote after its push):**
+
+| Unit | Commit | Paths |
+|---|---|---|
+| S17-U01 — the real-browser harness (`tests/browser/`), the JavaScript lint gate, the first reproduced failure (Interview Preparation's Start), the issue register, the coverage inventory, and three suite-size counters aligned to nested test files | 423f8bb (pushed to `academy-repair`) | `tests/browser/`, `tests/test_js_lint.py`, `tests/test_repair_coverage.py`, `scripts/repair_coverage.py`, `planning/REPAIR_ISSUES.md`, `planning/REPAIR_COVERAGE.md`, `package.json`, `eslint.config.mjs`, `.github/workflows/ci.yml` |
+
+The unit's first three gate runs were red on suite-size pins alone (the
+counters did not see the new nested suite) and its first push was refused by
+git for a short refname (a new branch needs `refs/heads/…`): both fixed
+forward in the instruments, nothing weakened.
+
+| Unit | Commit | Paths |
+|---|---|---|
+| S17-U02 — same-hash navigation and the view lifecycle: every "return to this page" control, elapsed time recorded once under the mode spent in, the lesson's contents links, drafts and focus, the save-failure banner | e1094a8 (pushed) | `academy/js/core/router.js`, `views/{start,capstone,interview,lesson}.js`, `app.js`, `store.js`, `tests/browser/test_router.py` |
+
+Its gate was red three times first: lint in the new test file (its lines were
+too long for the repo's 100), then a race the clean worktree exposed — focus
+restoration ran before an asynchronously built view contained its control —
+fixed by a deferred focus key rather than by a sleep.
+
+| Unit | Commit | Paths |
+|---|---|---|
+| S17-U03 — the Interview Preparation session: sizes a bank can fill, an explicit skip, honest attempted/skipped/not-reached counts, saved answers and an ungraded rating, resumable after a reload, focus that follows | 301ba79 (pushed) | `academy/js/views/interview.js`, `tests/browser/test_interview.py` |
+
+Its first gate was red on the lint gate itself (`no-redeclare`: a button
+variable declared twice in one function).
+
+| Unit | Commit | Paths |
+|---|---|---|
+| S17-U04 — the assessment gate: every required response, the full objective denominator, free text apart, a failed retake revokes completion, numeric input as one number, a free answer kept | 89a7ddb (pushed) | `academy/js/core/{activity,grading}.js`, `views/{lesson,question}.js`, `tests/browser/test_assessment.py` |
+
+| S17-U05 — repository links: one helper for every view, the library's chapter and project prefixes, a fork's own files, interview answers rendered as links | 6d84cbd (pushed) | `academy/js/core/util.js`, `academy/js/config.js`, `views/{capstone,diagnostic,interview,labs,library,research}.js`, `scripts/build_academy_data.py`, `tests/browser/test_links.py` |
+
+Its first gate run was red on one line of the register itself (the I02 row
+quoted a literal link syntax that the validator read as a broken local
+link); the pytest of that run was otherwise green (1090 passed). Reworded,
+regated, landed.
+
+| S17-U06 — the progress import: each record reconciled by its own timestamp, days and sessions field by field, conflicting writing kept, validated before any mutation, every import previewed and undoable | ef30bf5 (pushed) | `academy/js/core/store.js`, `views/io.js`, `academy.css`, `academy/README.md`, `tests/browser/test_store.py` |
+
+| S17-U07 — figures drawn in the browser's own pixels: every label 12 px at eight widths, the table by default up to 640 px, a choice kept per figure, a redraw on resize | (see `git log` for the sha; recorded by the next ledger line) | `academy/js/viz/charts.js`, `views/lesson.js`, `core/store.js`, `academy.css`, `academy/SCHEMA.md`, `tests/browser/test_charts.py` |
+
+| S17-U08 — the dashboard's two figures drawn at their card's width, and its stale honesty corrected from one counter read from STATUS | 477d62f (pushed) | `scripts/dashboard_template.html`, `scripts/build_dashboard.py`, `index.html`, `tests/test_dashboard.py`, `tests/browser/test_dashboard_charts.py` |
+
+| S17-U09 — P10's deployability gate needs both preregistered floors, utility and safety, in the package, the lab and its port; the lab takes the safety floor as a knob | a560aaf (pushed) | `src/ai_safety_course/assurance/dossier.py`, `scripts/academy_labs/assurance-dossier.py`, `academy/js/labs/assurance-dossier.js`, P10 `configs/`, `example-dossier.md`, `README.md`, `GLOSSARY.md`, `tests/test_assurance.py`, `academy/tests/assurance-dossier.test.mjs` |
+
+S17-U10 (keys, option ids, per-attempt layouts, the item audit) is the unit that carries this row.

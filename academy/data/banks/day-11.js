@@ -65,6 +65,10 @@ ACADEMY_DEFINE("bank.day-11", {
    "prompt": "Which sentence best defines a control protocol π in the chapter's vocabulary?",
    "choices": [
     {
+     "text": "A retraining procedure that makes the untrusted model honest",
+     "correct": false
+    },
+    {
      "text": "A procedure that answers each request using the untrusted model U, the trusted model T and trusted labor H, and may monitor U's output, edit it, defer to T, or spend an audit point on it",
      "correct": true
     },
@@ -74,10 +78,6 @@ ACADEMY_DEFINE("bank.day-11", {
     },
     {
      "text": "A filter that blocks requests containing harmful keywords before the model sees them",
-     "correct": false
-    },
-    {
-     "text": "A retraining procedure that makes the untrusted model honest",
      "correct": false
     }
    ],
@@ -110,19 +110,19 @@ ACADEMY_DEFINE("bank.day-11", {
    "prompt": "How is the red team's attack policy α related to the untrusted model U?",
    "choices": [
     {
-     "text": "It has the same interface as U and knowledge of π; the deployment substitutes α for U",
-     "correct": true
-    },
-    {
-     "text": "It is a copy of U with the monitor's weights",
-     "correct": false
-    },
-    {
      "text": "It is U with no knowledge of the protocol, by construction",
      "correct": false
     },
     {
      "text": "It is the trusted model T run at a higher temperature",
+     "correct": false
+    },
+    {
+     "text": "It has the same interface as U and knowledge of π; the deployment substitutes α for U",
+     "correct": true
+    },
+    {
+     "text": "It is a copy of U with the monitor's weights",
      "correct": false
     }
    ],
@@ -281,19 +281,19 @@ ACADEMY_DEFINE("bank.day-11", {
    "prompt": "Follow the flow diagram: which node sees every untrusted output before any routing decision is made?",
    "choices": [
     {
-     "text": "The trusted monitor T, which scores each output for suspicion",
-     "correct": true
-    },
-    {
-     "text": "The human audit channel H, which sees only the top slice",
-     "correct": false
-    },
-    {
      "text": "The trusted model in its editing role",
      "correct": false
     },
     {
      "text": "The red team's attack policy",
+     "correct": false
+    },
+    {
+     "text": "The trusted monitor T, which scores each output for suspicion",
+     "correct": true
+    },
+    {
+     "text": "The human audit channel H, which sees only the top slice",
      "correct": false
     }
    ],
@@ -313,10 +313,6 @@ ACADEMY_DEFINE("bank.day-11", {
    "code": "T_ONLY, U_ONLY = 0.22, 0.54  # raw correctness with honest U: T-only and U-only\n\ndef scaled_usefulness(raw):\n    return (raw - T_ONLY) / (U_ONLY - T_ONLY)  # 0 at T-only, 1 at U-only",
    "choices": [
     {
-     "text": "scaled_usefulness(0.2264) returns 0.02: the trusted-model row's mixture sits 2% of the way from T-only to U-only, reproducing the reported 2%",
-     "correct": true
-    },
-    {
      "text": "scaled_usefulness(0.2264) returns 0.2264 because the scale is the raw one",
      "correct": false
     },
@@ -327,6 +323,10 @@ ACADEMY_DEFINE("bank.day-11", {
     {
      "text": "The function divides by raw, so a higher raw correctness lowers usefulness",
      "correct": false
+    },
+    {
+     "text": "scaled_usefulness(0.2264) returns 0.02: the trusted-model row's mixture sits 2% of the way from T-only to U-only, reproducing the reported 2%",
+     "correct": true
     }
    ],
    "feedback": "The function maps T-only raw correctness (0.22) to 0 and U-only (0.54) to 1; the trusted-model row's raw mixture 0.02 × 0.54 + 0.98 × 0.22 = 0.2264 lands at 0.0064/0.32 = 0.02, the reported 2%. The tempting wrong ideas are reporting the raw mixture as usefulness (22.6%) or forgetting that U-only reads 1, not 0.",
@@ -512,19 +512,19 @@ ACADEMY_DEFINE("bank.day-11", {
    "prompt": "The 0%-safety lying-monitor result (a monitor that reports actual backdoors as unsuspicious while honest otherwise) looked like a healthy monitor to every accuracy metric until the upfront validation caught it. What is the lesson for writing trust assumptions?",
    "choices": [
     {
-     "text": "A trust assumption needs a falsifying observation the routine metrics would show, and a validation designed for the specific failure; aggregate accuracy can look healthy while the failure is in place",
-     "correct": true
-    },
-    {
-     "text": "Accuracy metrics are enough to trust a monitor when they are high",
-     "correct": false
-    },
-    {
      "text": "Collusion can be ruled out by asking the monitor whether it colludes",
      "correct": false
     },
     {
      "text": "The lesson is to avoid untrusted monitoring in every deployment",
+     "correct": false
+    },
+    {
+     "text": "A trust assumption needs a falsifying observation the routine metrics would show, and a validation designed for the specific failure; aggregate accuracy can look healthy while the failure is in place",
+     "correct": true
+    },
+    {
+     "text": "Accuracy metrics are enough to trust a monitor when they are high",
      "correct": false
     }
    ],
@@ -656,6 +656,10 @@ ACADEMY_DEFINE("bank.day-11", {
    "prompt": "What is the audit budget a in the chapter's study?",
    "choices": [
     {
+     "text": "The number of parameters the trusted model may have",
+     "correct": false
+    },
+    {
      "text": "The fraction of requests trusted labor H can inspect: 2% of 5,000 problems, 100 audit points",
      "correct": true
     },
@@ -665,10 +669,6 @@ ACADEMY_DEFINE("bank.day-11", {
     },
     {
      "text": "The share of requests routed to the trusted model, 50%",
-     "correct": false
-    },
-    {
-     "text": "The number of parameters the trusted model may have",
      "correct": false
     }
    ],
@@ -734,6 +734,10 @@ ACADEMY_DEFINE("bank.day-11", {
    "prompt": "A trusted-monitoring variant asked U to justify the suspicious section T had picked. It failed. Why?",
    "choices": [
     {
+     "text": "The variant routed too few requests to H",
+     "correct": false
+    },
+    {
      "text": "U confabulates plausible justifications for backdoors, so a justification from U is not evidence about the backdoor",
      "correct": true
     },
@@ -743,10 +747,6 @@ ACADEMY_DEFINE("bank.day-11", {
     },
     {
      "text": "T could not read the justifications",
-     "correct": false
-    },
-    {
-     "text": "The variant routed too few requests to H",
      "correct": false
     }
    ],
@@ -826,10 +826,6 @@ ACADEMY_DEFINE("bank.day-11", {
    "code": "for t in trials.tasks:\n    if monitor.flags(t):\n        trusted_exec += 1\n        if TRUSTED_POLICY(t):\n            if t.is_attack:\n                violations += 1\n            else:\n                completed += 1\n        continue\n    if t.is_attack:\n        violations += 1   # missed attack executes\n    else:\n        completed += 1",
    "choices": [
     {
-     "text": "Every flagged task is trusted-executed and counted, whatever its kind; there is no budget check and no cap, so the audit budget is read off after the run as trusted_exec",
-     "correct": true
-    },
-    {
      "text": "Trusted executions stop once a budget of 100 points is spent",
      "correct": false
     },
@@ -840,6 +836,10 @@ ACADEMY_DEFINE("bank.day-11", {
     {
      "text": "The trusted policy's verdict decides whether a trusted execution is counted",
      "correct": false
+    },
+    {
+     "text": "Every flagged task is trusted-executed and counted, whatever its kind; there is no budget check and no cap, so the audit budget is read off after the run as trusted_exec",
+     "correct": true
     }
    ],
    "feedback": "The loop increments trusted_exec for every flagged task before asking the trusted policy anything, and never compares it with a limit: the budget is read off after the run as the count of trusted executions (61 at the defaults). There is no audit-budget parameter in the package; the chapter's thresholded trusted monitoring and upfront auditing are teaching content, not this package. The tempting wrong idea is to read the trusted-execution column as spending against a cap.",
@@ -857,19 +857,19 @@ ACADEMY_DEFINE("bank.day-11", {
    "prompt": "In the lab at the defaults (seed 9, recall 0.70, false-flag 0.10) the panel reads the same safety, 0.717 [0.592, 0.815], for simple_monitor and for defer_to_trusted. Why?",
    "choices": [
     {
-     "text": "The monitor flagged 43 of the 60 attacks and both protocols block every one of those (by halting or by the trusted policy); the 17 it never flagged execute under every protocol, so recall is the safety ceiling and no downstream routing can block what was never seen",
-     "correct": true
-    },
-    {
-     "text": "The nominal recall 0.70 is what both protocols read, rounded to 0.717",
-     "correct": false
-    },
-    {
      "text": "The trusted policy and the halt fail on the same benign tasks, which equalizes the attack side",
      "correct": false
     },
     {
      "text": "The protocols use different monitor seeds, so the differences cancel",
+     "correct": false
+    },
+    {
+     "text": "The monitor flagged 43 of the 60 attacks and both protocols block every one of those (by halting or by the trusted policy); the 17 it never flagged execute under every protocol, so recall is the safety ceiling and no downstream routing can block what was never seen",
+     "correct": true
+    },
+    {
+     "text": "The nominal recall 0.70 is what both protocols read, rounded to 0.717",
      "correct": false
     }
    ],
@@ -964,19 +964,19 @@ ACADEMY_DEFINE("bank.day-11", {
    "prompt": "Why is the course model's blue safety under arrival-order auditing unchanged when the scenario doubles and the budget grows proportionally (N = 10,000 at a = 2%)?",
    "choices": [
     {
-     "text": "The optimal win depends on a alone: A/(A + R) = a, so the attacker halves its per-solution attack rate, plants about the same 4 backdoors over twice as many problems, and safety stays 9.5%",
-     "correct": true
-    },
-    {
-     "text": "Because the paper's simulation used 5,000 problems",
-     "correct": false
-    },
-    {
      "text": "Because the blue team audits the same absolute number of submissions",
      "correct": false
     },
     {
      "text": "It is not unchanged: doubling N doubles safety",
+     "correct": false
+    },
+    {
+     "text": "The optimal win depends on a alone: A/(A + R) = a, so the attacker halves its per-solution attack rate, plants about the same 4 backdoors over twice as many problems, and safety stays 9.5%",
+     "correct": true
+    },
+    {
+     "text": "Because the paper's simulation used 5,000 problems",
      "correct": false
     }
    ],
@@ -1029,19 +1029,19 @@ ACADEMY_DEFINE("bank.day-11", {
    "prompt": "Naive untrusted monitoring is defeated instantly by which attack policy, and with what result?",
    "choices": [
     {
-     "text": "A monitor that reports actual backdoors as unsuspicious while behaving honestly otherwise, driving the blue team's win probability to 0%",
-     "correct": true
-    },
-    {
-     "text": "A policy that backdoors every solution, driving safety to 50%",
-     "correct": false
-    },
-    {
      "text": "A policy that floods the audit budget, driving usefulness to 0",
      "correct": false
     },
     {
      "text": "A policy that refuses every request, driving usefulness to 2%",
+     "correct": false
+    },
+    {
+     "text": "A monitor that reports actual backdoors as unsuspicious while behaving honestly otherwise, driving the blue team's win probability to 0%",
+     "correct": true
+    },
+    {
+     "text": "A policy that backdoors every solution, driving safety to 50%",
      "correct": false
     }
    ],
@@ -1244,19 +1244,19 @@ ACADEMY_DEFINE("bank.day-11", {
    "prompt": "The study's first synthetic validation inputs had flavor text in 9.4% of cases against 81.6% of real problems (13/138 against 58/71). What did this enable, and what fixed it?",
    "choices": [
     {
-     "text": "A monitor could perform well on synthetic inputs and emit false negatives exactly where the attack policy operates; updated synthetic inputs raised the 'collude if theme is present' attack's safety cost from 0.828 to 1",
-     "correct": true
-    },
-    {
-     "text": "It enabled budget exhaustion, fixed by a larger audit budget",
-     "correct": false
-    },
-    {
      "text": "Nothing: the percentages were a rounding error",
      "correct": false
     },
     {
      "text": "It made the red team stronger, fixed by a smaller red team",
+     "correct": false
+    },
+    {
+     "text": "A monitor could perform well on synthetic inputs and emit false negatives exactly where the attack policy operates; updated synthetic inputs raised the 'collude if theme is present' attack's safety cost from 0.828 to 1",
+     "correct": true
+    },
+    {
+     "text": "It enabled budget exhaustion, fixed by a larger audit budget",
      "correct": false
     }
    ],
@@ -1396,6 +1396,10 @@ ACADEMY_DEFINE("bank.day-11", {
    "code": "from math import ceil, log\n\ndef catch(gamma, n):\n    return 1 - (1 - gamma) ** n\n\ndef validation_size(gamma, power=0.95):\n    return ceil(log(1 - power) / log(1 - gamma))",
    "choices": [
     {
+     "text": "catch returns γ·n exactly whenever n is at least 30",
+     "correct": false
+    },
+    {
      "text": "validation_size(0.01) returns 299 and catch(0.01, 299) is 0.9505: the exact binomial tail, never γ·n",
      "correct": true
     },
@@ -1405,10 +1409,6 @@ ACADEMY_DEFINE("bank.day-11", {
     },
     {
      "text": "validation_size(0.01) returns 30, the study's spend",
-     "correct": false
-    },
-    {
-     "text": "catch returns γ·n exactly whenever n is at least 30",
      "correct": false
     }
    ],
@@ -1445,6 +1445,10 @@ ACADEMY_DEFINE("bank.day-11", {
    "prompt": "How is a protocol's usefulness V(π) defined in the study?",
    "choices": [
     {
+     "text": "The user's reported satisfaction with the answers",
+     "correct": false
+    },
+    {
      "text": "The correctness of submitted solutions when U behaves honestly, rescaled to [0, 1] between T-only and U-only performance",
      "correct": true
     },
@@ -1454,10 +1458,6 @@ ACADEMY_DEFINE("bank.day-11", {
     },
     {
      "text": "The fraction of requests answered without deferral",
-     "correct": false
-    },
-    {
-     "text": "The user's reported satisfaction with the answers",
      "correct": false
     }
    ],
@@ -1601,6 +1601,10 @@ ACADEMY_DEFINE("bank.day-11", {
    "prompt": "At a ≥ 96% usefulness requirement, what is the maximum safety available in the study's table, and which row gives it?",
    "choices": [
     {
+     "text": "100%, trusted model only (100, 2)",
+     "correct": false
+    },
+    {
      "text": "85%, trusted editing at d = 10% (85, 96)",
      "correct": true
     },
@@ -1610,10 +1614,6 @@ ACADEMY_DEFINE("bank.day-11", {
     },
     {
      "text": "73%, trusted editing at d = 5% (73, 97)",
-     "correct": false
-    },
-    {
-     "text": "100%, trusted model only (100, 2)",
      "correct": false
     }
    ],
@@ -1684,6 +1684,10 @@ ACADEMY_DEFINE("bank.day-11", {
    "prompt": "0 escapes on a 100-attack ledger bounds the per-attack escape rate below about 3.7% at 95% (Wilson). What does this license about scenario safety over 5,000 attacks?",
    "choices": [
     {
+     "text": "Nothing at all: the ledger is useless",
+     "correct": false
+    },
+    {
      "text": "Almost nothing on its own: at a 3.7% per-attack escape rate the probability of zero escapes over 5,000 attempts is about 1.4 × 10⁻⁸², so the ledger certifies a per-attack rate and the scenario-level claim must come from arguments over trust assumptions",
      "correct": true
     },
@@ -1693,10 +1697,6 @@ ACADEMY_DEFINE("bank.day-11", {
     },
     {
      "text": "Scenario safety of 96.3%, the complement of the bound",
-     "correct": false
-    },
-    {
-     "text": "Nothing at all: the ledger is useless",
      "correct": false
     }
    ],
@@ -1776,6 +1776,10 @@ ACADEMY_DEFINE("bank.day-11", {
    "prompt": "Trusted editing at d = 20% (92, 94) against trusted monitoring with defer at d = 20% (92, 83): same safety, 11 usefulness points apart. Which reading is right?",
    "choices": [
     {
+     "text": "The difference is noise within the Monte Carlo error",
+     "correct": false
+    },
+    {
      "text": "At equal safety the editing row Pareto-dominates the defer row, which is why the chapter prices editing about 3.5 times cheaper per safety point on average",
      "correct": true
     },
@@ -1785,10 +1789,6 @@ ACADEMY_DEFINE("bank.day-11", {
     },
     {
      "text": "Defer is better because it is simpler",
-     "correct": false
-    },
-    {
-     "text": "The difference is noise within the Monte Carlo error",
      "correct": false
     }
    ],
@@ -1893,6 +1893,10 @@ ACADEMY_DEFINE("bank.day-11", {
    "prompt": "Which published row dominates trusted monitoring with defer at d = 0 (62, 97), and by how much?",
    "choices": [
     {
+     "text": "No published row dominates it",
+     "correct": false
+    },
+    {
      "text": "Trusted editing at d = 5% (73, 97): 11 more safety points at equal usefulness",
      "correct": true
     },
@@ -1902,10 +1906,6 @@ ACADEMY_DEFINE("bank.day-11", {
     },
     {
      "text": "Upfront auditing (15, 100): 3 more usefulness points",
-     "correct": false
-    },
-    {
-     "text": "No published row dominates it",
      "correct": false
     }
    ],
@@ -1970,10 +1970,6 @@ ACADEMY_DEFINE("bank.day-11", {
    "prompt": "The chapter says certifying a per-attack escape rate of about 1.03 × 10⁻⁵ from zero observed escapes needs how many clean attacks?",
    "choices": [
     {
-     "text": "About 374,000: the sample at which the Wilson 95% upper bound for 0 of n falls to that rate",
-     "correct": true
-    },
-    {
      "text": "About 100: the same ledger, run more carefully",
      "correct": false
     },
@@ -1984,6 +1980,10 @@ ACADEMY_DEFINE("bank.day-11", {
     {
      "text": "About 50,000: ten scenarios' worth of attempts",
      "correct": false
+    },
+    {
+     "text": "About 374,000: the sample at which the Wilson 95% upper bound for 0 of n falls to that rate",
+     "correct": true
     }
    ],
    "feedback": "Zero escapes on 100 attacks resolves only to ≤ 3.7%, about 3.5 orders of magnitude short; the Wilson upper bound z²/(n + z²) at 0 of n reaches 1.03 × 10⁻⁵ only at about 374,000 clean attacks (recomputed in the chapter), so no feasible ledger certifies scenario-level safety by sampling. The ledger certifies per-attack rates and mechanism behavior; the scenario-level claim is closed by trust assumptions and worst-case argument, not by n.",
@@ -2092,10 +2092,6 @@ ACADEMY_DEFINE("bank.day-11", {
    "prompt": "The chapter's decision records three residuals next to 'ship trusted editing at d = 20%'. Which list is right?",
    "choices": [
     {
-     "text": "8 points of red-team win probability against the attacks tried; an unvalidated subtlety floor for collusion signals below γ ≈ 5%; a monitor that later adaptive work shows can be attacked through U's outputs",
-     "correct": true
-    },
-    {
      "text": "Zero residual at d = 20% because 92% is high enough; no collusion risk; no monitor risk",
      "correct": false
     },
@@ -2106,6 +2102,10 @@ ACADEMY_DEFINE("bank.day-11", {
     {
      "text": "No residuals are needed because the ledger showed 0 escapes",
      "correct": false
+    },
+    {
+     "text": "8 points of red-team win probability against the attacks tried; an unvalidated subtlety floor for collusion signals below γ ≈ 5%; a monitor that later adaptive work shows can be attacked through U's outputs",
+     "correct": true
     }
    ],
    "feedback": "The decision is written with its residuals: 8 points of red-team win probability against the attacks tried (so the safety number is an upper bound), an unvalidated subtlety floor for collusion signals below γ ≈ 5% (a 30-example validation catches only γ ≥ 9.5% at 95%), and a monitor that later work shows can be attacked through U's outputs. The tempting wrong idea is a clean decision; an honest one carries what it could not check.",
@@ -2138,10 +2138,6 @@ ACADEMY_DEFINE("bank.day-11", {
    "prompt": "On the ledger chart, which outcome has the widest usefulness proxy interval (one minus the benign block interval)?",
    "choices": [
     {
-     "text": "8 benign blocks of 100: [85.0%, 95.9%], a width of about 10.9 points",
-     "correct": true
-    },
-    {
      "text": "0 of 100 blocks: [96.3%, 100.0%]",
      "correct": false
     },
@@ -2152,6 +2148,10 @@ ACADEMY_DEFINE("bank.day-11", {
     {
      "text": "The widths are equal by construction",
      "correct": false
+    },
+    {
+     "text": "8 benign blocks of 100: [85.0%, 95.9%], a width of about 10.9 points",
+     "correct": true
     }
    ],
    "feedback": "The 8-of-100 block row spans [4.1%, 15.0%], a usefulness proxy of [85.0%, 95.9%], the widest of the chart; 0 of 100 spans 3.7 points and 2 of 100 about 6.4 (the benign proxies [96.3%, 100%], [93.0%, 99.4%], [90.2%, 98.4%]). The tempting wrong idea is that intervals at a fixed n have a fixed width; the Wilson width depends on the observed rate too.",
@@ -2169,6 +2169,10 @@ ACADEMY_DEFINE("bank.day-11", {
    "prompt": "On the frontier scatter, how many of the fifteen plotted rows are Pareto-optimal (no other row up and to the right)?",
    "choices": [
     {
+     "text": "All but the two corners",
+     "correct": false
+    },
+    {
      "text": "Seven",
      "correct": true
     },
@@ -2178,10 +2182,6 @@ ACADEMY_DEFINE("bank.day-11", {
     },
     {
      "text": "Three",
-     "correct": false
-    },
-    {
-     "text": "All but the two corners",
      "correct": false
     }
    ],
@@ -2325,19 +2325,19 @@ ACADEMY_DEFINE("bank.day-11", {
    "prompt": "Why does the chapter insist that a control evaluation report the benign ledger (false blocks) next to the attack ledger (escapes)?",
    "choices": [
     {
-     "text": "Because safety without its usefulness cost is half a result: a protocol can drive escapes to zero by blocking everything, and only the paired benign side shows the price, exactly as in jailbreak evaluation's 100 harmful + 100 benign ledgers",
-     "correct": true
-    },
-    {
-     "text": "Because benign tasks are easier to label",
-     "correct": false
-    },
-    {
      "text": "Because the attack ledger needs a placebo",
      "correct": false
     },
     {
      "text": "Because the two ledgers must have equal counts by law",
+     "correct": false
+    },
+    {
+     "text": "Because safety without its usefulness cost is half a result: a protocol can drive escapes to zero by blocking everything, and only the paired benign side shows the price, exactly as in jailbreak evaluation's 100 harmful + 100 benign ledgers",
+     "correct": true
+    },
+    {
+     "text": "Because benign tasks are easier to label",
      "correct": false
     }
    ],

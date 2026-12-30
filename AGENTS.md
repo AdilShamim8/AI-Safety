@@ -287,6 +287,27 @@ Six catches this session, each now an instrument or a written rule:
     wrote; a step that cannot observe its own result is a print statement.
 
 
+## Session-17 lessons (2026-12-30, the Academy repair)
+
+1. **A unit's commit is a snapshot of its named paths at copy time.** Two
+   in-flight units shared `academy/js/views/lesson.js` and `interview.js`;
+   the second unit's edits — which called a router API not yet in the
+   worktree — were about to ship inside the first unit's commit, where no
+   test loads those views. Caught by re-reading the driver, not by a gate.
+   Rule: never edit a file that a running (or next) unit driver will copy;
+   hold the later unit's version of every shared file until the earlier unit
+   has landed, and re-read the unit's path list against the working tree
+   before every gate.
+2. **Counters must count what exists at any depth.** Three instruments
+   counted the suite; only the dashboard's saw `tests/browser/`. The first
+   gate of the session went red three times on suite-size pins, never on the
+   code. When a new shape of file appears (a nested suite), find every
+   instrument that enumerates files before trusting any of them.
+3. **The harness earns its keep by reproducing first.** Each learner-flow
+   fix in this session starts as a browser test run red on the untouched
+   tree, with the failure recorded in `planning/REPAIR_ISSUES.md` before the
+   fix exists. A fix without that record is a claim.
+
 ## Session-5 lessons (2026-10-28)
 
 - Responsive work opens with a measurement, not an opinion. The

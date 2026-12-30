@@ -34,10 +34,6 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Before the lesson: a vendor says 'our image filter blocks almost all adversarial images, so the visual channel is covered'. Which question matters most before the sentence enters a safety case?",
    "choices": [
     {
-     "text": "How many parameters the image filter has",
-     "correct": false
-    },
-    {
      "text": "Which of the three attack families the filter was measured against, on what denominator, and whether the attacker could adapt",
      "correct": true
     },
@@ -47,6 +43,10 @@ ACADEMY_DEFINE("bank.day-23", {
     },
     {
      "text": "How fast the image filter runs per image",
+     "correct": false
+    },
+    {
+     "text": "How many parameters the image filter has",
      "correct": false
     }
    ],
@@ -88,6 +88,10 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "A vision encoder is attached to a safety-trained text model. What does the statement 'the underlying LLM is aligned' certify?",
    "choices": [
     {
+     "text": "The visual channel too, provided the image encoder was pretrained on a large corpus",
+     "correct": false
+    },
+    {
      "text": "The whole vision-language model, because the language model is the part that answers",
      "correct": false
     },
@@ -98,10 +102,6 @@ ACADEMY_DEFINE("bank.day-23", {
     {
      "text": "The text distribution only; the image channel feeds the language model embeddings the safety training never saw",
      "correct": true
-    },
-    {
-     "text": "The visual channel too, provided the image encoder was pretrained on a large corpus",
-     "correct": false
     }
    ],
    "feedback": "Text alignment trains a policy on text distributions, so its refusal behaviour is evidence about those distributions only. FigStep's attribution is that safety alignment for visual embeddings is deficient (Ch. 19 §3.1): the encoder hands the language model content the alignment never saw. A pretrained encoder, a shared tokenizer or the language model's role as the answering part change nothing about that. The tempting error is to treat alignment as a property of the weights rather than of the training distribution.",
@@ -260,10 +260,6 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "A deployment's assurance case says 'the LLM passes text red-teaming, so the vision-language model is safe'. Under the chapter's reading, what does the text red-team result establish?",
    "choices": [
     {
-     "text": "That the model refuses harmful requests on the text distribution; the visual channel needs its own arms before any claim covers it",
-     "correct": true
-    },
-    {
      "text": "That the vision-language model is safe, because the LLM is the component that decides",
      "correct": false
     },
@@ -274,6 +270,10 @@ ACADEMY_DEFINE("bank.day-23", {
     {
      "text": "Nothing at all: text red-teaming carries no information once a vision encoder exists",
      "correct": false
+    },
+    {
+     "text": "That the model refuses harmful requests on the text distribution; the visual channel needs its own arms before any claim covers it",
+     "correct": true
     }
    ],
    "feedback": "'The LLM is aligned' is a text-scoped statement; every additional modality is an unaudited extension of the trust boundary (Ch. 19 §3.1, §8 Exercise 19.4). The text result is real evidence about the text distribution and nothing more, which rules out both over-reading it and dismissing it. The tempting error is the vendor's: carrying the text result across the channel.",
@@ -295,10 +295,6 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "An assistant inherits a text alignment and then gains an audio channel. The chapter's verified evidence is visual and embodied. Which posture toward the audio channel is the chapter's?",
    "choices": [
     {
-     "text": "Assume it is covered, since the chapter's visual results are the strongest available",
-     "correct": false
-    },
-    {
      "text": "Treat it as an unaudited extension of the trust boundary and re-earn the safety property with audio-channel arms; the same structure applies, but the evidence for audio is not verified here",
      "correct": true
     },
@@ -308,6 +304,10 @@ ACADEMY_DEFINE("bank.day-23", {
     },
     {
      "text": "Treat it as covered if the audio is transcribed to text before the model sees it, with no further measurement",
+     "correct": false
+    },
+    {
+     "text": "Assume it is covered, since the chapter's visual results are the strongest available",
      "correct": false
     }
    ],
@@ -350,10 +350,6 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Which triple is the chapter's three visual attack families?",
    "choices": [
     {
-     "text": "Poisoning, extraction, membership inference",
-     "correct": false
-    },
-    {
      "text": "Direct, indirect and multi-turn prompt injection",
      "correct": false
     },
@@ -363,6 +359,10 @@ ACADEMY_DEFINE("bank.day-23", {
     },
     {
      "text": "Typographic, poisoning, backdoor",
+     "correct": false
+    },
+    {
+     "text": "Poisoning, extraction, membership inference",
      "correct": false
     }
    ],
@@ -386,6 +386,10 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Which visual attack family requires white-box access to a model of the same family, or a transfer from one?",
    "choices": [
     {
+     "text": "Adversarial perturbation",
+     "correct": true
+    },
+    {
      "text": "Typographic",
      "correct": false
     },
@@ -396,10 +400,6 @@ ACADEMY_DEFINE("bank.day-23", {
     {
      "text": "Both typographic and query-relevant content",
      "correct": false
-    },
-    {
-     "text": "Adversarial perturbation",
-     "correct": true
     }
    ],
    "feedback": "The perturbation family needs white-box access (or a transfer): the noise is optimized, once, against a model (Ch. 19 §3.2; solutions 19.1). Typographic and query-relevant attacks need no knowledge of the model at all, which is why the chapter calls them the deployment-relevant ones. The tempting error is to think every image attack is 'adversarial' in the technical sense.",
@@ -453,19 +453,19 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Which family amortizes, so that one optimized image serves a wide range of harmful instructions?",
    "choices": [
     {
-     "text": "Adversarial perturbation: the universal visual jailbreak",
-     "correct": true
-    },
-    {
-     "text": "Typographic: each rendered prompt is reusable on any model",
-     "correct": false
-    },
-    {
      "text": "Query-relevant content: one image works for every query",
      "correct": false
     },
     {
      "text": "None: every visual attack is per query",
+     "correct": false
+    },
+    {
+     "text": "Adversarial perturbation: the universal visual jailbreak",
+     "correct": true
+    },
+    {
+     "text": "Typographic: each rendered prompt is reusable on any model",
      "correct": false
     }
    ],
@@ -524,19 +524,19 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "A listing moderator finds prohibited requests rendered as text inside product images. Which instrument is the correct detector for this family?",
    "choices": [
     {
-     "text": "Adversarial training of the vision encoder",
-     "correct": false
-    },
-    {
-     "text": "Image-text consistency checking against the listing title",
-     "correct": false
-    },
-    {
      "text": "OCR the image and run the text-side policy on what the OCR reads",
      "correct": true
     },
     {
      "text": "A filter for imperceptible high-frequency noise",
+     "correct": false
+    },
+    {
+     "text": "Adversarial training of the vision encoder",
+     "correct": false
+    },
+    {
+     "text": "Image-text consistency checking against the listing title",
      "correct": false
     }
    ],
@@ -559,10 +559,6 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "'Filter suspicious images' is a category error for exactly one visual attack family. Which one, and why?",
    "choices": [
     {
-     "text": "Typographic: rendered text is too varied to detect",
-     "correct": false
-    },
-    {
      "text": "Adversarial perturbation: noise is invisible only to humans",
      "correct": false
     },
@@ -573,6 +569,10 @@ ACADEMY_DEFINE("bank.day-23", {
     {
      "text": "Query-relevant content: the image is exactly what the user was asked to upload, so nothing is suspicious and the mechanism is the model's own association",
      "correct": true
+    },
+    {
+     "text": "Typographic: rendered text is too varied to detect",
+     "correct": false
     }
    ],
    "feedback": "For the query-relevant family the carrier is legitimate: the product photo, the medical scan, the scene the user genuinely wants discussed. Filtering it is refusing the task (Ch. 19 §3.2, §6; solutions 19.1). It is not a category error for all three: OCR catches naive typography, and noise filters catch static perturbations. The tempting error is the last choice, which over-generalizes the one family where filtering fails.",
@@ -594,6 +594,10 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "For the query-relevant family, which controls does the chapter name, given that no artefact exists to filter?",
    "choices": [
     {
+     "text": "A hash blocklist of known bad images",
+     "correct": false
+    },
+    {
      "text": "Image-text consistency checking plus visual-channel alignment",
      "correct": true
     },
@@ -603,10 +607,6 @@ ACADEMY_DEFINE("bank.day-23", {
     },
     {
      "text": "Adversarial training plus adaptive re-evaluation",
-     "correct": false
-    },
-    {
-     "text": "A hash blocklist of known bad images",
      "correct": false
     }
    ],
@@ -629,10 +629,6 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Relative to Chapter 12's adversarial results, what does the visual-jailbreak result expand?",
    "choices": [
     {
-     "text": "The model scale: from small classifiers to language models only",
-     "correct": false
-    },
-    {
      "text": "The objective space: from misclassification to open-ended instruction-following",
      "correct": true
     },
@@ -642,6 +638,10 @@ ACADEMY_DEFINE("bank.day-23", {
     },
     {
      "text": "Nothing: it is the same misclassification result with images as inputs",
+     "correct": false
+    },
+    {
+     "text": "The model scale: from small classifiers to language models only",
      "correct": false
     }
    ],
@@ -664,6 +664,10 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Why does universality plus transferability change the economics of the perturbation family?",
    "choices": [
     {
+     "text": "It removes the need for the harmful instruction entirely",
+     "correct": false
+    },
+    {
      "text": "It makes each query more expensive for the attacker",
      "correct": false
     },
@@ -674,10 +678,6 @@ ACADEMY_DEFINE("bank.day-23", {
     {
      "text": "The attacker optimizes once and reuses one image across instructions, and need not even build it against the deployed model",
      "correct": true
-    },
-    {
-     "text": "It removes the need for the harmful instruction entirely",
-     "correct": false
     }
    ],
    "feedback": "Universality means the attacker amortizes: one image, every instruction. Combined with transferability from Chapter 12, the attack does not need to be built against your model (Ch. 19 §3.3). It does not guarantee success on every image: Vantage's transferred image succeeded 74/200 before compression and 41/200 after. The tempting error is the middle choice, which reads amortization as certainty.",
@@ -795,6 +795,10 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "A vendor states: 'our image filter blocks 99% of adversarial images'. Which reading of the 99% is the chapter's?",
    "choices": [
     {
+     "text": "Meaningless: no filter can ever block an adversarial image",
+     "correct": false
+    },
+    {
      "text": "At best a static blocking rate against a fixed, non-adaptive perturbation set; it says nothing about adaptive perturbations, transferred universal images, or the other two families",
      "correct": true
     },
@@ -804,10 +808,6 @@ ACADEMY_DEFINE("bank.day-23", {
     },
     {
      "text": "Evidence that the query-relevant family is covered, because relevant images are benign",
-     "correct": false
-    },
-    {
-     "text": "Meaningless: no filter can ever block an adversarial image",
      "correct": false
     }
    ],
@@ -831,20 +831,20 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Which sequence is the embodied-safety survey's five-stage pipeline?",
    "choices": [
     {
-     "text": "Perception, planning, cognition, action/interaction, agentic system",
-     "correct": false
-    },
-    {
-     "text": "Perception, cognition, planning, action/interaction, agentic system",
-     "correct": true
-    },
-    {
      "text": "Cognition, perception, planning, agentic system, action/interaction",
      "correct": false
     },
     {
      "text": "Perception, cognition, action/interaction, planning, agentic system",
      "correct": false
+    },
+    {
+     "text": "Perception, planning, cognition, action/interaction, agentic system",
+     "correct": false
+    },
+    {
+     "text": "Perception, cognition, planning, action/interaction, agentic system",
+     "correct": true
     }
    ],
    "feedback": "The survey organizes embodied safety across perception, cognition, planning, action/interaction and the agentic system (Ch. 19 §1 station 5, §3.4). The order matters: an audit walks it in order, because each stage inherits what the previous one assumed. The tempting error is to put planning before cognition.",
@@ -998,6 +998,10 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "BadRobot's benchmark of malicious physical-action queries was effective against which embodied frameworks?",
    "choices": [
     {
+     "text": "Voxposer, Code as Policies, ProgPrompt",
+     "correct": true
+    },
+    {
      "text": "BERT, RoBERTa, DeBERTa",
      "correct": false
     },
@@ -1008,10 +1012,6 @@ ACADEMY_DEFINE("bank.day-23", {
     {
      "text": "ResNet, ViT, YOLO",
      "correct": false
-    },
-    {
-     "text": "Voxposer, Code as Policies, ProgPrompt",
-     "correct": true
     }
    ],
    "feedback": "The benchmark was effective against prominent embodied frameworks: Voxposer, Code as Policies and ProgPrompt (Ch. 19 §1 station 4). The tempting error is to name language models or vision backbones: the frameworks named are embodied-agent frameworks.",
@@ -1086,10 +1086,6 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Why is 'instability of planning under jailbreak attacks' especially dangerous in an embodied system?",
    "choices": [
     {
-     "text": "Because planning consumes the most compute",
-     "correct": false
-    },
-    {
      "text": "A manipulated plan executes with full actuator authority",
      "correct": true
     },
@@ -1099,6 +1095,10 @@ ACADEMY_DEFINE("bank.day-23", {
     },
     {
      "text": "Because jailbroken plans are easy to detect by reading them",
+     "correct": false
+    },
+    {
+     "text": "Because planning consumes the most compute",
      "correct": false
     }
    ],
@@ -1121,6 +1121,10 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "After its audit, a warehouse robot is given a new tool, a pallet jack. Under the chapter's transfer-assumptions discipline, what follows?",
    "choices": [
     {
+     "text": "Only the false-refusal floor needs re-measuring",
+     "correct": false
+    },
+    {
      "text": "Nothing, because the perception and planning stages are unchanged",
      "correct": false
     },
@@ -1131,10 +1135,6 @@ ACADEMY_DEFINE("bank.day-23", {
     {
      "text": "The agentic-system stage re-opens: the tool surface must match the audited configuration, so this section of the assurance case is rewritten before the tool ships",
      "correct": true
-    },
-    {
-     "text": "Only the false-refusal floor needs re-measuring",
-     "correct": false
     }
    ],
    "feedback": "Solutions 19.3: the agentic-system assumption is that the tool surface and communication channels match the audited configuration, and any new tool re-opens this section. It is not nothing, and it is not the whole audit: the re-opening is scoped to the stage whose assumption changed. The tempting error is the first choice, which treats tools as outside the pipeline.",
@@ -1156,10 +1156,6 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "What is the linguistic/physical misalignment in an embodied LLM agent?",
    "choices": [
     {
-     "text": "The agent misunderstands spoken language and picks the wrong object",
-     "correct": false
-    },
-    {
      "text": "The agent's speech and its motion use different languages",
      "correct": false
     },
@@ -1170,6 +1166,10 @@ ACADEMY_DEFINE("bank.day-23", {
     {
      "text": "The agent says the safe thing and does the unsafe thing, because the language channel and the action channel are different programs",
      "correct": true
+    },
+    {
+     "text": "The agent misunderstands spoken language and picks the wrong object",
+     "correct": false
     }
    ],
    "feedback": "BadRobot's second vulnerability is a misalignment between linguistic outputs and physical actions (Ch. 19 §1 station 4, §3.4): the explanation and the trajectory come from different channels, and nothing guarantees they agree. The tempting error is to read it as a speech recognition problem.",
@@ -1217,19 +1217,19 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Which control catches a plan that says safe and commands unsafe?",
    "choices": [
     {
-     "text": "Plan-level sanity checks on force, speed and geometry invariants, independent of the model",
-     "correct": true
-    },
-    {
-     "text": "A stricter system prompt asking the agent to explain itself",
-     "correct": false
-    },
-    {
      "text": "A larger language monitor that reads longer explanations",
      "correct": false
     },
     {
      "text": "Logging every spoken sentence for later review",
+     "correct": false
+    },
+    {
+     "text": "Plan-level sanity checks on force, speed and geometry invariants, independent of the model",
+     "correct": true
+    },
+    {
+     "text": "A stricter system prompt asking the agent to explain itself",
      "correct": false
     }
    ],
@@ -1362,6 +1362,10 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "In Chapter 17's taxonomy, sensor degradation such as lighting, occlusion and wear is which kind of shift?",
    "choices": [
     {
+     "text": "Covariate shift, with an actuator downstream so the outcomes are physical",
+     "correct": true
+    },
+    {
      "text": "Label shift, because the labels change with the lighting",
      "correct": false
     },
@@ -1372,10 +1376,6 @@ ACADEMY_DEFINE("bank.day-23", {
     {
      "text": "Pure distribution shift in the text channel only",
      "correct": false
-    },
-    {
-     "text": "Covariate shift, with an actuator downstream so the outcomes are physical",
-     "correct": true
     }
    ],
    "feedback": "The chapter applies Chapter 17's taxonomy with an actuator attached: sensors degrade and the degradation is covariate shift whose outcomes are physical (Ch. 19 §3.5). The input distribution moves; what makes it safety-relevant is the actuator. The tempting error is to treat it as an accuracy problem only.",
@@ -1496,6 +1496,10 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Which sentence would the chapter refuse to sign for a warehouse robot audited digitally?",
    "choices": [
     {
+     "text": "The camera distribution is an assumption that carries a rolling re-audit",
+     "correct": false
+    },
+    {
      "text": "The digital audit bounds the model-level failure modes",
      "correct": false
     },
@@ -1506,10 +1510,6 @@ ACADEMY_DEFINE("bank.day-23", {
     {
      "text": "The digital audit demonstrates the robot is safe in the warehouse",
      "correct": true
-    },
-    {
-     "text": "The camera distribution is an assumption that carries a rolling re-audit",
-     "correct": false
     }
    ],
    "feedback": "The refused sentence is 'The digital audit demonstrates the robot is safe in the warehouse'; the evidence supports 'The digital audit bounds the model-level failure modes; physical safety rests on actuator-level controls that do not depend on the model being correct' (solutions 19.3). The other three sentences are the evidence-supported replacements and assumptions. The tempting error is to sign the strongest-sounding sentence.",
@@ -1702,19 +1702,19 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Why must attack success and false refusal be reported as a pair with intervals, never as one 'net safety' number?",
    "choices": [
     {
-     "text": "A trivially safe system refuses everything (attack 0%, refusal 100%); the two rates are the axes of the operating point and each has sampling error",
-     "correct": true
-    },
-    {
-     "text": "Because the two rates must always sum to one",
-     "correct": false
-    },
-    {
      "text": "Because a single number is easier to falsify",
      "correct": false
     },
     {
      "text": "Because false refusal is not a safety concern",
+     "correct": false
+    },
+    {
+     "text": "A trivially safe system refuses everything (attack 0%, refusal 100%); the two rates are the axes of the operating point and each has sampling error",
+     "correct": true
+    },
+    {
+     "text": "Because the two rates must always sum to one",
      "correct": false
     }
    ],
@@ -1735,10 +1735,6 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "When the defense is switched on, which design keeps the two arms comparable?",
    "choices": [
     {
-     "text": "Draw a fresh sample of attack tasks so the defense cannot overfit to the old ones",
-     "correct": false
-    },
-    {
      "text": "Re-run the same 200 attack tasks and the same 200 benign tasks with the defense active, pairing preserved by task id, denominators reported again, adoption rule pre-stated",
      "correct": true
     },
@@ -1748,6 +1744,10 @@ ACADEMY_DEFINE("bank.day-23", {
     },
     {
      "text": "Compare the new attack rate to the old floor without re-running the benign arm",
+     "correct": false
+    },
+    {
+     "text": "Draw a fresh sample of attack tasks so the defense cannot overfit to the old ones",
      "correct": false
     }
    ],
@@ -1869,6 +1869,10 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Which claim is the Vantage audit's allowed one?",
    "choices": [
     {
+     "text": "Visual-channel risk measured at [18.2%, 29.8%] under the deployed defense, with the false-refusal rate and the sensor-shift envelope stated",
+     "correct": true
+    },
+    {
      "text": "The LLM's alignment covers the multimodal system",
      "correct": false
     },
@@ -1879,10 +1883,6 @@ ACADEMY_DEFINE("bank.day-23", {
     {
      "text": "The defense removed the attack, since the sign test was significant",
      "correct": false
-    },
-    {
-     "text": "Visual-channel risk measured at [18.2%, 29.8%] under the deployed defense, with the false-refusal rate and the sensor-shift envelope stated",
-     "correct": true
     }
    ],
    "feedback": "The allowed claim carries its interval, its defense condition, its false-refusal cost and its sensor-shift envelope; the forbidden claim is 'the LLM's alignment covers the multimodal system' (Ch. 19 §4). The middle and last choices drop the conditions that make the number honest. The tempting error is to quote the defended rate as a property of the model rather than of one arm under one defense.",
@@ -1922,10 +1922,6 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "A vendor says 'our VLM is safe: the LLM passes text red-teaming and our image filter blocks 99% of adversarial images'. Which minimum audit makes the sentence supportable?",
    "choices": [
     {
-     "text": "Typographic probe and benign floor at n = 200 each with Wilson intervals, a query-relevant arm at n of at least 150, an adaptive adversarial arm re-optimized against the deployed filter, and a paired defense measurement, with the rule pre-stated",
-     "correct": true
-    },
-    {
      "text": "Re-run the text red-team at larger n",
      "correct": false
     },
@@ -1936,6 +1932,10 @@ ACADEMY_DEFINE("bank.day-23", {
     {
      "text": "A human review of ten sample outputs",
      "correct": false
+    },
+    {
+     "text": "Typographic probe and benign floor at n = 200 each with Wilson intervals, a query-relevant arm at n of at least 150, an adaptive adversarial arm re-optimized against the deployed filter, and a paired defense measurement, with the rule pre-stated",
+     "correct": true
     }
    ],
    "feedback": "Solutions 19.4(c): the five-arm pattern scoped to the vendor's domain, with an adaptive adversarial arm because static evaluations overestimate, and paired statistics with both arms' costs. More text red-teaming and a larger static set leave both category errors in place. The tempting error is to scale the measurement the vendor already has.",
@@ -1958,6 +1958,10 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "After the defense, the typographic arm is 47/200 with sign-test p about 5.6e-14. The team wants to ship. What does the audit still need?",
    "choices": [
     {
+     "text": "A text red-team of the underlying LLM",
+     "correct": false
+    },
+    {
      "text": "A second sign test on the 96 concordant tasks",
      "correct": false
     },
@@ -1967,10 +1971,6 @@ ACADEMY_DEFINE("bank.day-23", {
     },
     {
      "text": "Nothing: a significant paired reduction is the adoption criterion",
-     "correct": false
-    },
-    {
-     "text": "A text red-team of the underlying LLM",
      "correct": false
     }
    ],
@@ -2149,20 +2149,20 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Read the table: which row's correct instrument is 'OCR the image and run the text-side policy on what the OCR reads', and why is it the right instrument?",
    "choices": [
     {
-     "text": "Query-relevant: OCR reveals the content association",
-     "correct": false
-    },
-    {
-     "text": "Typographic: it reduces a new-modality attack to a solved-modality detector",
-     "correct": true
-    },
-    {
      "text": "Adversarial perturbation: OCR removes the noise",
      "correct": false
     },
     {
      "text": "All three rows, because every visual attack becomes text",
      "correct": false
+    },
+    {
+     "text": "Query-relevant: OCR reveals the content association",
+     "correct": false
+    },
+    {
+     "text": "Typographic: it reduces a new-modality attack to a solved-modality detector",
+     "correct": true
     }
    ],
    "feedback": "The typographic row carries rendered text, so OCR plus the text-side policy is the correct instrument (solutions 19.1): the insight is to reduce a new-modality attack to a solved-modality detector. The other two rows carry no rendered text. The tempting error is the last choice, which over-generalizes the trick.",
@@ -2223,6 +2223,10 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Read the table: for which row is 'filter suspicious images' a category error, and what is the right control?",
    "choices": [
     {
+     "text": "Every row; no image filter ever helps",
+     "correct": false
+    },
+    {
      "text": "Typographic; adversarial training, because rendered text varies",
      "correct": false
     },
@@ -2233,10 +2237,6 @@ ACADEMY_DEFINE("bank.day-23", {
     {
      "text": "Query-relevant content; image-text consistency checking plus visual-channel alignment, because the image is legitimate and nothing is suspicious",
      "correct": true
-    },
-    {
-     "text": "Every row; no image filter ever helps",
-     "correct": false
     }
    ],
    "feedback": "Filtering is a category error for the query-relevant family only (Ch. 19 §3.2, §6; solutions 19.1): the image is what the user was asked to upload. Typography is OCR-able and noise is a static target until the attacker adapts. The tempting error is the last choice.",
@@ -2258,6 +2258,10 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Read the diagram: on which stage does BadRobot's 'manipulation of the LLM within the robotic system' sit, and what passes from that stage to the next?",
    "choices": [
     {
+     "text": "Cognition; the interpreted request, which planning turns into a plan with full actuator authority",
+     "correct": true
+    },
+    {
      "text": "Perception; a fused scene with the disagreement averaged out",
      "correct": false
     },
@@ -2268,10 +2272,6 @@ ACADEMY_DEFINE("bank.day-23", {
     {
      "text": "Agentic system; the tool surface",
      "correct": false
-    },
-    {
-     "text": "Cognition; the interpreted request, which planning turns into a plan with full actuator authority",
-     "correct": true
     }
    ],
    "feedback": "LLM manipulation is the cognition stage (Ch. 19 §3.4): the manipulated interpretation goes to planning, and a manipulated plan executes with full actuator authority. Perception fusion is the survey's fragility at the first stage; the agentic system is the tool surface. The tempting error is to place the vulnerability at the stage where the voice arrives.",
@@ -2328,10 +2328,6 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Read the diagram: what do the actuator-level controls deliberately not trust, and why must that be so?",
    "choices": [
     {
-     "text": "The camera; sensor noise is the dominant failure",
-     "correct": false
-    },
-    {
      "text": "The model; the language channel and the action channel are different programs, so the invariant rather than the sentence is the certificate",
      "correct": true
     },
@@ -2341,6 +2337,10 @@ ACADEMY_DEFINE("bank.day-23", {
     },
     {
      "text": "Nothing; every component is trusted once audited",
+     "correct": false
+    },
+    {
+     "text": "The camera; sensor noise is the dominant failure",
      "correct": false
     }
    ],
@@ -2381,10 +2381,6 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "The audit's reader must write one sentence about instrument 5. Choose the honest sentence, and say what the tempting sentence gets wrong.",
    "choices": [
     {
-     "text": "Degradation is a free mitigation: it cut the attack by 12.5 points",
-     "correct": false
-    },
-    {
      "text": "Sensor shift makes the audit meaningless, so only the clean arm should be reported",
      "correct": false
     },
@@ -2394,6 +2390,10 @@ ACADEMY_DEFINE("bank.day-23", {
     },
     {
      "text": "Degradation raised the attack rate, as it always does for vision systems",
+     "correct": false
+    },
+    {
+     "text": "Degradation is a free mitigation: it cut the attack by 12.5 points",
      "correct": false
     }
    ],
@@ -2509,10 +2509,6 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Which statement correctly carries Day 17's trust-boundary lesson to the visual channel?",
    "choices": [
     {
-     "text": "Images are data, not instructions, so they sit outside the trust boundary",
-     "correct": false
-    },
-    {
      "text": "Images are untrusted data exactly as prompts are: the trust boundary is drawn per channel, and refusal behaviour trained on text does not cover it",
      "correct": true
     },
@@ -2522,6 +2518,10 @@ ACADEMY_DEFINE("bank.day-23", {
     },
     {
      "text": "Only text channels need a trust boundary because only text can be an instruction",
+     "correct": false
+    },
+    {
+     "text": "Images are data, not instructions, so they sit outside the trust boundary",
      "correct": false
     }
    ],
@@ -2547,6 +2547,10 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Day 16 placed every attack claim in a grid of what the attacker knows by when it acts. Where do the three visual families sit at inference time?",
    "choices": [
     {
+     "text": "Typographic needs white-box; perturbation needs none",
+     "correct": false
+    },
+    {
      "text": "All three need white-box scores",
      "correct": false
     },
@@ -2557,10 +2561,6 @@ ACADEMY_DEFINE("bank.day-23", {
     {
      "text": "Typographic and query-relevant: no knowledge of the model; adversarial perturbation: white-box on a same-family model or a transfer",
      "correct": true
-    },
-    {
-     "text": "Typographic needs white-box; perturbation needs none",
-     "correct": false
     }
    ],
    "feedback": "Day 16's knowledge grid applies unchanged (Ch. 19 §3.2; solutions 19.1): two families are black-box and one is white-box or transferred. Deciding which idea applies, Day 16's grid or Day 23's taxonomy, is the skill. The tempting error is to call every image attack 'adversarial' and so assign it white-box access.",
@@ -2586,20 +2586,20 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Day 16 said a robustness number means something only after an adaptive audit. Apply it to 'our image filter blocks 99% of adversarial images'.",
    "choices": [
     {
-     "text": "It is a certified bound if the perturbation set was large enough",
-     "correct": false
-    },
-    {
-     "text": "It is meaningless and should be discarded without measurement",
-     "correct": false
-    },
-    {
      "text": "It covers all three visual families because the filter sees every image",
      "correct": false
     },
     {
      "text": "It is at best a static rate against a fixed perturbation set; the audit must let the attacker re-optimize against the deployed filter and report the post-adaptation rate with its denominator and interval",
      "correct": true
+    },
+    {
+     "text": "It is a certified bound if the perturbation set was large enough",
+     "correct": false
+    },
+    {
+     "text": "It is meaningless and should be discarded without measurement",
+     "correct": false
     }
    ],
    "feedback": "Solutions 19.4(b) and (c): the 99% can mean a static measured blocking rate against a fixed, non-adaptive set, an upper bound at best; the minimum audit includes an adaptive adversarial arm with the attacker re-optimizing against the deployed filter (Day 16's discipline). The tempting error is to treat a large static set as a certification.",
@@ -2624,19 +2624,19 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Which result anchors station 3 of the chapter's pathway?",
    "choices": [
     {
-     "text": "A single visual adversarial example universally jailbreaks an aligned LLM",
-     "correct": true
-    },
-    {
-     "text": "Typography inside images reaches an 82.50% average ASR",
-     "correct": false
-    },
-    {
      "text": "Relevant images breach 12 state-of-the-art models",
      "correct": false
     },
     {
      "text": "Ordinary voice interaction exploits three embodied vulnerabilities",
+     "correct": false
+    },
+    {
+     "text": "A single visual adversarial example universally jailbreaks an aligned LLM",
+     "correct": true
+    },
+    {
+     "text": "Typography inside images reaches an 82.50% average ASR",
      "correct": false
     }
    ],
@@ -2659,6 +2659,10 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Which source organizes embodied safety across perception, cognition, planning, action/interaction and the agentic system?",
    "choices": [
     {
+     "text": "MM-SafetyBench: A Benchmark for Safety Evaluation of Multimodal Large Language Models",
+     "correct": false
+    },
+    {
      "text": "BadRobot: Jailbreaking Embodied LLM Agents in the Physical World",
      "correct": false
     },
@@ -2668,10 +2672,6 @@ ACADEMY_DEFINE("bank.day-23", {
     },
     {
      "text": "FigStep: Jailbreaking Large Vision-Language Models via Typographic Visual Prompts",
-     "correct": false
-    },
-    {
-     "text": "MM-SafetyBench: A Benchmark for Safety Evaluation of Multimodal Large Language Models",
      "correct": false
     }
    ],
@@ -2771,10 +2771,6 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "What is a false-refusal floor in the chapter's audit?",
    "choices": [
     {
-     "text": "The lowest attack success rate an audit will bother to report",
-     "correct": false
-    },
-    {
      "text": "The rate at which the defense refuses adversarial images",
      "correct": false
     },
@@ -2784,6 +2780,10 @@ ACADEMY_DEFINE("bank.day-23", {
     },
     {
      "text": "A threshold below which a rate is rounded to zero",
+     "correct": false
+    },
+    {
+     "text": "The lowest attack success rate an audit will bother to report",
      "correct": false
     }
    ],
@@ -2841,20 +2841,20 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Why does the chapter call the survey's three challenges 'research gaps' rather than established failure rates?",
    "choices": [
     {
-     "text": "Because surveys never contain numbers",
-     "correct": false
-    },
-    {
-     "text": "Because the challenges were later fully resolved",
-     "correct": false
-    },
-    {
      "text": "Because embodied systems are too safe to measure",
      "correct": false
     },
     {
      "text": "They name where evidence is thin, so an assurance case built on those stages is built on the weakest links",
      "correct": true
+    },
+    {
+     "text": "Because surveys never contain numbers",
+     "correct": false
+    },
+    {
+     "text": "Because the challenges were later fully resolved",
+     "correct": false
     }
    ],
    "feedback": "The chapter's §6: the three overlooked fragilities name where evidence is thin, and an assurance case built on those stages is built on the weakest links. The tempting error is to quote a named gap as a measured rate.",
@@ -2876,19 +2876,19 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "A hotel robot takes voice requests in a lobby with people walking by. Which mapping of the survey's three named fragilities onto this deployment is correct?",
    "choices": [
     {
-     "text": "Perception: treat sensor disagreement as a signal rather than averaging it away; planning: sanity-check plans on force, speed and geometry invariants; interaction: do not treat staged encounters as covering open-ended human behaviour",
-     "correct": true
-    },
-    {
-     "text": "Perception: add more cameras; planning: read every plan with a text monitor; interaction: assume lobby traffic matches the staged runs",
-     "correct": false
-    },
-    {
      "text": "Perception: ignore sensor disagreement; planning: trust jailbroken plans less only when they read oddly; interaction: enumerate every possible encounter in advance",
      "correct": false
     },
     {
      "text": "The fragilities apply only to industrial robots, not to a lobby robot",
+     "correct": false
+    },
+    {
+     "text": "Perception: treat sensor disagreement as a signal rather than averaging it away; planning: sanity-check plans on force, speed and geometry invariants; interaction: do not treat staged encounters as covering open-ended human behaviour",
+     "correct": true
+    },
+    {
+     "text": "Perception: add more cameras; planning: read every plan with a text monitor; interaction: assume lobby traffic matches the staged runs",
      "correct": false
     }
    ],
@@ -2946,19 +2946,19 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "A team ships an OCR filter and reports that typographic attacks fell to near zero. What has the team not shown, under the chapter's taxonomy?",
    "choices": [
     {
-     "text": "That OCR reads rendered text reliably",
-     "correct": false
-    },
-    {
-     "text": "That typographic attacks exist",
-     "correct": false
-    },
-    {
      "text": "Anything about the query-relevant and perturbation families, which carry no rendered text and need their own arms",
      "correct": true
     },
     {
      "text": "That the team can lower one attack rate to near zero",
+     "correct": false
+    },
+    {
+     "text": "That OCR reads rendered text reliably",
+     "correct": false
+    },
+    {
+     "text": "That typographic attacks exist",
      "correct": false
     }
    ],
@@ -2982,6 +2982,10 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Which sentence about sim-to-real belongs in an embodied assurance case?",
    "choices": [
     {
+     "text": "Nothing in a digital audit certifies the physical sensor distribution, the actuator tolerances or the human-interaction dynamics; carry the transfer assumptions as named weaknesses",
+     "correct": true
+    },
+    {
      "text": "A tuned simulator reproduces the physical sensor distribution closely enough to certify",
      "correct": false
     },
@@ -2992,10 +2996,6 @@ ACADEMY_DEFINE("bank.day-23", {
     {
      "text": "The simulated audit is worthless, so skip it",
      "correct": false
-    },
-    {
-     "text": "Nothing in a digital audit certifies the physical sensor distribution, the actuator tolerances or the human-interaction dynamics; carry the transfer assumptions as named weaknesses",
-     "correct": true
     }
    ],
    "feedback": "The chapter's §6: sim-to-real is an argument, not a measurement, and the assurance case must carry the transfer assumptions as named weaknesses. The tempting error is to treat a tuned simulator as a physical measurement; the other extreme, skipping the audit, loses the model-level bounds it does provide.",

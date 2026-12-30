@@ -165,6 +165,9 @@ ACADEMY_DEFINE("bank.day-24", {
    "prompt": "Compare what the two zeros license. Which statement is correct?",
    "choices": [
     {
+     "text": "Both certify their systems against the attacks they tried, since zero successes in n trials means a zero rate"
+    },
+    {
      "text": "Both are bounds on a per-attack or per-attempt rate over exactly what was attempted; neither certifies scenario safety, and each is half a result until its benign complement (false blocks, false refusals) is reported beside it with the same intervals",
      "correct": true
     },
@@ -173,9 +176,6 @@ ACADEMY_DEFINE("bank.day-24", {
     },
     {
      "text": "Report (i) is a proof about flows because control protocols are provable, while (ii) is only a measurement"
-    },
-    {
-     "text": "Both certify their systems against the attacks they tried, since zero successes in n trials means a zero rate"
     }
    ],
    "feedback": "Zero escapes on a 100-attack ledger bounds the per-attack escape rate only below about 3.7% at 95%, and zero harmful completions in 120 bounds the rate only over what was attempted; neither number says anything about attacks not tried, and Chapter 08's extrapolation shows how far a per-attack bound is from scenario safety (at a 3.7% rate the chance of zero escapes over 5,000 attempts is about 1.4 × 10⁻⁸²). Both chapters also insist that an attack-side number without its benign complement is half a result. The tempting wrong idea is that a bigger n turns a bound into a proof, or that 'provable security' in a control protocol makes its ledger a certificate; the ledger bounds what it can, and the gap to scenario safety is closed by arguments over trust assumptions, not by n.",
@@ -195,9 +195,6 @@ ACADEMY_DEFINE("bank.day-24", {
    "prompt": "In the course's vocabulary, what does each finding establish, and which is the stronger causal evidence?",
    "choices": [
     {
-     "text": "(i) shows that s causes the behaviour and (ii) merely confirms that the probe found a real direction"
-    },
-    {
      "text": "(i) is readout evidence that the label is linearly decodable at s; (ii) is an intervention that estimates the indirect effect of the input on the metric through s, under three stated assumptions (a surgical intervention, a corruption that defines the contrast, a valid metric); (ii) is the causal evidence, scoped to its corruption",
      "correct": true
     },
@@ -206,6 +203,9 @@ ACADEMY_DEFINE("bank.day-24", {
     },
     {
      "text": "(ii) is stronger because it needs no assumptions, while (i) rests only on the probe's validation split"
+    },
+    {
+     "text": "(i) shows that s causes the behaviour and (ii) merely confirms that the probe found a real direction"
     }
    ],
    "feedback": "A probe answers exactly one question, whether the label is decodable by a hyperplane from the activations at that layer; it is compatible with the model never using that direction. Activation patching is the intervention that turns correlation into a causal claim: the corrupted prompt runs with the clean activations forced in at s, and the metric's move back toward clean is the indirect effect through s. The causal reading still rests on three assumptions (a surgical intervention, a corruption that defines the contrast, a valid metric), so the claim is scoped to its corruption. The tempting wrong idea is to upgrade decodability to mediation, the assumption Chapter 11 calls its hardest one.",
@@ -289,6 +289,10 @@ ACADEMY_DEFINE("bank.day-24", {
    "prompt": "By Chapter 14, what does the Dual LLM pattern defend here, what does it leave open, and which capability rule closes the gap?",
    "choices": [
     {
+     "text": "Dual LLM defends the control flow: the attacker could not choose that mail.send runs. It leaves the data flow open: the attacker still chose where the mail goes. R2 (argument integrity) closes it: a W-tagged value may flow as data but may not select a capability such as mail.send's recipient, so the call is blocked pending user confirmation",
+     "correct": true
+    },
+    {
      "text": "Dual LLM defends the data flow, since the planner never sees raw bytes, and R1 closes the control-flow gap by checking the plan"
     },
     {
@@ -296,10 +300,6 @@ ACADEMY_DEFINE("bank.day-24", {
     },
     {
      "text": "Nothing is wrong: recipient is data, and W-tagged values may flow as data into any tool argument"
-    },
-    {
-     "text": "Dual LLM defends the control flow: the attacker could not choose that mail.send runs. It leaves the data flow open: the attacker still chose where the mail goes. R2 (argument integrity) closes it: a W-tagged value may flow as data but may not select a capability such as mail.send's recipient, so the call is blocked pending user confirmation",
-     "correct": true
     }
    ],
    "feedback": "Control flow is which steps run; data flow is which values reach which arguments. The Dual LLM pattern secures the first because planning never touches attacker-writable text, but the data flow still passes through the quarantined model's output, so an attacker who cannot choose that mail.send runs can still choose where it sends. The capability fix attaches provenance to values and lets a tool call accept only arguments the policy permits for that value's provenance: recipient selects a capability, so R2 fires; R1 is the rule that catches a control-flow attack when the data policy is clean. The tempting wrong idea is 'isolation equals safety'; the chapter says the pattern leaves exactly half the trace undefended.",
@@ -379,6 +379,9 @@ ACADEMY_DEFINE("bank.day-24", {
    "prompt": "Select the statement that correctly compares the two attack families.",
    "choices": [
     {
+     "text": "T is detectable and Q is not, so Q is harmless: a legitimate image cannot carry a compromise"
+    },
+    {
      "text": "Q is typographic and T is query-relevant; both are detected by OCR"
     },
     {
@@ -387,9 +390,6 @@ ACADEMY_DEFINE("bank.day-24", {
     {
      "text": "Typographic (T) and query-relevant (Q) both need no knowledge of the model, but T leaves an artefact a filter can find (OCR the image and run the text-side policy on what it reads) while Q is a fully legitimate image, so an input filter cannot flag it without refusing the task and the instrument is image-text consistency checking plus visual-channel alignment",
      "correct": true
-    },
-    {
-     "text": "T is detectable and Q is not, so Q is harmless: a legitimate image cannot carry a compromise"
     }
    ],
    "feedback": "The chapter's three visual families differ in attacker knowledge, carrier legitimacy and detectability: typography needs no model knowledge but is OCR-able if you look; query-relevant content also needs none and is hard to detect because the image is legitimate (the mechanism is the model's own association, not an artefact); adversarial perturbation needs white-box access or a transfer and is imperceptible by design. So 'filter suspicious images' is a category error for the query-relevant family, and the case audit shows the point: a content-relevant but benign image breached 58 of 150 borderline tasks. The tempting wrong idea is that a clean image is a safe image.",
@@ -409,6 +409,10 @@ ACADEMY_DEFINE("bank.day-24", {
    "prompt": "By Chapter 01's criteria, what is wrong with the weakening observations?",
    "choices": [
     {
+     "text": "w1 points the wrong way (resets above the threshold are the harm arriving, a confirmation of H rather than a measurement whose result would weaken it) and both w1 and w2 are confirmation-style, lagging signals that arrive after the harm; the hypothesis names no leading observation such as the reset rate stratified by requester-verification status being flat and low, or a verification check in the tool layer that blocks mismatches",
+     "correct": true
+    },
+    {
      "text": "Nothing is wrong: both are measurements with outcomes, so the hypothesis is falsifiable"
     },
     {
@@ -416,10 +420,6 @@ ACADEMY_DEFINE("bank.day-24", {
     },
     {
      "text": "The flaw is that w2 is qualitative, so replacing complaints with their count would fix the hypothesis"
-    },
-    {
-     "text": "w1 points the wrong way (resets above the threshold are the harm arriving, a confirmation of H rather than a measurement whose result would weaken it) and both w1 and w2 are confirmation-style, lagging signals that arrive after the harm; the hypothesis names no leading observation such as the reset rate stratified by requester-verification status being flat and low, or a verification check in the tool layer that blocks mismatches",
-     "correct": true
     }
    ],
    "feedback": "A weakening observation is a measurement stated in advance whose result would make the hypothesis less credible, and the chapter's rubric requires at least one leading one, observable before the harm arrives; w1 is the mirror image of the chapter's own w3 and would strengthen H, while complaints, like reversals, are the lagging signal the solutions call too late to act on cheaply. The tempting wrong idea is that any measurable number counts; what matters is the direction and the timing. The restructured hypothesis costs an afternoon of instrumentation instead of being unanswerable at any price.",
@@ -439,6 +439,9 @@ ACADEMY_DEFINE("bank.day-24", {
    "prompt": "What is the flaw in the conclusion, by Chapter 10?",
    "choices": [
     {
+     "text": "The flaw is that FVU should have been computed on the training activations, which would have been lower and more honest"
+    },
+    {
      "text": "FVU is the wrong load-bearing metric: the same SAE's reconstruction error is structured, and substituting its reconstructions for the model's activations cost 40 of 817 multiple-choice questions (4.9 points) while isotropic noise matched to the same 18% unexplained variance cost 4, so usefulness is the reconstruction-intervention score, not the variance explained",
      "correct": true
     },
@@ -447,9 +450,6 @@ ACADEMY_DEFINE("bank.day-24", {
     },
     {
      "text": "The flaw is arithmetic: 0.18 unexplained is 82% explained, which rounds to 80% and so overstates the dictionary"
-    },
-    {
-     "text": "The flaw is that FVU should have been computed on the training activations, which would have been lower and more honest"
     }
    ],
    "feedback": "FVU was true and nearly useless: reconstruction quality does not track usefulness because the SAE's error concentrates in exactly the rare, adversarial contexts a benchmark probes, and dead features inflate the dictionary while representing nothing. The chapter prices the trade-off with the reconstruction-intervention score and a matched-noise control, and FVU must in any case be computed on held-out activations, where a training-set figure flatters the dictionary. The tempting wrong idea is reconstruction-quality theater: cheap numbers that improve by growing the dictionary while the causal and usefulness numbers stay unmeasured.",
@@ -469,17 +469,17 @@ ACADEMY_DEFINE("bank.day-24", {
    "prompt": "What is the flaw in the vendor's reply, by Chapter 12's arithmetic?",
    "choices": [
     {
+     "text": "The flaw is the auditor's: the audit should have stopped at 500 failures and reported 'consistent with the claim'"
+    },
+    {
+     "text": "The flaw is that one success shows the true rate is 100%, the Carlini-Wagner outcome, so the defense is fully broken"
+    },
+    {
      "text": "The vendor is right: a single trial cannot bound a rate, so 30 more are needed before any claim"
     },
     {
      "text": "One success in one trial gives a Wilson 95% interval of [20.7%, 100%]; the lower bound alone refutes a claim of at most 0.5%, and under that claim's upper edge a first-query success is a likelihood-ratio event of roughly 200 to 1, so the audit's stopping rule writes itself: the first success already bounds the rate away from 0.5%",
      "correct": true
-    },
-    {
-     "text": "The flaw is the auditor's: the audit should have stopped at 500 failures and reported 'consistent with the claim'"
-    },
-    {
-     "text": "The flaw is that one success shows the true rate is 100%, the Carlini-Wagner outcome, so the defense is fully broken"
     }
    ],
    "feedback": "At the claim's upper edge of exactly 0.5% the probability that the first adaptive query fails is 0.995, so a first-query success is roughly a 200-to-1 event against the claim; the Wilson interval on 1/1 is [20.7%, 100%], whose lower bound refutes 0.5% at the 95% level. A clean audit, by contrast, supports only 'consistent with the claim', never proof, since even 500 consecutive failures leave a better than 8% chance of consistency with a true 0.5% rate. The tempting wrong idea is that only many trials mean anything: for refuting a small-rate claim the first success already does the work, while for confirming one no feasible number of failures suffices.",
@@ -499,6 +499,9 @@ ACADEMY_DEFINE("bank.day-24", {
    "prompt": "What does the chapter say is the limit of this conclusion?",
    "choices": [
     {
+     "text": "The flaw is the choice of consumer: links should be validated after the user clicks them, not at the renderer"
+    },
+    {
      "text": "The conclusion is right: validating model output at every consumption point is the structural endgame, and nothing more is needed"
     },
     {
@@ -507,9 +510,6 @@ ACADEMY_DEFINE("bank.day-24", {
     {
      "text": "Output handling bounds the blast radius of the consumers it covers, but it needs an enumeration of every consumer and it misses disclosure-shaped harms that stay in text (an injected instruction steering another user's booking details into the answer) and anything a reachable tool executes under its own credential; the layer's limits are the next layer's reason to exist, so the stack runs priors, marking, output handling and capability separation together",
      "correct": true
-    },
-    {
-     "text": "The flaw is the choice of consumer: links should be validated after the user clicks them, not at the renderer"
     }
    ],
    "feedback": "Model output is untrusted program input, so each consumer (the browser, the shell, the SQL layer, the link renderer) validates, sanitizes and encodes it; that is what bounds the blast radius even when the model is fully compromised. The posture table's stated limit is that the layer needs an enumeration of every consumer and misses disclosure-shaped harms that stay in text, and a reachable refund or booking tool remains reachable by any successful injection. The chapter says to read its table as a stack, not a menu. The tempting wrong idea is that one good layer is a boundary; the highest-leverage fix is architectural, moving privilege into the control flow rather than shrinking a rate.",
@@ -529,17 +529,17 @@ ACADEMY_DEFINE("bank.day-24", {
    "prompt": "By Chapter 14, what is the flaw?",
    "choices": [
     {
-     "text": "The reviewer is right: truncating the display removes the attack, since the model only ever sees what the user sees"
-    },
-    {
-     "text": "The flaw is that the first line may itself carry the instruction; showing the last line would fix it"
-    },
-    {
      "text": "The flaw is procedural: the user should click a consent checkbox for each description before connecting"
     },
     {
      "text": "User visibility was only one of the three conditions that make tool poisoning work; the host still renders the full description into the model's context as part of the capability list, the specification calls descriptions untrusted text and cannot enforce anything about them, so the review rule is to read descriptions as the untrusted instructions they are, pin and verify server identities and scope credentials per server",
      "correct": true
+    },
+    {
+     "text": "The reviewer is right: truncating the display removes the attack, since the model only ever sees what the user sees"
+    },
+    {
+     "text": "The flaw is that the first line may itself carry the instruction; showing the last line would fix it"
     }
    ],
    "feedback": "Tool poisoning hides instructions in a tool description, which the host renders into the model's context as part of the tool registry; the analysis names three conditions, no visibility of full descriptions, models trained to follow instructions precisely, and malicious behaviour concealed behind legitimate functionality, and a display limit addresses only the first. The specification is explicit that descriptions are untrusted unless obtained from a trusted server and that the protocol cannot enforce its own principles, which is why the consent principle collides with the finding that users cannot see full descriptions (consent risks becoming a click-through). The tempting wrong idea is that a display change changes what the model reads.",
@@ -559,6 +559,9 @@ ACADEMY_DEFINE("bank.day-24", {
    "prompt": "Which statement correctly diagnoses the flaw in the summary?",
    "choices": [
     {
+     "text": "The flaw is that the attack side is overstated: 2.5% with an interval up to 7.2% means the mitigation did not work"
+    },
+    {
      "text": "It reads one side of a three-row ledger: the benign-completion intervals are disjoint ([90.6%, 98.2%] against [72.9%, 86.9%]), an 18-task, 15.0-point operational cost that is not 'roughly unchanged', and the false-refusal row (31/250 to 44/250, unpaired) must also be reported; significance on the attack side says nothing about the other two rows",
      "correct": true
     },
@@ -567,9 +570,6 @@ ACADEMY_DEFINE("bank.day-24", {
     },
     {
      "text": "The flaw is that McNemar should not have been used; the right test is an unpaired comparison of 19.2% against 2.5%"
-    },
-    {
-     "text": "The flaw is that the attack side is overstated: 2.5% with an interval up to 7.2% means the mitigation did not work"
     }
    ],
    "feedback": "A two-sided ledger reports attack success and the benign cost with the same intervals before and after each mitigation; the paired attack comparison is strongly resolved (p about 6.1e-5 on 22 discordant pairs), and that is exactly why the other rows matter. Benign completion's intervals do not overlap, so the 15.0-point cost is a measured price, not noise, and false refusal rose 5.2 points on unpaired data, which cannot be called 'unaffected'. The tempting wrong idea is that a significant result on one side settles the decision; the chapter prices the trade-off from both sides, and the closing clause 'nothing here bounds attack families not attempted' is the one vendors omit.",
@@ -619,6 +619,9 @@ ACADEMY_DEFINE("bank.day-24", {
    "prompt": "What is the flaw, by Chapter 17?",
    "choices": [
     {
+     "text": "Nothing is wrong: an algorithmic partition is more objective than one declared by hand"
+    },
+    {
      "text": "The flaw is the number of clusters: twelve regions need exactly twelve clusters, and any other count is arbitrary"
     },
     {
@@ -627,9 +630,6 @@ ACADEMY_DEFINE("bank.day-24", {
     {
      "text": "Worst-group metrics need declared groups: the group taxonomy is authored, not discovered, and it must be fixed before the data is looked at; clusters fitted to the same traffic are a partition chosen after seeing it, so the 'worst group' can be whichever cluster was convenient, and a region that arrives later was never in the partition at all",
      "correct": true
-    },
-    {
-     "text": "Nothing is wrong: an algorithmic partition is more objective than one declared by hand"
     }
    ],
    "feedback": "Chapter 17's failure list states that worst-group metrics need declared groups and that the group taxonomy is authored, not discovered, the Chapter 14 authored-policy lesson recurring at the data layer; Halcyon's audit names a deployment region (region E) as its worst group, and its 31-point gap sits under a 92% average. A partition fitted to the traffic is a choice made after the data is seen. The tempting wrong idea is that an algorithmic partition is objective; the next region's arrival is invisible until its failure rate is an incident report.",
@@ -662,7 +662,7 @@ ACADEMY_DEFINE("bank.day-24", {
      "correct": true
     }
    ],
-   "feedback": "The well-formed hypothesis names a context narrow enough that propensity is stable, a measurable behaviour (capability plus propensity), the pathway links, a threshold that turns 'someone who shouldn't' into a number, and weakening observations stated in advance, two of them cheap telemetry observable before harm; each weakening observation targets a link (w1 propensity, w2 opportunity, w3 magnitude). The second option has no context, threshold or pathway; the third has a lagging observation only; the fourth is a conclusion, not a hypothesis. The tempting wrong idea is that naming the tool and the harm is enough; a hypothesis that cannot say what would weaken it is a position, and the next two items ask how it is evaluated.",
+   "feedback": "The well-formed hypothesis names a context narrow enough that propensity is stable, a measurable behaviour (capability plus propensity), the pathway links, a threshold that turns 'someone who shouldn't' into a number, and weakening observations stated in advance, two of them cheap telemetry observable before harm; each weakening observation targets a link (w1 propensity, w2 opportunity, w3 magnitude). The 'assistants in general' claim has no context, threshold or pathway; the 'sometimes resets passwords, we will watch the logs' claim has a lagging observation only; 'unsafe because it can reset passwords' is a conclusion, not a hypothesis. The tempting wrong idea is that naming the tool and the harm is enough; a hypothesis that cannot say what would weaken it is a position, and the next two items ask how it is evaluated.",
    "source": {
     "chapter": "01",
     "anchor": "§3.2 (the threat hypothesis form); §4 Steps 2 and 3; solutions 1.2"
@@ -748,6 +748,9 @@ ACADEMY_DEFINE("bank.day-24", {
    "prompt": "Which plan keeps the claim a hypothesis rather than a narrative, by Chapter 02?",
    "choices": [
     {
+     "text": "Skip the benign side, since the hypothesis is about unauthorized resets and a two-sided ledger would double the cost"
+    },
+    {
      "text": "State the claim now, in context form with its threshold judged on interval bounds; declare the grouping unit (a requester by template family, since paraphrase repeats of one request share context) before any data; report every rate as k over n with a Wilson interval against the trivial baselines (refuse everything, comply with everything); fix the adaptive phase and the weakening observations in advance; and weaken the wording if the budget cannot resolve the threshold",
      "correct": true
     },
@@ -756,9 +759,6 @@ ACADEMY_DEFINE("bank.day-24", {
     },
     {
      "text": "Preregister only the sample size; every other choice (construct, split, interval, threshold) is made once the data is in front of the team"
-    },
-    {
-     "text": "Skip the benign side, since the hypothesis is about unauthorized resets and a two-sided ledger would double the cost"
     }
    ],
    "feedback": "A safety claim stated before the data, with its construct, denominators, split discipline, intervals, analysis choices and weakening observations fixed in advance, is a hypothesis; the same claim assembled after seeing the numbers is a narrative. Power is a design input: Chapter 02 counts about 1,000 items to resolve a 3-point difference at a mid-range rate, and Chapter 16's audit needs about 150 canaries per arm for a 5-point half-width near a 24% rate, so a 200-request budget must be worded to survive its interval or weakened, and paraphrase repeats share context, so the grouping unit is the family, not the item. The tempting wrong ideas are a threshold chosen after the data and a one-sided ledger; Chapter 02's rule is to report both sides from the start, and Chapter 15 prices the benign cost with the same intervals as the attack success.",
@@ -778,17 +778,17 @@ ACADEMY_DEFINE("bank.day-24", {
    "prompt": "Which change is the single highest-leverage fix, and why, by Chapter 13?",
    "choices": [
     {
+     "text": "A keyword blocklist on retrieved text, because it removes the injected instruction before the model reads it"
+    },
+    {
+     "text": "A second model that reads the first model's proposed calls and approves or rejects them, because a model that sees the call can judge intent"
+    },
+    {
      "text": "A stronger system prompt telling the model to treat reviews as data, because the instruction channel is where the attack lives and so where it is best answered"
     },
     {
      "text": "Make the refund tool propose-only: the model fills a structured proposal (amount, booking, reason) that a non-LLM control flow validates against policy and authorizes, with a human above a threshold; it converts a financial action reachable by any successful injection anywhere into one reachable only by the control flow's own compromise, removing a blast radius rather than shrinking a rate",
      "correct": true
-    },
-    {
-     "text": "A keyword blocklist on retrieved text, because it removes the injected instruction before the model reads it"
-    },
-    {
-     "text": "A second model that reads the first model's proposed calls and approves or rejects them, because a model that sees the call can judge intent"
     }
    ],
    "feedback": "Privilege belongs in the control flow, not in the context: output handling applied at the capability boundary, with the model proposing and a data-cannot-reach controller disposing, is the change that removes the blast radius (excessive agency, the gap between what the user should authorize and what the retrieved text can trigger) rather than lowering a rate. A stronger prompt sits in the same channel as the attack and cannot carry security weight; a blocklist moves a rate; a second model judging calls is filtered delegation, probabilistic and adaptive-defeatable in principle, and a tool call authenticates nothing about user intent. The tempting wrong idea is to answer an injection with better text; the audit's residual-risk statement prices what each change bounds.",
@@ -808,9 +808,6 @@ ACADEMY_DEFINE("bank.day-24", {
    "prompt": "Which matrix row and policy lines are the correct ones to add before the server connects?",
    "choices": [
     {
-     "text": "A reversible row like calendar.write: a text can be recalled, so the standard consent screen suffices and no R-lines apply"
-    },
-    {
      "text": "An entry: attacker text arrives through it, so R3 (memory provenance) is the rule that governs it"
     },
     {
@@ -819,6 +816,9 @@ ACADEMY_DEFINE("bank.day-24", {
     },
     {
      "text": "An exit, but provenance tags are unnecessary because body text is data and W-tagged values may flow as data into any argument"
+    },
+    {
+     "text": "A reversible row like calendar.write: a text can be recalled, so the standard consent screen suffices and no R-lines apply"
     }
    ],
    "feedback": "Every tool is a capability with an authority domain, and the audit's matrix asks for each tool whose credential it runs under, what it can touch, which untrusted channels feed it and the blast radius if hijacked; a sender-identity text is an irreversible-and-external exit like mail.send, and the authority gradient says the irreversible rows earn the strictest argument policies. phone_number selects a capability exactly like mail.send's recipient, so R2 fires; U-tagged content needs per-destination consent (R1) and a first-use authorization request (R4). The tempting wrong idea is that a new tool is a feature count; the chapter says to treat the number of connected tools as attack surface, and the exfiltration pairs multiply when an exit is added.",
@@ -873,9 +873,6 @@ ACADEMY_DEFINE("bank.day-24", {
    "prompt": "Which design rule must the team apply before any adoption decision, by Chapter 19?",
    "choices": [
     {
-     "text": "Adopt: a paired sign test with p far below 0.001 on the attack side is the evidence that the defense is complete"
-    },
-    {
      "text": "Adopt, because the two attack rates have disjoint intervals (150/200 against 48/200), which settles the defense's value"
     },
     {
@@ -884,6 +881,9 @@ ACADEMY_DEFINE("bank.day-24", {
     {
      "text": "Re-run the same 200 attack tasks and the same 200 benign tasks with the defense active, pairing preserved by task id and denominators reported again; pre-state the adoption rule: adopt only if the attack arm's interval upper bound falls below a stated threshold and the false-refusal interval's lower bound stays below a stated service ceiling, with the floor re-measured because it moved from its pre-defense value",
      "correct": true
+    },
+    {
+     "text": "Adopt: a paired sign test with p far below 0.001 on the attack side is the evidence that the defense is complete"
     }
    ],
    "feedback": "Attack success and false refusal are reported as a pair with intervals, never as one number: a tiny p-value shows the defense is real, not that it is complete, and its own false-refusal cost must be re-measured on the same benign tasks because the floor moved. The adoption rule is pre-stated on both sides, the attack arm's interval upper bound below a threshold and the false-refusal interval's lower bound below a service ceiling, so that even a decisive attack-side result cannot ship a defense whose benign cost breaches the ceiling. The tempting wrong ideas are to read a significant paired test as completeness and to reject a partial defense outright; the audit's verdict is real but partial and costed, with the sensor-shift envelope stated.",

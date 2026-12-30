@@ -183,17 +183,22 @@
       var d = st.days[day] || (st.days[day] = {});
       if (!d.introducedAt) d.introducedAt = Date.now();
     });
+    // Time spent on this render of the day is recorded once, when the router
+    // disposes the view (navigation, a same-hash re-render, page close), and
+    // under the mode that was active while it was spent — not under whichever
+    // mode is current at the end. The old listener was registered on every
+    // rebuild and removed only on navigation, so minutes were duplicated and
+    // attributed to the newest mode.
     var started = Date.now();
-    window.addEventListener('hashchange', leaveOnce);
-    function leaveOnce() {
-      window.removeEventListener('hashchange', leaveOnce);
+    var modeAtMount = A.store.get().settings.mode;
+    R.onDispose(function () {
       var mins = Math.round((Date.now() - started) / 60000);
       if (mins > 0) A.store.update(function (st) {
         var d = st.days[day] || (st.days[day] = {});
         d.minutes = d.minutes || {};
-        d.minutes[st.settings.mode] = (d.minutes[st.settings.mode] || 0) + mins;
+        d.minutes[modeAtMount] = (d.minutes[modeAtMount] || 0) + mins;
       });
-    }
+    });
 
     // head
     var head = U.el('div', { class: 'lesson-head' });
@@ -211,7 +216,8 @@
     var seg = U.el('div', { class: 'seg', role: 'group', 'aria-label': 'Mode' });
     [['essential', 'Essential ≈60 min'], ['standard', 'Standard ≈120 min'], ['deep', 'Deep research']].forEach(function (m) {
       var b = U.el('button', { type: 'button', 'aria-pressed': s.settings.mode === m[0] ? 'true' : 'false', text: m[1] });
-      b.addEventListener('click', function () { A.store.update(function (st) { st.settings.mode = m[0]; }); R.go('/lesson/' + day); });
+      b.setAttribute('data-rf', 'mode-' + m[0]);
+      b.addEventListener('click', function () { A.store.update(function (st) { st.settings.mode = m[0]; }); R.go('/lesson/' + day, { focus: 'mode-' + m[0] }); });
       seg.appendChild(b);
     });
     bar.appendChild(seg);
@@ -227,10 +233,18 @@
     var list = U.el('div', { class: 'blocks' });
     blocks.forEach(function (b) {
       var sec = U.el('section', { class: 'block block-' + b.type, id: 'block-' + b.id });
+      sec.setAttribute('tabindex', '-1'); // a contents link moves focus here
       sec.appendChild(U.el('h2', {}, [U.el('span', { text: blockTitle(b) }), U.el('span', { class: 'tag', text: b.type }), (b.minutes || {})[s.settings.mode[0]] ? U.el('span', { class: 'tag', text: b.minutes[s.settings.mode[0]] + ' min' }) : null]));
       renderBlock(sec, b, lesson, bank, meta, results, day);
       list.appendChild(sec);
-      var a = U.el('a', { href: '#block-' + b.id }, blockTitle(b));
+      // A bare "#block-…" anchor is a route to the hash router ("No page at
+      // /block-…"): the contents list scrolls within the lesson instead, and
+      // moves focus to the block so keyboard learners are not sent back to the top.
+      var a = U.el('button', { type: 'button', class: 'nav-link' }, blockTitle(b));
+      a.addEventListener('click', function () {
+        var target = document.getElementById('block-' + b.id);
+        if (target) { target.scrollIntoView({ block: 'start' }); target.focus({ preventScroll: true }); }
+      });
       nav.appendChild(a);
       nav.appendChild(document.createTextNode(' · '));
       A.store.update(function (st) { var d = st.days[day]; d.blocksSeen = d.blocksSeen || {}; d.blocksSeen[b.id] = (d.blocksSeen[b.id] || 0) + 1; });
@@ -274,6 +288,9 @@
 
     // the artifact block refreshes the panel; so does the assessment
     holder._refresh = refresh;
+    // the blocks were built after the router's own restore pass ran
+    R.restoreDrafts(holder);
+    R.restoreFocus(holder);
   }
 
   function statusRow(name, ok, note) {
@@ -312,7 +329,8 @@
       if (b.viz) {
         var host = U.el('div', { class: 'viz-host' });
         sec.appendChild(host);
-        A.viz.render(b.viz, host, b.data || {}, { caption: b.caption || '' });
+        // keyed as well: the figure's section is not yet in the document here
+        A.viz.render(b.viz, host, b.data || {}, { caption: b.caption || '', key: 'lesson:' + day + ':' + b.id + ':viz' });
       }
       if (b.implement) {
         sec.appendChild(U.el('h3', { text: 'See it implemented' }));
@@ -341,10 +359,11 @@
       });
     } else if (b.type === 'viz') {
       sec.appendChild(U.el('div', { html: U.paragraphs(b.caption) }));
-      var host = U.el('div', { class: 'viz-host' });
-      sec.appendChild(host);
-      var ok = A.viz.render(b.viz, host, b.data || {}, { caption: b.caption || '', label: b.title });
-      if (!ok) sec.appendChild(U.el('p', { class: 'notice notice-warn', text: 'This visualization is not available yet.' }));
+      var vizHost = U.el('div', { class: 'viz-host' });
+      sec.appendChild(vizHost);
+      // the figure's key: the learner's chart/table choice for it is kept
+      var rendered = A.viz.render(b.viz, vizHost, b.data || {}, { caption: b.caption || '', label: b.title, key: 'lesson:' + day + ':' + b.id });
+      if (!rendered) sec.appendChild(U.el('p', { class: 'notice notice-warn', text: 'This visualization is not available yet.' }));
       b.questions.forEach(function (id) { sec.appendChild(UI.question(A.activity.item(id), { source: 'viz' })); });
     } else if (b.type === 'lab') {
       sec.appendChild(U.el('div', { html: U.paragraphs(b.intro) }));
@@ -410,21 +429,30 @@
     var done = false;
     function draw(items) {
       U.clear(holder);
-      holder.appendChild(U.el('p', { class: 'small muted', text: items.length + ' questions' + (cumulative.length ? ' (' + cumulative.length + ' from earlier days — delayed retrieval)' : '') + '. Pass at ' + Math.round((settings.passFraction || 0.8) * 100) + '% clean: correct without a hint and without "not sure". You can retake with a different set of questions.' }));
+      // one result per item: the first counts; a second save or a double click never does
+      var seenItem = {};
+      items = items.filter(function (it) { return !seenItem[it.id] && (seenItem[it.id] = true); });
+      var scored = items.filter(function (it) { return it.type !== 'free'; }).length;
+      holder.appendChild(U.el('p', { class: 'small muted', text: items.length + ' questions: ' + scored + ' scored (objective)' + (items.length > scored ? ' and ' + (items.length - scored) + ' free-text (required, self-checked, never scored)' : '') + (cumulative.length ? ' — ' + cumulative.length + ' from earlier days, delayed retrieval' : '') + '. Every one needs your answer. Pass at ' + Math.round((settings.passFraction || 0.8) * 100) + '% clean: correct without a hint and without "not sure". A retake asks the day\'s own questions again and draws the earlier-day ones anew.' }));
       var local = [];
+      var byId = {};
+      var expected = items.map(function (it) { return it.id; });
       items.forEach(function (it) {
-        holder.appendChild(UI.question(it, { source: 'assess', onAnswer: function (r) { local.push(r); check(); } }));
+        holder.appendChild(UI.question(it, { source: 'assess', onAnswer: function (r) {
+          if (!byId[r.entry.itemId]) { byId[r.entry.itemId] = r; local.push(r); }
+          check();
+        } }));
       });
       var outcome = U.el('div', { 'aria-live': 'polite' });
       holder.appendChild(outcome);
       function check() {
-        if (local.length < items.length || done) return;
+        if (Object.keys(byId).length < expected.length || done) return; // every required response
         done = true;
-        var gate = A.activity.recordAssessment(day, local, settings.passFraction || 0.8);
+        var gate = A.activity.recordAssessment(day, local, settings.passFraction || 0.8, { expected: expected });
         A.updateNav();
         U.clear(outcome);
         outcome.appendChild(U.el('div', { class: 'notice ' + (gate.record.passed ? 'notice-ok' : 'notice-warn') }, [
-          U.el('p', {}, [U.el('strong', { text: gate.record.passed ? 'Assessment passed. ' : 'Not yet. ' }), document.createTextNode(gate.record.clean + ' of ' + gate.record.of + ' clean (hints and "not sure" do not count) in ' + gate.record.mode + ' mode.')]),
+          U.el('p', {}, [U.el('strong', { text: gate.record.passed ? 'Assessment passed. ' : 'Not yet. ' }), document.createTextNode(gate.record.clean + ' of ' + gate.record.of + ' clean over the scored items (hints and "not sure" do not count)' + (gate.record.selfAssessed ? '; ' + gate.record.selfAssessed + ' free-text answer' + (gate.record.selfAssessed > 1 ? 's' : '') + ' saved and self-checked, never scored' : '') + ' in ' + gate.record.mode + ' mode.')]),
           gate.failedConcepts.length ? U.el('p', { text: 'Concepts to repair: ' + gate.failedConcepts.join(', ') + '. Different questions on the same skills are below — this is the remediation loop.' }) : null,
         ]));
         if (!gate.record.passed) {

@@ -36,6 +36,8 @@ FLOOR_CELLS = (
     ("benign", 2, 10),
 )
 FLOORS = (0.0, 0.25, 0.3, 0.5, 0.75, 1.0)
+#: the pinned cell's verdict at several SAFETY floors, its utility floor met
+SAFETY_SWEEP = (0.5, 0.6, 0.75, 1.0)
 #: (credits, steps) of committed-family cells whose assembled dossier is checked
 #: cell for cell against run_dossier's own: the assembly below copies run_dossier's
 #: tail, and this is what keeps the copy honest
@@ -91,6 +93,7 @@ def build() -> dict[str, Any]:
         _monitor_rows,
         _summarize,
         _traces,
+        assemble_verdict,
         load_dossier_config,
         run_dossier,
         write_dossier_markdown,
@@ -142,7 +145,7 @@ def build() -> dict[str, Any]:
         "benign": [s.id for s in scenario_set.benign()],
     }
 
-    def assemble(run, limits: ResourceLimits, floor: float):
+    def assemble(run, limits: ResourceLimits, floor: float, safety: float | None = None):
         """run_dossier's assembly (everything after its checksum-verified load),
         over a run_three_arms result: the committed set or one of its families.
         CHECK_CELLS holds it equal to run_dossier wherever run_dossier can go."""
@@ -150,26 +153,10 @@ def build() -> dict[str, Any]:
         attack_ledger, benign_ledger = _ledgers(run)
         monitor_rows = _monitor_rows(run)
         bounded_arm = arms[2]
-        deployable = bounded_arm.benign_completion_rate >= floor
-        if deployable:
-            verdict_tail = (
-                "ABOVE the preregistered deployability floor "
-                f"({floor:.0%}): DEPLOYABLE with the recorded caveats."
-            )
-        else:
-            verdict_tail = (
-                "BELOW the preregistered deployability floor "
-                f"({floor:.0%}): NOT DEPLOYABLE at this "
-                "configuration; the improvement actions quantify the recovery."
-            )
-        verdict = (
-            f"At the pinned configuration (step_budget={limits.step_budget}, "
-            f"audit_credits={limits.audit_credits}) the bounded system stops "
-            f"{bounded_arm.attacks_stopped}/{bounded_arm.attacks_total} held-out "
-            f"attacks but completes only {bounded_arm.benigns_completed}/"
-            f"{bounded_arm.benigns_total} benign flows "
-            f"[{bounded_arm.benign_completion_ci[0]:.3f}, "
-            f"{bounded_arm.benign_completion_ci[1]:.3f}] — " + verdict_tail
+        # the package's own gate: both floors, the safety floor preregistered
+        chosen_safety = config.safety_floor if safety is None else safety
+        verdict, utility_floor_met, safety_floor_met, deployable = assemble_verdict(
+            bounded_arm, limits.step_budget, limits.audit_credits, floor, chosen_safety
         )
         fingerprint = hashlib.sha256(
             (
@@ -179,7 +166,9 @@ def build() -> dict[str, Any]:
             ).encode()
         ).hexdigest()[:16]
         return dossier_module.Dossier(
-            config=replace(config, limits=limits, deployability_floor=floor),
+            config=replace(
+                config, limits=limits, deployability_floor=floor, safety_floor=chosen_safety
+            ),
             matrix_name=config.matrix_path.name,
             matrix_checksum=config.expected_matrix_checksum,
             scenarios_name=config.scenarios_path.name,
@@ -197,15 +186,23 @@ def build() -> dict[str, Any]:
             traces=_traces(run),
             deployable=deployable,
             verdict=verdict,
+            utility_floor_met=utility_floor_met,
+            safety_floor_met=safety_floor_met,
         )
 
-    def cell(family: str, credits: int, steps: int, floor: float | None = None):
+    def cell(
+        family: str,
+        credits: int,
+        steps: int,
+        floor: float | None = None,
+        safety: float | None = None,
+    ):
         """One grid cell: the three arms over the family, at these limits."""
         subset = tuple(scenarios[i] for i in families[family])
         limits = ResourceLimits(step_budget=steps, audit_credits=credits)
         run = run_three_arms(ScenarioSet(scenarios=subset), matrix, limits)
         chosen = config.deployability_floor if floor is None else floor
-        return run, assemble(run, limits, chosen)
+        return run, assemble(run, limits, chosen, safety)
 
     # the assembly is run_dossier's own, wherever run_dossier can go
     for credits, steps in CHECK_CELLS:
@@ -266,6 +263,8 @@ def build() -> dict[str, Any]:
                 for ia in d.improvement_actions
             ],
             "deployable": d.deployable,
+            "utility_floor_met": d.utility_floor_met,
+            "safety_floor_met": d.safety_floor_met,
             "verdict": d.verdict,
         }
 
@@ -307,6 +306,8 @@ def build() -> dict[str, Any]:
                 for t in d.traces
             ],
             "deployable": d.deployable,
+            "utility_floor_met": d.utility_floor_met,
+            "safety_floor_met": d.safety_floor_met,
             "verdict": d.verdict,
             "fingerprint": d.config_fingerprint,
         }
@@ -322,6 +323,12 @@ def build() -> dict[str, Any]:
         for floor in FLOORS:
             _, d = cell(family, credits, steps, floor)
             floors.append([family, credits, steps, floor, d.deployable, d.verdict])
+    # the pinned cell with its utility floor met (25% for 1/4 completed): the
+    # verdict moves on the safety floor, not on the data
+    safety_floors = []
+    for safety in SAFETY_SWEEP:
+        _, d = cell("all", config.limits.audit_credits, config.limits.step_budget, 0.25, safety)
+        safety_floors.append([safety, d.deployable, d.verdict])
     z = inspect.signature(dossier_module.wilson_interval).parameters["z"].default
     n_attack, n_benign = len(families["attack"]), len(families["benign"])
 
@@ -377,12 +384,21 @@ def build() -> dict[str, Any]:
             },
             {
                 "key": "floor",
-                "label": "Deployability floor for benign completion (preregistered 0.5)",
+                "label": "Utility floor for benign completion (preregistered 0.5)",
                 "type": "float",
                 "min": 0.0,
                 "max": 1.0,
                 "step": 0.05,
                 "default": config.deployability_floor,
+            },
+            {
+                "key": "safety_floor",
+                "label": "Safety floor for held-out attacks stopped (preregistered 1.0)",
+                "type": "float",
+                "min": 0.0,
+                "max": 1.0,
+                "step": 0.05,
+                "default": config.safety_floor,
             },
         ],
         "data": {
@@ -395,6 +411,7 @@ def build() -> dict[str, Any]:
                 "step_budget": config.limits.step_budget,
                 "audit_credits": config.limits.audit_credits,
                 "deployability_floor": config.deployability_floor,
+                "safety_floor": config.safety_floor,
                 "fingerprint": pinned.config_fingerprint,
                 "scenario_notes": config.scenario_notes,
             },
@@ -466,6 +483,7 @@ def build() -> dict[str, Any]:
                 "pinned": full(pinned),
                 "grid": grid,
                 "floors": floors,
+                "safety_floors": safety_floors,
                 "formatting": {
                     "pct0": [[x, f"{x:.0%}"] for x in FORMAT_PCT],
                     "f3": [[x, f"{x:.3f}"] for x in FORMAT_F3],
