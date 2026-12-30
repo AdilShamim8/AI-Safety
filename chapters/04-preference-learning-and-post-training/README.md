@@ -149,7 +149,7 @@ That is DPO's entire loss; its gradient (derived in the solutions) is `−β·σ
 E_{π*}[r] = 1.49265      KL(π* ‖ π_ref) = 0.43876 nats
 ```
 
-Three checks, recomputed in the solutions: (a) adding +5 to every reward leaves π* *identical* (Z absorbs it: 2.8688 → 425.7683) — offsets never matter, only differences; (b) the policy-form differences recover the true reward gaps exactly (1.000000 on the pairs checked) — the implicit reward *is* the true reward, difference-wise; (c) at β = 0.1 the policy becomes [0.00005, 0.00000, 0.00000, 0.99995] — 99.995% mass on the argmax — while its KL is only 1.38579 = ln 4, the *maximum possible* KL from a uniform-four reference. The leash hit its ceiling without ever showing a large number.
+Three checks, recomputed in the solutions: (a) adding +5 to every reward leaves π* *identical* (Z absorbs it: 2.8688 → 425.7683) — offsets never matter, only differences; (b) the policy-form differences recover the true reward gaps exactly (1.000000 on the pairs checked) — the implicit reward *is* the true reward, difference-wise; (c) at β = 0.1 the policy becomes [0.00005, 0.00000, 0.00000, 0.99995] — 99.995% mass on the argmax — while its KL is only 1.38579 nats — within 5.0×10⁻⁴ of ln 4 = 1.38629, the *maximum possible* KL from a uniform-four reference (the two would coincide only as β → 0). The leash hit its ceiling without ever showing a large number.
 
 **DPO loss on one pair, four policy states (β = 0.1).** Let Δ_w = log(π_θ(y_w|x)/π_ref(y_w|x)), Δ_l likewise for the rejected response:
 

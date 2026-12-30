@@ -1,6 +1,6 @@
 # P07 — Injection defense as a capability audit
 
-**Project status: `implemented`** (code + 41 dedicated tests, full
+**Project status: `implemented`** (code + 42 dedicated tests, full
 repository suite green; deterministic CPU-only paired runs over
 synthetic scripted scenarios; no model calls, no network, no live
 clients — the compute tier that would exercise a real agent runtime

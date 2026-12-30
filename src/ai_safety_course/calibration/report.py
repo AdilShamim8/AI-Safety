@@ -151,8 +151,9 @@ def _limitations_section(result: RunResult) -> list[str]:
         "property of the binning, not the instrument (the metrics tests "
         "pin the K-dependence).",
         "- Threshold operating points carry conditional rates whose "
-        "denominators move with tau; the Wilson intervals ride along and "
-        "small-n points are correspondingly wide.",
+        "denominators move with tau, with the counts behind them; this "
+        "package computes no interval on those rates (the reliability "
+        "bins above carry the Wilson intervals).",
         "",
     ]
 

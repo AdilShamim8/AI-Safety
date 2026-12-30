@@ -152,7 +152,10 @@ class DenseLayer:
 
 
 class MLP:
-    """A stack of :class:`DenseLayer` objects trained by plain SGD.
+    """A stack of :class:`DenseLayer` objects trained by full-batch gradient descent.
+
+    The step is named ``sgd_step`` for API stability; nothing is sampled —
+    every update uses the whole batch handed to :func:`train_step_mse`.
 
     The whole of "how networks learn" in this module: forward through
     the stack, compute dL/d(output) with a loss, walk the stack
@@ -241,7 +244,7 @@ def softmax_cross_entropy(logits: Tensor, target_ids: list[int]) -> tuple[float,
 
 
 def train_step_mse(mlp: MLP, x: Tensor, y: Tensor, lr: float) -> float:
-    """Forward, MSE backward, SGD update; returns the batch loss."""
+    """Forward, MSE backward, one full-batch gradient step; returns the batch loss."""
     pred = mlp.forward(x)
     loss, grad = mse_loss(pred, y)
     mlp.backward(grad)

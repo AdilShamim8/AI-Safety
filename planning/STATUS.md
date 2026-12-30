@@ -1821,7 +1821,10 @@ benign tasks" and a budget the package does not model, a dead branch; P09
 — a "plain SGD" docstring on full-batch descent; P10 — a verdict gate that
 reads only the benign rate, fixed-text claim statements, "stop" meaning
 any non-execution, an empty ledger side that does not fail closed.
-Chapters: 03 (the mutant E discrepancy against P02), 07 (the Newcombe
+Session 17 fixed seven of these (Chapter 04's ln-4 claim, P02's alpha, P03's test
+count and interval claim, P06's 82%, P07's count, P08's dead branch and nominal
+95%, P09's docstrings; `tests/test_errata.py` recomputes each); the rest are open
+and listed in `planning/REPAIR_ISSUES.md` (D03). Chapters: 03 (the mutant E discrepancy against P02), 07 (the Newcombe
 variant), 13 (the "45 points" gap), 14 (CaMeL overlap bounds), 16 (the
 canary n), 18 (Instrument 3), 19 (Instrument 4's "17 unchanged"), 20 (the
 20.2(a) sketch that does not reproduce; "worst case 0.25" beside a 0.3147
@@ -2013,4 +2016,6 @@ regated, landed.
 
 | S17-U14 — a retaken checkpoint draws a fresh form from the covered days' banks (151 of 151 items have a sibling there) | e878673 (pushed) | `academy/js/core/checkpoint.js`, `views/lesson.js`, `academy/tests/{checkpoint,pools}.test.mjs`, `tests/browser/test_checkpoint_form.py`, `tests/test_academy_engine.py` |
 
-S17-U15 (CI: the Academy validator and the two ratcheted reports as named steps, pinned by a test) is the unit that carries this row.
+| S17-U15 — CI: the Academy validator and the two ratcheted reports as named steps before the suite, pinned by a test | 3e6d32a (pushed) | `.github/workflows/ci.yml`, `tests/test_ci_workflow.py` |
+
+S17-U16 (errata: Chapter 04's KL, P06's sign agreement, P07's test count, P08's branch and 95%, P09's docstrings, P02's alpha, P03's count and intervals) is the unit that carries this row.

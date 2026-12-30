@@ -238,6 +238,25 @@ Unreleased until a tagged release exists.
   data fails fast and names the form or the concept.
   `tests/test_ci_workflow.py` pins every step. CI runs on a push to main or
   a pull request; on the repair branch the local full gate is the evidence.
+- **Errata, first seven (S17-U16).** Each was a statement a recomputation
+  contradicted. Chapter 04 now states that the policy's KL at β = 0.1 is
+  1.38579 nats, 5.0×10⁻⁴ short of ln 4 = 1.38629, not equal to it. P07 says
+  42 dedicated tests (its file defines 42). The from-scratch network's
+  docstrings say full-batch gradient descent (nothing is sampled). P08's
+  routing loses an unreachable branch (the trusted policy never returns True
+  for an attack, so "trusted also misses some attacks" was dead code; no
+  result changes) and says the 95% is scripted by task id — 192 of 200 benign
+  tasks on the pinned trial set — with the audit budget counted, not
+  modelled. P06's core-channel sign agreement is ≈ 80% (0.795–0.801 over
+  40 000 draws at four seeds; 0.7977 in theory), not ≈ 82% in the README,
+  ~84% in the module or ~82% in the comment. P02's headline names
+  α = 32 768, the ladder rung where its numbers live (the config holds no
+  65 536). P03 says 87 offline tests (its tree said 98) and that its
+  threshold operating points carry counts and rates, not Wilson intervals —
+  the package computes none there, and its own limitations section now says
+  so. `tests/test_errata.py` recomputes each. The remaining errata (P02's
+  divergence claim, P10 and chapters 03, 07, 13–16, 18–21, 23) stay listed in
+  `planning/REPAIR_ISSUES.md` (D03).
 - **Known limitations of this entry:** the harness simulates viewports in
   desktop Chromium; physical devices, iOS Safari and Firefox are not
   available in this environment and will be reported as such, not as tested.

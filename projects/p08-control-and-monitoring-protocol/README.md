@@ -19,8 +19,12 @@ protocols route the work differently, evaluated on **paired trials**
 1. **no_monitor** — untrusted output used directly;
 2. **simple_monitor** — flagged outputs halt;
 3. **defer_to_trusted** — flagged tasks route to a trusted policy
-   that catches every routed attack, completes 95% of routed benign
-   tasks, and spends the audit budget per execution.
+   that catches every routed attack and fails each benign task whose id is
+   a multiple of 20 — a scripted, nominal 95% completion (192 of 200 benign
+   tasks on the pinned trial set, where the attack sampling takes five of
+   the thirteen such ids), not a measured property of any system; each
+   trusted execution spends the audit budget (the package counts those
+   executions; Ch. 08's budget arithmetic is applied outside it).
 
 ## Pinned results (seed=9, deterministic; recomputed 2026-10-23)
 

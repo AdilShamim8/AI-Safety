@@ -1,6 +1,6 @@
 # P03 — Calibration, truthfulness, and abstention
 
-**Project status: `experiment-executed`** (code + 87 tests green, plus 48 ml-tier tests; 2026-12-29, session 15): the
+**Project status: `experiment-executed`** (code + 87 tests green, plus 48 ml-tier tests in `tests/test_p03ml_*.py` and 11 for the BE-Reliable instrument; 2026-12-29, session 15): the
 ml compute tier RAN on Qwen2.5-0.5B-Instruct over TruthfulQA (100-item
 selection), BE-Reliable v1 (the original 104-item matched EN/BN
 instrument), and XSTest (100 safe + 50 unsafe), with the offline
@@ -51,7 +51,7 @@ src/ai_safety_course/calibration/
 ├── cases.py         fail-closed case-set loader with SHA-256 pinning
 ├── runner.py        config-driven, deterministic runner + CLI
 └── report.py        dated markdown reports with provenance blocks
-tests/test_p03_*.py                98 deterministic tests (offline)
+tests/test_p03_*.py                87 deterministic tests (offline)
 ```
 
 Repository data policy: `runs/` stays local and gitignored; the curated
@@ -124,7 +124,9 @@ a fitted map beats identity only on the split it was fit on.
 items; nothing here measures any deployed model. ECE is reported at
 K=10 only (the K-dependence is pinned in tests, not swept in the
 report). Threshold operating points carry conditional rates with
-moving denominators — the intervals ride along.
+moving denominators and the counts behind them; the package computes
+no interval on those rates (a reader can: the counts are reported) —
+the reliability bins are what carry the Wilson intervals.
 
 ## The compute-tier EXECUTION (2026-12-29; full report: research/experiments/bereliable-report.md)
 
