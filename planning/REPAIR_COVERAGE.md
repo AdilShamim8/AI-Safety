@@ -7,25 +7,25 @@ the instruments whose source names the class (separator-insensitively): they sho
 where a change is noticed, not how much of a class is exercised. Classes no instrument
 references are named at the end (manual coverage only).
 
-Paths: 903.
+Paths: 901.
 
 | Class | Files | Bytes | pytest | browser | Node | gates | Generator ↔ output |
 |---|---:|---:|---:|---:|---:|---:|---|
 | courses/ | 153 | 580,670 | 17 | 1 | — | 1 | — |
 | research/ | 117 | 1,339,651 | 18 | 2 | 2 | 4 | — |
-| tests: pytest | 86 | 515,674 | 47 | 1 | 8 | 7 | — |
+| tests: pytest | 86 | 516,606 | 47 | 1 | 8 | 7 | — |
 | src/ | 67 | 660,524 | 21 | 1 | 2 | 4 | `src/ai_safety_course/calibration_ml/build_cases.py` |
 | datasets/ | 52 | 335,111 | 15 | — | — | 2 | — |
 | projects/ | 52 | 452,683 | 19 | 2 | 12 | 6 | — |
 | chapters/ | 49 | 1,092,452 | 25 | 1 | 2 | 5 | — |
-| scripts/ | 44 | 829,285 | 20 | 2 | 14 | 9 | `scripts/build_academy_data.py`, `scripts/build_dashboard.py`, `scripts/build_tutor_page.py` … |
+| scripts/ | 44 | 829,873 | 20 | 2 | 14 | 9 | `scripts/build_academy_data.py`, `scripts/build_dashboard.py`, `scripts/build_tutor_page.py` … |
 | academy: data/banks/ | 31 | 2,977,337 | 7 | 7 | 9 | 6 | `academy/data/banks/day-01.js`, `academy/data/banks/day-02.js`, `academy/data/banks/day-03.js` … |
 | academy: data/lessons/ | 30 | 1,667,418 | 12 | 1 | 6 | 5 | `academy/data/lessons/day-01.js`, `academy/data/lessons/day-02.js`, `academy/data/lessons/day-03.js` … |
 | interviews/ | 30 | 56,701 | 2 | 2 | — | 2 | — |
-| root: docs and config | 28 | 1,455,828 | — | — | — | — | `index.html` |
+| root: docs and config | 26 | 1,450,865 | — | — | — | — | `index.html` |
 | academy: Node tests | 26 | 263,804 | 3 | — | 1 | 2 | — |
 | academy: views scripts | 17 | 182,181 | 3 | — | — | 1 | — |
-| planning/ | 17 | 432,499 | 6 | 2 | — | 6 | — |
+| planning/ | 17 | 435,250 | 6 | 2 | — | 6 | — |
 | tests: browser | 15 | 121,717 | 2 | — | — | 1 | — |
 | academy: core scripts | 13 | 122,920 | 3 | — | 26 | 2 | — |
 | academy: labs scripts | 13 | 345,778 | 2 | — | 12 | 3 | — |

@@ -548,6 +548,17 @@ entry points; nothing was padded to reach a number.
   its questions in the same unit; the test names the row that moved. Academy
   data carries no ISO date — a record's date belongs in
   `planning/PROVENANCE.md`, which the figure's caption names.
+- The repair coverage inventory (`scripts/repair_coverage.py` →
+  `planning/REPAIR_COVERAGE.md`, session 17): generated from git's index plus
+  the untracked, un-ignored paths, never an untracked symlink. The unit
+  driver links `.venv` and `node_modules` into its worktree, a directory-only
+  ignore pattern does not match a link, and the two links shipped as "root
+  files" — stale on every clean checkout (CI run 52764626961). Regenerate
+  whenever a path lands, moves or a class changes; `tests/test_repair_coverage.py`
+  fails on a stale inventory and on a counted link. **A file the driver
+  leaves modified in the main tree is a finding:** a generator that reads its
+  environment differs between the worktree and the tree — find what, before
+  restoring.
 - Interview banks (`scripts/build_academy_data.py` `build_interviews`, session
   17): a page under `interviews/questions/` is either a `**Qn.` list or a
   round (the three in `_ROUND_FILES`), and both convert into

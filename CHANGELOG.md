@@ -376,19 +376,42 @@ Unreleased until a tagged release exists.
   merge (52704794814) — failed at "Install Chromium for the browser tests" in
   under a second — `ubuntu-latest` had moved to Ubuntu 26.04 and the pinned
   Playwright 1.57.0 does not support it — and every later step, the whole
-  test suite included, was skipped. The job now pins `runs-on: ubuntu-24.04`;
+  test suite included, was skipped. Both runs of that pull request failed
+  the same way: its own (52704769321) and its merge's (52704794814). The job
+  now pins `runs-on: ubuntu-24.04`;
   `tests/test_ci_workflow.py` (3) requires an explicit LTS that Playwright's
-  own registry names, red on the tree before. The units after U10 are not
-  live: `academy/tutor/` returns 404 on production. Measured on the deployed
+  own registry names, red on the tree before. At that merge the units after
+  U10 were not live: `academy/tutor/` returned 404 on production (the next
+  bullet made them live). Measured on the deployed
   site at 320, 390 and 1440 px: 90 figures per width, every label 12 px or
   larger, none clipped, no console error, every request to the site's own
   origin.
+- **Second merge, second red run — one test, found and fixed (S17-U27).**
+  The owner created and merged pull request #8 from the branch at U25
+  (`d2f31b8`) at 13:56Z; Pages built it at 13:57Z, so U11–U25 are live: 83 of
+  the 83 files the two merges changed are served byte for byte,
+  `academy/tutor/` answers 200, and at 320, 390 and 1440 px the deployed site
+  shows 91 figures per width with every label 12 px or larger, none clipped,
+  no console error, every request to the site's own origin. CI run
+  52764626961 with the pinned runner installed Chromium and passed the lint,
+  both audits, the Academy validator and the three ratcheted reports, then ran
+  the suite: 1 failed, 1,240 passed, 3 skipped (ruff and black skipped after
+  it). The one failure: the committed repair-coverage inventory counted the
+  unit driver's `.venv` and `node_modules` symlinks as two root files — a
+  directory-only ignore pattern does not match a link — so it was stale on
+  every clean checkout and fresh wherever the links are.
+  `scripts/repair_coverage.py` now never counts an untracked symlink,
+  `.gitignore` names the two without the slash, a test creates a link in the
+  root and refuses it (red on the tree before), and the inventory is
+  regenerated at 901 paths and verified fresh in a clean clone with and
+  without the links.
 - **Known limitations of this entry:** the harness simulates viewports in
   desktop Chromium; physical devices, iOS Safari and Firefox are not
   available in this environment and will be reported as such, not as tested.
-  The production URL was measured on 2026-12-30 (see the CI bullet): the first
-  ten units are live and CI-verified nowhere — the run that would verify them
-  failed before any gate ran; the later units are not live. The first 22
+  The production URL was measured on 2026-12-30 after each of the owner's two
+  merges: everything through U25 is live, and CI on GitHub has verified it
+  nowhere — three red runs for two causes, both fixed on the branch and
+  unverified there until a run is green. The first 22
   commits of the branch carry the sandbox's author
   identity (`Z User <z@container>`) — every push authenticated as the
   owner — and the closing unit is authored as `AdilShamim8`.

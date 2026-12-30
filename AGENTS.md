@@ -341,6 +341,17 @@ Six catches this session, each now an instrument or a written rule:
    names Ubuntu up to 24.04, and every step after the Chromium install was
    skipped. A moving label in a workflow is an unpinned dependency: the
    runner is pinned and held by a test that reads Playwright's own registry.
+5. **A file the driver leaves modified is a finding, not noise.** After every
+   unit the driver left `planning/REPAIR_COVERAGE.md` modified in the main
+   tree, and 26 times it was restored without a question. The difference was
+   the driver's own `.venv` and `node_modules` symlinks, which the inventory
+   counted because a directory-only ignore pattern does not match a link; the
+   committed inventory was stale on every clean checkout, and the first run
+   on one — CI, after the owner's second merge — failed on it while every
+   local gate had passed in the worktree where the links are. Rule: when a
+   regenerated file differs between the driver's worktree and the main tree,
+   a generator is reading its environment — find what it reads before
+   restoring the file.
 
 ## Session-5 lessons (2026-10-28)
 

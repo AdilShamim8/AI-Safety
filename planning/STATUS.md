@@ -2038,36 +2038,44 @@ regated, landed.
 
 | S17-U25 — the handoff regenerated over the final tree: main moved, its CI red, production measured | 6c045ba (pushed) | `CHANGELOG.md`, `planning/REPAIR_HANDOFF.md`, `planning/STATUS.md` |
 
-S17-U26 (the CI evidence corrected — two red runs, the pull request's and its merge's) is the unit that carries this row.
+| S17-U26 — the CI evidence corrected: two red runs, the pull request's and its merge's | 069d041 (pushed) | `.github/workflows/ci.yml`, `tests/test_ci_workflow.py`, `planning/REPAIR_ISSUES.md`, `planning/REPAIR_HANDOFF.md`, `planning/STATUS.md`, `CHANGELOG.md`, `MAINTENANCE.md`, `AGENTS.md` |
 
-**Standing at the close of session 17 (honest).** 26 units on the branch
-`academy-repair` over `ac4e42b` (U01–U26, one coherent unit each; the
+S17-U27 (the repair-coverage inventory's two phantom paths — the driver's symlinks — fixed; register row C02) is the unit that carries this row.
+
+**Standing at the close of session 17 (honest).** 27 units on the branch
+`academy-repair` over `ac4e42b` (U01–U27, one coherent unit each; the
 500-commit target is not reached and nothing was manufactured toward it). The
-session pushed only to that branch and opened no pull request; **the owner
-created and merged pull request #7 from it at 2026-12-30 07:39Z** (U01–U10;
-merge commit `cfc7456`), so `main` holds the first ten units and GitHub Pages
-has served them since 07:40Z — 59 of the 59 files the merge changed are served
-byte for byte. Both CI runs of that pull request — its opening (52704769321,
-on the branch at U10) and its merge (52704794814, on `main`) — **failed**
-at the Chromium install — `ubuntu-latest` had moved to Ubuntu 26.04 — and
-skipped every later step; the runner is pinned in S17-U24, held by `tests/test_ci_workflow.py`;
-the fix is unverified on GitHub until a pull request or a push to `main` runs the workflow, and no
-pull request was opened by the session. The
-register
-holds 42 rows: 39 fixed, one fixed in the workflow but unverified on GitHub
-until CI runs (C01), one partly fixed (D03 — the remaining errata), one open
-(A02 — about 960 keys to re-author). The full gate on this tree: 1,241
-passed, 3 skipped (the ml group needs torch); 136 Node tests; lint, format
-and every validator green. Every measurement is Chromium emulating viewports
-from 320 to 1440 px, landscape, 200 % zoom and reduced motion — no physical
-device, iOS Safari or Firefox. Production was measured on 2026-12-30: at 320,
-390 and 1440 px, 90 figures per width, every label 12 px or larger, none
-clipped, no console error, every request to the site's own origin; the units
-after U10 are not live (`academy/tutor/` returns 404). The handoff —
-before/after matrix, commands, stored-progress changes, data-source audit,
-real exercise output, screenshots, the starter prompt and the first session as
-it ran — is `planning/REPAIR_HANDOFF.md`, regenerated in this unit over the final tree. **Author
-lines:** the
+session pushed only to that branch, opened no pull request, merged nothing and
+published nothing; **the owner created and merged two pull requests from it** —
+#7 at 07:39Z (U01–U10; `cfc7456`) and #8 at 13:56Z (U01–U25; `d2f31b8`) — so
+`main` holds U01–U25, GitHub Pages serves it (83 of the 83 files
+the two merges changed, compared by SHA-256), and the branch is 2 commits
+ahead of `main`. **CI on GitHub ran red three times, for two causes, and is
+green nowhere yet.** The two runs of pull request #7 (52704769321,
+52704794814) failed at the Chromium install — `ubuntu-latest` had moved to
+Ubuntu 26.04 — and skipped every later step; the runner is pinned since
+S17-U24 (C01). The run of pull request #8's merge (52764626961) installed
+Chromium and passed the lint, both audits, the Academy validator and the
+three ratcheted reports, then ran the suite: 1 failed, 1,240 passed, 3
+skipped — the committed repair-coverage inventory had counted the unit
+driver's `.venv` and `node_modules` symlinks as two root files and was stale
+on every clean checkout; fixed in S17-U27 (C02), ruff and black skipped after
+the failure. No run has verified either fix. The register holds 43 rows: 39
+fixed, two fixed but unverified on GitHub until CI runs (C01, C02), one partly
+fixed (D03 — the remaining errata), one open (A02 — about 960 keys to
+re-author). The full gate locally on this tree: 1,242 passed, 3 skipped (the
+ml group needs torch); 136 Node tests; lint, format and every validator
+green. Every measurement is Chromium emulating viewports from 320 to 1440
+px, landscape, 200 % zoom and reduced motion — no physical device, iOS
+Safari or Firefox. Production was measured read-only on 2026-12-30 after the
+second merge: 91 figures per width at 320, 390 and 1440 px with every label 12 px
+or larger and none clipped, 0 console errors, page errors or failed
+requests, every one of 288 requests to `adilshamim8.github.io` —
+nothing leaves the device's origin; `academy/tutor/` answers 200. The
+handoff — before/after matrix, commands, stored-progress changes,
+data-source audit, real exercise output, screenshots, the starter prompt and
+the first session as it ran — is `planning/REPAIR_HANDOFF.md` (the committed file predates the
+second merge and this unit; it is regenerated by the next unit). **Author lines:** the
 sandbox's global git identity had reset, so U01–U22 carry `Z User
 <z@container>` as author and committer while every push authenticated as the
 owner; pushed history was not rewritten (no force-push); the repository's
