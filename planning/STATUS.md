@@ -2011,4 +2011,6 @@ regated, landed.
 
 | S17-U13 — the diagnostic's 15 longest-key items rewritten on both sides of the key; the item audit measures and ratchets the shortest-key share | 7b079de (pushed) | `academy/data/banks/diagnostic.js`, `scripts/audit_items.py`, `planning/ITEM_AUDIT.md`, `tests/test_item_audit.py` |
 
-S17-U14 (a retaken checkpoint draws a fresh form from the covered days' banks) is the unit that carries this row.
+| S17-U14 — a retaken checkpoint draws a fresh form from the covered days' banks (151 of 151 items have a sibling there) | e878673 (pushed) | `academy/js/core/checkpoint.js`, `views/lesson.js`, `academy/tests/{checkpoint,pools}.test.mjs`, `tests/browser/test_checkpoint_form.py`, `tests/test_academy_engine.py` |
+
+S17-U15 (CI: the Academy validator and the two ratcheted reports as named steps, pinned by a test) is the unit that carries this row.

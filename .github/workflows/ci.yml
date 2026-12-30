@@ -39,6 +39,17 @@ jobs:
         run: uv run python scripts/validate_repo.py .
       - name: Missing-values audit (registers, cards, cross-references)
         run: uv run python scripts/audit_missing.py
+      # The Academy's validity reports (session 17). Both are ratchets: a
+      # form's keys must not sit in the first slot or be the longest or the
+      # shortest option beyond the committed shares, and no concept may lose a
+      # rung its bank could evidence. They fail when the data gets worse or
+      # when the committed report is stale.
+      - name: Academy data validation (blocks, items, labs, checkpoints)
+        run: uv run python scripts/validate_academy.py
+      - name: Item audit - key positions and give-away lengths (ratcheted)
+        run: uv run python scripts/audit_items.py --check
+      - name: Reachability - the rungs each concept's bank can evidence (ratcheted)
+        run: uv run python scripts/audit_reachability.py --check
       - name: Tests
         run: uv run pytest
       - name: Lint (src, scripts, tests)

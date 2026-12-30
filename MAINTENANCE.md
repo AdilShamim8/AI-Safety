@@ -432,6 +432,13 @@ entry points; nothing was padded to reach a number.
   Free text never replaces a scored item. A helper shared by two views goes
   on `A.ui`, never on `A.views`: the boot loop calls every `A.views` function
   as a registration.
+- CI steps (`.github/workflows/ci.yml`, `tests/test_ci_workflow.py`): the
+  Academy's gates are named steps — the JavaScript lint, the Chromium install
+  for the real-browser tests, the Academy validator, the item audit and the
+  reachability report (both ratcheted) — before `uv run pytest`. A new gate
+  goes into the workflow and into that test's pins in the same unit; CI runs
+  on a push to main or a pull request, so on a working branch the local full
+  gate is the evidence and CI is read after the pull request opens.
 - Checkpoint forms (`academy/js/core/checkpoint.js`): a checkpoint's bank
   holds exactly its items, so a fresh form comes from the covered days' banks
   — `CP.begin` draws it with `A.select.freshForm` when `CP.takenBefore(day)`

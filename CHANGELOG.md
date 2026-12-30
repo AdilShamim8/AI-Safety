@@ -229,6 +229,15 @@ Unreleased until a tagged release exists.
   running state, and the covered banks loaded before the sitting and on a
   mid-sitting reload. The intro says so; the button reads "Begin the
   checkpoint (a fresh form)".
+- **CI — the Academy's gates are named steps (S17-U15).** The workflow
+  already ran the JavaScript lint, the real-browser tests (Chromium) and the
+  whole suite; it now also runs the Academy validator and the two ratcheted
+  reports as their own steps before the suite — the item audit (keys in the
+  first slot, longest- and shortest-option shares) and the reachability report
+  (no concept may lose a rung its bank can evidence) — so a regression in the
+  data fails fast and names the form or the concept.
+  `tests/test_ci_workflow.py` pins every step. CI runs on a push to main or
+  a pull request; on the repair branch the local full gate is the evidence.
 - **Known limitations of this entry:** the harness simulates viewports in
   desktop Chromium; physical devices, iOS Safari and Firefox are not
   available in this environment and will be reported as such, not as tested.

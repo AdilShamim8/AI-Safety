@@ -1,0 +1,51 @@
+"""The CI workflow carries the Academy's gates as named steps: the JavaScript
+lint, the real-browser tests (Chromium), the Academy validator and the two
+ratcheted reports. Each was added after a defect that the default `pytest`
+step alone did not catch fast enough to see (session 17)."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import yaml
+
+WORKFLOW = Path(__file__).resolve().parents[1] / ".github" / "workflows" / "ci.yml"
+# step name → a fragment of its run command
+PINS = {
+    "JavaScript lint": "npm run lint",
+    "Install Chromium for the browser tests": "playwright install",
+    "Academy data validation": "scripts/validate_academy.py",
+    "Item audit": "scripts/audit_items.py --check",
+    "Reachability": "scripts/audit_reachability.py --check",
+    "Repository validation": "scripts/validate_repo.py",
+    "Missing-values audit": "scripts/audit_missing.py",
+    "Tests": "uv run pytest",
+}
+
+
+def steps() -> list[tuple[str, str]]:
+    doc = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
+    return [(s.get("name", ""), s.get("run", "")) for s in doc["jobs"]["checks"]["steps"]]
+
+
+def test_every_gate_is_a_named_step() -> None:
+    found = steps()
+    for name, command in PINS.items():
+        hit = [(n, c) for n, c in found if n.startswith(name)]
+        assert hit, f"no step named {name!r}"
+        assert any(command in c for _n, c in hit), (name, hit)
+
+
+def test_the_reports_are_checked_before_the_test_suite() -> None:
+    """The ratcheted reports fail fast and name the form or the concept; the
+    suite runs after them and runs them again through their own tests."""
+    names = [n for n, _c in steps()]
+
+    def at(prefix: str) -> int:
+        return next(i for i, n in enumerate(names) if n.startswith(prefix))
+
+    reports = at("Item audit")
+    assert at("Reachability") == reports + 1
+    assert reports < at("Tests")
+    assert at("JavaScript lint") < at("Tests")
+    assert at("Install Chromium for the browser tests") < at("Tests")
