@@ -2028,4 +2028,6 @@ regated, landed.
 
 | S17-U20 — the evidence provenance manifest: every result record's eight links, generated from the repository's files; a CI step and a ratchet | f55c807 (pushed) | `scripts/provenance_manifest.py`, `planning/PROVENANCE.md`, `tests/test_provenance.py`, `.github/workflows/ci.yml`, `tests/test_ci_workflow.py` |
 
-S17-U21 (Day 09's figure over the compute tier's three ledgers, with four questions) is the unit that carries this row.
+| S17-U21 — Day 09's figure over the compute tier's three ledgers (eight rates with their Wilson intervals) and the four questions that read them | 1cd57ff (pushed) | `academy/data/lessons/day-09.js`, `academy/data/banks/day-09.js`, `tests/test_evidence_blocks.py`, `tests/test_item_audit.py`, `planning/ITEM_AUDIT.md`, `planning/REACHABILITY.md` |
+
+S17-U22 (the interview rounds converted into banks, every answer linked, fragments checked) is the unit that carries this row.

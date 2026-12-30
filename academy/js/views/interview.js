@@ -111,8 +111,10 @@
       show(bank, null, holder);
     });
     box.appendChild(U.el('div', { class: 'btn-row' }, [startBtn]));
-    var links = U.el('p', { class: 'small muted', text: 'Three interview pages are structured as rounds rather than as questions and are linked, not converted: ' });
-    ['honesty-round', 'project-deep-dive', 'system-design'].forEach(function (n, i) { if (i) links.appendChild(document.createTextNode(', ')); links.appendChild(U.el('a', { href: U.repoUrl('interviews/questions/' + n + '.md'), text: n })); });
+    // the three round pages are banks too (session 17): each converted question
+    // by question from its page, and the page itself stays one link away
+    var links = U.el('p', { class: 'small muted', text: 'Three banks are the corpus\u2019s interview rounds, converted question by question from their pages: ' });
+    ['honesty-round', 'system-design', 'project-deep-dive'].forEach(function (n, i) { if (i) links.appendChild(document.createTextNode(', ')); links.appendChild(U.el('a', { href: U.repoUrl('interviews/questions/' + n + '.md'), text: n })); });
     box.appendChild(links);
     return box;
   }

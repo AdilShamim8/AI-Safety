@@ -341,6 +341,21 @@ Unreleased until a tagged release exists.
   that recorded it and the Academy README's item count to disk (2,252; it
   said 2,057). No ISO date enters the data: the records' dates live in
   `planning/PROVENANCE.md`.
+- **Fixed — the interview rounds are banks, and every answer opens the
+  corpus (S17-U22).** Reproduced on `ac4e42b`: the builder parsed 30
+  questions from five `**Qn.` lists and none from the three pages structured
+  as rounds, which the app linked as "not converted"; seven answers opened
+  nothing in the corpus; no answer carried a fragment. The builder now
+  converts the three rounds question by question — the honesty round's four
+  quoted questions, the system-design prompts A–C, the deep-dive round as
+  its one prompt over the four moves — so the Interview page holds eight
+  banks and 38 questions. The seven answers that opened nothing now link a
+  real page each (P03's honest limitations, Start Here's compute
+  expectations, chapter 07's paired-ledger section, chapter 23's three
+  genres, version discipline and safety case), six of them fragments into
+  section headings. `tests/test_interview_data.py` (3) holds the conversion,
+  the links and the fragments — each fragment must name a real heading
+  under GitHub's anchor rule; the browser test pins eight banks.
 - **Known limitations of this entry:** the harness simulates viewports in
   desktop Chromium; physical devices, iOS Safari and Firefox are not
   available in this environment and will be reported as such, not as tested.

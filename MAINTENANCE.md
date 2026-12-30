@@ -539,6 +539,17 @@ entry points; nothing was padded to reach a number.
   its questions in the same unit; the test names the row that moved. Academy
   data carries no ISO date — a record's date belongs in
   `planning/PROVENANCE.md`, which the figure's caption names.
+- Interview banks (`scripts/build_academy_data.py` `build_interviews`, session
+  17): a page under `interviews/questions/` is either a `**Qn.` list or a
+  round (the three in `_ROUND_FILES`), and both convert into
+  `academy/data/interviews.js`. A round's entry is a bold label that starts
+  a paragraph — closing at the line's end or before guidance on the same
+  line, and allowed to run over a line break — so keep each entry on a
+  paragraph of its own and never start a continuation line with bold. Every
+  answer must open the corpus (`tests/test_interview_data.py`); a link with
+  a fragment must name a real heading of its target, under GitHub's anchor
+  rule; a new round page joins `_ROUND_FILES` with its own reading in
+  `_round_questions`.
 
 ## The Academy (session 16, 2026-12-29) — generated data, validator and gate
 

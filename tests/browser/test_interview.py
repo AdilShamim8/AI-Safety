@@ -21,7 +21,8 @@ def test_start_opens_a_session_for_every_bank(academy: str, page: Page) -> None:
     banks = page.locator("select[aria-label='Question bank'] option").evaluate_all(
         "o => o.map(x => x.value)"
     )
-    assert len(banks) == 5, banks
+    # five question lists and the three round pages converted in session 17 (I01)
+    assert len(banks) == 8, banks
     for bank in banks:
         page.reload()  # a fresh picker each time; same-hash return is tested in test_router
         page.wait_for_selector("select[aria-label='Question bank']")

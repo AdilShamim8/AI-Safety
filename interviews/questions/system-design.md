@@ -30,8 +30,9 @@ The house skeleton, in order:
 
 **Prompt B — "Add a monitoring system that catches what the evals
 missed."**
-The P09 lesson as a design principle: aggregate dashboards hide
-subgroup failures — design the decomposition in. Answer includes
+The [P09](../../projects/p09-shift-subgroup-reliability/README.md) lesson
+as a design principle: aggregate dashboards hide subgroup failures — design
+the decomposition in. Answer includes
 drift detection and the escalation path, with an explicit
 "what monitoring cannot see" section.
 
