@@ -40,6 +40,10 @@
       source: outcome === 'self' ? (opts.source || 'explanation') : (opts.source || 'lesson'), self: outcome === 'self', mode: st.settings.mode, day: item.day || (/^d\d\d-/.test(itemId) ? 'day-' + itemId.slice(1, 3) : undefined),
       difficulty: item.difficulty,
     };
+    // the actual answer, stored before any feedback is shown
+    if (response !== undefined && response !== null) {
+      entry.response = grade.selfAssessed ? { text: String(response).slice(0, 4000) } : response;
+    }
     var remediation = null;
     if (outcome === 'wrong' && item.concept) {
       var idx = ACT.index();
@@ -51,6 +55,7 @@
     }
     A.store.update(function (s) {
       if (outcome !== 'self') s.items[itemId] = next;
+      else s.explanations[itemId] = Object.assign({ submittedAt: now, mode: st.settings.mode, ungraded: true }, opts.payload || {});
       if (opts.markIntroduces) {
         var d = s.days[opts.markIntroduces] || (s.days[opts.markIntroduces] = {});
         if (!d.introducedAt) d.introducedAt = now;
@@ -77,33 +82,62 @@
     });
   };
 
-  // Score a set of objective results and resolve the day's remediation queue.
-  ACT.scoreSet = function (results) {
-    var objective = results.filter(function (r) { return r && !r.grade.selfAssessed; });
-    var correct = objective.filter(function (r) { return r.grade.correct; }).length;
+  // Score a set of results. One result per item counts — the first; a second
+  // save of the same item, a double click, a repeated example never do.
+  // `expected` names the items the form required: then every one of them must
+  // have been answered for the set to be complete, and the objective
+  // denominator is the objective items among them — never the number of
+  // answers that happened to arrive. Free text is required and never scored
+  // (on the baseline Day 04 passed after one correct objective answer and
+  // repeated saves of one free answer).
+  ACT.scoreSet = function (results, expected) {
+    var byId = {};
+    (results || []).forEach(function (r) { if (r && r.entry && r.entry.itemId && !byId[r.entry.itemId]) byId[r.entry.itemId] = r; });
+    var list = Object.keys(byId).map(function (k) { return byId[k]; });
+    var objective = list.filter(function (r) { return !r.grade.selfAssessed; });
+    var ids = expected ? expected.slice() : list.map(function (r) { return r.entry.itemId; });
+    var missing = ids.filter(function (id) { return !byId[id]; });
+    var expectedObjective = expected ? ids.filter(function (id) { return !byId[id] || !byId[id].grade.selfAssessed; }) : null;
+    var clean = 0;
+    objective.forEach(function (r) { if (r.outcome === 'correct' && !(r.entry && r.entry.hinted)) clean += 1; });
     return {
-      correct: correct,
-      of: objective.length,
+      correct: objective.filter(function (r) { return r.grade.correct; }).length,
+      of: expectedObjective ? expectedObjective.length : objective.length,
       // clean = correct without a hint and without "not sure": what mastery counts
-      clean: objective.filter(function (r) { return r.outcome === 'correct' && !(r.entry && r.entry.hinted); }).length,
+      clean: clean,
+      missing: missing,
+      selfAssessed: list.length - objective.length,
+      duplicates: (results || []).length - list.length
     };
   };
 
   // The day's assessment gate: passed when the clean (unhinted, not-uncertain)
-  // fraction meets passFraction — hints and "not sure" never count as mastery.
+  // fraction meets passFraction over the full intended denominator — hints
+  // and "not sure" never count as mastery, an unanswered required item fails
+  // the set, and a failed retake revokes a day's completion (the previous
+  // pass stays in the history, dated, never silently beside a failure).
   ACT.recordAssessment = function (day, results, passFraction, opts) {
     opts = opts || {};
-    var sc = ACT.scoreSet(results);
-    var passed = sc.of > 0 && sc.clean / sc.of >= passFraction;
+    if (opts.expected) {
+      var seen = {};
+      opts.expected.forEach(function (id) {
+        if (seen[id]) throw new Error('academy: the assessment lists item ' + id + ' twice');
+        seen[id] = true;
+      });
+    }
+    var sc = ACT.scoreSet(results, opts.expected || null);
+    var passed = sc.of > 0 && sc.missing.length === 0 && sc.clean / sc.of >= passFraction;
     var failedConcepts = {};
-    results.forEach(function (r) { if (r && r.outcome === 'wrong' && r.entry) failedConcepts[r.entry.concept] = true; });
-    var record = { correct: sc.correct, clean: sc.clean, of: sc.of, passed: passed, completedAt: opts.now || Date.now(), mode: A.store.get().settings.mode, passFraction: passFraction };
+    (results || []).forEach(function (r) { if (r && r.outcome === 'wrong' && r.entry) failedConcepts[r.entry.concept] = true; });
+    var record = { correct: sc.correct, clean: sc.clean, of: sc.of, selfAssessed: sc.selfAssessed, passed: passed, completedAt: opts.now || Date.now(), mode: A.store.get().settings.mode, passFraction: passFraction };
     A.store.update(function (s) {
       var d = s.days[day] || (s.days[day] = {});
       d.introducedAt = d.introducedAt || record.completedAt;
+      if (d.assessment) d.assessmentHistory = (d.assessmentHistory || []).concat([{ clean: d.assessment.clean, of: d.assessment.of, passed: !!d.assessment.passed, completedAt: d.assessment.completedAt, mode: d.assessment.mode }]);
       d.assessment = record;
+      if (!passed && d.completedAt) { d.completedRevokedAt = record.completedAt; delete d.completedAt; }
     });
-    return { record: record, failedConcepts: Object.keys(failedConcepts) };
+    return { record: record, failedConcepts: Object.keys(failedConcepts), missing: sc.missing };
   };
 
   ACT.completeDay = function (day) {

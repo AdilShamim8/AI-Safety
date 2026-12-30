@@ -1975,5 +1975,12 @@ forward in the instruments, nothing weakened.
 Its gate was red three times first: lint in the new test file (its lines were
 too long for the repo's 100), then a race the clean worktree exposed — focus
 restoration ran before an asynchronously built view contained its control —
-fixed by a deferred focus key rather than by a sleep. S17-U03 (the interview
-session) is the unit that carries this row.
+fixed by a deferred focus key rather than by a sleep.
+
+| Unit | Commit | Paths |
+|---|---|---|
+| S17-U03 — the Interview Preparation session: sizes a bank can fill, an explicit skip, honest attempted/skipped/not-reached counts, saved answers and an ungraded rating, resumable after a reload, focus that follows | 301ba79 (pushed) | `academy/js/views/interview.js`, `tests/browser/test_interview.py` |
+
+Its first gate was red on the lint gate itself (`no-redeclare`: a button
+variable declared twice in one function). S17-U04 (the assessment gate) is
+the unit that carries this row.

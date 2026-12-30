@@ -80,11 +80,19 @@
     var state = { hinted: false, uncertain: false, done: false };
 
     if (item.type === 'free') {
+      // a free answer already saved is shown again (kept in the browser, ungraded)
+      var savedFree = A.store.get().explanations[item.id];
+      var submittedFree = !!(savedFree && typeof savedFree.text === 'string' && savedFree.text);
+      if (submittedFree) ta.value = savedFree.text;
       var btnFree = U.el('button', { type: 'button', class: 'btn', text: 'Save my explanation and see the model' });
+      function lockFree() { submittedFree = true; ta.disabled = true; btnFree.disabled = true; }
+      if (submittedFree) lockFree();
       btnFree.addEventListener('click', function () {
         var text = (read() || '').trim();
+        if (submittedFree) return; // one submission per widget
         if (!text) { feedback.textContent = 'Write something first — even one sentence.'; return; }
-        var r = A.activity.answer(item.id, item, text, Object.assign({ source: opts.source }, opts.answerOpts || {}));
+        var r = A.activity.answer(item.id, item, text, Object.assign({ source: opts.source, payload: { text: text } }, opts.answerOpts || {}));
+        lockFree();
         state.done = true;
         U.clear(feedback);
         feedback.appendChild(U.el('div', { class: 'feedback info' }, [
@@ -94,6 +102,13 @@
         if (opts.onAnswer) opts.onAnswer(r);
       });
       actions.appendChild(btnFree);
+      if (submittedFree) {
+        state.done = true;
+        feedback.appendChild(U.el('div', { class: 'feedback info' }, [
+          U.el('p', {}, [U.el('strong', { text: 'Your earlier explanation is kept (not graded). ' }), document.createTextNode('Check it against the essentials below, then compare with the model.')]),
+          selfCheck(item, opts),
+        ]));
+      }
     } else {
       var unsure = U.el('label', { class: 'opt opt-inline' });
       var ub = U.el('input', { type: 'checkbox' });

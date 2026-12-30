@@ -60,6 +60,17 @@ Unreleased until a tagged release exists.
   says attempted, skipped and not reached; answers and the learner's own
   ungraded rating are kept in the browser; a session in progress is resumed
   after a reload from the store; keyboard focus moves with the session.
+- **Fixed — the assessment gate** (S17-U04). It fired when the number of
+  responses reached the item count and scored only the objective ones, so a
+  day passed after one correct objective answer and repeated saves of one
+  free answer (reproduced on Day 04 before the fix). Now one result per
+  item counts, the expected items must be unique, every required response
+  must exist, the denominator is the objective items of the form, and free
+  text is required, self-checked and never scored. A failed retake revokes a
+  day's completion (the earlier pass stays in a dated history). The actual
+  response is stored before feedback shows; a free answer survives a
+  reload, export and import; a double click counts once; "1/2" is no longer
+  graded as 12.
 - **Known limitations of this entry:** the harness simulates viewports in
   desktop Chromium; physical devices, iOS Safari and Firefox are not
   available in this environment and will be reported as such, not as tested.

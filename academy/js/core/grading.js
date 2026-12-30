@@ -64,11 +64,20 @@
     return { correct: false, selfAssessed: false, error: 'unknown item type ' + t };
   };
 
+  // One number, with an optional percent sign (decimals and exponent forms
+  // accepted); a unit may follow after a space. Anything else is not an
+  // answer: the old parser kept the digits and dropped the rest, so "1/2" was
+  // read as 12 and "3 + 4" as 3.
+  var NUMBER = /^≈?[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?%?$/;
   function parseNumeric(response) {
-    var s = String(response).trim();
-    var pct = /%\s*$/.test(s);
-    var n = parseFloat(s.replace(/[^0-9.eE+-]/g, ''));
-    return pct && !isNaN(n) ? n / 100 : n;
+    var s = String(response == null ? '' : response).trim();
+    if (!s) return NaN;
+    var cut = s.search(/\s/);
+    var value = cut < 0 ? s : s.slice(0, cut);
+    if (cut >= 0 && s.slice(cut).trim() === '%') value += '%'; // "7 %" is a percent
+    if (!NUMBER.test(value)) return NaN;
+    var n = parseFloat(value.replace(/≈/, ''));
+    return /%$/.test(value) && !isNaN(n) ? n / 100 : n;
   }
 
   function indexOfCorrect(choices) {
@@ -94,7 +103,7 @@
     if (t === 'mc' || t === 'code') return typeof response === 'number';
     if (t === 'multi') return Array.isArray(response) && response.length > 0;
     if (t === 'tf') return typeof response === 'boolean';
-    if (t === 'numeric') return response !== undefined && response !== null && String(response).trim() !== '' && !isNaN(parseFloat(response));
+    if (t === 'numeric') return response !== undefined && response !== null && !isNaN(parseNumeric(response));
     if (t === 'short' || t === 'free') return String(response || '').trim().length > 0;
     return false;
   };

@@ -427,21 +427,30 @@
     var done = false;
     function draw(items) {
       U.clear(holder);
-      holder.appendChild(U.el('p', { class: 'small muted', text: items.length + ' questions' + (cumulative.length ? ' (' + cumulative.length + ' from earlier days — delayed retrieval)' : '') + '. Pass at ' + Math.round((settings.passFraction || 0.8) * 100) + '% clean: correct without a hint and without "not sure". You can retake with a different set of questions.' }));
+      // one result per item: the first counts; a second save or a double click never does
+      var seenItem = {};
+      items = items.filter(function (it) { return !seenItem[it.id] && (seenItem[it.id] = true); });
+      var scored = items.filter(function (it) { return it.type !== 'free'; }).length;
+      holder.appendChild(U.el('p', { class: 'small muted', text: items.length + ' questions: ' + scored + ' scored (objective)' + (items.length > scored ? ' and ' + (items.length - scored) + ' free-text (required, self-checked, never scored)' : '') + (cumulative.length ? ' — ' + cumulative.length + ' from earlier days, delayed retrieval' : '') + '. Every one needs your answer. Pass at ' + Math.round((settings.passFraction || 0.8) * 100) + '% clean: correct without a hint and without "not sure". A retake asks the day\'s own questions again and draws the earlier-day ones anew.' }));
       var local = [];
+      var byId = {};
+      var expected = items.map(function (it) { return it.id; });
       items.forEach(function (it) {
-        holder.appendChild(UI.question(it, { source: 'assess', onAnswer: function (r) { local.push(r); check(); } }));
+        holder.appendChild(UI.question(it, { source: 'assess', onAnswer: function (r) {
+          if (!byId[r.entry.itemId]) { byId[r.entry.itemId] = r; local.push(r); }
+          check();
+        } }));
       });
       var outcome = U.el('div', { 'aria-live': 'polite' });
       holder.appendChild(outcome);
       function check() {
-        if (local.length < items.length || done) return;
+        if (Object.keys(byId).length < expected.length || done) return; // every required response
         done = true;
-        var gate = A.activity.recordAssessment(day, local, settings.passFraction || 0.8);
+        var gate = A.activity.recordAssessment(day, local, settings.passFraction || 0.8, { expected: expected });
         A.updateNav();
         U.clear(outcome);
         outcome.appendChild(U.el('div', { class: 'notice ' + (gate.record.passed ? 'notice-ok' : 'notice-warn') }, [
-          U.el('p', {}, [U.el('strong', { text: gate.record.passed ? 'Assessment passed. ' : 'Not yet. ' }), document.createTextNode(gate.record.clean + ' of ' + gate.record.of + ' clean (hints and "not sure" do not count) in ' + gate.record.mode + ' mode.')]),
+          U.el('p', {}, [U.el('strong', { text: gate.record.passed ? 'Assessment passed. ' : 'Not yet. ' }), document.createTextNode(gate.record.clean + ' of ' + gate.record.of + ' clean over the scored items (hints and "not sure" do not count)' + (gate.record.selfAssessed ? '; ' + gate.record.selfAssessed + ' free-text answer' + (gate.record.selfAssessed > 1 ? 's' : '') + ' saved and self-checked, never scored' : '') + ' in ' + gate.record.mode + ' mode.')]),
           gate.failedConcepts.length ? U.el('p', { text: 'Concepts to repair: ' + gate.failedConcepts.join(', ') + '. Different questions on the same skills are below — this is the remediation loop.' }) : null,
         ]));
         if (!gate.record.passed) {
