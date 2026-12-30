@@ -51,6 +51,15 @@ Unreleased until a tagged release exists.
   text survives a mode switch; focus is restored to the control used. A save
   that stops persisting (quota, storage withdrawn) is announced at once on
   every page, with the export link.
+- **Rebuilt — the Interview Preparation session** (S17-U03). Session sizes a
+  bank cannot fill are disabled (a three-question bank offers one or three,
+  never five or ten); loading, failed (with Try again) and empty states are
+  handled; the comparison cannot be opened before an answer of at least 20
+  characters exists and is stated before submission; a double save counts
+  once; an unanswered question is an explicit skip and the end of a session
+  says attempted, skipped and not reached; answers and the learner's own
+  ungraded rating are kept in the browser; a session in progress is resumed
+  after a reload from the store; keyboard focus moves with the session.
 - **Known limitations of this entry:** the harness simulates viewports in
   desktop Chromium; physical devices, iOS Safari and Firefox are not
   available in this environment and will be reported as such, not as tested.

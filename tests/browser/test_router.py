@@ -60,7 +60,7 @@ def test_interview_back_to_the_banks_returns_on_the_same_hash(academy: str, page
     page.select_option("select[aria-label='How many questions']", value="1")
     page.click("button:text-is('Start')")
     expect(page.locator("section.interview h2")).to_be_visible()
-    page.click("button:text-is('Finish')")
+    page.click("button:text-is('Skip and finish')")  # unanswered: an explicit skip
     page.click("button:text-is('Back to the banks')")
     expect(page.locator("select[aria-label='Question bank']")).to_be_visible()
     assert page.evaluate("document.activeElement.textContent") == "Start"  # focus returns to Start

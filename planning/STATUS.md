@@ -1966,5 +1966,14 @@ remote after its push):**
 The unit's first three gate runs were red on suite-size pins alone (the
 counters did not see the new nested suite) and its first push was refused by
 git for a short refname (a new branch needs `refs/heads/…`): both fixed
-forward in the instruments, nothing weakened. S17-U02 (same-hash navigation
-and the view lifecycle) is the unit that carries this row.
+forward in the instruments, nothing weakened.
+
+| Unit | Commit | Paths |
+|---|---|---|
+| S17-U02 — same-hash navigation and the view lifecycle: every "return to this page" control, elapsed time recorded once under the mode spent in, the lesson's contents links, drafts and focus, the save-failure banner | e1094a8 (pushed) | `academy/js/core/router.js`, `views/{start,capstone,interview,lesson}.js`, `app.js`, `store.js`, `tests/browser/test_router.py` |
+
+Its gate was red three times first: lint in the new test file (its lines were
+too long for the repo's 100), then a race the clean worktree exposed — focus
+restoration ran before an asynchronously built view contained its control —
+fixed by a deferred focus key rather than by a sleep. S17-U03 (the interview
+session) is the unit that carries this row.
