@@ -5,34 +5,47 @@ records what was reproduced, what was fixed and how it is held, what stays
 open, and what was and was not verified. The issue register
 ([REPAIR_ISSUES.md](REPAIR_ISSUES.md)) carries every row in full; the coverage
 inventory is [REPAIR_COVERAGE.md](REPAIR_COVERAGE.md); the unit ledger is the
-session-17 record in [STATUS.md](STATUS.md). This version corrects the
-closing record of S17-U23, which said `main` was untouched and nothing
-verified live; both had changed by the time that unit was read back, and
-S17-U25's regeneration named one red CI run where there were two.
+session-17 record in [STATUS.md](STATUS.md). This is the final version. The
+record was corrected twice as it was read back: S17-U25 — `main` had moved
+(the owner's pull request #7); S17-U27 — the owner's pull request #8 had put
+U01–U25 on `main`, and the first real CI run had failed on one test (C02),
+fixed in the same unit.
 
 ## Where the work is
 
-- Branch `academy-repair`, 26 commits on top of `ac4e42b`, one coherent unit each
+- Branch `academy-repair`, 28 commits on top of `ac4e42b`, one coherent unit each
   (table below). The session pushed only to that branch, opened no pull
   request, merged nothing, published nothing, changed no permission or
   visibility.
-- **`main` moved — by the owner.** The owner created and merged pull request
-  #7 from `academy-repair` at 2026-12-30 07:39Z (U01–U10; merge commit
-  `cfc7456`, head `028111c`). `main` therefore holds the first ten units; the
-  branch is 16 commits ahead of it and merges cleanly (U01–U10 are the
-  same objects on both sides). U11 onward are on the branch only. A follow-up
-  pull request is the owner's to open or to authorize; the session did not.
-- **CI ran red at that pull request — twice — and every later step was
-  skipped.** The owner's pull request produced two runs: 52704769321 (event `pull_request`, failure, on `028111c`) and 52704794814 (event `push`, failure, on `cfc7456`). Both
-  failed in under a second at "Install Chromium for the browser tests":
-  `ubuntu-latest` had moved to Ubuntu 26.04 and the pinned Playwright 1.57.0
-  does not name it. Validation, both audits, the ratcheted reports, `uv run
-  pytest`, ruff and black were skipped in both. No run exists for the
-  branch after U10. S17-U24 pins `runs-on: ubuntu-24.04` and holds the pin
-  with a test; **no run on GitHub has verified the fix** — the workflow
-  triggers on a push to `main` or on a pull request, and the session opened
-  none. The local full gate is the only evidence until a run is green.
-- The owner's commit target (500) is not reached: 26 genuine units this session, no
+- **`main` moved twice — by the owner.** Pull request #7, created and merged
+  at 2026-12-30 07:39Z from the branch at U10 (head `028111c`, merge commit
+  `cfc7456`); pull request #8 at 13:56Z from the branch at U25 (head
+  `6c045ba`, merge commit `d2f31b8`). `main` holds U01–U25; the branch is
+  3 commits ahead of it — the CI record's correction (U26), the inventory
+  fix (U27) and this handoff — and merges cleanly (the merged units are the
+  same objects on both sides).
+- **CI on GitHub ran red four times — each pull request's own run and its
+  merge's — for two causes, and is green nowhere yet.** Pull request #7
+  produced two runs, 52704769321 (event `pull_request`, failure, on `028111c`) and 52704794814 (event `push`, failure, on `cfc7456`). Both failed in under a
+  second at "Install Chromium for the browser tests" — `ubuntu-latest` had
+  moved to Ubuntu 26.04 and the pinned Playwright 1.57.0 does not name it —
+  and skipped every later step (C01). S17-U24 pins `runs-on: ubuntu-24.04`
+  and holds the pin with a test. Pull request #8's two runs (52764604941 on
+  the branch at U25, 52764626961 on its merge `d2f31b8`) proved the pin —
+  Chromium installed, steps 8–14 (the lint, both audits, the Academy
+  validator, the three ratcheted reports) passed — and then ran the suite:
+  1 failed, 1,240 passed, 3 skipped in both, with ruff and black skipped
+  after the failure. The one failure (C02): the
+  committed repair-coverage inventory had counted the unit driver's `.venv`
+  and `node_modules` symlinks as two root files, so it was stale on every
+  clean checkout and fresh wherever the links are — in every local gate.
+  S17-U27 fixes the generator, the ignore patterns and a test that creates a
+  link and refuses it. **No run has verified C02.** The workflow triggers on a
+  push to `main` or on a pull request, and the session opened none: a green
+  run needs the owner to open a pull request for the last three commits, or
+  to merge them, and then to read the run. The local full gate is the only
+  evidence until then.
+- The owner's commit target (500) is not reached: 28 genuine units this session, no
   filler (AGENTS.md forbids meaningless commits, and session 16 recorded the
   same answer to the same request).
 - Author lines: the first 22 commits carry `Z User <z@container>` as author
@@ -47,7 +60,7 @@ S17-U25's regeneration named one red CI run where there were two.
 
 ## The issue matrix — before and after
 
-42 rows: 39 fixed, 1 fixed in the workflow but unverified on GitHub
+43 rows: 40 fixed, 1 fixed in the workflow but unverified on GitHub
 (C01), 1 partly fixed, 1 open. "Before" is the reproduction on the
 untouched tree, recorded in each row of the register; "after" is what holds the
 fix.
@@ -95,7 +108,8 @@ fix.
 | D03 | Open errata recorded by the ports and the authoring runs (planning/STATUS.md "Project and chapter inconsistencies"): Ch. 04's "1.38579 = ln 4"; P07's  | tests/test_p07_agent_guard.py | partly fixed |
 | T01 | No tutor entry, guide, resource manifest, or learner-mode AGENTS.md entry; no resume record | academy/tests/tutor.test.mjs, tests/browser/test_tutor_entry.py, tests/browser/test_tutor_handout.py, tests/test_tutor_page.py | fixed |
 | I01 | 30 parsed questions in three separate rounds; seven answers without parsed links; fragment identifiers in build_academy_data.py | tests/browser/test_interview.py, tests/test_interview_data.py | fixed |
-| C01 | CI on main red after the owner's merge: the Chromium install fails and every later step is skipped | tests/test_ci_workflow.py | fixed; unverified on GitHub |
+| C01 | CI on main red after the owner's merge: the Chromium install fails and every later step is skipped | tests/test_ci_workflow.py | fixed |
+| C02 | CI on main red after the owner's second merge: the committed repair-coverage inventory is stale on every clean checkout | tests/test_repair_coverage.py | fixed; unverified on GitHub |
 
 ## Test commands, on the closing tree
 
@@ -104,7 +118,7 @@ and `npm ci`:
 
 | Command | Result |
 |---|---|
-| `uv run pytest -ra` | 1,241 passed, 3 skipped (the full gate of S17-U25, the last run before this closing unit, which adds no tests) — the three `ml`-group tests need torch, not installed: **unverified** |
+| `uv run pytest -ra` | 1,242 passed, 3 skipped (the full gate of S17-U27, the last run before this closing unit, which adds no tests) — the three `ml`-group tests need torch, not installed: **unverified** |
 | `node --test academy/tests/*.test.mjs` | 136 passed |
 | `npm run lint` | 0 problems |
 | `uv run ruff check .` | All checks passed |
@@ -121,15 +135,18 @@ and `npm ci`:
 
 The suite's pinned size in README is 1,243 tests (the canonical count); the
 gate's full run above is the number that executed. All of this is local. On
-GitHub, the only runs for this work are the two red ones described above.
+GitHub, every run for this work is red (four runs, two causes), as above.
 
 ## Open and blocked
 
-- **C01 — CI on GitHub (fixed in the workflow, unverified).** The runner is
-  pinned to `ubuntu-24.04` and a test requires an LTS the pinned Playwright
-  names. The workflow runs on a push to `main` or on a pull request: a green
-  run needs one of the two from the owner. Until then every gate on GitHub —
-  the suite included — is unverified, for `main` as for the branch.
+- **C01, C02 — CI on GitHub (C01's fix proven by the third run; C02's not).**
+  C01: the pinned runner installed Chromium and eight further steps passed.
+  C02: the repair-coverage inventory is fixed on the branch (901 paths, a
+  test that creates a symlink and refuses it, verified fresh in a clean
+  clone with and without the links); the workflow runs on a push to `main`
+  or on a pull request, so a green run needs the owner to open a pull request
+  for the last three commits or to merge them — and then to read it. Until
+  then the suite on GitHub is unverified for `main` and for the branch.
 - **A02 — keys given away by length (open, authoring).** 963 of 1,106
   multiple-choice and code keys are still strictly the longest option. The
   diagnostic's 15 worst are rewritten; the other 30 forms are an authoring
@@ -143,22 +160,31 @@ GitHub, the only runs for this work are the two red ones described above.
 - **Physical devices, iOS Safari, Firefox:** unavailable; every measurement is
   Chromium 1.57 emulating viewports. Not tested on hardware.
 
-## Live verification (2026-12-30, read-only; local is separate)
+## Live verification (2026-12-30, read-only, after each of the owner's merges; local is separate)
 
-- Production serves `main` at `cfc7456`: 59 of the 59 files the merge
-  changed were fetched from `https://adilshamim8.github.io/AI-Safety/` and
-  hashed equal to `main`'s blobs (0 differ); the Pages build
-  of that commit succeeded at 07:40Z. So the first ten units are live.
-- The later units are not live: `academy/js/core/tutor.js`, `academy/js/views/tutor.js`, `academy/tutor/index.html` return 404;
-  `checkpoint.js` on production has no `takenBefore` (U14's retake fix).
-- Measured in Chromium on the deployed site: 320 px: 90 figures, 1409 text elements, min 12 px, 0 below 12 px, 0 outside; 390 px: 90 figures, 1417 text elements, min 12 px, 0 below 12 px, 0 outside; 1440 px: 90 figures, 1377 text elements, min 12 px, 0 below 12 px, 0 outside — every lesson
-  that carries a chart on `main` and the dashboard; 0 console errors,
-  page errors or failed requests; every one of the 282 requests went to
-  `adilshamim8.github.io` — nothing leaves the device's origin.
+- **After pull request #7** (Pages built 07:40Z): production served `main` at
+  `cfc7456` — 59 of the 59 files the merge changed, fetched from
+  `https://adilshamim8.github.io/AI-Safety/` and hashed equal to `main`'s
+  blobs. The units after U10 were not live: `academy/tutor/` returned 404 and
+  `checkpoint.js` had no `takenBefore`. Measured in Chromium on the deployed
+  site: at 320, 390 and 1440 px, 90 figures per width, every label 12 px or
+  larger, none clipped, no console error, 282 requests, all to the site's own
+  origin.
+- **After pull request #8** (Pages built 13:57Z): production serves `main` at
+  `d2f31b8`: 83 of the 83 files the two merges changed are served byte for byte
+  (0 differ). Everything through U25 is live: `academy/tutor/` answers
+  200; the retake fix (`takenBefore`), the feedback
+  setting and the tutor notes (`feedbackMs`, `tutor`, `MAX_NOTE_CHARS`) and
+  the assessment history are all present in the served files. Measured in
+  Chromium on the deployed site: 320 px: 91 figures, 1430 text elements, min 12 px, 0 below 12 px, 0 outside; 390 px: 91 figures, 1438 text elements, min 12 px, 0 below 12 px, 0 outside; 1440 px: 91 figures, 1397 text elements, min 12 px, 0 below 12 px, 0 outside — every lesson that
+  carries a chart on `main` and the dashboard; 0 console errors, page errors or
+  failed requests; every one of the 288 requests went to `adilshamim8.github.io` —
+  nothing leaves the device's origin.
 - Not done on production: the interactive flows (the diagnostic, a checkpoint,
-  import and export) were exercised only on the local tree under the Pages
-  project path and from `file://`; on the deployed site the probe navigated
-  and switched each figure to its chart view, nothing more.
+  import and export, the Tutor page's handout) were exercised only on the
+  local tree under the Pages project path and from `file://`; on the deployed
+  site the probe navigated and switched each figure to its chart view,
+  nothing more.
 
 ## Coverage
 
@@ -269,7 +295,7 @@ I want to work on and what I have already tried; do not teach anything until
 I answer.
 ```
 
-That address returns 404 on production until the owner merges U18 or later.
+That address is live on production since the owner's pull request #8 (13:57Z).
 
 ## Phone and desktop, measured locally on the closing tree
 
@@ -313,4 +339,6 @@ Screenshots delivered (`release/screenshots/`, 30 files): dashboard-1440, dashbo
 | U23 | `8428fca` | S17-U23: the handoff |
 | U24 | `eff4a1b` | S17-U24: the CI runner pinned |
 | U25 | `6c045ba` | S17-U25: the handoff regenerated over the final tree |
-| U26 | this commit | the CI evidence corrected — two red runs, the pull request's and its merge's, both at the Chromium install; the handoff regenerated |
+| U26 | `069d041` | S17-U26: the CI evidence corrected |
+| U27 | `562b26e` | S17-U27: the repair-coverage inventory's two phantom paths |
+| U28 | this commit | the final handoff: two merges, four red runs for two causes, production measured after each merge, what is live and what is not verified |

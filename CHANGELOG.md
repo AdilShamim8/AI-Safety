@@ -364,9 +364,12 @@ Unreleased until a tagged release exists.
   exercise output, the screenshots, the starter prompt and the first session
   as it ran. The session's units sit on `academy-repair`; this bullet's
   "`main` is untouched" and this file's earlier one were written before
-  the record was read back. The handoff was regenerated over the final
-  tree in S17-U25 — `main` at `cfc7456`, its CI red, production measured
-  — and the bullets that follow are its corrections.
+  the record was read back. The handoff was regenerated as it was read
+  back — in S17-U25 (`main` at `cfc7456`, its CI red) and finally in
+  S17-U28 over the tree as it stands: two merges by the owner, four red
+  CI runs — each pull request's own and its merge's — for two causes,
+  production measured after each merge; the bullets that follow are its
+  corrections.
 - **CI on `main` is red after the owner's merge — fixed in the workflow,
   unverified on GitHub (S17-U24).** The owner created and merged pull request
   #7 from `academy-repair` at 07:39Z (U01–U10; merge commit `cfc7456`). The
@@ -410,8 +413,9 @@ Unreleased until a tagged release exists.
   available in this environment and will be reported as such, not as tested.
   The production URL was measured on 2026-12-30 after each of the owner's two
   merges: everything through U25 is live, and CI on GitHub has verified it
-  nowhere — three red runs for two causes, both fixed on the branch and
-  unverified there until a run is green. The first 22
+  nowhere — four red runs, each pull request's own and its merge's, for two
+  causes, both fixed on the branch and unverified there until a run is
+  green. The first 22
   commits of the branch carry the sandbox's author
   identity (`Z User <z@container>`) — every push authenticated as the
   owner — and the closing unit is authored as `AdilShamim8`.

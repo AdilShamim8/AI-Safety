@@ -346,9 +346,10 @@ Six catches this session, each now an instrument or a written rule:
    tree, and 26 times it was restored without a question. The difference was
    the driver's own `.venv` and `node_modules` symlinks, which the inventory
    counted because a directory-only ignore pattern does not match a link; the
-   committed inventory was stale on every clean checkout, and the first run
-   on one — CI, after the owner's second merge — failed on it while every
-   local gate had passed in the worktree where the links are. Rule: when a
+   committed inventory was stale on every clean checkout, and the runs on
+   one — CI, on the owner's second pull request and its merge — failed on
+   it while every local gate had passed in the worktree where the links
+   are. Rule: when a
    regenerated file differs between the driver's worktree and the main tree,
    a generator is reading its environment — find what it reads before
    restoring the file.
