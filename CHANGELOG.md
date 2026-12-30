@@ -7,6 +7,47 @@ Unreleased until a tagged release exists.
 
 ## [Unreleased]
 
+### Session 18 — the final production audit (2026-12-31, opened)
+
+- **State at opening.** `main` at `d2f31b8` (the owner's merges of
+  pull requests #7 and #8, U01–U25), the branch three commits ahead,
+  production serving `main`, and one failing check on `main` — the
+  coverage-inventory test fixed in S17-U27 but never re-run. A draft
+  pull request (#9, `academy-repair` into `main`) was opened so the
+  pipeline runs on GitHub for every push: its first run
+  (52793141506, on `1f9e4f7`) passed all 17 steps — the runner pin and
+  the inventory fix are verified on GitHub for the first time. The
+  register is `planning/AUDIT_S18.md`.
+- **Accessibility, audited with axe-core and fixed at the source.**
+  `axe-core` 4.14.1 (MPL-2.0, an exactly pinned development dependency,
+  never shipped) ran over production and the committed tree in
+  Chromium at 390 and 1280 px, over every view, lesson and lab. On
+  the tree before: the Concept Dependency Map nested 85 buttons inside
+  an SVG with role `img` and named each without its visible text; the
+  Mastery view's tags measured 4.27:1 and 4.34:1; every scroll region —
+  eight table scrollers and, in every lesson, its code blocks, code
+  stimuli and prompt templates — could not be scrolled by keyboard.
+  Fixed: the map is a named `group` of buttons whose accessible names
+  start with their visible text; the tags use colours at 7.47:1 and
+  5.51:1; one helper (`U.tabwrap`) builds every table scroller as a
+  focusable, named region, and the router makes an overflowing code
+  block, stimulus or template focusable after a render, on resize and
+  on every DOM change. Held by `tests/browser/test_axe.py` (6: every
+  view at two widths, every lesson and lab at 390 px, zero violations
+  and no control under 24 x 24 px — red on the tree before) and four
+  static tests in `tests/test_academy_a11y.py`.
+- **Phone targets and a Firefox-only clip.** Header links (23.6 px),
+  disclosure summaries (22.3 px), number inputs (21 px), the chart
+  reset button and a lab checkbox (13 px) now meet the 24 x 24 px
+  minimum of WCAG 2.5.8. In Firefox the axis ticks of two bar charts
+  (Day 14, Day 26) started 1.4 px left of the figure: the label
+  column is now measured from the widest tick (`axisPad`); 93 lesson
+  rows in Firefox at 320, 390 and 1280 px, none clipped. WebKit could
+  not be launched in the workspace (no administrator for its system
+  libraries) and is not verified.
+- **Open from the same audit:** the dashboard's small text and header
+  targets (AUDIT_S18 X07) — the next unit.
+
 ### Session 17 — the Academy repair (2026-12-30, opened)
 
 - **Baseline.** The repair contract audits `main` at `ac4e42b`. Every release

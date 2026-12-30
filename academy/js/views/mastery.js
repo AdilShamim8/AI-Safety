@@ -84,7 +84,7 @@
       tb.appendChild(tr);
     });
     t.appendChild(tb);
-    var tw = U.el('div', { class: 'tabwrap' }); tw.appendChild(t); box.appendChild(tw);
+    var tw = U.tabwrap('Mastery by skill level'); tw.appendChild(t); box.appendChild(tw);
     // per day
     box.appendChild(U.el('h2', { text: 'Days' }));
     var dt = U.el('table', { class: 'dtable' });
@@ -109,7 +109,7 @@
       dtb.appendChild(tr);
     });
     dt.appendChild(dtb);
-    var dtw = U.el('div', { class: 'tabwrap' }); dtw.appendChild(dt); box.appendChild(dtw);
+    var dtw = U.tabwrap('Mastery by day'); dtw.appendChild(dt); box.appendChild(dtw);
     return box;
   }
 

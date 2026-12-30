@@ -171,7 +171,7 @@
   A.labsUI = { table: table };
   function table(headers, rows, caption, opts) {
     opts = opts || {};
-    var tw = U.el('div', { class: 'tabwrap' });
+    var tw = U.tabwrap(opts.caption);
     var t = U.el('table', { class: 'dtable' + (opts.nowrapFirst ? ' nowrap-first' : '') + (opts.wideLast ? ' wide-last' : '') });
     if (caption) t.appendChild(U.el('caption', { text: caption }));
     var thead = U.el('thead'); var tr = U.el('tr');

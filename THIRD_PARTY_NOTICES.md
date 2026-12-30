@@ -116,3 +116,7 @@ Nothing in the Academy restates a third-party text: sources are cited by
 register id at the access level the source register records, and the
 published rates the lessons quote are quoted from the chapter that
 verified them, never copied from the source itself.
+
+Development-only JavaScript tooling (never shipped in the site or the Academy):
+eslint 10.17.0 (MIT) and axe-core 4.14.1 (MPL-2.0, Mozilla), pinned exactly in
+`package.json` and used by the lint and accessibility tests only.

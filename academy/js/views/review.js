@@ -75,7 +75,7 @@
           tb.appendChild(tr);
         });
         t.appendChild(tb);
-        var tw = U.el('div', { class: 'tabwrap' }); tw.appendChild(t); holder.appendChild(tw);
+        var tw = U.tabwrap('Review queue'); tw.appendChild(t); holder.appendChild(tw);
         holder.appendChild(U.el('p', { class: 'small muted', text: 'An entry closes when its replacement item is answered clean.' }));
       }
     }

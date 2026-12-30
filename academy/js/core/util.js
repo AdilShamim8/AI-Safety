@@ -188,6 +188,11 @@
     return t;
   };
   U.byid = function (id) { return document.getElementById(id); };
+  /* A scroller for a table or figure wider than its column: focusable, so a keyboard can
+     scroll it (WCAG 2.1.1), and named, so a screen reader says what scrolls (S18). */
+  U.tabwrap = function (label) {
+    return U.el('div', { class: 'tabwrap', tabindex: '0', role: 'region', 'aria-label': label || 'Data table' });
+  };
   U.el = function (tag, attrs, children) {
     var e = document.createElement(tag);
     attrs = attrs || {};

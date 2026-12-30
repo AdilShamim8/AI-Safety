@@ -108,7 +108,7 @@
         tb.appendChild(tr);
       });
       t.appendChild(tb);
-      var tw = U.el('div', { class: 'tabwrap' }); tw.appendChild(t); holder.appendChild(tw);
+      var tw = U.tabwrap('Diagnostic results table'); tw.appendChild(t); holder.appendChild(tw);
       var route = prof.refreshers.length ? 'Take ' + prof.refreshers.join(', ') + ' before the days that lean on them (the day pages say which).' : 'No refresher is needed by this probe; start Day 02 and let the review queue carry what slipped.';
       holder.appendChild(U.el('div', { class: 'notice notice-ok' }, [U.el('strong', { text: 'Your route. ' }), document.createTextNode(route)]));
       if (prof.modeAdvice) holder.appendChild(U.el('p', {}, [U.el('strong', { text: 'Mode advice. ' }), document.createTextNode(prof.modeAdvice + ' (advice only — the mode is yours to set; it changes depth, never the label of competence.)')]));

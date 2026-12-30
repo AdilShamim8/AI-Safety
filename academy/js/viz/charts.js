@@ -82,6 +82,15 @@
     while (s.length > 1 && textWidth(s + '…', bold) > width) s = s.slice(0, -1);
     return s.trim() + '…';
   }
+  // The label column of a vertical axis: wide enough for the widest tick under
+  // the chart's real face. Firefox's default face is wider than Chromium's, and a
+  // seven-character percentage ("24.875%") at the old fixed 52 px column ran
+  // 1.4 px past the left edge there (S18: Day 14 and Day 26).
+  function axisPad(ticks) {
+    var w = 0;
+    (ticks || []).forEach(function (t) { w = Math.max(w, textWidth(t, false)); });
+    return Math.max(52, Math.ceil(w) + 10);
+  }
   // At most `max` wrapped lines inside `width` px, else one fitted line. A
   // bold line (a heading) is measured bold: it is wider than the same words set regular.
   function linesFor(str, width, max, bold) {
@@ -205,7 +214,7 @@
       U.clear(view);
       if (which === 'table') {
         // a wide table scrolls inside its wrapper, never the page (360px phones)
-        var tw = U.el('div', { class: 'tabwrap' });
+        var tw = U.tabwrap('Data table for the figure');
         tw.appendChild(table());
         view.appendChild(tw);
       } else {
@@ -291,6 +300,7 @@
     max = max || 1;
     function draw(width) {
       var head = heading(data, width - padL - padR - 4, opts);
+      padL = axisPad([0, 1, 2, 3, 4].map(function (g) { return fmtNumber((max * g) / 4) + head.tick; }));
       var padT = 16 + head.lines.length * LEADING;
       var plotW = width - padL - padR, plotH = 320 - padT - padB;
       var n = labels.length, groupW = plotW / Math.max(n, 1);
@@ -350,6 +360,7 @@
     ymax = ymax || 1;
     function draw(width) {
       var head = heading(data, width - padL - padR - 4, opts);
+      padL = axisPad([0, 1, 2, 3, 4].map(function (g) { return fmtNumber((ymax * g) / 4) + head.tick; }));
       var padT = 16 + head.lines.length * LEADING;
       var plotW = width - padL - padR, plotH = 320 - padT - padB;
       var legend = series.length > 1 ? legendRows(series.map(function (se) { return se.name; }), plotW).length : 0;
@@ -587,7 +598,7 @@
     U.clear(host);
     var wrap = U.el('div', { class: 'viz' });
     var t = table(data.headers, data.rows, opts.caption || data.caption);
-    var tw = U.el('div', { class: 'tabwrap' });
+    var tw = U.tabwrap(opts.caption || data.caption);
     tw.appendChild(t);
     wrap.appendChild(tw);
     host.appendChild(wrap);

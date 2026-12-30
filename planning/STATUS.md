@@ -2042,7 +2042,7 @@ regated, landed.
 
 | S17-U27 — the repair-coverage inventory's two phantom paths (the unit driver's symlinks) fixed; register row C02 | 562b26e (pushed) | `scripts/repair_coverage.py`, `tests/test_repair_coverage.py`, `.gitignore`, `planning/REPAIR_COVERAGE.md`, `planning/REPAIR_ISSUES.md`, `planning/STATUS.md`, `CHANGELOG.md`, `MAINTENANCE.md`, `AGENTS.md` |
 
-S17-U28 (the final handoff — two merges, four red runs, production measured after each merge) is the unit that carries this row.
+| S17-U28 — the final handoff: two merges, four red runs for two causes, production measured after each merge | 1f9e4f7 (pushed) | `CHANGELOG.md`, `planning/REPAIR_COVERAGE.md`, `planning/REPAIR_HANDOFF.md`, `planning/REPAIR_ISSUES.md`, `planning/STATUS.md`, `AGENTS.md` |
 
 **Standing at the close of session 17 (honest).** 28 units on the branch
 `academy-repair` over `ac4e42b` (U01–U28, one coherent unit each; the
@@ -2086,3 +2086,25 @@ owner; pushed history was not rewritten (no force-push); the repository's
 local config now carries `AdilShamim8` and every unit from U23 is authored
 under it. **The token pasted in the contract message is exposed and should be
 rotated.**
+
+## Session 18 — the final production audit (opened 2026-12-31)
+
+The brief asks for an audit of the current repository, repairs to the website
+and the Academy across fourteen widths in several engines, assessment and
+interview integrity, explicit dataset provenance, a tutor protocol, a
+traceability map, accessibility and security review, and a reviewable pull
+request. State at opening: `main` at `d2f31b8`, the branch three commits ahead,
+one failing check on `main`. Draft pull request #9 was opened first so CI runs
+on GitHub for every push; its first run (52793141506, on `1f9e4f7`) was green
+on all 17 steps, which verifies the two fixes of session 17 (X01). The
+issue register is [AUDIT_S18.md](AUDIT_S18.md); each unit below closes rows
+of it with a failing test first.
+
+### Session 18 unit ledger
+
+| Unit | Commit | Files |
+|---|---|---|
+
+S18-U29 (accessibility: the concept map, the tags, every scroll region, the
+24 px target floor, the Firefox axis column; axe-core as a pinned development
+dependency) is the unit that carries this row.

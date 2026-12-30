@@ -141,7 +141,7 @@
         if (d && R.has('/lesson/:day')) cell.appendChild(R.link('/lesson/' + d, d.replace('day-', 'Day '), 'link')); else cell.textContent = d || '—';
         return [c.concept, c.clean + ' / ' + c.of, '[' + pct(c.interval.lo) + ', ' + pct(c.interval.hi) + ']', cell];
       });
-      var tw = U.el('div', { class: 'tabwrap' });
+      var tw = U.tabwrap('Per-concept mastery table');
       var t = U.el('table', { class: 'dtable' });
       t.appendChild(U.el('caption', { text: 'Per concept, weakest first, with the day that teaches it.' }));
       var thead = U.el('tr'); ['concept', 'clean / of', 'interval', 'taught on'].forEach(function (h) { thead.appendChild(U.el('th', { scope: 'col', text: h })); });

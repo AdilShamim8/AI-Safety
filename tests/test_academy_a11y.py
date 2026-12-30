@@ -148,3 +148,84 @@ def test_form_controls_carry_a_name_source() -> None:
                 continue
             before = "\n".join(lines[max(0, i - 6) : i + 1])
             assert "U.el('label'" in before, (name, i + 1, line.strip()[:90])
+
+
+# ----- session 18: the audit's axe findings, held at their sources ----------------
+
+
+def _lum(color: str) -> float:
+    if len(color) == 4:  # #fff
+        color = "#" + "".join(c * 2 for c in color[1:])
+    rgb = [int(color[i : i + 2], 16) / 255 for i in (1, 3, 5)]
+    lin = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb]
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+
+
+def _contrast(fg: str, bg: str) -> float:
+    a, b = sorted((_lum(fg), _lum(bg)), reverse=True)
+    return (a + 0.05) / (b + 0.05)
+
+
+def test_tag_colours_reach_aa_on_their_own_grounds() -> None:
+    """axe on production (session 18): the Mastery view's "introduced" tags
+    measured 4.27:1; "assessed" measured 4.34:1. A tag's text must clear 4.5:1
+    against the tag's own ground."""
+    tokens = dict(re.findall(r"--([a-z0-9-]+)\s*:\s*(#[0-9a-fA-F]{6})", CSS))
+
+    def resolve(v: str) -> str:
+        m = re.fullmatch(r"var\(--([\w-]+)\)", v.strip())
+        return tokens[m.group(1)] if m else v.strip()
+
+    pairs = re.findall(
+        r"\.(tag[\w-]*)\s*\{[^}]*?background:\s*([^;]+);[^}]*?color:\s*([^;]+);", CSS
+    )
+    assert len(pairs) >= 4, pairs
+    for name, ground, ink in pairs:
+        ratio = _contrast(resolve(ink), resolve(ground))
+        assert ratio >= 4.5, (name, ratio)
+
+
+def test_every_scroller_is_the_named_focusable_helper() -> None:
+    """A region that scrolls must take keyboard focus and be named (WCAG
+    2.1.1; axe: scrollable-region-focusable). One helper builds every table
+    scroller; the router makes overflowing code blocks, stimuli and templates
+    focusable after a render, on resize and on every DOM change."""
+    sources = _sources()
+    uses = 0
+    for name, src in sources.items():
+        if name.endswith("core/util.js"):
+            continue
+        assert "class: 'tabwrap'" not in src, f"{name}: a scroller built by hand"
+        uses += src.count("U.tabwrap(")
+    assert uses >= 8, uses
+    util = _read("js/core/util.js")
+    assert "tabindex: '0', role: 'region', 'aria-label': label || 'Data table'" in util
+    router = _read("js/core/router.js")
+    assert "R.scrollables = function (root)" in router
+    assert "R.scrollables(main);\n    R.announce(document.title);" in router
+    assert "new global.MutationObserver(function () { R.scrollables(main); })" in router
+    assert "addEventListener('resize', function () { R.scrollables(main); })" in router
+
+
+def test_small_controls_have_a_24px_floor() -> None:
+    """The header links measured 23.6 px, disclosure summaries 22.3 px, number
+    inputs 21 px and a lab checkbox 13 px (WCAG 2.5.8 minimum target)."""
+    for rule in (
+        ".acts a { display: inline-flex; align-items: center; min-height: 24px; }",
+        "main summary { min-height: 24px;",
+        "main input[type=checkbox], main input[type=radio] { width: 24px; height: 24px;",
+        ".viz-auto { font-size: 0.8rem; background: none; border: 0; padding: 0 4px; "
+        "min-height: 24px;",
+    ):
+        assert rule in CSS, rule
+
+
+def test_the_concept_map_is_a_group_of_buttons_named_with_their_visible_text() -> None:
+    """axe on production: nested-interactive (buttons inside role img) and
+    label-content-name-mismatch on 85 nodes (a truncated label against a full
+    accessible name)."""
+    src = _read("js/views/map.js")
+    assert "svg.setAttribute('role', 'group')" in src
+    assert "svg.setAttribute('role', 'img')" not in src
+    assert "'aria-label': shown + (shown === n.label ? '' : ' — ' + n.label) + ', Day '" in src
+    assert "tx.textContent = shown;" in src

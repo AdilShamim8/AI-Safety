@@ -448,6 +448,19 @@ entry points; nothing was padded to reach a number.
   anyone's merge, not only after a push of your own: the owner's pull request
   #7 and its merge were the first times this workflow ran on GitHub, and both
   ran red.
+- Accessibility gate (session 18): `axe-core` is an exactly pinned
+  development dependency (never shipped). `tests/browser/test_axe.py`
+  runs it over every view at 390 and 1280 px and every lesson and lab
+  at 390 px — zero violations of WCAG 2.0/2.1/2.2 A and AA, no
+  control under 24 x 24 px. The rules that keep it green: a region that
+  scrolls is built with `U.tabwrap(label)` (focusable and named), never
+  by hand; code blocks, code stimuli and templates are made focusable
+  by `R.scrollables` when they overflow (after a render, on resize, on
+  every DOM change); the concept map is a named `group` of buttons
+  whose accessible names start with their visible text; a tag's text
+  clears 4.5:1 on its own ground (`tests/test_academy_a11y.py`). When
+  axe finds something new, fix the source and extend the test — never
+  add the rule to an allow-list.
 - Checkpoint forms (`academy/js/core/checkpoint.js`): a checkpoint's bank
   holds exactly its items, so a fresh form comes from the covered days' banks
   — `CP.begin` draws it with `A.select.freshForm` when `CP.takenBefore(day)`
