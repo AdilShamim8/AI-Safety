@@ -2117,7 +2117,8 @@ of it with a failing test first.
 | S18-U34 — the longest-option giveaway authored down for Days 01 and 03 (X12; first batch of 32 items, 882 remain queued) | 19c305f (pushed) | `planning/distractors/day-01.json`, `day-03.json`, `academy/data/banks/day-01.js`, `day-03.js`, `planning/ITEM_AUDIT.md`, `scripts/apply_distractors.py`, `tests/test_item_audit.py`, `tests/test_ci_workflow.py`, `.github/workflows/ci.yml`, `MAINTENANCE.md`, `planning/AUDIT_S18.md` |
 | S18-U35 — the traceability map: every concept's chain from prerequisite to evidence, and the gaps it measures (X13) | c6adde7 (pushed) | `scripts/build_traceability.py`, `planning/TRACEABILITY.md`, `tests/test_traceability.py`, `tests/test_ci_workflow.py`, `.github/workflows/ci.yml`, `MAINTENANCE.md`, `academy/README.md`, `README.md`, `projects/p01-evaluation-harness/README.md`, `index.html` (regenerated counts), `CHANGELOG.md`, `planning/AUDIT_S18.md`, `planning/STATUS.md` |
 | S18-U36 — the security review and a content security policy for the Academy and the tutor page (X14) | c6adde7 (pushed) | `planning/SECURITY_S18.md`, `SECURITY.md`, `academy/index.html`, `academy/js/boot.js`, `academy/js/views/labs.js`, `academy/js/core/util.js`, `scripts/build_tutor_page.py`, `academy/tutor/index.html`, `tests/test_security_s18.py`, `tests/browser/test_security.py`, `tests/browser/test_axe.py`, `test_interview.py`, `test_router.py`, `test_checkpoint_form.py` (the suite repaired for the policy), `MAINTENANCE.md`, `CHANGELOG.md`, `planning/AUDIT_S18.md` |
-| S18-U37 — 200% text: no page scrolls sideways; chart labels recorded open (X15) | this unit carries this row | `academy/academy.css`, `scripts/dashboard_template.html`, `index.html` (regenerated), `scripts/build_tutor_page.py`, `academy/tutor/index.html`, `tests/browser/test_text_zoom.py`, `tests/test_responsive.py`, `tests/test_tutor_page.py`, `MAINTENANCE.md`, `CHANGELOG.md`, `academy/README.md`, `README.md`, `projects/p01-evaluation-harness/README.md`, `planning/AUDIT_S18.md`, `planning/SECURITY_S18.md`, `planning/STATUS.md` |
+| S18-U37 — 200% text: no page scrolls sideways; chart labels recorded open (X15) | 052d350 (pushed) | `academy/academy.css`, `scripts/dashboard_template.html`, `index.html` (regenerated), `scripts/build_tutor_page.py`, `academy/tutor/index.html`, `tests/browser/test_text_zoom.py`, `tests/test_responsive.py`, `tests/test_tutor_page.py`, `MAINTENANCE.md`, `CHANGELOG.md`, `academy/README.md`, `README.md`, `projects/p01-evaluation-harness/README.md`, `planning/AUDIT_S18.md`, `planning/SECURITY_S18.md`, `planning/STATUS.md` |
+| S18-U38 — the handoff: the ledger closed with every commit's SHA, the next exact action for the owner, the pull request's description as the final report | this unit carries this row | `planning/STATUS.md`, `CHANGELOG.md`, `index.html` (regenerated) |
 
 ### Session 18 — next exact action (for the owner and the next session)
 
@@ -2139,6 +2140,10 @@ of it with a failing test first.
    aborts at its EGL display in the workspace sandbox), any physical device or
    iOS Safari, and a real text-only browser zoom (the 200% audits are an
    emulation: every computed font size doubled).
-6. The branch is one pull request behind `main` only if `main` moved; the
-   ledger above names every commit. The dashboard's commit counter stood at
-   1097 at this unit.
+6. The branch carries 12 commits above `main` (the four of session 17's
+   handoff and eight of session 18, the last one this closing unit); the
+   repository's history reads 1,099 commits on the dashboard's counter. The
+   contract's "500-plus commits" is met by that history, not by this session:
+   session 18 adds nine coherent units, each gated alone, and padded nothing.
+7. The pull request's description is the session's final report: what was
+   verified and fixed, what is open, what was never verified.

@@ -22,9 +22,9 @@ Paths: 932.
 | academy: data/banks/ | 31 | 2,988,742 | 9 | 7 | 9 | 6 | `academy/data/banks/day-01.js`, `academy/data/banks/day-02.js`, `academy/data/banks/day-03.js` … |
 | academy: data/lessons/ | 30 | 1,667,418 | 13 | 2 | 6 | 5 | `academy/data/lessons/day-01.js`, `academy/data/lessons/day-02.js`, `academy/data/lessons/day-03.js` … |
 | interviews/ | 30 | 56,701 | 2 | 2 | — | 2 | — |
-| root: docs and config | 27 | 1,488,320 | — | — | — | — | `index.html` |
+| root: docs and config | 27 | 1,488,983 | — | — | — | — | `index.html` |
 | academy: Node tests | 26 | 263,804 | 3 | — | 1 | 2 | — |
-| planning/ | 24 | 586,557 | 9 | 4 | — | 8 | — |
+| planning/ | 24 | 587,144 | 9 | 4 | — | 8 | — |
 | tests: browser | 20 | 151,974 | 3 | — | — | 1 | — |
 | academy: shell, styles, docs | 17 | 179,737 | 15 | 20 | 15 | 8 | — |
 | academy: views scripts | 17 | 187,281 | 3 | — | — | 1 | — |

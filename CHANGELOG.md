@@ -200,6 +200,16 @@ Unreleased until a tagged release exists.
   Firefox visitor); the page now declares an empty icon and allows `data:`
   images for it.
 
+- **Session 18 closed (S18-U38).** Ten units, `6e98708` through this commit:
+  the Academy passes axe, the dashboard's text floor, the regression targets
+  re-verified and the assessment gate that never fired after a reload (X09,
+  critical), the five data kinds, the tutor protocol with five verified
+  sessions, the first distractor batch, the traceability map, the security
+  review with its content security policy, and 200% text. Open: X12's 882
+  items, X13's 55 checkpoint items, X15's chart labels. Not verified:
+  WebKit, a physical device, a real text-only zoom. Pull request #9 is the
+  reviewable record; `planning/AUDIT_S18.md` names every finding.
+
 ### Session 17 — the Academy repair (2026-12-30, opened)
 
 - **Baseline.** The repair contract audits `main` at `ac4e42b`. Every release
