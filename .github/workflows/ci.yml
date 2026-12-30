@@ -50,6 +50,12 @@ jobs:
         run: uv run python scripts/audit_items.py --check
       - name: Reachability - the rungs each concept's bank can evidence (ratcheted)
         run: uv run python scripts/audit_reachability.py --check
+      # The evidence provenance manifest (session 17, the repair's §4 E01):
+      # every result record's eight links, recomputed from the repository's own
+      # files. A ratchet: a record may not lose a link it had, and a stale
+      # manifest fails.
+      - name: Provenance manifest - every result record's links (ratcheted)
+        run: uv run python scripts/provenance_manifest.py --check
       - name: Tests
         run: uv run pytest
       - name: Lint (src, scripts, tests)

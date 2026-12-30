@@ -1,5 +1,5 @@
 """The CI workflow carries the Academy's gates as named steps: the JavaScript
-lint, the real-browser tests (Chromium), the Academy validator and the two
+lint, the real-browser tests (Chromium), the Academy validator and the three
 ratcheted reports. Each was added after a defect that the default `pytest`
 step alone did not catch fast enough to see (session 17)."""
 
@@ -17,6 +17,7 @@ PINS = {
     "Academy data validation": "scripts/validate_academy.py",
     "Item audit": "scripts/audit_items.py --check",
     "Reachability": "scripts/audit_reachability.py --check",
+    "Provenance manifest": "scripts/provenance_manifest.py --check",
     "Repository validation": "scripts/validate_repo.py",
     "Missing-values audit": "scripts/audit_missing.py",
     "Tests": "uv run pytest",
@@ -46,6 +47,7 @@ def test_the_reports_are_checked_before_the_test_suite() -> None:
 
     reports = at("Item audit")
     assert at("Reachability") == reports + 1
+    assert at("Provenance manifest") == reports + 2
     assert reports < at("Tests")
     assert at("JavaScript lint") < at("Tests")
     assert at("Install Chromium for the browser tests") < at("Tests")

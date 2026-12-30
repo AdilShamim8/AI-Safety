@@ -2024,4 +2024,6 @@ regated, landed.
 
 | S17-U18 — the tutor entry: one address, a generated page with a starter prompt, a bounded guide and a manifest of 80 public pages; AGENTS.md learner mode | 4dcd0cf (pushed) | `academy/tutor/index.html`, `scripts/build_tutor_page.py`, `AGENTS.md`, `tests/test_tutor_page.py`, `tests/browser/test_tutor_entry.py` |
 
-S17-U19 (the Tutor page: the handout made on the device, the closing notes a learner keeps) is the unit that carries this row.
+| S17-U19 — the Tutor page: a handout made on the device (no item, question or answer in it), the closing notes a learner keeps | 8869eda (pushed) | `academy/js/core/tutor.js`, `academy/js/views/tutor.js`, `academy/js/core/store.js`, `academy/js/views/start.js`, `academy/data/manifest.js`, `planning/content-matrix.yaml`, `academy/tests/tutor.test.mjs`, `tests/browser/test_tutor_handout.py` |
+
+S17-U20 (the evidence provenance manifest: every result record's eight links, generated and ratcheted) is the unit that carries this row.
