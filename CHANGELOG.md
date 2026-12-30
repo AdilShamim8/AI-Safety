@@ -362,9 +362,11 @@ Unreleased until a tagged release exists.
   one open), the commands and their counts, the open and blocked items, the
   coverage, the changes to stored progress, the data-source audit, the real
   exercise output, the screenshots, the starter prompt and the first session
-  as it ran. The session ends at 23 units on `academy-repair`; that bullet
-  and this file's earlier "`main` is untouched" were written before the
-  record was read back (next bullet).
+  as it ran. The session's units sit on `academy-repair`; this bullet's
+  "`main` is untouched" and this file's earlier one were written before
+  the record was read back. The handoff was regenerated over the final
+  tree in S17-U25 — `main` at `cfc7456`, its CI red, production measured
+  — and the bullets that follow are its corrections.
 - **CI on `main` is red after the owner's merge — fixed in the workflow,
   unverified on GitHub (S17-U24).** The owner created and merged pull request
   #7 from `academy-repair` at 07:39Z (U01–U10; merge commit `cfc7456`). The

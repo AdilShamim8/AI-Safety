@@ -22,10 +22,10 @@ Paths: 903.
 | academy: data/banks/ | 31 | 2,977,337 | 7 | 7 | 9 | 6 | `academy/data/banks/day-01.js`, `academy/data/banks/day-02.js`, `academy/data/banks/day-03.js` … |
 | academy: data/lessons/ | 30 | 1,667,418 | 12 | 1 | 6 | 5 | `academy/data/lessons/day-01.js`, `academy/data/lessons/day-02.js`, `academy/data/lessons/day-03.js` … |
 | interviews/ | 30 | 56,701 | 2 | 2 | — | 2 | — |
-| root: docs and config | 28 | 1,455,574 | — | — | — | — | `index.html` |
+| root: docs and config | 28 | 1,455,734 | — | — | — | — | `index.html` |
 | academy: Node tests | 26 | 263,804 | 3 | — | 1 | 2 | — |
 | academy: views scripts | 17 | 182,181 | 3 | — | — | 1 | — |
-| planning/ | 17 | 428,076 | 6 | 2 | — | 6 | — |
+| planning/ | 17 | 431,871 | 6 | 2 | — | 6 | — |
 | tests: browser | 15 | 121,717 | 2 | — | — | 1 | — |
 | academy: core scripts | 13 | 122,920 | 3 | — | 26 | 2 | — |
 | academy: labs scripts | 13 | 345,778 | 2 | — | 12 | 3 | — |

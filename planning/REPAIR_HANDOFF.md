@@ -5,32 +5,51 @@ records what was reproduced, what was fixed and how it is held, what stays
 open, and what was and was not verified. The issue register
 ([REPAIR_ISSUES.md](REPAIR_ISSUES.md)) carries every row in full; the coverage
 inventory is [REPAIR_COVERAGE.md](REPAIR_COVERAGE.md); the unit ledger is the
-session-17 record in [STATUS.md](STATUS.md).
+session-17 record in [STATUS.md](STATUS.md). This version corrects the
+closing record of S17-U23, which said `main` was untouched and nothing
+verified live; both had changed by the time that unit was read back.
 
 ## Where the work is
 
-- Branch `academy-repair`, 23 commits on top of `ac4e42b`, one coherent unit each
-  (table below). `main` is untouched: nothing was merged, no pull request was
-  opened, nothing was published, no permission or visibility changed.
-- The owner's commit target (500) is not reached: 23 genuine units this session, no
+- Branch `academy-repair`, 25 commits on top of `ac4e42b`, one coherent unit each
+  (table below). The session pushed only to that branch, opened no pull
+  request, merged nothing, published nothing, changed no permission or
+  visibility.
+- **`main` moved — by the owner.** The owner created and merged pull request
+  #7 from `academy-repair` at 2026-12-30 07:39Z (U01–U10; merge commit
+  `cfc7456`, head `028111c`). `main` therefore holds the first ten units; the
+  branch is 15 commits ahead of it and merges cleanly (U01–U10 are the
+  same objects on both sides). U11 onward are on the branch only. A follow-up
+  pull request is the owner's to open or to authorize; the session did not.
+- **CI on `main` ran red at that merge, and every later step was skipped.**
+  Run 52704794814 (event `push`, conclusion
+  `failure`) failed in under a second at "Install Chromium for the
+  browser tests": `ubuntu-latest` had moved to Ubuntu 26.04 and the pinned
+  Playwright 1.57.0 does not name it. Validation, both audits, the three
+  ratcheted reports, `uv run pytest`, ruff and black were skipped. S17-U24
+  pins `runs-on: ubuntu-24.04` and holds the pin with a test; **no run on
+  GitHub has verified the fix** — the workflow triggers on a push to `main`
+  or on a pull request, and the session opened none. The local full gate is
+  the only evidence until a run is green.
+- The owner's commit target (500) is not reached: 25 genuine units this session, no
   filler (AGENTS.md forbids meaningless commits, and session 16 recorded the
   same answer to the same request).
 - Author lines: the first 22 commits carry `Z User <z@container>` as author
   and committer — the sandbox's global git identity had reset — while every
   push authenticated as the owner. Pushed history was not rewritten (no
-  force-push). This closing unit is authored as `AdilShamim8`, and the
-  repository's local config now carries that identity for every later commit.
-  A rebase before merging would re-author the earlier units; that is the
-  owner's decision.
+  force-push). From U23 on, every commit is authored as `AdilShamim8`, and the
+  repository's local config now carries that identity. A rebase before
+  merging would re-author the earlier units; that is the owner's decision.
 - **The token pasted in the contract message is exposed and should be
   rotated.** It was used only transiently (`http.extraheader`), never written
   into a file, a commit, an issue or the remote URL.
 
 ## The issue matrix — before and after
 
-41 rows: 39 fixed, 1 partly fixed, 1 open. "Before" is
-the reproduction on the untouched tree, recorded in each row of the
-register; "after" is what holds the fix.
+42 rows: 39 fixed, 1 fixed in the workflow but unverified on GitHub
+(C01), 1 partly fixed, 1 open. "Before" is the reproduction on the
+untouched tree, recorded in each row of the register; "after" is what holds the
+fix.
 
 | ID | Finding (short) | What holds it | Status |
 |---|---|---|---|
@@ -75,6 +94,7 @@ register; "after" is what holds the fix.
 | D03 | Open errata recorded by the ports and the authoring runs (planning/STATUS.md "Project and chapter inconsistencies"): Ch. 04's "1.38579 = ln 4"; P07's  | tests/test_p07_agent_guard.py | partly fixed |
 | T01 | No tutor entry, guide, resource manifest, or learner-mode AGENTS.md entry; no resume record | academy/tests/tutor.test.mjs, tests/browser/test_tutor_entry.py, tests/browser/test_tutor_handout.py, tests/test_tutor_page.py | fixed |
 | I01 | 30 parsed questions in three separate rounds; seven answers without parsed links; fragment identifiers in build_academy_data.py | tests/browser/test_interview.py, tests/test_interview_data.py | fixed |
+| C01 | CI on main red after the owner's merge: the Chromium install fails and every later step is skipped | tests/test_ci_workflow.py | fixed; unverified on GitHub |
 
 ## Test commands, on the closing tree
 
@@ -83,7 +103,7 @@ and `npm ci`:
 
 | Command | Result |
 |---|---|
-| `uv run pytest -ra` | 1,240 passed, 3 skipped (the U22 gate; this closing unit adds no tests) — the three `ml`-group tests need torch, not installed: **unverified** |
+| `uv run pytest -ra` | 1,241 passed, 3 skipped (the full gate of S17-U24, the last run before this closing unit, which adds no tests) — the three `ml`-group tests need torch, not installed: **unverified** |
 | `node --test academy/tests/*.test.mjs` | 136 passed |
 | `npm run lint` | 0 problems |
 | `uv run ruff check .` | All checks passed |
@@ -94,15 +114,21 @@ and `npm ci`:
 | `uv run python scripts/audit_items.py --check` | fresh; 963 of 1,106 keys strictly longest, 16 shortest |
 | `uv run python scripts/audit_reachability.py --check` | fresh; no concept lost a rung |
 | `uv run python scripts/provenance_manifest.py --check` | fresh; no record lost a link |
+| `uv run python scripts/build_tutor_page.py --check` | fresh |
 | `git diff --check` | clean |
 | `git status --short` | clean after each unit (the unit driver commits in a clean worktree) |
 
-The suite's pinned size in README is 1,242 tests; the gate's full run above is
-the number that executed. CI on GitHub has **not** run for this branch: the
-workflow triggers on a push to `main` or on a pull request.
+The suite's pinned size in README is 1,243 tests (the canonical count); the
+gate's full run above is the number that executed. All of this is local. On
+GitHub, the only run for this work is the red one described above.
 
 ## Open and blocked
 
+- **C01 — CI on GitHub (fixed in the workflow, unverified).** The runner is
+  pinned to `ubuntu-24.04` and a test requires an LTS the pinned Playwright
+  names. The workflow runs on a push to `main` or on a pull request: a green
+  run needs one of the two from the owner. Until then every gate on GitHub —
+  the suite included — is unverified, for `main` as for the branch.
 - **A02 — keys given away by length (open, authoring).** 963 of 1,106
   multiple-choice and code keys are still strictly the longest option. The
   diagnostic's 15 worst are rewritten; the other 30 forms are an authoring
@@ -115,23 +141,37 @@ workflow triggers on a push to `main` or on a pull request.
   own; the recorded pointers name the claim, not the line.
 - **Physical devices, iOS Safari, Firefox:** unavailable; every measurement is
   Chromium 1.57 emulating viewports. Not tested on hardware.
-- **Live verification: none.** The production site still serves `main`; the
-  repairs are not live until the owner merges. The Academy was served locally
-  under the Pages project path (`/AI-Safety/`) and opened from `file://` in
-  every browser test.
+
+## Live verification (2026-12-30, read-only; local is separate)
+
+- Production serves `main` at `cfc7456`: 59 of the 59 files the merge
+  changed were fetched from `https://adilshamim8.github.io/AI-Safety/` and
+  hashed equal to `main`'s blobs (0 differ); the Pages build
+  of that commit succeeded at 07:40Z. So the first ten units are live.
+- The later units are not live: `academy/js/core/tutor.js`, `academy/js/views/tutor.js`, `academy/tutor/index.html` return 404;
+  `checkpoint.js` on production has no `takenBefore` (U14's retake fix).
+- Measured in Chromium on the deployed site: 320 px: 90 figures, 1409 text elements, min 12 px, 0 below 12 px, 0 outside; 390 px: 90 figures, 1417 text elements, min 12 px, 0 below 12 px, 0 outside; 1440 px: 90 figures, 1377 text elements, min 12 px, 0 below 12 px, 0 outside — every lesson
+  that carries a chart on `main` and the dashboard; 0 console errors,
+  page errors or failed requests; every one of the 282 requests went to
+  `adilshamim8.github.io` — nothing leaves the device's origin.
+- Not done on production: the interactive flows (the diagnostic, a checkpoint,
+  import and export) were exercised only on the local tree under the Pages
+  project path and from `file://`; on the deployed site the probe navigated
+  and switched each figure to its chart view, nothing more.
 
 ## Coverage
 
-`planning/REPAIR_COVERAGE.md` (generated, 902 paths, every path in exactly one
-class) maps each class to the instruments whose source names it. Nothing in
-the register was closed on a claim: each row's "what holds it" names a test
-that was red on the untouched tree.
+`planning/REPAIR_COVERAGE.md` (generated, every path in exactly one class)
+maps each class to the instruments whose source names it. Nothing in the
+register was closed on a claim: each row's "what holds it" names a test that
+was red on the untouched tree — C01's test was red on the tree before the
+pin, and its cause is the job log of the run that failed.
 
 ## What changed in stored progress
 
 Everything a learner's browser stores (`localStorage`, exported as one JSON
 file); nothing is sent anywhere (a browser test asserts the Tutor page makes
-no request off the device):
+no request off the device, and the live probe saw one origin only):
 
 - `settings.feedbackMs` (new, default 900): the diagnostic's feedback
   duration; older states take the default on migration.
@@ -192,7 +232,7 @@ and does not show "never"; the false-refusal rate is 28 over the 100 clearly
 safe prompts; BE-Reliable is this repository's own 52-pair instrument, not an
 external benchmark.
 
-## The first session, as it ran (Chromium, file://, 390 px and 1,440 px)
+## The first session, as it ran locally (Chromium, file://, 390 px and 1,440 px)
 
 1. Start Here: "AI Safety Academy — Learn, Practice, Research", 14 modules
    listed, each marked available only because its route exists.
@@ -228,7 +268,9 @@ I want to work on and what I have already tried; do not teach anything until
 I answer.
 ```
 
-## Phone and desktop, measured on the closing tree
+That address returns 404 on production until the owner merges U18 or later.
+
+## Phone and desktop, measured locally on the closing tree
 
 - Charts: 320 px: 1422 text elements in 90 figures, min 12 px, 0 below 12 px, 0 outside; 360 px: 1422 text elements in 90 figures, min 12 px, 0 below 12 px, 0 outside; 390 px: 1422 text elements in 90 figures, min 12 px, 0 below 12 px, 0 outside; 430 px: 1422 text elements in 90 figures, min 12 px, 0 below 12 px, 0 outside; 768 px: 1380 text elements in 90 figures, min 12 px, 0 below 12 px, 0 outside; 1024 px: 1381 text elements in 90 figures, min 12 px, 0 below 12 px, 0 outside; 1440 px: 1381 text elements in 90 figures, min 12 px, 0 below 12 px, 0 outside.
 - Layout: 100 page-viewport checks over 10 viewport shapes (1024, 1440, 1440-at-200pct-zoom, 320, 360, 390, 390-reduced-motion, 430, 768, 844x390-landscape): 0 with overflow, an error, text under 12 px or text clipped; reduced motion honoured (no figure animates).
@@ -236,7 +278,8 @@ I answer.
   (1,373 px on Day 14 and 167–458 px on Days 09 and 01 before); desktop rows
   33–56 px unchanged.
 - The raw measurements are `measurements-after.json` and `layout-after.json`
-  beside the delivered copy of this file.
+  beside the delivered copy of this file; the live probe's are
+  `live-probe.json`.
 
 Screenshots delivered (`release/screenshots/`, 30 files): dashboard-1440, dashboard-390, dashboard-844x390-landscape, dashboard-chart-1-1440, dashboard-chart-1-390, dashboard-chart-2-1440, dashboard-chart-2-390, day09-evidence-figure-1440, day09-figure-1440, day09-figure-390, diagnostic-done-390, lesson-day-01-1440, lesson-day-01-390, lesson-day-01-844x390-landscape, lesson-day-09-1440, lesson-day-09-390, lesson-day-09-844x390-landscape, mastery-1440, mastery-390, mastery-844x390-landscape, practice-1440, practice-390, practice-844x390-landscape, start-1440, start-390, start-844x390-landscape, tutor-entry-1440, tutor-entry-390, tutor-page-1440, tutor-page-390.
 
@@ -266,4 +309,6 @@ Screenshots delivered (`release/screenshots/`, 30 files): dashboard-1440, dashbo
 | U20 | `f55c807` | S17-U20: the evidence provenance manifest |
 | U21 | `1cd57ff` | S17-U21: Day 09 teaches from the compute tier's real ledgers |
 | U22 | `79bf8d1` | S17-U22: the interview rounds become banks, every answer opens the corpus, and fragments name re |
-| U23 | this commit | the handoff, the ledger row for S17-U22, the standing summary |
+| U23 | `8428fca` | S17-U23: the handoff |
+| U24 | `eff4a1b` | S17-U24: the CI runner pinned |
+| U25 | this commit | the record corrected — main moved by the owner's merge of pull request #7, CI on main red and pinned, production measured; the handoff regenerated |
