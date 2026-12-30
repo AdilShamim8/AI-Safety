@@ -168,7 +168,7 @@ Fields: `id`, `type`, `concept` (declared by some lesson), `level`, `difficulty`
 
 | `type` | Grading | Extra required fields |
 |---|---|---|
-| `mc` | one correct | `choices` (3–5), exactly one `"correct": true`; the option texts must differ (an option's id is a digest of its text); never refer to an option by position — options are shuffled on every attempt and shown by id |
+| `mc` | one correct | `choices` (3–5), exactly one `"correct": true`; the option texts must differ (an option's id is a digest of its text); never refer to an option by position — options are shuffled on every attempt and shown by id; distractors as long and as specific as the key, on both sides of its length (`scripts/audit_items.py --check` ratchets the longest-key and shortest-key shares) |
 | `multi` | all correct ones | `choices` (3–5), ≥2 correct |
 | `tf` | boolean | `answer`: true/false |
 | `numeric` | tolerance | `answer` (number), `tolerance` (number ≥ 0), optional `unit` |

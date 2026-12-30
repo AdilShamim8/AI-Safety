@@ -2007,4 +2007,6 @@ regated, landed.
 
 | S17-U11 — a form owns its items: held-out pools, a fresh form on every attempt after the first, a ready checkpoint one click away, the learner's feedback duration | 2bd4a27 (pushed) | `academy/js/core/{activity,select,review,checkpoint,store}.js`, `views/{lesson,practice,review,diagnostic}.js`, seven `academy/data/lessons/*.js`, `scripts/validate_academy.py`, `academy/tests/pools.test.mjs`, `tests/browser/test_pools.py`, `tests/test_academy_{data,engine}.py` |
 
-S17-U12 (the ladder over the rungs a bank can evidence, the reachability report) is the unit that carries this row.
+| S17-U12 — the mastery ladder runs over the rungs a concept's bank can evidence, with a reachability report and ratchet | 1b0be0b (pushed) | `academy/js/core/{mastery,select,review}.js`, `views/{mastery,map}.js`, `scripts/audit_reachability.py`, `planning/REACHABILITY.md`, `academy/tests/ladder.test.mjs`, `tests/test_reachability.py`, `tests/browser/test_mastery.py` |
+
+S17-U13 (the diagnostic's longest-key items rewritten; the item audit measures and ratchets the shortest-key share) is the unit that carries this row.

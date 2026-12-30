@@ -432,6 +432,14 @@ entry points; nothing was padded to reach a number.
   Free text never replaces a scored item. A helper shared by two views goes
   on `A.ui`, never on `A.views`: the boot loop calls every `A.views` function
   as a registration.
+- Distractors on both sides of the key (`scripts/audit_items.py`): the
+  audit measures the share of keys that are strictly the longest option and
+  the share that are strictly the shortest, per form, and ratchets both
+  (`--check`). A rewrite that only lengthens distractors trades one cue for
+  the other (session 17's first draft did exactly that): write each
+  distractor as long and as specific as the key, with at least one on either
+  side of its length, and run `audit_items.py --write` after an authored
+  change so the report records the improvement.
 - The ladder and the banks (`academy/js/core/mastery.js` `M.rungs`,
   `scripts/audit_reachability.py`): a rung is established by two clean
   answers, so it needs an objective item for the concept. A rung with none

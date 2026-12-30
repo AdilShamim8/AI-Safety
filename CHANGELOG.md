@@ -205,6 +205,19 @@ Unreleased until a tagged release exists.
   every one of the 150 concepts establishes up to its ceiling — analysis for
   100, transfer for 50 — where 70 were stuck. **Open — authoring:** the
   missing 175 items are the queue; nothing but authoring measures a rung.
+- **Fixed — the diagnostic no longer gives its keys away by length
+  (S17-U13).** Of the diagnostic's 21 single-choice items, 16 had a key
+  strictly the longest option (15 of them at least 1.5× the median
+  distractor length: 100–160 characters against 16–65). The 15 were
+  rewritten: every distractor as long and as specific as the key, on both
+  sides of its length, and still wrong in the named way. After: 1 of 21
+  longest, 0 shortest, the diagnostic's authoring queue empty; the
+  all-forms longest-key share 963 of 1,104 (was 978). `scripts/audit_items.py`
+  now measures and ratchets the shortest-key share as well (16 of 1,104): the
+  first draft of the rewrite only lengthened the distractors and made the key
+  the shortest in 14 of 21 items — the same giveaway the other way round,
+  caught before it shipped. **Open — authoring:** the other 30 forms' queues
+  are in `planning/ITEM_AUDIT.md`.
 - **Known limitations of this entry:** the harness simulates viewports in
   desktop Chromium; physical devices, iOS Safari and Firefox are not
   available in this environment and will be reported as such, not as tested.
