@@ -2030,4 +2030,24 @@ regated, landed.
 
 | S17-U21 — Day 09's figure over the compute tier's three ledgers (eight rates with their Wilson intervals) and the four questions that read them | 1cd57ff (pushed) | `academy/data/lessons/day-09.js`, `academy/data/banks/day-09.js`, `tests/test_evidence_blocks.py`, `tests/test_item_audit.py`, `planning/ITEM_AUDIT.md`, `planning/REACHABILITY.md` |
 
-S17-U22 (the interview rounds converted into banks, every answer linked, fragments checked) is the unit that carries this row.
+| S17-U22 — the interview rounds converted into banks (eight banks, 38 questions), every answer opens the corpus, fragments name real headings | 79bf8d1 (pushed) | `scripts/build_academy_data.py`, `interviews/questions/*.md`, `academy/data/interviews.js`, `academy/js/views/interview.js`, `tests/test_interview_data.py`, `tests/browser/test_interview.py` |
+
+**Standing at the close of session 17 (honest).** 23 units on the branch
+`academy-repair` over `ac4e42b` (U01–U23, one coherent unit each; the 500-commit
+target is not reached and nothing was manufactured toward it). `main` is
+untouched, nothing merged or published, no pull request opened, CI not run on
+GitHub for the branch. The register holds 41 rows: 39 fixed, one partly fixed
+(D03 — the remaining errata), one open (A02 — about 960 keys to re-author).
+The full gate on the closing tree: 1,240 passed, 3 skipped (the ml group needs
+torch); 136 Node tests; lint, format and every validator green. Every
+measurement is Chromium emulating viewports from 320 to 1440 px, landscape,
+200 % zoom and reduced motion — no physical device, iOS Safari or Firefox;
+the production URL was not verified (the repairs are not live). The handoff —
+before/after matrix, commands, stored-progress changes, data-source audit,
+real exercise output, screenshots, the starter prompt and the first session as
+it ran — is `planning/REPAIR_HANDOFF.md`. **Author lines:** the sandbox's
+global git identity had reset, so U01–U22 carry `Z User <z@container>` as
+author and committer while every push authenticated as the owner; pushed
+history was not rewritten (no force-push); the repository's local config now
+carries `AdilShamim8` and this unit is authored under it. **The token pasted
+in the contract message is exposed and should be rotated.**

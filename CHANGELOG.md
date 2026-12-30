@@ -356,9 +356,20 @@ Unreleased until a tagged release exists.
   section headings. `tests/test_interview_data.py` (3) holds the conversion,
   the links and the fragments — each fragment must name a real heading
   under GitHub's anchor rule; the browser test pins eight banks.
+- **The handoff (S17-U23).** `planning/REPAIR_HANDOFF.md` carries the
+  before/after issue matrix (41 register rows: 39 fixed, one partly fixed,
+  one open), the commands and their counts, the open and blocked items, the
+  coverage, the changes to stored progress, the data-source audit, the real
+  exercise output, the screenshots, the starter prompt and the first session
+  as it ran. The session ends at 23 units on `academy-repair`; `main` is
+  untouched.
 - **Known limitations of this entry:** the harness simulates viewports in
   desktop Chromium; physical devices, iOS Safari and Firefox are not
   available in this environment and will be reported as such, not as tested.
+  The production URL was not verified: the repairs are not live until the
+  owner merges. The first 22 commits of the branch carry the sandbox's author
+  identity (`Z User <z@container>`) — every push authenticated as the
+  owner — and the closing unit is authored as `AdilShamim8`.
 
 ### Session 16 — the AI Safety Academy (2026-12-29, opened)
 
