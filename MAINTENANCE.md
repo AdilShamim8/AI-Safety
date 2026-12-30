@@ -439,6 +439,14 @@ entry points; nothing was padded to reach a number.
   goes into the workflow and into that test's pins in the same unit; CI runs
   on a push to main or a pull request, so on a working branch the local full
   gate is the evidence and CI is read after the pull request opens.
+  The job's runner is pinned (`ubuntu-24.04`): `ubuntu-latest` moved to
+  Ubuntu 26.04 on 2026-12-30, the pinned Playwright (1.57.0) names Ubuntu up
+  to 24.04, and the Chromium install failed in one second with every later
+  step skipped. Move the pin only together with a Playwright that names the
+  newer LTS — `test_the_runner_is_an_ubuntu_the_pinned_playwright_names` reads
+  Playwright's own registry and holds the two together. Read the CI run after
+  anyone's merge, not only after a push of your own: the owner's merge of pull
+  request #7 was the first time this workflow ran on GitHub, and it ran red.
 - Checkpoint forms (`academy/js/core/checkpoint.js`): a checkpoint's bank
   holds exactly its items, so a fresh form comes from the covered days' banks
   — `CP.begin` draws it with `A.select.freshForm` when `CP.takenBefore(day)`

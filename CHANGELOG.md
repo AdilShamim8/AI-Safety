@@ -12,8 +12,9 @@ Unreleased until a tagged release exists.
 - **Baseline.** The repair contract audits `main` at `ac4e42b`. Every release
   check ran green on that untouched tree before any edit; no accompanying
   patch or ZIP was present, so each fix starts from a failing test written
-  here. Work is on the branch `academy-repair`; `main` is untouched and CI
-  runs on the branch only once a pull request is opened.
+  here. Work is on the branch `academy-repair`; the session pushed nothing to
+  `main` — the owner merged pull request #7 (the first ten units) on
+  2026-12-30, and CI on `main` went red at the Chromium install (below).
 - **Added — the real-browser harness.** `tests/browser/` drives the shipped
   Academy in Chromium (Playwright, pinned in the `dev` group), served under
   the GitHub Pages project subpath `/AI-Safety/` by a local server and also
@@ -361,13 +362,31 @@ Unreleased until a tagged release exists.
   one open), the commands and their counts, the open and blocked items, the
   coverage, the changes to stored progress, the data-source audit, the real
   exercise output, the screenshots, the starter prompt and the first session
-  as it ran. The session ends at 23 units on `academy-repair`; `main` is
-  untouched.
+  as it ran. The session ends at 23 units on `academy-repair`; that bullet
+  and this file's earlier "`main` is untouched" were written before the
+  record was read back (next bullet).
+- **CI on `main` is red after the owner's merge — fixed in the workflow,
+  unverified on GitHub (S17-U24).** The owner created and merged pull request
+  #7 from `academy-repair` at 07:39Z (U01–U10; merge commit `cfc7456`). The
+  Pages build succeeded at 07:40Z and production serves it byte for byte (59
+  of the 59 files the merge changed, compared by hash). The CI run of the same
+  commit (52704794814) failed at "Install Chromium for the browser tests" in
+  under a second — `ubuntu-latest` had moved to Ubuntu 26.04 and the pinned
+  Playwright 1.57.0 does not support it — and every later step, the whole
+  test suite included, was skipped. The job now pins `runs-on: ubuntu-24.04`;
+  `tests/test_ci_workflow.py` (3) requires an explicit LTS that Playwright's
+  own registry names, red on the tree before. The units after U10 are not
+  live: `academy/tutor/` returns 404 on production. Measured on the deployed
+  site at 320, 390 and 1440 px: 90 figures per width, every label 12 px or
+  larger, none clipped, no console error, every request to the site's own
+  origin.
 - **Known limitations of this entry:** the harness simulates viewports in
   desktop Chromium; physical devices, iOS Safari and Firefox are not
   available in this environment and will be reported as such, not as tested.
-  The production URL was not verified: the repairs are not live until the
-  owner merges. The first 22 commits of the branch carry the sandbox's author
+  The production URL was measured on 2026-12-30 (see the CI bullet): the first
+  ten units are live and CI-verified nowhere — the run that would verify them
+  failed before any gate ran; the later units are not live. The first 22
+  commits of the branch carry the sandbox's author
   identity (`Z User <z@container>`) — every push authenticated as the
   owner — and the closing unit is authored as `AdilShamim8`.
 

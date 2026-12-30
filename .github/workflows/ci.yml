@@ -10,7 +10,14 @@ permissions:
 
 jobs:
   checks:
-    runs-on: ubuntu-latest
+    # Pinned on purpose — never `ubuntu-latest`. That label moved to Ubuntu 26.04
+    # on the day the owner merged pull request #7 (2026-12-30); the pinned
+    # Playwright (1.57.0) names Ubuntu up to 24.04, so "Install Chromium" failed
+    # in one second and every later step — validation, audits, the suite, lint,
+    # format — was skipped (run 52704794814). Move this pin only together with a
+    # Playwright that names the newer LTS; tests/test_ci_workflow.py reads
+    # Playwright's own registry and holds the two together.
+    runs-on: ubuntu-24.04
     steps:
       # Full history — the planning-layer test verifies STATUS rows
       # against git objects, which a shallow clone lacks.

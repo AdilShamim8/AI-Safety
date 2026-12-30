@@ -333,6 +333,14 @@ Six catches this session, each now an instrument or a written rule:
    fix in this session starts as a browser test run red on the untouched
    tree, with the failure recorded in `planning/REPAIR_ISSUES.md` before the
    fix exists. A fix without that record is a claim.
+4. **Read CI after anyone's merge, not only after your own push.** The
+   session's branch never triggers the workflow (a push to `main` or a pull
+   request does) and every local gate was green, so the first time it ran on
+   GitHub was the owner's merge of pull request #7 — where it failed in one
+   second: `ubuntu-latest` had moved to Ubuntu 26.04, the pinned Playwright
+   names Ubuntu up to 24.04, and every step after the Chromium install was
+   skipped. A moving label in a workflow is an unpinned dependency: the
+   runner is pinned and held by a test that reads Playwright's own registry.
 
 ## Session-5 lessons (2026-10-28)
 

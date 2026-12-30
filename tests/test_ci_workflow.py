@@ -1,12 +1,19 @@
 """The CI workflow carries the Academy's gates as named steps: the JavaScript
 lint, the real-browser tests (Chromium), the Academy validator and the three
 ratcheted reports. Each was added after a defect that the default `pytest`
-step alone did not catch fast enough to see (session 17)."""
+step alone did not catch fast enough to see (session 17).
+
+The job's runner is pinned too: `ubuntu-latest` moved to Ubuntu 26.04 the day
+the owner merged pull request #7, the pinned Playwright does not name it, and
+every step after the Chromium install was skipped."""
 
 from __future__ import annotations
 
+import re
+from importlib.metadata import version
 from pathlib import Path
 
+import playwright
 import yaml
 
 WORKFLOW = Path(__file__).resolve().parents[1] / ".github" / "workflows" / "ci.yml"
@@ -51,3 +58,27 @@ def test_the_reports_are_checked_before_the_test_suite() -> None:
     assert reports < at("Tests")
     assert at("JavaScript lint") < at("Tests")
     assert at("Install Chromium for the browser tests") < at("Tests")
+
+
+def test_the_runner_is_an_ubuntu_the_pinned_playwright_names() -> None:
+    """`ubuntu-latest` moved to Ubuntu 26.04 on 2026-12-30, the day the owner
+    merged pull request #7: Playwright 1.57.0 names Ubuntu up to 24.04, so the
+    Chromium install failed in one second and every later step was skipped
+    (run 52704794814) — on `main` nothing after the install steps has run.
+    The runner is an explicit LTS label, and Playwright's own registry must
+    name it, so the pin and a Playwright upgrade move together or this fails."""
+    doc = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
+    runner = doc["jobs"]["checks"]["runs-on"]
+    m = re.fullmatch(r"ubuntu-(\d\d\.\d\d)", runner)
+    assert m, f"{runner!r} is not an explicit Ubuntu LTS label; a moving label broke main"
+    registry = Path(playwright.__file__).parent / "driver/package/lib/server/registry/index.js"
+    named = set(
+        re.findall(
+            r'"ubuntu(\d\d\.\d\d)-x64": "builds/chromium/%s/chromium-linux\.zip"',
+            registry.read_text(encoding="utf-8"),
+        )
+    )
+    assert named, "Playwright's registry no longer lists its Chromium builds this way"
+    lts = m.group(1)
+    supported = ", ".join(sorted(named))
+    assert lts in named, f"Playwright {version('playwright')} names Ubuntu {supported}, not {lts}"
