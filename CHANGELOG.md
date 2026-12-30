@@ -71,6 +71,18 @@ Unreleased until a tagged release exists.
   response is stored before feedback shows; a free answer survives a
   reload, export and import; a double click counts once; "1/2" is no longer
   graded as 12.
+- **Fixed — repository links** (S17-U05). The Resource Library dropped the
+  `chapters/` and `projects/` prefixes from its generated directory maps
+  (404 under both mounts) and linked a templates index that does not exist;
+  every Markdown link was hard-wired to one owner's fork and even an external
+  URL was prefixed with it; interview answers showed raw link syntax. One
+  helper now serves every view: the base is read from the GitHub Pages host
+  (`<owner>.github.io/<repo>`, so a fork routes to its own files) or from
+  `academy/js/config.js` (one line a fork with its own domain edits);
+  Markdown goes to the rendered file online and to a relative path offline;
+  other files stay on the site. The data builder re-bases an interview
+  answer's links to the repository root and keeps fragments. A browser test
+  walks every anchor on fifteen routes under both mounts and resolves it.
 - **Known limitations of this entry:** the harness simulates viewports in
   desktop Chromium; physical devices, iOS Safari and Firefox are not
   available in this environment and will be reported as such, not as tested.

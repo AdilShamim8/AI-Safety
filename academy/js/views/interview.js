@@ -112,7 +112,7 @@
     });
     box.appendChild(U.el('div', { class: 'btn-row' }, [startBtn]));
     var links = U.el('p', { class: 'small muted', text: 'Three interview pages are structured as rounds rather than as questions and are linked, not converted: ' });
-    ['honesty-round', 'project-deep-dive', 'system-design'].forEach(function (n, i) { if (i) links.appendChild(document.createTextNode(', ')); links.appendChild(U.el('a', { href: '../interviews/questions/' + n + '.md', text: n })); });
+    ['honesty-round', 'project-deep-dive', 'system-design'].forEach(function (n, i) { if (i) links.appendChild(document.createTextNode(', ')); links.appendChild(U.el('a', { href: U.repoUrl('interviews/questions/' + n + '.md'), text: n })); });
     box.appendChild(links);
     return box;
   }
@@ -175,7 +175,7 @@
     var details = U.el('details', { class: 'reveal' });
     details.appendChild(U.el('summary', { text: 'Compare with the corpus answer (opens after you write yours)' }));
     var body = U.el('div', {}, [U.el('p', { html: U.inline(q.a) })]);
-    (q.links || []).forEach(function (l) { body.appendChild(U.el('p', {}, [U.el('a', { href: l.href, text: 'Open: ' + l.label })])); });
+    (q.links || []).forEach(function (l) { body.appendChild(U.el('p', {}, [U.el('a', { href: U.repoUrl(l.href), text: 'Open: ' + l.label })])); });
     details.appendChild(body);
     var submitted = !!prev;
     var opened = false;

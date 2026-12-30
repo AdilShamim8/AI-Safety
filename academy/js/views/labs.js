@@ -83,7 +83,7 @@
     box.appendChild(U.el('h2', { class: 'card-title', text: 'In the repository (the real organism — deterministic, offline)' }));
     box.appendChild(U.el('pre', { class: 'commands', text: lab.commands.join('\n') }));
     var dir = PROJECT_DIR[lab.project];
-    if (dir) box.appendChild(U.el('a', { href: '../projects/' + dir + '/README.md', text: 'The project README (the real organism, its tests and its protocol)' }));
+    if (dir) box.appendChild(U.el('a', { href: U.repoUrl('projects/' + dir + '/README.md'), text: 'The project README (the real organism, its tests and its protocol)' }));
     return box;
   }
 

@@ -174,12 +174,26 @@ def build_interviews() -> dict:
                 body.append(lines[i])
                 i += 1
             answer = " ".join(x.strip() for x in body if x.strip())
-            links = []
-            for lab, href in _LINK_RE.findall(answer):
-                target = (base / href.split("#")[0]).resolve()
+
+            def rebase(m: re.Match[str], f: Path = f, num: str = num) -> str:
+                # a link in an answer is relative to the questions file: it is
+                # re-based to the repository root, fragment kept (session 17)
+                href = m.group(2)
+                if re.match(r"^(https?:|mailto:|#)", href):
+                    return m.group(0)
+                path, _, frag = href.partition("#")
+                target = (base / path).resolve()
                 if not target.exists():
                     raise SystemExit(f"interviews {f.name} Q{num}: broken link {href}")
-                links.append({"label": lab, "href": "../" + str(target.relative_to(REPO))})
+                return f"[{m.group(1)}]({target.relative_to(REPO)}{'#' + frag if frag else ''})"
+
+            answer = _LINK_RE.sub(rebase, answer)
+            links = [{"label": lab, "href": href} for lab, href in _LINK_RE.findall(answer)]
+            for link in links:
+                if re.match(r"^(https?:|mailto:|#)", link["href"]):
+                    continue  # external, mail or in-app: not ours to vouch for
+                if not (REPO / link["href"].split("#")[0]).exists():
+                    raise SystemExit(f"interviews {f.name} Q{num}: broken link {link['href']}")
             questions.append({"id": f"iv-{f.stem}-{num}", "q": text, "a": answer, "links": links})
         banks.append(
             {

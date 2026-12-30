@@ -40,7 +40,7 @@
     STEPS.forEach(function (st) {
       var done = !!steps[st[0]];
       var li = U.el('li', {}, [U.el('strong', { text: st[1] + '. ' }), U.el('span', { text: st[3] })]);
-      if (st[2]) li.appendChild(U.el('span', { class: 'small' }, [' ', U.el('a', { href: st[0] === 'prereg' ? '#/research' : '../' + st[2], text: 'Open' }), ' ']));
+      if (st[2]) li.appendChild(U.el('span', { class: 'small' }, [' ', U.el('a', { href: st[0] === 'prereg' ? '#/research' : U.repoUrl(st[2]), text: 'Open' }), ' ']));
       if (st[0] === 'prereg') li.appendChild(U.el('span', { class: 'small' }, [U.el('a', { href: '#/research', text: 'Open the Research Lab' })]));
       var b = U.el('button', { type: 'button', class: 'btn btn-secondary btn-small', text: done ? 'done — undo' : 'mark done' });
       b.setAttribute('data-rf', 'step-' + st[0]);

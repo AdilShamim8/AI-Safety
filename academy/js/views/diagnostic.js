@@ -83,7 +83,7 @@
         tr.appendChild(U.el('td', { text: '[' + pct(r.lo) + ', ' + pct(r.hi) + ']' }));
         tr.appendChild(U.el('td', {}, [U.el('span', { class: 'tag ' + (r.level === 'secure' ? 'tag-done' : r.level === 'shaky' ? 'tag-assessed' : 'tag-phase'), text: r.level })]));
         var td = U.el('td');
-        r.refreshers.forEach(function (rf, i) { if (i) td.appendChild(document.createTextNode(', ')); td.appendChild(U.el('a', { href: meta.refresherHref || '../prerequisites/targeted-refreshers.md', text: 'R' + rf.slice(1) })); });
+        r.refreshers.forEach(function (rf, i) { if (i) td.appendChild(document.createTextNode(', ')); td.appendChild(U.el('a', { href: U.repoUrl(meta.refresherHref || 'prerequisites/targeted-refreshers.md'), text: 'R' + rf.slice(1) })); });
         if (!r.refreshers.length) td.appendChild(document.createTextNode('—'));
         if (r.advice) td.appendChild(U.el('div', { class: 'small muted', text: r.advice }));
         tr.appendChild(td);

@@ -59,7 +59,7 @@
     var dir = projects[lab.project];
     var box = U.el('div', {});
     box.appendChild(U.el('p', { class: 'small muted', text: lab.project + ' · ' + (dir ? '' : '') + 'the project README carries the real protocol, the pinned results and what is honestly not there.' }));
-    if (dir) box.appendChild(U.el('p', {}, [U.el('a', { href: '../projects/' + dir + '/README.md', text: 'Open the project README' }), U.el('span', { text: ' · ' }), U.el('a', { href: '../templates/research-proposal.md', text: 'The research-proposal template' }), U.el('span', { text: ' · ' }), U.el('a', { href: '../templates/experiment-report.md', text: 'The experiment-report template' }), U.el('span', { text: ' · ' }), U.el('a', { href: '../prerequisites/verifying-sources.md', text: 'Verifying sources' })]));
+    if (dir) box.appendChild(U.el('p', {}, [U.el('a', { href: U.repoUrl('projects/' + dir + '/README.md'), text: 'Open the project README' }), U.el('span', { text: ' · ' }), U.el('a', { href: U.repoUrl('templates/research-proposal.md'), text: 'The research-proposal template' }), U.el('span', { text: ' · ' }), U.el('a', { href: U.repoUrl('templates/experiment-report.md'), text: 'The experiment-report template' }), U.el('span', { text: ' · ' }), U.el('a', { href: U.repoUrl('prerequisites/verifying-sources.md'), text: 'Verifying sources' })]));
     box.appendChild(U.el('pre', { class: 'commands', text: lab.commands.join('\n') }));
     // 1) preregistration
     box.appendChild(U.el('h2', { text: '1. Preregister before any result' }));

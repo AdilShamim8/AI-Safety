@@ -391,6 +391,13 @@ entry points; nothing was padded to reach a number.
   did nothing. A missing install fails the gate with instructions.
 - Neither is part of the shipped app: `node_modules/` is ignored, and the
   Academy loads no third-party code (THIRD_PARTY_NOTICES.md).
+- Repository links: one helper, `U.repoUrl(path)` in `academy/js/core/util.js`,
+  takes a repository-relative path. Online, Markdown opens the rendered file on
+  the deploying fork (read from the Pages host `<owner>.github.io/<repo>`),
+  other files open as the site serves them; offline they are relative paths.
+  A fork with its own domain edits `academy/js/config.js` once. Never write a
+  raw `../chapters/…` href in a view; `tests/browser/test_links.py` walks every
+  anchor on the main routes under both mounts and resolves it.
 
 ## The Academy (session 16, 2026-12-29) — generated data, validator and gate
 

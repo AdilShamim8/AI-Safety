@@ -1982,5 +1982,10 @@ fixed by a deferred focus key rather than by a sleep.
 | S17-U03 — the Interview Preparation session: sizes a bank can fill, an explicit skip, honest attempted/skipped/not-reached counts, saved answers and an ungraded rating, resumable after a reload, focus that follows | 301ba79 (pushed) | `academy/js/views/interview.js`, `tests/browser/test_interview.py` |
 
 Its first gate was red on the lint gate itself (`no-redeclare`: a button
-variable declared twice in one function). S17-U04 (the assessment gate) is
-the unit that carries this row.
+variable declared twice in one function).
+
+| Unit | Commit | Paths |
+|---|---|---|
+| S17-U04 — the assessment gate: every required response, the full objective denominator, free text apart, a failed retake revokes completion, numeric input as one number, a free answer kept | 89a7ddb (pushed) | `academy/js/core/{activity,grading}.js`, `views/{lesson,question}.js`, `tests/browser/test_assessment.py` |
+
+S17-U05 (repository links) is the unit that carries this row.
