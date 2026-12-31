@@ -31,6 +31,7 @@
     var path = A.get('path');
     node.appendChild(U.el('h1', { text: 'Practical Labs' }));
     node.appendChild(U.el('p', { text: 'Each lab is one of the repository\'s projects, run in the browser. The in-browser port is held to the values the Python package computes on the project\'s committed cases, so what you see here is what the real organism does. To go deeper, run the project itself — every lab lists its real commands.' }));
+    node.appendChild(U.el('p', { text: 'Data: every lab runs on synthetic or scripted teaching data — authored cases and seeded generators, no real-world data and no model output. A lab does not use real data because the repository lists a real benchmark elsewhere. The real-model results are a separate data kind, kept in the projects\' committed records and the dashboard\'s §05; the protocols that were never run are listed there as not executed.' }));
     if (!manifest.labs.length) {
       node.appendChild(U.el('p', { class: 'notice notice-warn', text: 'No lab has landed yet.' }));
       return node;
@@ -39,12 +40,34 @@
     manifest.labs.forEach(function (id) {
       var li = U.el('li');
       var p = path && path.days.filter(function (d) { return d.lab === id; })[0];
-      li.appendChild(R.link('/labs/' + id, (A.labs.def(id) || {}).title || id, 'link'));
+      // the title and the kind come from the manifest (read from the lab's data
+      // file by the build): the registry holds a lab's title only once its code
+      // has loaded, and until this unit the list showed internal ids
+      var meta = (manifest.labMeta || {})[id];
+      li.appendChild(R.link('/labs/' + id, (A.labs.def(id) || {}).title || (meta && meta.title) || id, 'link'));
       li.appendChild(document.createTextNode(' — ' + (p ? 'Day ' + String(p.number).padStart(2, '0') + ' (' + (p.projects[0] || '') + ')' : 'a project lab')));
+      if (meta) li.appendChild(document.createTextNode(' · Data: ' + meta.label));
       list.appendChild(li);
     });
     node.appendChild(list);
+    node.appendChild(U.el('p', { class: 'small muted', text: 'The five data kinds this repository uses — real benchmark data, real model outputs, data derived from authentic results, synthetic teaching data, and protocols not yet run — are set out for every dataset, lab and record in planning/DATA_PROVENANCE.md.' }));
+    node.appendChild(U.el('p', { class: 'small' }, [U.el('a', { href: U.repoUrl('planning/DATA_PROVENANCE.md'), text: 'Data provenance: what every number is made of' })]));
     return node;
+  }
+
+  /* The line that tells a learner which of the five data kinds a lab runs on.
+     Written from the lab's own data (planning/data_kinds.yaml, by
+     scripts/build_academy_data.py), never typed here: a lab on real data would
+     carry a different kind and the line would say so. */
+  function kindLine(lab) {
+    var k = lab.dataKind;
+    if (!k) return null;
+    var p = U.el('p', { class: 'small data-kind' });
+    p.appendChild(document.createTextNode('Data in this lab: '));
+    p.appendChild(U.el('strong', { text: k.label }));
+    p.appendChild(document.createTextNode('. ' + k.note.charAt(0).toUpperCase() + k.note.slice(1) + ' '));
+    p.appendChild(U.el('a', { href: U.repoUrl(k.provenance || 'planning/DATA_PROVENANCE.md'), text: 'The five data kinds' }));
+    return p;
   }
 
   function renderLab(params) {
@@ -64,10 +87,12 @@
         meta.appendChild(R.link('/lesson/' + day.id, 'Open Day ' + String(day.number).padStart(2, '0'), 'link'));
       }
       holder.appendChild(meta);
+      var kind = kindLine(lab);
+      if (kind) holder.appendChild(kind);
       holder.appendChild(U.el('div', { html: U.paragraphs(lab.intro || '') }));
       holder.appendChild(commandsBlock(lab));
       document.title = (def.title || lab.title || params.id) + ' — Practical Lab — AI Safety Academy';
-      holder.appendChild(build(lab, def, {}));
+      holder.appendChild(build(lab, def, { kindLine: false }));
       holder.appendChild(U.el('p', { class: 'small muted', text: 'Parity: every label, rate and interval this port produces is checked against the Python package on the project\'s committed cases by the repository\'s test suite (academy/tests/<id>.test.mjs, built by scripts/build_academy_data.py).' }));
     }, function (err) {
       U.clear(holder);
@@ -107,12 +132,20 @@
     var wrap = U.el('div', {});
     var params = lab.params || [];
     var inputs = {};
-    var form = U.el('form', { class: 'lab-form', onsubmit: 'return false' });
+    var form = U.el('form', { class: 'lab-form' });
+    // never an inline handler: the page's content security policy allows no inline script
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
     // the heading level follows where the panel sits: h2 on a lab page (under
     // the page's h1), h3 inside a lesson block (under the block's h2)
     var H = opts.headingLevel || 'h2';
     form.appendChild(U.el(H, { class: 'card-title', text: 'Run it in the browser' }));
     form.appendChild(U.el('p', { class: 'small muted', text: 'Change the parameters and run; every number below is computed by the port from these values.' }));
+    // inside a lesson's lab block the panel is the lab: the kind line sits here; on a
+    // lab page it sits under the title (renderLab), never twice
+    if (opts.kindLine !== false) {
+      var kl = kindLine(lab);
+      if (kl) form.appendChild(kl);
+    }
     params.forEach(function (p) {
       var row = U.el('label', { class: 'opt' });
       row.appendChild(U.el('span', { class: 'lab-param-label', text: p.label || p.key }));
@@ -171,7 +204,7 @@
   A.labsUI = { table: table };
   function table(headers, rows, caption, opts) {
     opts = opts || {};
-    var tw = U.el('div', { class: 'tabwrap' });
+    var tw = U.tabwrap(opts.caption);
     var t = U.el('table', { class: 'dtable' + (opts.nowrapFirst ? ' nowrap-first' : '') + (opts.wideLast ? ' wide-last' : '') });
     if (caption) t.appendChild(U.el('caption', { text: caption }));
     var thead = U.el('thead'); var tr = U.el('tr');

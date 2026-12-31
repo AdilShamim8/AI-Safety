@@ -239,3 +239,28 @@ def test_numeric_input_rejects_incomplete_expressions(academy: str, page: Page) 
     assert verdict["plain"] and verdict["decimal"] and verdict["exp"] and verdict["percent"]
     assert verdict["answeredSlash"] is False, verdict  # not an answer: the widget asks for a number
     assert verdict["answeredPlain"] and verdict["answeredUnit"], verdict
+
+
+def test_a_reload_after_a_free_save_still_lets_the_gate_pass(academy: str, page: Page) -> None:
+    """Session 18, the brief's regression target "assessment completion
+    logic": a free answer saved, then a reload, then every other item answered
+    cleanly — the gate never fired. The question component shows a saved free
+    answer locked and never reports it, so the gate waited for a save that could
+    not come; the day could never complete. A kept free answer is a response."""
+    open_day04(academy, page)
+    obj, free = ids(page, "objective"), ids(page, "free")
+    save_free(page, free[0])
+    page.reload()
+    page.wait_for_selector(f"{ASSESS} textarea[id='{free[0]}-t']")
+    assert page.input_value(f"{ASSESS} textarea[id='{free[0]}-t']") == ANSWER_TEXT
+    for item_id in obj:  # the day's own items, one by one, as a learner would
+        page.evaluate(KEY_JS, [item_id])
+    page.wait_for_timeout(400)
+    assert "Assessment passed" not in outcome(page)  # a free answer is still unsaved
+    page.evaluate(f"const MY_TEXT = {json.dumps(ANSWER_TEXT)}; ({REST_JS})()")
+    page.wait_for_timeout(500)
+    text = outcome(page)
+    assert "Assessment passed" in text, text[:300]
+    record = page.evaluate("Academy.store.get().days['day-04'].assessment")
+    assert record["passed"] is True and record["selfAssessed"] == len(free), record
+    assert not page.errors, page.errors[:4]

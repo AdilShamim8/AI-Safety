@@ -12,9 +12,15 @@ leads to a question, an answer or a checkpoint: those are the course's
 instruments. The page carries no script and no image; the Academy stores
 progress in the learner's browser and sends nothing to any assistant.
 
+The same manifest is written machine-readable (academy/tutor/manifest.json):
+the guide's rules, the starter prompt, the protocol and the learner's guide,
+and every resource with its id, kind, title, URL and repository path — so an
+agent with web access can fetch one file instead of reading the page.
+
 Derived only from files the repository maintains (path data, the content
 matrix, the files on disk); never edited by hand. tests/test_tutor_page.py
-holds the committed page to a fresh build. A fork edits PAGES and GH_BASE.
+holds the committed page and manifest to a fresh build. A fork edits PAGES
+and GH_BASE.
 
 Usage: uv run python scripts/build_tutor_page.py [--check]   (default: write)
 """
@@ -31,11 +37,25 @@ import yaml
 
 REPO = Path(__file__).resolve().parents[1]
 PAGE = REPO / "academy" / "tutor" / "index.html"
+MANIFEST_JSON = REPO / "academy" / "tutor" / "manifest.json"
 PAGES = "https://adilshamim8.github.io/AI-Safety/"
 GH_BASE = "https://github.com/AdilShamim8/AI-Safety"
 ENTRY = PAGES + "academy/tutor/"  # the one pasted URL
 APP = PAGES + "academy/index.html"
 APP_PATH = "academy/index.html"
+PROTOCOL = "academy/TUTOR_PROTOCOL.md"  # the agent's contract (the fourteen capabilities)
+LEARNER_GUIDE = "LEARN_WITH_AI.md"  # the learner's guide
+SESSIONS = "academy/tutor/sessions"  # five verified transcripts and their README
+# the page has no script and loads nothing: the policy allows no default source
+# (styles only, for its inline stylesheet); nothing but 'self' may be a base or
+# a form target — the brief's §10, reviewed in planning/SECURITY_S18.md (S3)
+# img-src is for one thing only: the page declares an empty icon below, because
+# Firefox asks every site for /favicon.ico and a policy without img-src reports
+# the refusal as a console error for every Firefox visitor (S18-U37)
+TUTOR_CSP = (
+    "default-src 'none'; style-src 'unsafe-inline'; img-src data:; "
+    "base-uri 'self'; form-action 'none'"
+)
 _WRAPPER = re.compile(r'^ACADEMY_DEFINE\("[^"]+",\s*(.*)\);\s*$', re.S)
 
 # id, title, repository path, what it is (the manifest's standing resources)
@@ -111,6 +131,8 @@ h3{font-size:1.05rem;margin-bottom:.3rem}
 .prompt{display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:.75rem;
 border:1px solid currentColor;border-radius:6px;background:rgba(127,127,127,.1)}
 ol,ul{padding-left:1.4rem}li{margin:.35rem 0;overflow-wrap:anywhere}
+/* an address or a path has no break opportunity: at 200% text it widened a phone page by 198px */
+a,code{overflow-wrap:anywhere}
 a{text-underline-offset:.15em}.small{font-size:.9rem}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media (prefers-color-scheme:dark){body{color:#eee;background:#111}}"""
@@ -226,6 +248,48 @@ def manifest() -> list[tuple[str, str, str, str]]:
     return out
 
 
+def manifest_json() -> dict:
+    """The manifest machine-readable: one file an agent can fetch. Every
+    resource carries its id, kind, title, URL and repository path; a day also
+    names the chapters and projects it reads. Nothing leads to a question, an
+    answer key or a checkpoint (the forbidden set is asserted by test)."""
+    path = _load_wrapper(REPO / "academy" / "data" / "path.js", "path")
+    resources = []
+    for rid, title, url, rel in manifest():
+        kind = (
+            "day"
+            if rid.startswith("DAY-")
+            else (
+                "chapter"
+                if rid.startswith("CH-")
+                else "project" if re.fullmatch(r"P\d\d", rid) else "resource"
+            )
+        )
+        entry = {"id": rid, "kind": kind, "title": title, "url": url, "repo_path": rel}
+        if kind == "day":
+            d = next(x for x in path["days"] if f"DAY-{x['number']:02d}" == rid)
+            entry["summary"] = d.get("summary", "")
+            entry["reads"] = {
+                "chapters": [f"CH-{c}" for c in d.get("chapters", [])],
+                "projects": list(d.get("projects", [])),
+            }
+        resources.append(entry)
+    return {
+        "schema": 1,
+        "entry": ENTRY,
+        "app": APP,
+        "starter_prompt": STARTER,
+        "guide": [{"rule": h, "text": t} for h, t in GUIDE],
+        "protocol": _pages_url(PROTOCOL),
+        "learner_guide": _pages_url(LEARNER_GUIDE),
+        "sessions": _pages_url(SESSIONS + "/README.md"),
+        "resources": resources,
+        "excluded": (
+            "questions, answer keys and checkpoints: the course's instruments are not listed"
+        ),
+    }
+
+
 def _li(item: tuple[str, str, str, str]) -> str:
     rid, title, url, _rel = item
     return (
@@ -275,6 +339,8 @@ def render() -> str:
 <meta name="description" content="Paste this address into your own AI assistant to make it a"
       " tutor for the AI Safety Academy: a bounded guide and a manifest of the curriculum's"
       " public pages.">
+<meta http-equiv="Content-Security-Policy" content="{TUTOR_CSP}">
+<link rel="icon" href="data:,">
 <link rel="license" href="{GH_BASE}/blob/main/LICENSE">
 <style>{CSS}</style>
 </head>
@@ -303,7 +369,20 @@ far as the tool you run in allows, and say when you cannot.</p>
 <p class="small">The curriculum's public pages, each with a stable id and its URL. Read a
 page before you teach from it. Original repository content is MIT-licensed;
 <a href="{_pages_url("THIRD_PARTY_NOTICES.md")}">third-party material</a> is listed with its
-own license. Nothing here is a question, an answer key or a checkpoint.</p>
+own license. Nothing here is a question, an answer key or a checkpoint.
+The same manifest is machine-readable:
+<a href="{_pages_url("academy/tutor/manifest.json")}">academy/tutor/manifest.json</a>
+(every resource with its id, kind, title, URL and repository path, and the guide's rules).</p>
+
+<h2 id="protocol">The protocol, the learner's guide and the verified sessions</h2>
+<p class="small">The long form of the guide above is the agent's contract,
+<a href="{_pages_url(PROTOCOL)}">{PROTOCOL}</a>: fourteen capabilities, each with what it
+reads and what it must not do, the session turn by turn, and the five learners it is
+tested with. The learner's guide is
+<a href="{_pages_url(LEARNER_GUIDE)}">{LEARNER_GUIDE}</a>. Five sessions an agent held under
+the protocol — every citation checked against the file it names — are under
+<a href="{_pages_url(SESSIONS + "/README.md")}">{SESSIONS}/</a>. They show grounding and turn
+structure; whether a tutor helps anyone learn is unmeasured here.</p>
 
 <h3>The {len(path["days"])} days</h3>
 <p class="small">Each day's lesson (its questions, figures and labs) runs in the Academy app;
@@ -359,19 +438,29 @@ wrong through <a href="{_pages_url("START_HERE.md")}">Start Here</a>.</p>
 
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
-    text = render()
+    page = render()
+    data = json.dumps(manifest_json(), ensure_ascii=False, indent=1) + "\n"
     if "--check" in args:
-        if not PAGE.exists() or PAGE.read_text(encoding="utf-8") != text:
-            print(
-                f"{PAGE.relative_to(REPO)} is stale — run: "
-                "uv run python scripts/build_tutor_page.py"
-            )
+        stale = False
+        for f, text in ((PAGE, page), (MANIFEST_JSON, data)):
+            if not f.exists() or f.read_text(encoding="utf-8") != text:
+                where = f.relative_to(REPO)
+                print(f"{where} is stale — run: uv run python scripts/build_tutor_page.py")
+                stale = True
+        if stale:
             return 1
-        print(f"{PAGE.relative_to(REPO)} is a fresh build ({len(manifest())} manifest entries)")
+        print(
+            f"{PAGE.relative_to(REPO)} and {MANIFEST_JSON.relative_to(REPO)} are a fresh "
+            f"build ({len(manifest())} manifest entries)"
+        )
         return 0
     PAGE.parent.mkdir(parents=True, exist_ok=True)
-    PAGE.write_text(text, encoding="utf-8")
-    print(f"written {PAGE.relative_to(REPO)} ({len(manifest())} manifest entries)")
+    PAGE.write_text(page, encoding="utf-8")
+    MANIFEST_JSON.write_text(data, encoding="utf-8")
+    print(
+        f"written {PAGE.relative_to(REPO)} and {MANIFEST_JSON.relative_to(REPO)} "
+        f"({len(manifest())} manifest entries)"
+    )
     return 0
 
 

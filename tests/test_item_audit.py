@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import io
+import json
 import sys
 from contextlib import redirect_stdout
 from pathlib import Path
@@ -22,6 +23,10 @@ PRE_REPAIR = {"choice": 1104, "first": 728, "longest": 978, "tied": 23}  # measu
 # keys strictly the longest, none became the shortest; the diagnostic's own
 # queue is empty. An improvement must move these pins; a regression fails here.
 AFTER_DIAGNOSTIC = {"longest": 963, "shortest": 16}
+# after Days 01 and 03's queued items were rewritten (S18-U34, planning/distractors/):
+# 31 fewer keys strictly the longest, none became the shortest; both days' queues
+# are empty. An improvement must move these pins; a regression fails here.
+AFTER_DAYS_01_03 = {"longest": 932, "shortest": 16}
 # rotatable choice items added since the baseline, with the unit that added them
 CHOICE_ADDED_SINCE = 2  # d09-ev-mc1, d09-ev-mc2 (S17-U21)
 
@@ -46,8 +51,8 @@ def test_the_key_spread_and_the_measured_figures() -> None:
     # the longest-option share is authoring work: pinned where it measured after
     # the diagnostic's rewrite, and the shortest-option share with it (a rewrite
     # that only lengthens distractors trades one cue for the other)
-    assert totals["longest"] == AFTER_DIAGNOSTIC["longest"], totals
-    assert totals["shortest"] == AFTER_DIAGNOSTIC["shortest"], totals
+    assert totals["longest"] == AFTER_DAYS_01_03["longest"], totals
+    assert totals["shortest"] == AFTER_DAYS_01_03["shortest"], totals
     assert totals["tied"] == PRE_REPAIR["tied"], totals
 
 
@@ -135,3 +140,27 @@ def test_only_all_of_the_above_items_keep_their_authored_order() -> None:
                 " ".join(str(c.get("text", "")) for c in item["choices"])
             )
             assert rebalance_keys.rotatable(item) == (not all_of_the_above), item["id"]
+
+
+def test_days_01_and_03_no_longer_give_their_keys_away_by_length() -> None:
+    """The 32 items of Days 01 and 03 whose key was at least 1.5x the median
+    distractor length were rewritten (S18-U34): each key is neither strictly the
+    longest nor strictly the shortest option, no rewritten item is back in the
+    queue, both days' queues are empty, and the authored batches are applied."""
+    text, rows = audit_items.build()
+    d = dict(rows)
+    assert d["day-01"]["longest"] <= 2 and d["day-01"]["shortest"] == 0, d["day-01"]
+    assert d["day-03"]["longest"] <= 1 and d["day-03"]["shortest"] <= 1, d["day-03"]
+    assert "- `day-01`: 0 item(s)" in text, "Day 01's authoring queue"
+    assert "- `day-03`: 0 item(s)" in text, "Day 03's authoring queue"
+    for day in ("day-01", "day-03"):
+        batch = json.loads((REPO_ROOT / "planning/distractors" / f"{day}.json").read_text())
+        assert len(batch) == 16, day
+        items = {i["id"]: i for i in next(b for n, _p, b in audit_items.banks() if n == day)}
+        for iid, entry in batch.items():
+            item = items[iid]
+            assert not audit_items.shortest_kind(item), iid
+            assert audit_items.longest_ratio(item) < 1.5, iid
+            texts = [c["text"] for c in item["choices"]]
+            for t in entry["distractors"] if isinstance(entry, dict) else entry:
+                assert t in texts, (iid, t[:40])

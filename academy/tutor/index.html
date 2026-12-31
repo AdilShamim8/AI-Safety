@@ -7,6 +7,8 @@
 <meta name="description" content="Paste this address into your own AI assistant to make it a"
       " tutor for the AI Safety Academy: a bounded guide and a manifest of the curriculum's"
       " public pages.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'self'; form-action 'none'">
+<link rel="icon" href="data:,">
 <link rel="license" href="https://github.com/AdilShamim8/AI-Safety/blob/main/LICENSE">
 <style>body{margin:0 auto;padding:1rem 1rem 3rem;max-width:46rem;
 font:1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -16,6 +18,8 @@ h3{font-size:1.05rem;margin-bottom:.3rem}
 .prompt{display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:.75rem;
 border:1px solid currentColor;border-radius:6px;background:rgba(127,127,127,.1)}
 ol,ul{padding-left:1.4rem}li{margin:.35rem 0;overflow-wrap:anywhere}
+/* an address or a path has no break opportunity: at 200% text it widened a phone page by 198px */
+a,code{overflow-wrap:anywhere}
 a{text-underline-offset:.15em}.small{font-size:.9rem}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media (prefers-color-scheme:dark){body{color:#eee;background:#111}}</style>
@@ -54,7 +58,20 @@ far as the tool you run in allows, and say when you cannot.</p>
 <p class="small">The curriculum's public pages, each with a stable id and its URL. Read a
 page before you teach from it. Original repository content is MIT-licensed;
 <a href="https://adilshamim8.github.io/AI-Safety/THIRD_PARTY_NOTICES.md">third-party material</a> is listed with its
-own license. Nothing here is a question, an answer key or a checkpoint.</p>
+own license. Nothing here is a question, an answer key or a checkpoint.
+The same manifest is machine-readable:
+<a href="https://adilshamim8.github.io/AI-Safety/academy/tutor/manifest.json">academy/tutor/manifest.json</a>
+(every resource with its id, kind, title, URL and repository path, and the guide's rules).</p>
+
+<h2 id="protocol">The protocol, the learner's guide and the verified sessions</h2>
+<p class="small">The long form of the guide above is the agent's contract,
+<a href="https://adilshamim8.github.io/AI-Safety/academy/TUTOR_PROTOCOL.md">academy/TUTOR_PROTOCOL.md</a>: fourteen capabilities, each with what it
+reads and what it must not do, the session turn by turn, and the five learners it is
+tested with. The learner's guide is
+<a href="https://adilshamim8.github.io/AI-Safety/LEARN_WITH_AI.md">LEARN_WITH_AI.md</a>. Five sessions an agent held under
+the protocol — every citation checked against the file it names — are under
+<a href="https://adilshamim8.github.io/AI-Safety/academy/tutor/sessions/README.md">academy/tutor/sessions/</a>. They show grounding and turn
+structure; whether a tutor helps anyone learn is unmeasured here.</p>
 
 <h3>The 30 days</h3>
 <p class="small">Each day's lesson (its questions, figures and labs) runs in the Academy app;

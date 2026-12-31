@@ -7307,5 +7307,12 @@ ACADEMY_DEFINE("labs.injection-defense", {
     }
    }
   }
+ },
+ "dataKind": {
+  "kind": 4,
+  "label": "synthetic teaching data",
+  "note": "sixteen authored paired trials (8 attack, 8 benign) with metadata-level mechanisms, no real payloads, under a rule-based policy.",
+  "entry": "lab:injection-defense",
+  "provenance": "planning/DATA_PROVENANCE.md"
  }
 });

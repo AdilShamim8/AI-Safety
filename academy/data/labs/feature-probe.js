@@ -66726,5 +66726,12 @@ ACADEMY_DEFINE("labs.feature-probe", {
     "probes": "s1 (core) 0.825 vs s2 (spurious) 0.915"
    }
   }
+ },
+ "dataKind": {
+  "kind": 4,
+  "label": "synthetic teaching data",
+  "note": "a two-feature toy network the port refits; probes read correlation, the clamp measures causation — on authored data.",
+  "entry": "lab:feature-probe",
+  "provenance": "planning/DATA_PROVENANCE.md"
  }
 });

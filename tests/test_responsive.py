@@ -142,13 +142,15 @@ def test_table_scroll_affordance_declared() -> None:
 
 
 def test_phone_topbar_targets_and_facts_grid() -> None:
-    """Thumb-sized topbar links; the facts line restacks as a 2-col grid."""
+    """Thumb-sized topbar links; the facts line restacks as a 2-col grid whose
+    tracks cannot grow with a fact (at 200% text they widened the page: S18-U37)."""
     tpl = _tpl()
+    grid = ".mast .facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)"
     assert ".topbar .acts a{display:inline-flex" in tpl
-    assert ".mast .facts{display:grid;grid-template-columns:1fr 1fr" in tpl
+    assert grid in tpl
     assert ".mast .facts .m{display:none}" in tpl
     html = _html()
-    assert ".mast .facts{display:grid;grid-template-columns:1fr 1fr" in html
+    assert grid in html
 
 
 # ------------------------------------------------------------------

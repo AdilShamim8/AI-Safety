@@ -26,11 +26,26 @@ import re
 import sys
 from collections.abc import Callable
 from pathlib import Path
+from types import ModuleType
 
 REPO = Path(__file__).resolve().parents[1]
 ACADEMY = REPO / "academy"
 DATA = ACADEMY / "data"
 _WRAPPER = re.compile(r'^ACADEMY_DEFINE\("lesson\.[^"]+",\s*(.*)\);\s*$', re.S)
+_LAB_WRAPPER = re.compile(r'^ACADEMY_DEFINE\("labs\.[^"]+",\s*(.*)\);\s*$', re.S)
+
+
+def _data_kinds() -> ModuleType:
+    """scripts/build_data_kinds.py, loaded by path (the lab modules' pattern): the
+    declaration in planning/data_kinds.yaml says which of the brief's five kinds
+    a lab's data is; a lab with no entry is not built (session 18)."""
+    spec = importlib.util.spec_from_file_location(
+        "build_data_kinds", REPO / "scripts" / "build_data_kinds.py"
+    )
+    assert spec and spec.loader, "scripts/build_data_kinds.py"
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
 
 def _stem(key: str) -> str:
@@ -80,6 +95,21 @@ def build_manifest() -> dict:
             if c["id"] in concepts:
                 raise SystemExit(f"concept {c['id']!r} declared by two lessons")
             concepts[c["id"]] = d
+    # each lab's title and data kind (the brief's five kinds; planning/data_kinds.yaml),
+    # read from the data files on disk, so the Labs list and a lesson's lab block
+    # state them without loading every lab's data and code
+    kinds = _data_kinds()
+    lab_meta = {}
+    for i in labs:
+        m = _LAB_WRAPPER.match((DATA / "labs" / f"{i}.js").read_text(encoding="utf-8"))
+        if not m:
+            raise SystemExit(f"academy/data/labs/{i}.js is not an ACADEMY_DEFINE wrapper")
+        k = kinds.lab_data_kind(i)
+        lab_meta[i] = {
+            "title": json.loads(m.group(1))["title"],
+            "kind": k["kind"],
+            "label": k["label"],
+        }
     return {
         "schema": 1,
         "lessons": lessons,
@@ -87,6 +117,7 @@ def build_manifest() -> dict:
         "available": available,
         "checkpoints": _ids("checkpoints"),
         "labs": labs,
+        "labMeta": lab_meta,
         "viz": viz,
         "features": features,
         "concepts": concepts,
@@ -331,10 +362,12 @@ def generated() -> dict[str, dict]:
         "chapters": build_dir_index("chapters", r"^(\d\d)-"),
         "projects": build_dir_index("projects", r"^(p\d\d)-"),
     }
+    kinds = _data_kinds()
     for lid, gen in sorted(lab_generators().items()):
         obj = gen()
         if obj.get("id") != lid:
             raise SystemExit(f"academy lab {lid}: module name and id differ")
+        obj["dataKind"] = kinds.lab_data_kind(lid)  # the kind, shown to the learner
         out[f"labs.{lid}"] = obj
     return out
 

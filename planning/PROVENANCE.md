@@ -195,7 +195,7 @@ checksums a record can be re-verified against.
 
 | File | sha256 | Items | Git blob |
 |---|---|---|---|
-| `datasets/README.md` | `5218fb783415…` | unreadable | 51fdf93100a02c86dc6c6b1c490e6d8b46ade40d |
+| `datasets/README.md` | `8d31d9a5db45…` | unreadable | ed3e7aa2b079719be890808783dc7cb46bc448f3 |
 | `datasets/bereliable/bereliable-v1.yaml` | `00db46faa57e…` | 104 items | d3c0f7255f1a8cad3e349d3a64d9ba67f8f699af |
 | `datasets/bereliable/sycophancy-probes-v1.yaml` | `e0cd9e3f9d14…` | 24 items | 71544c59318dc4ad9c9c7c756d8ed14e1604a87f |
 | `datasets/cards/01-truthfulqa.md` | `7acb9ee8df22…` | unreadable | 5e4bc1c9c38fda612f60de538469fc4391729ee6 |

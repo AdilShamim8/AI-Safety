@@ -28,11 +28,21 @@ KINDS = ("pytest", "browser", "node", "gates")
 def paths() -> list[str]:
     """Tracked paths plus untracked, un-ignored ones: a unit's new files are
     counted before they are committed, so the inventory is the same before and
-    after its commit (the unit gate regenerates it in a clean worktree)."""
-    out = subprocess.check_output(
-        ["git", "ls-files", "--cached", "--others", "--exclude-standard"], cwd=REPO, text=True
+    after its commit (the unit gate regenerates it in a clean worktree).
+    An untracked symlink is not a path of the tree. The unit driver links
+    `.venv` and `node_modules` into its worktree, git's directory-only ignore
+    patterns do not match a link, and two "root files" of 4,096 bytes each
+    shipped inside this inventory — stale on every clean checkout (CI run
+    52764626961), fresh only where the links are (S17-U27). A tracked symlink
+    stays: it is the tree's."""
+    tracked = subprocess.check_output(["git", "ls-files"], cwd=REPO, text=True)
+    others = subprocess.check_output(
+        ["git", "ls-files", "--others", "--exclude-standard"], cwd=REPO, text=True
     )
-    return sorted(set(line for line in out.splitlines() if line))
+    return sorted(
+        {line for line in tracked.splitlines() if line}
+        | {line for line in others.splitlines() if line and not (REPO / line).is_symlink()}
+    )
 
 
 def classify(path: str) -> tuple[str, str]:

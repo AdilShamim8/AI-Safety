@@ -14,7 +14,15 @@ learner's progress stays in their own browser.
 > (Days 07, 15, 24 and 30; 35, 36, 40 and 40 unassisted items), and the
 > 40-item prerequisite diagnostic. Twelve labs run in the browser — all ten
 > projects and two further ports of P06's organism for Days 13 and 14 — each
-> held by the test suite to the values its Python package computes. The
+> held by the test suite to the values its Python package computes. Every lab
+> runs on synthetic or scripted teaching data (authored cases, seeded
+> generators: no real-world data, no model output) and says so on its own
+> page, in the Labs list and in every lesson's lab block; the five data kinds
+> behind every number in the repository are in
+> [planning/DATA_PROVENANCE.md](../planning/DATA_PROVENANCE.md). The
+> For every concept, the chain from its prerequisites and sources to its
+> questions, lab, checkpoint items and mastery evidence is in
+> [planning/TRACEABILITY.md](../planning/TRACEABILITY.md). The
 > sixteen views (the Tutor page among them) and the question component are
 > in `js/views/`, the engine in
 > `js/core/` (136 headless Node tests through the pytest wrapper); the data
@@ -33,7 +41,9 @@ learner's progress stays in their own browser.
 > the accessibility checks are instrument audits (names, heading order,
 > focus, overflow at four widths), not a WCAG certification; charts
 > are drawn in CSS pixels at the width of their host and every label measures
-> 12 px or more from 320 to 1440 px (measured in desktop Chromium only: no
+> 12 px or more from 320 to 1440 px, and at 200% text no page scrolls sideways
+> while a chart's labels do leave their figure (the table behind every chart
+> is the view that scales); all measured in desktop Chromium only: no
 > physical phone, iOS Safari or Firefox has been available to the build);
 > and the chapters carry inconsistencies the authoring runs recorded
 > for their owners (the ledger lists them by chapter). This paragraph is

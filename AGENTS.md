@@ -90,7 +90,10 @@ is one address, `https://adilshamim8.github.io/AI-Safety/academy/tutor/`
 starter prompt, a bounded guide and a manifest of the curriculum's public pages.
 An agent working inside a clone (an editor agent, a chat with file access, a
 Codespace) has the whole tree in reach, so it follows the page's guide and
-these rules:
+these rules. The long form of both — the fourteen capabilities with what each
+reads and must not do, the session turn by turn, and the five learners the
+protocol is tested with — is `academy/TUTOR_PROTOCOL.md`; five sessions an
+agent held under it are checked by `scripts/tutor_session_check.py`:
 
 - Never open, quote or paraphrase an answer file to answer a learner's
   question: `academy/data/banks/`, `academy/data/checkpoints/`,
@@ -335,12 +338,24 @@ Six catches this session, each now an instrument or a written rule:
    fix exists. A fix without that record is a claim.
 4. **Read CI after anyone's merge, not only after your own push.** The
    session's branch never triggers the workflow (a push to `main` or a pull
-   request does) and every local gate was green, so the first time it ran on
-   GitHub was the owner's merge of pull request #7 — where it failed in one
-   second: `ubuntu-latest` had moved to Ubuntu 26.04, the pinned Playwright
+   request does) and every local gate was green, so the first times it ran on
+   GitHub were the owner's pull request #7 and its merge — both failed in
+   one second: `ubuntu-latest` had moved to Ubuntu 26.04, the pinned Playwright
    names Ubuntu up to 24.04, and every step after the Chromium install was
    skipped. A moving label in a workflow is an unpinned dependency: the
    runner is pinned and held by a test that reads Playwright's own registry.
+5. **A file the driver leaves modified is a finding, not noise.** After every
+   unit the driver left `planning/REPAIR_COVERAGE.md` modified in the main
+   tree, and 26 times it was restored without a question. The difference was
+   the driver's own `.venv` and `node_modules` symlinks, which the inventory
+   counted because a directory-only ignore pattern does not match a link; the
+   committed inventory was stale on every clean checkout, and the runs on
+   one — CI, on the owner's second pull request and its merge — failed on
+   it while every local gate had passed in the worktree where the links
+   are. Rule: when a
+   regenerated file differs between the driver's worktree and the main tree,
+   a generator is reading its environment — find what it reads before
+   restoring the file.
 
 ## Session-5 lessons (2026-10-28)
 

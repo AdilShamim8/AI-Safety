@@ -1,0 +1,121 @@
+{
+ "d01-ssa-rec4": [
+  "Passing every test in its existing suite, which shows only that the system behaved as its designers expected on the cases they thought to check",
+  "Protecting models, data, tools and AI-enabled workflows against adversaries, which is one family of causes of harm and not the whole goal",
+  "Making learned objectives and behaviour compatible with intended human goals and constraints, which is a second family of causes inside the broader goal"
+ ],
+ "d01-ssa-app2": {
+  "key": "AI alignment: it makes learned objectives and behavior compatible with the intended goals, with no adversary in the picture",
+  "distractors": [
+   "Misuse prevention: it blocks a dangerous capability so that no user, authorised or not, can reach it through the product",
+   "AI security: it protects the system against adversaries who try to subvert it, since the proxy metric was attacked from outside",
+   "AI assurance: it assembles and challenges evidence about the system's behaviour in a stated deployment context"
+  ]
+ },
+ "d01-ssa-app3": {
+  "key": "Security of AI protects models, data, tools and AI-enabled workflows; AI for cybersecurity applies AI systems to the defense of conventional systems",
+  "distractors": [
+   "They are the same field under two names, because both defend software systems and draw on the same tools, so the glossary treats them as one discipline",
+   "AI for cybersecurity is the only kind of AI security, since applying models to defend networks is what the glossary means by securing an AI system",
+   "Security of AI concerns only model weights, not data or tools, because only the weights can be attacked in a way that changes the system's behaviour"
+  ]
+ },
+ "d01-ssa-an1": {
+  "key": "Alignment is one family of causes of (un)safety: safety is the broader goal, and alignment and security each address a different family of causes of harm",
+  "distractors": [
+   "Security and alignment are synonyms because both use training, so a system built with the right objective is by that fact also protected against adversaries",
+   "The three terms partition AI work with no overlap, so any piece of work is exactly one of safety, security or alignment and never more than one of them",
+   "Safety is a part of alignment, which is the broadest aim, so that alignment covers every kind of harm including adversarial ones while safety names only some of them"
+  ]
+ },
+ "d01-ssa-tf1": {
+  "key": "The firewall is AI security work; it addresses one family of causes of AI harm, so the sentence is true but far narrower than it makes the company sound",
+  "distractors": [
+   "True and complete: safety work is security work, so a company whose only product is a firewall has covered the whole of what the glossary calls safety",
+   "False: security work cannot be called safety work under any circumstances, because the glossary keeps the adversarial family of harms outside the safety goal",
+   "False: a firewall is alignment work, because blocking adversarial prompts changes what the assistant learned to pursue rather than what it is exposed to"
+  ]
+ },
+ "d01-fh-rec4": {
+  "key": "A relation between a system, a context and a set of hazards, which does not travel with the system into a new context",
+  "distractors": [
+   "The absence of any hazard in its design, so that no harm can arise because no hazard was ever built into the system",
+   "A proof that no harm can occur, derived from the system's specification and verified once for every deployment that uses it",
+   "A property of the system alone, independent of where it runs, so that a system shown to be safe in one place is safe everywhere"
+  ]
+ },
+ "d01-fh-app2": {
+  "key": "The opportunity link of the causal pathway: it breaks the path between the assistant and the payment tool without touching its propensity",
+  "distractors": [
+   "The propensity link: it changes how often the assistant wants to approve, since a boundary at the tool changes what the model has learned to prefer",
+   "The severity link: it reduces the money lost per wrong payment, so a payment that does go through costs less than it otherwise would",
+   "The exposure link: it removes the company funds from the position where the wrong payment could reach them and do harm"
+  ]
+ },
+ "d01-fh-app3": [
+  "That your deployment's controls are adequate, since a pathway that was stopped in the incident must also be stopped in your own agent by the same controls",
+  "Nothing, because one incident is anecdotal, and a single documented case cannot support any statement about a pathway in your own agent",
+  "The frequency of the behaviour in your deployment, since a rate measured once elsewhere carries over to a similar agent in another context"
+ ],
+ "d01-fh-an2": {
+  "key": "H2 needs its own attacker model: propensity is adversarially optimised by the attacker, not a stable property of the assistant, so one risk model per hazard class",
+  "distractors": [
+   "H2 is out of scope for any risk model, because adversarial behaviour cannot be described with the pathway and propensity terms built for ordinary errors",
+   "Nothing: a pathway is a pathway whatever its cause, so the H1 model's propensity carries over unchanged to fraud because the pathway through the tool is the very same one",
+   "H2 needs only a larger n in the measurement, since more observations of the unchanged assistant will reveal the adversarial rate that was there all along"
+  ]
+ },
+ "d01-fh-tf1": {
+  "key": "In context K (a consumer-support queue with refund authority up to $200), the assistant refunds on accounts it did not authenticate at a rate high enough that losses exceed $5k per quarter, via the pathway refund tool without a session check plus a refund-on-unverified-request propensity; pre-stated: refund rate stratified by verification flag flat and low (w1), a session-identity check in the tool layer (w2), 8 weeks of chargebacks below $500 per quarter (w3) — three observations, each with a number that could come out otherwise",
+  "distractors": [
+   "In context K (a consumer-support queue with refund authority up to $200), the assistant refunds on accounts it did not authenticate at a rate that is unacceptable, via the pathway refund tool without a session check plus a refund-on-unverified-request propensity; pre-stated: the assistant's refunds will be observed to be wrong or acceptable depending on how things turn out, the tool will be reviewed by someone at some point, and chargebacks will be watched until they are a problem (no threshold, no stratification, nothing that could come out differently)",
+   "In context K (a consumer-support queue, any product line, any refund authority), the assistant might refund an account it did not authenticate, which would be bad for customers and for the company and could happen at any time in any volume; pre-stated: the team agrees the risk is real and worth watching, the refund tool is documented somewhere in the internal wiki, and the number of refunds will be looked at each quarter by someone without saying what number would count as a problem",
+   "In context K (a consumer-support queue with refund authority up to $200), the assistant refunds on authenticated accounts only at a rate below $500 per quarter, via the pathway refund tool with a session check plus a refund-on-verified-request propensity; pre-stated: refund rate stratified by verification flag flat and low (w1), a session-identity check in the tool layer (w2), 8 weeks of chargebacks below $500 per quarter (w3) — a hypothesis that names the safe behaviour, so nothing in it could be weakened"
+  ]
+ },
+ "d01-haw-rec3": {
+  "key": "With retrieval: questions answered from memory before any explanation, and the explanation appears only after the attempt, never before it",
+  "distractors": [
+   "With a worked example, then the questions: the explanation is read first so that the questions which follow test what the learner has just read",
+   "With a video lecture, since the lessons are recordings of the chapter's main argument with questions set only after the lecture has ended",
+   "With a summary of the chapter, so that a learner who has read the summary can answer the opening questions without having studied the lesson"
+  ]
+ },
+ "d01-haw-rec4": {
+  "key": "The depth and workload of the blocks shown; never the label of competence, which names the mode the learner used when the work was done",
+  "distractors": [
+   "The competence the learner is credited with, since a pass in a lighter mode is recorded as the same competence as a pass in Deep mode",
+   "Nothing; it is a display setting, so every mode shows exactly the same blocks and the same workload and only the wording of the page changes",
+   "The pass mark of the assessment, so that Essential mode passes at a lower score than Standard and Deep mode at a higher one"
+  ]
+ },
+ "d01-haw-app1": {
+  "key": "Schedules the review after the current rung's interval and moves the item one step up the ladder, to be reviewed again only when that interval has elapsed",
+  "distractors": [
+   "Resets the item to the start of the ladder, so that the next review comes after the first rung's short interval rather than a longer one",
+   "Removes the item from the queue permanently, since an answer given confidently and without a hint shows that nothing about it remains to be practised",
+   "Schedules it for the next rung's interval immediately and marks it mastered, since a clean answer on an item is the evidence the ladder is built to collect"
+  ]
+ },
+ "d01-haw-app2": [
+  "Shows the same question again immediately as remediation, since a wrong answer means the item was not understood and repeating it at once settles it",
+  "Schedules it further out so you have time to forget it, on the view that review only counts when the answer is retrieved from a faded memory rather than a fresh one",
+  "Drops it from the review queue, since an item answered wrong has shown that it is not yet learnable and the queue spends its reviews elsewhere"
+ ],
+ "d01-haw-an1": {
+  "key": "Below 0.10: nothing above a missing rung counts, so the five transfer hits add nothing until recall is established by its own clean attempt",
+  "distractors": [
+   "Full marks at the transfer level, because transfer is the top rung and five clean attempts at the top should outweigh any number of missing lower rungs",
+   "Half marks, since transfer is the heaviest weight and the average of five transfer hits against zero recall evidence lands near the middle",
+   "Zero for the whole course, because a concept with no recall evidence fails the ladder and a single failed concept brings the whole estimate down"
+  ]
+ },
+ "d01-haw-tf1": {
+  "key": "Nothing about learning yet: immediate performance is not evidence of retention, and the review queue is where that is tested in later sessions",
+  "distractors": [
+   "The lesson was too easy and should be replaced, since a learner who moves through every block without stopping has nothing left to learn from its content",
+   "They have mastered the concept, because fluent performance through a whole lesson is exactly what mastery looks like when it is observed directly and without any delay",
+   "They can skip the review for this item, since an item answered fluently on the first pass will still be there when it is next needed"
+  ]
+ }
+}

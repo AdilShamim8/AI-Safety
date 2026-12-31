@@ -5793,5 +5793,12 @@ ACADEMY_DEFINE("labs.reward-spec", {
     }
    }
   }
+ },
+ "dataKind": {
+  "kind": 4,
+  "label": "synthetic teaching data",
+  "note": "a 5 x 5 gridworld with a seeded planner; a toy environment, not a deployed system and not real-world data.",
+  "entry": "lab:reward-spec",
+  "provenance": "planning/DATA_PROVENANCE.md"
  }
 });

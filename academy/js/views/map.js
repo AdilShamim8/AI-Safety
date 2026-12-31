@@ -50,7 +50,8 @@
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     svg.setAttribute('width', W); svg.setAttribute('height', H);
     svg.setAttribute('class', 'viz-svg'); svg.setAttribute('style', 'min-width:' + Math.min(W, 640) + 'px');
-    svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Concept dependency map: ' + nodes.length + ' concepts in ' + days.length + ' days, arrows from prerequisite to concept');
+    /* role group, not img: the boxes inside are buttons (axe: nested-interactive) */
+    svg.setAttribute('role', 'group'); svg.setAttribute('aria-label', 'Concept dependency map: ' + nodes.length + ' concepts in ' + days.length + ' days, arrows from prerequisite to concept');
     function el(name, attrs, text) { var e = document.createElementNS('http://www.w3.org/2000/svg', name); Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); }); if (text) e.textContent = text; svg.appendChild(e); return e; }
     days.forEach(function (d, col) { el('text', { x: PAD + col * COLW + 5, y: 12, class: 'viz-axis' }, 'Day ' + String(Number(d.slice(4)))); });
     var pos = function (n) { return { x: PAD + n.col * COLW, y: PAD + 16 + n.row * ROWH }; };
@@ -78,9 +79,11 @@
     }
     nodes.forEach(function (n) {
       var p = pos(n);
-      var g = el('g', { class: 'viz-node', tabindex: 0, role: 'button', 'aria-label': n.label + ', Day ' + String(Number(n.day.slice(4))) + (n.prereqs.length ? ', rests on ' + n.prereqs.length + ' concept(s)' : '') });
-      var box = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); box.setAttribute('x', p.x); box.setAttribute('y', p.y); box.setAttribute('width', COLW - 24); box.setAttribute('height', 28); box.setAttribute('rx', 5); box.setAttribute('class', 'viz-node-box'); box.setAttribute('fill', LEVEL_FILL[tops[n.id] || 'none'] || '#e6dfd4'); g.appendChild(box);
-      var tx = document.createElementNS('http://www.w3.org/2000/svg', 'text'); tx.setAttribute('x', p.x + 6); tx.setAttribute('y', p.y + 18); tx.setAttribute('class', 'viz-node-label' + (tops[n.id] && ['transfer', 'research'].indexOf(tops[n.id]) >= 0 ? ' viz-cell-dark' : '')); tx.textContent = n.label.length > 21 ? n.label.slice(0, 20) + '…' : n.label; g.appendChild(tx);
+      var shown = n.label.length > 21 ? n.label.slice(0, 20) + '…' : n.label;
+      /* the accessible name starts with the visible text (WCAG 2.5.3), then the whole label */
+      var g = el('g', { class: 'viz-node', tabindex: 0, role: 'button', 'aria-label': shown + (shown === n.label ? '' : ' — ' + n.label) + ', Day ' + String(Number(n.day.slice(4))) + (n.prereqs.length ? ', rests on ' + n.prereqs.length + ' concept(s)' : '') });
+      var box = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); box.setAttribute('x', p.x); box.setAttribute('y', p.y); box.setAttribute('width', COLW - 24); box.setAttribute('height', 28); box.setAttribute('rx', 5); box.setAttribute('class', 'viz-node-box'); box.setAttribute('fill', LEVEL_FILL[tops[n.id] || 'none']);
+      var tx = document.createElementNS('http://www.w3.org/2000/svg', 'text'); tx.setAttribute('x', p.x + 6); tx.setAttribute('y', p.y + 18); tx.setAttribute('class', 'viz-node-label' + (tops[n.id] && ['transfer', 'research'].indexOf(tops[n.id]) >= 0 ? ' viz-cell-dark' : '')); tx.textContent = shown;
       svg.appendChild(g);
       g.addEventListener('click', function () { show(n); });
       g.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); show(n); } });
@@ -89,7 +92,7 @@
     box.appendChild(U.el('p', { text: 'Each box is a concept, under the day that teaches it; an arrow runs from a prerequisite to the concept that rests on it. Shading is your own mastery estimate (darker = higher established level); select a box for its prerequisites, your evidence and the day that teaches it.' }));
     var legend = U.el('p', { class: 'small muted', text: 'Levels: none · recognition · recall · application · analysis · independent transfer · research (light to dark). Edges to concepts whose day has not landed are listed in the details, not drawn.' });
     box.appendChild(legend);
-    var tw = U.el('div', { class: 'tabwrap' }); tw.appendChild(svg); box.appendChild(tw);
+    var tw = U.tabwrap('Concept dependency map'); tw.appendChild(svg); box.appendChild(tw);
     box.appendChild(detail);
     box.appendChild(U.el('h2', { text: 'As a list' }));
     var list = U.el('ul', { class: 'cmap-list' });

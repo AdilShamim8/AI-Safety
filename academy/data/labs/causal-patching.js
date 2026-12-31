@@ -16654,5 +16654,12 @@ ACADEMY_DEFINE("labs.causal-patching", {
     "id": "0.805 vs 0.915 with b"
    }
   }
+ },
+ "dataKind": {
+  "kind": 4,
+  "label": "synthetic teaching data",
+  "note": "a two-channel toy network refitted by the port; the real-model tier (GPT-2 124M) is not ported — its results are separate kind-2 records.",
+  "entry": "lab:causal-patching",
+  "provenance": "planning/DATA_PROVENANCE.md"
  }
 });

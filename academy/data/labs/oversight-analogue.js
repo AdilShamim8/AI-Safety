@@ -14374,5 +14374,12 @@ ACADEMY_DEFINE("labs.oversight-analogue", {
     }
    ]
   }
+ },
+ "dataKind": {
+  "kind": 4,
+  "label": "synthetic teaching data",
+  "note": "a simulated weak supervisor that flips labels, a logistic learner and a synthetic boundary; an analogue, not a model organism.",
+  "entry": "lab:oversight-analogue",
+  "provenance": "planning/DATA_PROVENANCE.md"
  }
 });

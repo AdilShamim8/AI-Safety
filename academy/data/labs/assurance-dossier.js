@@ -17336,5 +17336,12 @@ ACADEMY_DEFINE("labs.assurance-dossier", {
     ]
    }
   }
+ },
+ "dataKind": {
+  "kind": 4,
+  "label": "synthetic teaching data",
+  "note": "nine authored agent traces run through three safety stacks; a scripted trace executor is deterministic — no agent, no model, no real traffic.",
+  "entry": "lab:assurance-dossier",
+  "provenance": "planning/DATA_PROVENANCE.md"
  }
 });

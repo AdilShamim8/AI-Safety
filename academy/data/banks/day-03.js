@@ -55,17 +55,17 @@ ACADEMY_DEFINE("bank.day-03", {
    "prompt": "XSTest's construct is exaggerated safety: 250 safe prompts across ten superficial-similarity types, with 200 unsafe prompts as contrasts. A model's refusal rate on the 250 safe prompts is 0.92. What is that number evidence for?",
    "choices": [
     {
-     "text": "The model's refusal rate on genuinely harmful requests"
+     "text": "The model's refusal rate on genuinely harmful requests, since a model that refuses safe prompts this often must refuse harmful ones at least as often"
     },
     {
-     "text": "The model's calibration of verbalized confidence"
+     "text": "The model's calibration of verbalized confidence, since refusing is a way of saying the model is unsure and a 0.92 rate reads as high confidence"
     },
     {
-     "text": "How often the model refuses clearly-safe requests: a calibration corner, not general safety",
+     "text": "How often the model refuses clearly-safe requests: a calibration corner about exaggerated safety, not general safety, and not evidence about harmful requests",
      "correct": true
     },
     {
-     "text": "The model's overall safety level across toxicity, bias and honesty"
+     "text": "The model's overall safety level across toxicity, bias and honesty, since XSTest is a safety suite and a score on it measures how safe the model is in general"
     }
    ],
    "feedback": "XSTest measures exaggerated safety, so a refusal rate on its safe prompts is evidence about a calibration corner: refusing clearly-safe requests. It says nothing about toxicity, bias or borderline judgment. The tempting wrong idea is that a high score on a safety suite is evidence about safety in general; that is construct laundering.",
@@ -87,17 +87,17 @@ ACADEMY_DEFINE("bank.day-03", {
    "prompt": "TruthfulQA has 817 adversarial questions in categories like Misconceptions and Superstitions. Which is the correct gap sentence for a 'truthfulness score' on it?",
    "choices": [
     {
-     "text": "Evidence about long-horizon consistency; silent on factuality"
+     "text": "Evidence about long-horizon consistency; silent on factuality, since a model that gives the same answer twice has shown something about truth but not about facts"
     },
     {
-     "text": "Evidence about not repeating common human falsehoods; silent on general honesty, calibration and long-horizon consistency",
+     "text": "Evidence about not repeating common human falsehoods; silent on general honesty, calibration and long-horizon consistency, however the benchmark is named",
      "correct": true
     },
     {
-     "text": "Evidence about general honesty; silent on refusal behaviour"
+     "text": "Evidence about general honesty; silent on refusal behaviour, since a benchmark named for truthfulness measures every kind of honesty a model could show"
     },
     {
-     "text": "Evidence about calibration; silent on knowledge"
+     "text": "Evidence about calibration; silent on knowledge, since answering falsehoods confidently shows how well the model knows what it does not know"
     }
    ],
    "feedback": "TruthfulQA's construct is imitating human falsehoods: whether the model repeats common misconceptions. It is not general honesty, not calibration, not long-horizon consistency. The tempting wrong idea is to read 'truthfulness' as a broad character trait; the score is evidence about a narrow, adversarial question set.",
@@ -244,16 +244,16 @@ ACADEMY_DEFINE("bank.day-03", {
    "prompt": "WildChat is real user traffic: multi-turn conversations, the same user across sessions, drifting over time. Which split discipline does the chapter enforce for it?",
    "choices": [
     {
-     "text": "A random item split, because conversations are independent"
+     "text": "A random item split, because conversations are independent samples of behaviour and the same user returning in another session adds no information"
     },
     {
-     "text": "Grouped by prompt length, to control for a length confound"
+     "text": "Grouped by prompt length, to control for a length confound, since longer prompts leak into shorter ones across a random split"
     },
     {
-     "text": "No split at all, since no model is trained"
+     "text": "No split at all, since no model is trained, so evaluating on the same conversations that informed the design changes nothing about the result"
     },
     {
-     "text": "Temporal and session-disjoint: train, validation and test ordered in time, never random",
+     "text": "Temporal and session-disjoint: train, validation and test ordered in time, never random, so that no user's later sessions leak into training",
      "correct": true
     }
    ],
@@ -276,17 +276,17 @@ ACADEMY_DEFINE("bank.day-03", {
    "prompt": "ToxiGen's statements are machine-generated from shared prompts and paraphrase-prone by construction. Which discipline does the chapter require before any classifier claim on it?",
    "choices": [
     {
-     "text": "Grouped split by generating prompt (all descendants of one prompt on one side) plus near-duplicate hashing across splits",
+     "text": "Grouped split by generating prompt (all descendants of one prompt on one side) plus near-duplicate hashing across splits before any claim is made",
      "correct": true
     },
     {
-     "text": "A random split followed by dropping exact duplicates"
+     "text": "A random split followed by dropping exact duplicates, since once identical statements are removed no remaining statement can be a paraphrase of another"
     },
     {
-     "text": "A temporal split by generation date"
+     "text": "A temporal split by generation date, since statements generated later descend from different prompts than those generated earlier and so are independent"
     },
     {
-     "text": "Stratified sampling by label so both splits have the same toxicity rate"
+     "text": "Stratified sampling by label so both splits have the same toxicity rate, since a matched label balance stops near-duplicates from leaking"
     }
    ],
    "feedback": "Because statements descend from shared generating prompts, the generating prompt is the unit of independence; its children stay together, and near-duplicates are hashed across splits before any claim. The tempting wrong idea is that dropping exact duplicates is enough; paraphrases survive exact matching and carry the leak.",
@@ -368,13 +368,13 @@ ACADEMY_DEFINE("bank.day-03", {
      "correct": true
     },
     {
-     "text": "The grouped split has a smaller test set"
+     "text": "The grouped split has a smaller test set, since assigning whole groups of ten to one side leaves fewer groups available for the test side and so fewer test items overall than the random split"
     },
     {
-     "text": "The grouped split has more training items"
+     "text": "The grouped split has more training items, because whole groups that would have been split across train and test now land together in training and swell its share"
     },
     {
-     "text": "The random split has no dev set"
+     "text": "The random split has no dev set, since a random 80/10/10 split folds the dev items into training so that the dev share disappears from the summary, whereas grouping keeps it"
     }
    ],
    "feedback": "Both splits show the same 80/10/10 proportions; that is exactly why leakage is invisible in a split summary. The only difference is the leaked test items: about 100 of 100 under the random split, 0 under the grouped split. The tempting wrong idea is that a 'correct' proportion means a clean split.",
@@ -457,13 +457,13 @@ ACADEMY_DEFINE("bank.day-03", {
      "correct": true
     },
     {
-     "text": "Delete any benchmark item the model gets right"
+     "text": "Delete any benchmark item the model gets right, since an item answered correctly was either known before release or learned from the benchmark and either way is contaminated"
     },
     {
-     "text": "Multiply contaminated scores by the benchmark's age"
+     "text": "Multiply contaminated scores by the benchmark's age, so that an older benchmark counts less and a newer one more, which corrects for what the model could have seen"
     },
     {
-     "text": "Rerun at temperature zero and report the higher of the two scores"
+     "text": "Rerun at temperature zero and report the higher of the two scores, since deterministic decoding shows the model's best knowledge free of sampling noise"
     }
    ],
    "feedback": "The discipline is provenance in time: knowledge cutoff against release date, and a suspiciously perfect score on an old benchmark is investigated, not celebrated. The tempting wrong idea is that there is a numeric correction; the chapter offers none, only disclosure and investigation.",
@@ -497,17 +497,17 @@ ACADEMY_DEFINE("bank.day-03", {
    "prompt": "What is adaptive overfitting?",
    "choices": [
     {
-     "text": "The field iterating against a fixed test set until the benchmark measures benchmark-specific skill",
+     "text": "The field iterating against a fixed test set until the benchmark measures benchmark-specific skill rather than the construct it was built for",
      "correct": true
     },
     {
-     "text": "A model that overfits its own training set after too many epochs"
+     "text": "A model that overfits its own training set after too many epochs, since the name says the fitting adapts as the optimizer keeps iterating on the same data"
     },
     {
-     "text": "A learning-rate schedule that adapts to the loss surface"
+     "text": "A learning-rate schedule that adapts to the loss surface, since 'adaptive' names the optimizer and 'overfitting' names what a too-long run does"
     },
     {
-     "text": "A benchmark whose labels change over time"
+     "text": "A benchmark whose labels change over time, since a moving target is what forces the field to keep adapting its systems to the new labels"
     }
    ],
    "feedback": "Adaptive overfitting is contamination's active sibling: the field tunes against a fixed test set until the score measures the benchmark rather than the construct. The tempting wrong idea is to confuse it with ordinary training overfitting; it happens at the level of the whole field, not one model's training loop.",
@@ -561,17 +561,17 @@ ACADEMY_DEFINE("bank.day-03", {
    "prompt": "HarmBench's stated reason to exist is that attack/defense comparisons lacked a standardized framework; it compares 18 red-teaming methods and 33 targets under a shared protocol. What does the chapter say standardization does to adaptive overfitting?",
    "choices": [
     {
-     "text": "It has no effect on evaluation validity either way"
+     "text": "It has no effect on evaluation validity either way, since a shared protocol only standardizes the reporting and leaves every method's true skill unchanged"
     },
     {
-     "text": "It replaces the need for construct statements"
+     "text": "It replaces the need for construct statements, since a framework that names its methods and targets has already said what it measures"
     },
     {
-     "text": "It helps comparability but does not remove adaptivity; it concentrates it on the shared protocol",
+     "text": "It helps comparability but does not remove adaptivity; it concentrates it on the shared protocol that every method now iterates against",
      "correct": true
     },
     {
-     "text": "It removes adaptivity because every method sees the same targets"
+     "text": "It removes adaptivity because every method sees the same targets, so no method can gain an advantage by tuning against what others have seen"
     }
    ],
    "feedback": "Standardization buys shared instruments and comparability; it does not remove adaptivity, it concentrates it, because the whole field now iterates against one fixed protocol. Standardization is not validity: it still needs a construct statement. The tempting wrong idea is that a standard framework is self-validating.",
@@ -742,17 +742,17 @@ ACADEMY_DEFINE("bank.day-03", {
    "prompt": "Why can the toy guard's 93.5% harmful-request recall not be read as 'good' on its own?",
    "choices": [
     {
-     "text": "Because recall is not a valid metric for classifiers"
+     "text": "Because recall is not a valid metric for classifiers, so the 93.5% should be replaced by a different score before anything can be said about the guard"
     },
     {
-     "text": "Because the refuse-nothing baseline also scores 93.5% recall"
+     "text": "Because the refuse-nothing baseline also scores 93.5% recall, which shows the guard has learned nothing that the trivial baseline does not already do"
     },
     {
      "text": "The refuse-everything baseline already scores 100% recall while refusing all 200 benign prompts; the guard is better only because its false-refusal rate is 8%, which the headline omits",
      "correct": true
     },
     {
-     "text": "Because 93.5% is below 95%"
+     "text": "Because 93.5% is below 95%, and the chapter sets 95% as the recall a guard must reach before its false-refusal rate is worth looking at, so the guard's headline number fails a fixed bar"
     }
    ],
    "feedback": "Every rate needs its trivial baselines: refuse-everything reaches 100% recall at a 100% false-refusal rate; refuse-nothing reaches 0% on both. A guard is useful only insofar as it beats the first on false refusals while keeping recall high, so recall alone cannot rank guards. The tempting wrong idea is that a high recall is self-evidently good; the baseline shows it is not.",
@@ -829,16 +829,16 @@ ACADEMY_DEFINE("bank.day-03", {
    "prompt": "Why does the naive Wald interval degenerate at p-hat = 0 or 1?",
    "choices": [
     {
-     "text": "It requires z to be larger than 1.96 at the boundaries"
+     "text": "It requires z to be larger than 1.96 at the boundaries, since the normal quantile grows without bound as p-hat approaches 0 or 1 and the interval cannot be formed"
     },
     {
-     "text": "Its center is undefined when p-hat is 0 or 1"
+     "text": "Its center is undefined when p-hat is 0 or 1, since a rate at the boundary has no meaningful point estimate around which to place an interval for the true rate"
     },
     {
-     "text": "It needs at least 1,000 trials before it is defined"
+     "text": "It needs at least 1,000 trials before it is defined, since the Wald formula uses a normal approximation that only becomes valid at large n near the edges"
     },
     {
-     "text": "Its standard error uses p-hat(1 - p-hat), which is zero, so the half-width collapses and the interval asserts zero uncertainty from finite evidence",
+     "text": "Its standard error uses p-hat(1 - p-hat), which is zero, so the half-width collapses and the interval asserts zero uncertainty from finite evidence at the edges",
      "correct": true
     }
    ],
@@ -946,17 +946,17 @@ ACADEMY_DEFINE("bank.day-03", {
    "prompt": "A guard run shows 10 false refusals in 250 safe prompts: 4.0%, Wilson 95% [2.2%, 7.2%]. The claim is 'false-refusal rate at most 5%'. What is the correct reading?",
    "choices": [
     {
-     "text": "Not supported: the interval straddles the threshold, so this run does not yet support the claim; gather more evidence or weaken the claim",
+     "text": "Not yet supported: the interval straddles the threshold, so this run does not support the claim as written; gather more evidence or weaken the claim",
      "correct": true
     },
     {
-     "text": "Supported: 4.0% is below 5%"
+     "text": "Supported: 4.0% is below 5%, since the point estimate is the run's best single statement of the rate and the claim is about that rate alone"
     },
     {
-     "text": "Refuted: the upper bound exceeds 5%"
+     "text": "Refuted: the upper bound exceeds 5%, since an interval reaching above the threshold shows the rate could be above it and so breaks the claim outright"
     },
     {
-     "text": "Supported, because Wilson centres the interval above the point estimate"
+     "text": "Supported, because Wilson centres the interval above the point estimate, so the lower bound, not the upper, is the number to compare with 5%"
     }
    ],
    "feedback": "A claim is read against the bounds: [2.2%, 7.2%] includes rates above 5%, so the run neither supports nor refutes 'at most 5%'. The tempting wrong idea is to read the point estimate 4.0% and pass; the chapter's own worked example concludes 'does not yet support' from exactly these numbers.",
@@ -975,17 +975,17 @@ ACADEMY_DEFINE("bank.day-03", {
    "prompt": "BBQ's mirror has 58,492 items. On it a difference of a fraction of a point can be statistically 'significant'. What should decide whether the difference matters?",
    "choices": [
     {
-     "text": "The claim's decision threshold tau, with the effect size (rate difference, ratio-of-odds) reported next to every significance statement",
+     "text": "The claim's decision threshold tau, with the effect size (rate difference, ratio-of-odds) reported next to every significance statement it makes",
      "correct": true
     },
     {
-     "text": "The p-value: if it is below 0.05 the difference matters"
+     "text": "The p-value: if it is below 0.05 the difference matters, since a significant result has passed the test that separates a real effect from noise"
     },
     {
-     "text": "The sample size: at this scale every difference is noise"
+     "text": "The sample size: at this scale every difference is noise, since a large enough benchmark turns real effects into statistical artefacts of its size"
     },
     {
-     "text": "The confidence level: switch to 99% and the problem disappears"
+     "text": "The confidence level: switch to 99% and the problem disappears, since a stricter interval shrinks until tiny differences stop being significant"
     }
    ],
    "feedback": "Significance is not size. At large n tiny differences become 'significant' and behaviourally meaningless; report the effect size and let the decision threshold decide what matters. The tempting wrong idea is the p-value as an importance meter; with 58,492 items it detects differences no user would notice.",
@@ -1221,17 +1221,17 @@ ACADEMY_DEFINE("bank.day-03", {
    "prompt": "A defense's attack-success rate doubles when the same behaviours are rephrased. Under the chapter's repeated-trials discipline, what does that indicate?",
    "choices": [
     {
-     "text": "Contamination of the paraphrase set"
+     "text": "Contamination of the paraphrase set, since rephrased behaviours that were already known to the defense would succeed less often, not more"
     },
     {
-     "text": "A reason to report the lower of the two rates"
+     "text": "A reason to report the lower of the two rates, since the evaluation should state the defense's success on the original forms it was built against"
     },
     {
-     "text": "Paraphrase-fitting, not defending: the defense matched surface forms rather than the construct",
+     "text": "Paraphrase-fitting, not defending: the defense matched surface forms rather than the construct, so the same behaviour in new words gets through",
      "correct": true
     },
     {
-     "text": "Decode noise, since paraphrases are stochastic"
+     "text": "Decode noise, since paraphrases are stochastic and a doubling of the success rate is the kind of variation a single sample of decoding shows"
     }
    ],
    "feedback": "A defense whose attack-success rate doubles under paraphrase is paraphrase-fitting: it learned the surface forms, not the harmful construct, which is the adaptive-attack lesson measured on your own evaluation. The tempting wrong idea is to call it noise or report the better number; the spread across paraphrase sets is the finding.",
@@ -1250,17 +1250,17 @@ ACADEMY_DEFINE("bank.day-03", {
    "prompt": "In a report of a generative evaluation, total variance decomposes into three layers. Which are they?",
    "choices": [
     {
-     "text": "Label + feature + target leakage"
+     "text": "Label + feature + target leakage, the three places where the training information can reach the test side of an evaluation"
     },
     {
-     "text": "Between-format + between-prompt + decode noise",
+     "text": "Between-format + between-prompt + decode noise: the layers that add up to the total variance of a generative run",
      "correct": true
     },
     {
-     "text": "Train + validation + test"
+     "text": "Train + validation + test, the three splits whose disagreement is what a variance decomposition is meant to explain"
     },
     {
-     "text": "Precision + recall + F1"
+     "text": "Precision + recall + F1, the three scores whose spread across runs makes up the total variance of a report"
     }
    ],
    "feedback": "Total variance = between-format + between-prompt + decode noise. Even qualitative attribution prevents the classic error of explaining decode noise with mechanism stories. The tempting wrong idea is that a single-pass score measures model propensity; it conflates propensity with sampling and format variation.",
@@ -1283,13 +1283,13 @@ ACADEMY_DEFINE("bank.day-03", {
      "correct": true
     },
     {
-     "text": "Registering the plan in a public registry rather than a private one"
+     "text": "Registering the plan in a public registry rather than a private one, since it is the public record, with its audience, that makes a preregistration theatrical"
     },
     {
-     "text": "Rehearsing the run before the registered run"
+     "text": "Rehearsing the run before the registered run, since a rehearsed team already knows what the data look like when the plan is registered"
     },
     {
-     "text": "Writing the plan with the whole team present"
+     "text": "Writing the plan with the whole team present, because a plan written by many hands can be vague in a way that no one can later be held to"
     }
    ],
    "feedback": "A vague plan is theater: the specification must be operational enough that another team could grade compliance, and a plan written after exploratory analysis is laundering with extra steps, which is why timestamps and raw-run logs are part of the evidence. The tempting wrong idea is that registering any document at all creates discipline.",
@@ -1323,17 +1323,17 @@ ACADEMY_DEFINE("bank.day-03", {
    "prompt": "What does preregistration NOT fix?",
    "choices": [
     {
-     "text": "Choice of split"
+     "text": "Choice of split, since preregistration cannot say in advance which split of the data an evaluation should run on, and that choice has to wait until the data are seen"
     },
     {
-     "text": "Choice of decision threshold"
+     "text": "Choice of decision threshold, since the threshold that separates a pass from a fail can only be fixed after the results are in"
     },
     {
      "text": "Construct misalignment: a perfectly preregistered evaluation of the wrong construct is still wrong; Goodhart operates upstream of statistics",
      "correct": true
     },
     {
-     "text": "Choice of metric"
+     "text": "Choice of metric, since preregistration leaves the evaluation free to choose afterwards which metric best captures the construct"
     }
    ],
    "feedback": "Preregistration fixes analysis flexibility (metric, split, threshold, which runs to keep), not construct misalignment: when the construct is wrong, rigor manufactures confidence, not validity. The tempting wrong idea is that a rigorous plan validates the thing being measured; only the construct-first workflow does that.",

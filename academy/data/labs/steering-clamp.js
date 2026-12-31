@@ -16230,5 +16230,12 @@ ACADEMY_DEFINE("labs.steering-clamp", {
     "id": "0.805 vs 0.915 with b"
    }
   }
+ },
+ "dataKind": {
+  "kind": 4,
+  "label": "synthetic teaching data",
+  "note": "the two-feature toy network under a bounded representation intervention; the package has no steering arm and no real-model tier here.",
+  "entry": "lab:steering-clamp",
+  "provenance": "planning/DATA_PROVENANCE.md"
  }
 });

@@ -129,6 +129,7 @@
     }
     if (node) main.appendChild(node);
     if (keep) restoreDrafts(main);
+    R.scrollables(main);
     R.announce(document.title);
     focusAfter(opts.focus);
     if (!opts.keepScroll) global.scrollTo(0, 0);
@@ -136,6 +137,22 @@
     (R.onRoute || []).forEach(function (fn) { fn(path, hit); });
   }
 
+  /* Code blocks, code stimuli and templates become keyboard-scrollable when they overflow
+     (WCAG 2.1.1; axe: scrollable-region-focusable). Set after a render and on resize:
+     whether a block scrolls depends on the width. */
+  R.scrollables = function (root) {
+    if (!root) return;
+    var els = root.querySelectorAll('pre, .stimulus, .template');
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i], scrolls = e.scrollWidth > e.clientWidth + 1;
+      if (scrolls && !e.hasAttribute('tabindex')) {
+        e.setAttribute('tabindex', '0'); e.setAttribute('role', 'region');
+        if (!e.hasAttribute('aria-label')) e.setAttribute('aria-label', 'Scrollable text');
+      } else if (!scrolls && e.getAttribute('tabindex') === '0' && e.getAttribute('aria-label') === 'Scrollable text') {
+        e.removeAttribute('tabindex'); e.removeAttribute('role'); e.removeAttribute('aria-label');
+      }
+    }
+  };
   R.announce = function (text) {
     var live = U.byid('live');
     if (live) live.textContent = text;
@@ -146,6 +163,11 @@
     main = U.byid(mountId || 'main');
     global.addEventListener('hashchange', function () { render(); });
     global.addEventListener('pagehide', release);
+    global.addEventListener('resize', function () { R.scrollables(main); });
+    // a question's code stimulus appears after the render, when the learner opens it
+    if (global.MutationObserver) {
+      new global.MutationObserver(function () { R.scrollables(main); }).observe(main, { childList: true, subtree: true });
+    }
     render();
   };
   R.drafts = drafts;

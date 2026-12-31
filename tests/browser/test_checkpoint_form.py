@@ -91,7 +91,9 @@ def test_a_fresh_form_sitting_resumes_after_a_reload(academy: str, page: Page) -
     item = page.evaluate("() => Academy.checkpoint.current('day-07').item.id")
     assert item == form[0]
     page.evaluate(ANSWER_WRONG, [item])
-    page.wait_for_function("Academy.store.get().days['day-07'].checkpoint.index === 1")
+    # a function expression, never a bare string: the page's content security policy
+    # refuses the eval a bare expression is polled with (S18-U36)
+    page.wait_for_function("() => Academy.store.get().days['day-07'].checkpoint.index === 1")
     page.reload()
     page.wait_for_selector(".q")
     assert page.evaluate("() => Academy.checkpoint.current('day-07').position.index") == 1

@@ -57,7 +57,7 @@ re-running the documented configs regenerates them byte-identically.
 
 ```bash
 uv sync --frozen                      # core deps only: pytest + PyYAML
-uv run pytest                         # 1243 tests (1172 repo + 71 P01)
+uv run pytest                         # 1327 tests (1256 repo + 71 P01)
 ```
 
 A run is one YAML config (schema `p01-run/v1`, fail-closed on anything else)

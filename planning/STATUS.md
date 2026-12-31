@@ -2036,37 +2036,114 @@ regated, landed.
 
 | S17-U24 — the CI runner pinned to an LTS the pinned Playwright names: `main`'s CI red after the owner's merge, every gate skipped (register row C01) | eff4a1b (pushed) | `.github/workflows/ci.yml`, `tests/test_ci_workflow.py`, `MAINTENANCE.md`, `AGENTS.md`, `planning/REPAIR_ISSUES.md`, `planning/STATUS.md`, `CHANGELOG.md` |
 
-S17-U25 (the handoff regenerated over the final tree — main moved, CI red, production measured) is the unit that carries this row.
+| S17-U25 — the handoff regenerated over the final tree: main moved, its CI red, production measured | 6c045ba (pushed) | `CHANGELOG.md`, `planning/REPAIR_HANDOFF.md`, `planning/STATUS.md` |
 
-**Standing at the close of session 17 (honest).** 25 units on the branch
-`academy-repair` over `ac4e42b` (U01–U25, one coherent unit each; the
+| S17-U26 — the CI evidence corrected: two red runs, the pull request's and its merge's | 069d041 (pushed) | `.github/workflows/ci.yml`, `tests/test_ci_workflow.py`, `planning/REPAIR_ISSUES.md`, `planning/REPAIR_HANDOFF.md`, `planning/STATUS.md`, `CHANGELOG.md`, `MAINTENANCE.md`, `AGENTS.md` |
+
+| S17-U27 — the repair-coverage inventory's two phantom paths (the unit driver's symlinks) fixed; register row C02 | 562b26e (pushed) | `scripts/repair_coverage.py`, `tests/test_repair_coverage.py`, `.gitignore`, `planning/REPAIR_COVERAGE.md`, `planning/REPAIR_ISSUES.md`, `planning/STATUS.md`, `CHANGELOG.md`, `MAINTENANCE.md`, `AGENTS.md` |
+
+| S17-U28 — the final handoff: two merges, four red runs for two causes, production measured after each merge | 1f9e4f7 (pushed) | `CHANGELOG.md`, `planning/REPAIR_COVERAGE.md`, `planning/REPAIR_HANDOFF.md`, `planning/REPAIR_ISSUES.md`, `planning/STATUS.md`, `AGENTS.md` |
+
+**Standing at the close of session 17 (honest).** 28 units on the branch
+`academy-repair` over `ac4e42b` (U01–U28, one coherent unit each; the
 500-commit target is not reached and nothing was manufactured toward it). The
-session pushed only to that branch and opened no pull request; **the owner
-created and merged pull request #7 from it at 2026-12-30 07:39Z** (U01–U10;
-merge commit `cfc7456`), so `main` holds the first ten units and GitHub Pages
-has served them since 07:40Z — 59 of the 59 files the merge changed are served
-byte for byte. The CI run of that merge (52704794814) **failed** at the
+session pushed only to that branch, opened no pull request, merged nothing and
+published nothing; **the owner created and merged two pull requests from it** —
+#7 at 07:39Z (U01–U10; `cfc7456`) and #8 at 13:56Z (U01–U25; `d2f31b8`) — so
+`main` holds U01–U25, GitHub Pages serves it (83 of the 83 files
+the two merges changed, compared by SHA-256), and the branch is 3 commits
+ahead of `main`. **CI on GitHub ran red four times — each pull request's
+own run and its merge's — for two causes, and is green nowhere yet.** The
+two runs of pull request #7 (52704769321, 52704794814) failed at the
 Chromium install — `ubuntu-latest` had moved to Ubuntu 26.04 — and skipped
-every later step; the runner is pinned in S17-U24, held by `tests/test_ci_workflow.py`; the fix is
-unverified on GitHub until a pull request or a push to `main` runs the workflow, and no pull
-request was opened by the session. The register
-holds 42 rows: 39 fixed, one fixed in the workflow but unverified on GitHub
-until CI runs (C01), one partly fixed (D03 — the remaining errata), one open
-(A02 — about 960 keys to re-author). The full gate on this tree: 1,241
-passed, 3 skipped (the ml group needs torch); 136 Node tests; lint, format
-and every validator green. Every measurement is Chromium emulating viewports
-from 320 to 1440 px, landscape, 200 % zoom and reduced motion — no physical
-device, iOS Safari or Firefox. Production was measured on 2026-12-30: at 320,
-390 and 1440 px, 90 figures per width, every label 12 px or larger, none
-clipped, no console error, every request to the site's own origin; the units
-after U10 are not live (`academy/tutor/` returns 404). The handoff —
-before/after matrix, commands, stored-progress changes, data-source audit,
-real exercise output, screenshots, the starter prompt and the first session as
-it ran — is `planning/REPAIR_HANDOFF.md`, regenerated in this unit over the final tree. **Author
-lines:** the
+every later step; the runner is pinned since S17-U24 (C01). The two runs
+of pull request #8 (52764604941 on the branch at U25, 52764626961 on its
+merge) installed Chromium, passed the lint, both audits, the Academy
+validator and the three ratcheted reports, and then ran the suite: 1
+failed, 1,240 passed, 3
+skipped — the committed repair-coverage inventory had counted the unit
+driver's `.venv` and `node_modules` symlinks as two root files and was stale
+on every clean checkout; fixed in S17-U27 (C02), ruff and black skipped after
+the failure. No run has verified either fix. The register holds 43 rows: 39
+fixed, two fixed but unverified on GitHub until CI runs (C01, C02), one partly
+fixed (D03 — the remaining errata), one open (A02 — about 960 keys to
+re-author). The full gate locally on this tree: 1,242 passed, 3 skipped (the
+ml group needs torch); 136 Node tests; lint, format and every validator
+green. Every measurement is Chromium emulating viewports from 320 to 1440
+px, landscape, 200 % zoom and reduced motion — no physical device, iOS
+Safari or Firefox. Production was measured read-only on 2026-12-30 after the
+second merge: 91 figures per width at 320, 390 and 1440 px with every label 12 px
+or larger and none clipped, 0 console errors, page errors or failed
+requests, every one of 288 requests to `adilshamim8.github.io` —
+nothing leaves the device's origin; `academy/tutor/` answers 200. The
+handoff — before/after matrix, commands, stored-progress changes,
+data-source audit, real exercise output, screenshots, the starter prompt and
+the first session as it ran — is `planning/REPAIR_HANDOFF.md`, regenerated in this unit over the
+final tree. **Author lines:** the
 sandbox's global git identity had reset, so U01–U22 carry `Z User
 <z@container>` as author and committer while every push authenticated as the
 owner; pushed history was not rewritten (no force-push); the repository's
 local config now carries `AdilShamim8` and every unit from U23 is authored
 under it. **The token pasted in the contract message is exposed and should be
 rotated.**
+
+## Session 18 — the final production audit (opened 2026-12-31)
+
+The brief asks for an audit of the current repository, repairs to the website
+and the Academy across fourteen widths in several engines, assessment and
+interview integrity, explicit dataset provenance, a tutor protocol, a
+traceability map, accessibility and security review, and a reviewable pull
+request. State at opening: `main` at `d2f31b8`, the branch three commits ahead,
+one failing check on `main`. Draft pull request #9 was opened first so CI runs
+on GitHub for every push; its first run (52793141506, on `1f9e4f7`) was green
+on all 17 steps, which verifies the two fixes of session 17 (X01). The
+issue register is [AUDIT_S18.md](AUDIT_S18.md); each unit below closes rows
+of it with a failing test first.
+
+### Session 18 unit ledger
+
+| Unit | Commit | Files |
+|---|---|---|
+
+| S18-U29 — the Academy passes axe: the concept map, the tags, every scroll region, the 24 px target floor, the Firefox axis column; axe-core as a pinned development dependency; the session's register | 6e98708 (pushed) | `academy/academy.css`, `academy/js/core/router.js`, `academy/js/core/util.js`, `academy/js/views/` (diagnostic, labs, lesson, map, mastery, review), `academy/js/viz/charts.js`, `package.json`, `package-lock.json`, `tests/browser/test_axe.py`, `tests/test_academy_a11y.py`, `planning/AUDIT_S18.md` |
+
+| S18-U30 — the dashboard's 12 px text floor, 24 px links and generated counts (X07) | f78e0e4 (pushed) | `scripts/dashboard_template.html`, `scripts/build_dashboard.py`, `index.html`, `tests/test_dashboard.py`, `tests/browser/test_dashboard_text.py` |
+
+| S18-U31 — the brief's regression targets verified; the assessment gate that never fired after a reload (X08, X09); `scripts/live_flows.py`, the published site exercised | eb26903 (pushed) | `academy/js/views/lesson.js`, `tests/browser/test_interview.py`, `tests/browser/test_assessment.py`, `scripts/live_flows.py`, `planning/AUDIT_S18.md` |
+
+| S18-U32 — the five data kinds: declared, rendered into a matrix, shown to learners; the Labs list shows titles (X10) | 1871d99 (pushed) | `planning/data_kinds.yaml`, `scripts/build_data_kinds.py`, `planning/DATA_PROVENANCE.md`, `scripts/build_academy_data.py`, `scripts/validate_academy.py`, `academy/js/views/labs.js`, `academy/js/views/lesson.js`, `academy/data/*` (regenerated), `scripts/dashboard_template.html`, `datasets/README.md`, `.github/workflows/ci.yml`, `tests/test_data_kinds.py`, `tests/browser/test_labs.py`, `tests/test_ci_workflow.py` |
+
+| S18-U33 — the tutor protocol, the learner's guide, a machine-readable manifest and five verified sessions (X11) | 171e447 (pushed) | `LEARN_WITH_AI.md`, `academy/TUTOR_PROTOCOL.md`, `academy/tutor/manifest.json`, `academy/tutor/index.html`, `academy/tutor/sessions/` (five transcripts and a README), `scripts/build_tutor_page.py`, `scripts/tutor_session_check.py`, `academy/js/views/tutor.js`, `AGENTS.md`, `README.md`, `MAINTENANCE.md`, `planning/AUDIT_S18.md`, `.github/workflows/ci.yml`, `tests/test_tutor_protocol.py`, `tests/test_tutor_page.py`, `tests/test_ci_workflow.py`, `tests/browser/test_tutor_handout.py` |
+| S18-U34 — the longest-option giveaway authored down for Days 01 and 03 (X12; first batch of 32 items, 882 remain queued) | 19c305f (pushed) | `planning/distractors/day-01.json`, `day-03.json`, `academy/data/banks/day-01.js`, `day-03.js`, `planning/ITEM_AUDIT.md`, `scripts/apply_distractors.py`, `tests/test_item_audit.py`, `tests/test_ci_workflow.py`, `.github/workflows/ci.yml`, `MAINTENANCE.md`, `planning/AUDIT_S18.md` |
+| S18-U35 — the traceability map: every concept's chain from prerequisite to evidence, and the gaps it measures (X13) | c6adde7 (pushed) | `scripts/build_traceability.py`, `planning/TRACEABILITY.md`, `tests/test_traceability.py`, `tests/test_ci_workflow.py`, `.github/workflows/ci.yml`, `MAINTENANCE.md`, `academy/README.md`, `README.md`, `projects/p01-evaluation-harness/README.md`, `index.html` (regenerated counts), `CHANGELOG.md`, `planning/AUDIT_S18.md`, `planning/STATUS.md` |
+| S18-U36 — the security review and a content security policy for the Academy and the tutor page (X14) | c6adde7 (pushed) | `planning/SECURITY_S18.md`, `SECURITY.md`, `academy/index.html`, `academy/js/boot.js`, `academy/js/views/labs.js`, `academy/js/core/util.js`, `scripts/build_tutor_page.py`, `academy/tutor/index.html`, `tests/test_security_s18.py`, `tests/browser/test_security.py`, `tests/browser/test_axe.py`, `test_interview.py`, `test_router.py`, `test_checkpoint_form.py` (the suite repaired for the policy), `MAINTENANCE.md`, `CHANGELOG.md`, `planning/AUDIT_S18.md` |
+| S18-U37 — 200% text: no page scrolls sideways; chart labels recorded open (X15) | 052d350 (pushed) | `academy/academy.css`, `scripts/dashboard_template.html`, `index.html` (regenerated), `scripts/build_tutor_page.py`, `academy/tutor/index.html`, `tests/browser/test_text_zoom.py`, `tests/test_responsive.py`, `tests/test_tutor_page.py`, `MAINTENANCE.md`, `CHANGELOG.md`, `academy/README.md`, `README.md`, `projects/p01-evaluation-harness/README.md`, `planning/AUDIT_S18.md`, `planning/SECURITY_S18.md`, `planning/STATUS.md` |
+| S18-U38 — the handoff: the ledger closed with every commit's SHA, the next exact action for the owner, the pull request's description as the final report | this unit carries this row | `planning/STATUS.md`, `CHANGELOG.md`, `index.html` (regenerated) |
+
+### Session 18 — next exact action (for the owner and the next session)
+
+1. **Review and merge pull request #9** (https://github.com/AdilShamim8/AI-Safety/pull/9,
+   `academy-repair`): the owner's decision. This session merged nothing,
+   force-pushed nothing and deployed nothing.
+2. **Rotate the GitHub token pasted in the contract message.** It is exposed.
+3. **After the merge, read the Pages run**, then run
+   `uv run python scripts/live_flows.py --target production`: the published
+   assessment flow passes only once `main` carries this branch's
+   `academy/js/views/lesson.js` (X09).
+4. **Authoring work left open** (each measured, named in
+   [AUDIT_S18.md](AUDIT_S18.md)): X12 — 882 single-choice items whose key is
+   the longest option (the batch procedure is in MAINTENANCE.md, "Distractor
+   batches"); X13 — 55 concepts no cumulative checkpoint tests and 3 without
+   an application-level item; X15 — chart labels leave their figure at 200%
+   text (the table view scales).
+5. **Not verified by this build, anywhere:** WebKit (its headless backend
+   aborts at its EGL display in the workspace sandbox), any physical device or
+   iOS Safari, and a real text-only browser zoom (the 200% audits are an
+   emulation: every computed font size doubled).
+6. The branch carries 12 commits above `main` (the four of session 17's
+   handoff and eight of session 18, the last one this closing unit); the
+   repository's history reads 1,099 commits on the dashboard's counter. The
+   contract's "500-plus commits" is met by that history, not by this session:
+   session 18 adds nine coherent units, each gated alone, and padded nothing.
+7. The pull request's description is the session's final report: what was
+   verified and fixed, what is open, what was never verified.

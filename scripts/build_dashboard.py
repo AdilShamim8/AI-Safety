@@ -1474,6 +1474,42 @@ def render(data: dict) -> str:
     if "__DATA__" in html:
         raise SystemExit("template placeholder not replaced correctly")
     html = html.replace("</style>", _guard_layer(template) + "</style>", 1)
+    html = _fill_counts(html, data)
+    return html
+
+
+_WORDS = {0: "no", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
+
+
+def _count_word(n: int) -> str:
+    return _WORDS.get(n, str(n))
+
+
+def _fill_counts(html: str, data: dict) -> str:
+    """The counts the prose used to type. The compute-tier counter is written
+    into the page at build time, so the sentence reads without JavaScript
+    (before S18 the span was empty until a script filled it); the number of
+    executed experiments and of required ones are read from the page's own
+    data, in prose and in digits (a typed "three" outlived the data it
+    counted). A placeholder that survives is a failure, never a blank."""
+    executed = len(
+        [
+            e
+            for e in data["experiments"]
+            if str(e.get("status", "")).startswith("experiment-executed")
+        ]
+    )
+    required = int(data["compute_tier"]["of"])
+    done = int(data["compute_tier"]["done"])
+    fills = {
+        "__COMPUTE_TIER__": f"{done} of {required}",
+        "__N_EXECUTED__": _count_word(executed),
+        "__N_REQUIRED__": _count_word(required),
+    }
+    for key, value in fills.items():
+        html = html.replace(key, value)
+    if re.search(r"__[A-Z_]+__", html):
+        raise SystemExit("a count placeholder was not filled")
     return html
 
 

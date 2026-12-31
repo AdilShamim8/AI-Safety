@@ -5,7 +5,9 @@ __pycache__/
 .eggs/
 build/
 dist/
-.venv/
+# no trailing slash: the unit driver's worktree links .venv and node_modules,
+# and a link is not a directory to git (S17-U27)
+.venv
 venv/
 
 # --- Tooling caches ---
@@ -52,4 +54,4 @@ Thumbs.db
 projects/p07-injection-defense/runs/
 
 # --- Node (dev-only JavaScript lint tooling) ---
-node_modules/
+node_modules

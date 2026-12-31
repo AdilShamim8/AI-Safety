@@ -25,6 +25,10 @@ PINS = {
     "Item audit": "scripts/audit_items.py --check",
     "Reachability": "scripts/audit_reachability.py --check",
     "Provenance manifest": "scripts/provenance_manifest.py --check",
+    "Data kinds": "scripts/build_data_kinds.py --check",
+    "Tutor sessions": "scripts/tutor_session_check.py",
+    "Distractor batches": "scripts/apply_distractors.py --check-all",
+    "Traceability map": "scripts/build_traceability.py --check",
     "Repository validation": "scripts/validate_repo.py",
     "Missing-values audit": "scripts/audit_missing.py",
     "Tests": "uv run pytest",
@@ -55,6 +59,10 @@ def test_the_reports_are_checked_before_the_test_suite() -> None:
     reports = at("Item audit")
     assert at("Reachability") == reports + 1
     assert at("Provenance manifest") == reports + 2
+    assert at("Data kinds") == reports + 3
+    assert at("Tutor sessions") == reports + 4
+    assert at("Distractor batches") == reports + 5
+    assert at("Traceability map") == reports + 6
     assert reports < at("Tests")
     assert at("JavaScript lint") < at("Tests")
     assert at("Install Chromium for the browser tests") < at("Tests")
@@ -64,7 +72,8 @@ def test_the_runner_is_an_ubuntu_the_pinned_playwright_names() -> None:
     """`ubuntu-latest` moved to Ubuntu 26.04 on 2026-12-30, the day the owner
     merged pull request #7: Playwright 1.57.0 names Ubuntu up to 24.04, so the
     Chromium install failed in one second and every later step was skipped
-    (run 52704794814) — on `main` nothing after the install steps has run.
+    (both runs of 2026-12-30: the pull request's and its merge's) — on `main`
+    nothing after the install steps has run.
     The runner is an explicit LTS label, and Playwright's own registry must
     name it, so the pin and a Playwright upgrade move together or this fails."""
     doc = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))

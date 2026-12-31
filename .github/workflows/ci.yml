@@ -14,7 +14,8 @@ jobs:
     # on the day the owner merged pull request #7 (2026-12-30); the pinned
     # Playwright (1.57.0) names Ubuntu up to 24.04, so "Install Chromium" failed
     # in one second and every later step — validation, audits, the suite, lint,
-    # format — was skipped (run 52704794814). Move this pin only together with a
+    # format — was skipped (runs 52704769321 and 52704794814: the pull
+    # request's and its merge's). Move this pin only together with a
     # Playwright that names the newer LTS; tests/test_ci_workflow.py reads
     # Playwright's own registry and holds the two together.
     runs-on: ubuntu-24.04
@@ -63,6 +64,27 @@ jobs:
       # manifest fails.
       - name: Provenance manifest - every result record's links (ratcheted)
         run: uv run python scripts/provenance_manifest.py --check
+      # The data-kind matrix (brief of 2026-12-31, §6): every dataset, lab, case
+      # set, record and open protocol in one of five kinds, declared in
+      # planning/data_kinds.yaml and rendered into planning/DATA_PROVENANCE.md.
+      # A ratchet: an unclassified file, a path that is gone, or a file that no
+      # longer carries the words behind its kind fails here.
+      - name: Data kinds - every dataset, lab and record classified (ratcheted)
+        run: uv run python scripts/build_data_kinds.py --check
+      # The tutor sessions (brief of 2026-12-31, §8): five transcripts, one
+      # per persona, each checked — the first turn asks, every citation is a
+      # public page with the quoted words verbatim in it, no answer file.
+      - name: Tutor sessions - five verified transcripts (ratcheted)
+        run: uv run python scripts/tutor_session_check.py
+      # The authored distractor batches (planning/distractors/<day>.json): every
+      # key neither strictly the longest nor strictly the shortest option.
+      - name: Distractor batches - every authored batch applied (ratcheted)
+        run: uv run python scripts/apply_distractors.py --check-all
+      # The traceability map (brief of 2026-12-31, §9): every concept's chain
+      # from prerequisite to evidence, read from the Academy's own data; the
+      # build refuses a broken chain and a learning-improvement claim.
+      - name: Traceability map - every concept's chain (ratcheted)
+        run: uv run python scripts/build_traceability.py --check
       - name: Tests
         run: uv run pytest
       - name: Lint (src, scripts, tests)

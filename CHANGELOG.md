@@ -7,6 +7,209 @@ Unreleased until a tagged release exists.
 
 ## [Unreleased]
 
+### Session 18 — the final production audit (2026-12-31, opened)
+
+- **State at opening.** `main` at `d2f31b8` (the owner's merges of
+  pull requests #7 and #8, U01–U25), the branch three commits ahead,
+  production serving `main`, and one failing check on `main` — the
+  coverage-inventory test fixed in S17-U27 but never re-run. A draft
+  pull request (#9, `academy-repair` into `main`) was opened so the
+  pipeline runs on GitHub for every push: its first run
+  (52793141506, on `1f9e4f7`) passed all 17 steps — the runner pin and
+  the inventory fix are verified on GitHub for the first time. The
+  register is `planning/AUDIT_S18.md`.
+- **Accessibility, audited with axe-core and fixed at the source.**
+  `axe-core` 4.14.1 (MPL-2.0, an exactly pinned development dependency,
+  never shipped) ran over production and the committed tree in
+  Chromium at 390 and 1280 px, over every view, lesson and lab. On
+  the tree before: the Concept Dependency Map nested 85 buttons inside
+  an SVG with role `img` and named each without its visible text; the
+  Mastery view's tags measured 4.27:1 and 4.34:1; every scroll region —
+  eight table scrollers and, in every lesson, its code blocks, code
+  stimuli and prompt templates — could not be scrolled by keyboard.
+  Fixed: the map is a named `group` of buttons whose accessible names
+  start with their visible text; the tags use colours at 7.47:1 and
+  5.51:1; one helper (`U.tabwrap`) builds every table scroller as a
+  focusable, named region, and the router makes an overflowing code
+  block, stimulus or template focusable after a render, on resize and
+  on every DOM change. Held by `tests/browser/test_axe.py` (6: every
+  view at two widths, every lesson and lab at 390 px, zero violations
+  and no control under 24 x 24 px — red on the tree before) and four
+  static tests in `tests/test_academy_a11y.py`.
+- **Phone targets and a Firefox-only clip.** Header links (23.6 px),
+  disclosure summaries (22.3 px), number inputs (21 px), the chart
+  reset button and a lab checkbox (13 px) now meet the 24 x 24 px
+  minimum of WCAG 2.5.8. In Firefox the axis ticks of two bar charts
+  (Day 14, Day 26) started 1.4 px left of the figure: the label
+  column is now measured from the widest tick (`axisPad`); 93 lesson
+  rows in Firefox at 320, 390 and 1280 px, none clipped. WebKit could
+  not be launched in the workspace (no administrator for its system
+  libraries) and is not verified.
+- **The dashboard: a 12 px floor, 24 px links and generated counts
+  (S18-U30).** The same audit measured about 4,100 text elements under 12 px
+  on production at every width (ids at 10–11.5 px, stacked-cell values at
+  10.08 px through `code, .mono` at .84 em, access-level labels at 10 px,
+  chapter keys at 9.5 px) and header, project and course-entry links 20–23 px
+  tall. The template's fifty-eight declarations under 12 px and its relative
+  sizes now have a 12 px floor; the header, facts, project and course-entry
+  links are 24 px tall. The compute-tier count is written into the page at
+  build time — before, the sentence read blank without JavaScript — and the
+  prose counts ("three real-model experiments", "the three required") are read
+  from the page's own data instead of typed; a placeholder that survives is a
+  build failure. Measured on the regenerated page at the fifteen release
+  viewports: no overflow, no text under 12 px, no control under 24 px, chart
+  labels at 12 px, no console error. Held by `tests/test_dashboard.py` and
+  `tests/browser/test_dashboard_text.py` (the counter also read with
+  JavaScript off).
+
+- **The brief's regression targets, re-verified — and one real defect found
+  (S18-U31).** Interview startup, resource destinations, duplicated attempt records and
+  saved responses: none reproduce on this tree. A new test runs every interview
+  bank from Start through a saved answer, the comparison, Finish, Back to the banks,
+  a reload and a restarted session. But assessment completion did fail, on this tree
+  and on production: save one free-text answer of Day 04's assessment, reload, then
+  answer every other item cleanly — the gate never fired and the day could never
+  complete (AUDIT_S18 X09). The question component shows a kept free answer locked
+  and never reports it; the gate now counts a kept free answer as a response when the
+  form is drawn. `tests/browser/test_assessment.py`
+  `::test_a_reload_after_a_free_save_still_lets_the_gate_pass` was red on the tree
+  before. **`scripts/live_flows.py`** is a new instrument for the published site —
+  the interview banks, the Day 04 assessment, the Tutor entry — run against
+  production after any deploy: on 2026-12-31 it passed the interview and tutor flows
+  on production and failed the assessment flow on exactly this defect, which is
+  live until the owner merges.
+- **The five data kinds, declared and shown to learners (S18-U32, AUDIT_S18
+  X10).** Every dataset, lab, case set, result record and open protocol is
+  now one of five kinds — real benchmark data, real model outputs, data
+  derived from authentic results, synthetic teaching data, or a protocol not
+  yet run — declared once in `planning/data_kinds.yaml` with the words in each
+  file that justify the kind, and rendered by `scripts/build_data_kinds.py`
+  into `planning/DATA_PROVENANCE.md` (a ratcheted CI step: an unclassified
+  record, a missing path or a lost basis fails). The matrix: 38 entries — the
+  twelve labs, eight authored case sets and datasets, fifteen kind-2 records of
+  the 2026-12-29 compute tier (local open-weight models, no paid API), three
+  derived statistics — 47 catalog rows of kind 1, DS-048 (BE-Reliable,
+  course-authored) as kind 4, six open protocols read from the dashboard's own
+  list, and the seven-stage learner pipeline with the file behind each stage.
+  Before this unit a learner was told nothing about the labs' data: the Labs
+  page now states the rule (no lab uses real data because the repository lists
+  a real benchmark), every lab page, the list and all twelve lesson lab blocks
+  carry "Data in this lab: synthetic teaching data" written from the lab's own
+  data (`dataKind`, and `labMeta` in the manifest), and the dashboard's §05
+  links the matrix. The Labs list had shown internal ids instead of titles
+  (the registry holds a title only after a lab's code loads) — the manifest
+  now carries each lab's title. `datasets/README.md` lost two stale
+  statements: every entry is an external benchmark (DS-048 is not) and no
+  dataset has been executed (TruthfulQA and XSTest were, over derived subsets).
+- **The tutor protocol, the learner's guide and five verified sessions
+  (S18-U33).** The brief names `LEARN_WITH_AI.md` and
+  `academy/TUTOR_PROTOCOL.md`; neither existed — the tutor had an entry page
+  (a ten-point guide and an 80-entry manifest, session 17) and a handout, and
+  no statement of what a tutor is for, nor any check that one taught from the
+  repository. Now: `academy/TUTOR_PROTOCOL.md` — an AI tutor for this course
+  is an agent with repository access; fourteen binding rules (ask first, cite
+  what you read, never answer an assessment, no progress claims, name the
+  data kind, no learning-improvement claims) and fourteen capabilities (T1
+  explain a concept … T14 close the session), each with what it reads and
+  what it must not do; the session turn by turn; the five personas it is
+  tested with. `LEARN_WITH_AI.md` — the learner's guide: what a tutor needs,
+  the starter prompt, the fourteen things to ask for, what a tutor will not
+  do, five first prompts, how to check a citation, privacy. The manifest is
+  now machine-readable (`academy/tutor/manifest.json`, 80 resources with id,
+  kind, title, URL and repository path) and the page links all three. Five
+  sessions an agent held under the protocol — absolute beginner, Python
+  developer, security practitioner, a Bengali-speaking learner (the session
+  in Bengali, citations verbatim in English) and an advanced researcher — are
+  under `academy/tutor/sessions/` and checked by
+  `scripts/tutor_session_check.py` (a CI step): the first turn asks, every
+  later turn cites a public page with words verbatim in it, no answer file,
+  a closing note of at most eight lines. The learner side of each transcript
+  is a scripted persona; no learner study exists and nothing here measures
+  learning.
+- **The longest-option giveaway, authored down for two days
+  (S18-U34, AUDIT_S18 X12).** The item audit measures, per bank, how many
+  single-choice keys are strictly the longest option; session 17's repair
+  reported it (963 of 1,106, 87%) and ratcheted it but could not fix it by
+  shuffling — only authoring does. The first authored batch rewrote the 32
+  items of Days 01 and 03 whose key was at least 1.5x its median distractor
+  (planning/distractors/day-01.json, day-03.json): every distractor as long
+  and as specific as the key and wrong in a way the item's misconception
+  names, every short key lengthened with a true continuation, so that no key
+  is strictly the longest or strictly the shortest option. Day 01 fell from
+  17 of 22 (77%) to 2 (9%) and Day 03 from 17 (77%) to 1 (5%), with no key
+  becoming the shortest; over all forms 932 of 1,106 (84%). The remaining
+  queue — 882 items across 28 banks — is in `planning/ITEM_AUDIT.md`; the
+  share is still a giveaway and this is the honest state. Instruments:
+  `scripts/apply_distractors.py` (a batch that would leave the key longest,
+  make it shortest or repeat a distractor is refused; `--check-all` is a CI
+  step), the audit's ratchet, `tests/test_item_audit.py` with its pins moved
+  to the figures measured.
+- **The traceability map (S18-U35, AUDIT_S18 X13).** For every one of the
+  150 concepts, the chain the brief names — prerequisites, sources, the
+  lesson and its chapters, the questions by level, the day's lab, the
+  unassisted checkpoint items and the mastery evidence the bank can show — is
+  now rendered from the Academy's own data into `planning/TRACEABILITY.md`
+  by `scripts/build_traceability.py`, which refuses to run on a broken chain
+  (a concept no lesson declares, an item with no concept, a chapter or lab a
+  day names that does not exist) and when a learner-facing document claims
+  an improvement in learning without a stated limit (no learner study
+  exists). Measured: every concept has a lesson, a cited source and
+  questions; 147 of 150 have an application-level item; 95 of 150 are tested
+  by a cumulative checkpoint and 55 are not (Days 25–28 five each; the
+  checkpoints hold one item for most covered concepts, none for the rest).
+  That last number is an open finding, reported rather than fixed: the
+  checkpoints' coverage of concepts is an authoring job of about 55 items.
+  `tests/test_traceability.py` (7) and a CI step hold the map current.
+- **Security review and a content security policy (S18-U36).** Reviewed
+  in `planning/SECURITY_S18.md`: the Academy's scripts have exactly one
+  `innerHTML` sink, fed only by the escape-first builders `U.paragraphs` and
+  `U.inline` (27 sites); learner-entered text is never sent through them;
+  imports are parsed, migrated and validated; storage is local only; the
+  runtime has no dependency. Two things were repaired: `U.inline` let any
+  scheme but `javascript:` through as a "relative path" (now only http, https
+  and mailto link), and the pages had no content security policy —
+  `academy/index.html` carried an inline bootstrap script and one view set an
+  inline handler. The Academy page now sends `default-src 'self'; script-src
+  'self'; …; object-src 'none'` (no inline script; `'unsafe-inline'` for
+  styles only), the bootstrap is `academy/js/boot.js`, the handler an
+  `addEventListener`; the tutor entry page, which has no script, carries
+  `default-src 'none'`. Verified in Chromium under both mounts: no violation
+  on any view, lesson or lab, and every browser fixture fails on a console
+  error. The dashboard keeps inline scripts and no policy, stated in a test. The
+  policy then refused two habits of the browser suite (an injected axe-core
+  script; a bare string polled by `wait_for_function`, which the driver
+  evaluates); the suite was repaired, not the policy.
+
+- **200% text: no page scrolls sideways (S18-U37, AUDIT_S18 X15).** The audit
+  doubled every computed font size on every route (a text-only zoom's
+  emulation). At 390 px eight pages overflowed the viewport — the dashboard
+  (173 px of unbreakable code paths, its fact strip, header rows, a result
+  table and milestone labels), the research and import forms (a lab form's
+  grid track grows with a control's doubled intrinsic width), Day 04's
+  command options (a fieldset's min-content), the figure tables of Days 04,
+  18 and 28, the evaluation lab's form and the tutor page's address; at
+  320 px every lesson's artifact textarea and the research view. Repaired
+  with shrink floors, break opportunities, scrollers of their own and rows
+  that wrap; the only change visible at 100% is the artifact rubric, whose
+  criteria each take their own line. `tests/browser/test_text_zoom.py` holds
+  every route under both mounts. Open: chart labels, drawn in fixed CSS
+  pixels, leave their figure at 200% text (956 of 3,636 label instances); the
+  table behind every chart is the view that scales. The Firefox run of the
+  same audit also found the tutor page's strict policy refusing the
+  `favicon.ico` Firefox asks every site for (a console error for every
+  Firefox visitor); the page now declares an empty icon and allows `data:`
+  images for it.
+
+- **Session 18 closed (S18-U38).** Ten units, `6e98708` through this commit:
+  the Academy passes axe, the dashboard's text floor, the regression targets
+  re-verified and the assessment gate that never fired after a reload (X09,
+  critical), the five data kinds, the tutor protocol with five verified
+  sessions, the first distractor batch, the traceability map, the security
+  review with its content security policy, and 200% text. Open: X12's 882
+  items, X13's 55 checkpoint items, X15's chart labels. Not verified:
+  WebKit, a physical device, a real text-only zoom. Pull request #9 is the
+  reviewable record; `planning/AUDIT_S18.md` names every finding.
+
 ### Session 17 — the Academy repair (2026-12-30, opened)
 
 - **Baseline.** The repair contract audits `main` at `ac4e42b`. Every release
@@ -14,7 +217,7 @@ Unreleased until a tagged release exists.
   patch or ZIP was present, so each fix starts from a failing test written
   here. Work is on the branch `academy-repair`; the session pushed nothing to
   `main` — the owner merged pull request #7 (the first ten units) on
-  2026-12-30, and CI on `main` went red at the Chromium install (below).
+  2026-12-30, and CI for it went red at the Chromium install, twice (below).
 - **Added — the real-browser harness.** `tests/browser/` drives the shipped
   Academy in Chromium (Playwright, pinned in the `dev` group), served under
   the GitHub Pages project subpath `/AI-Safety/` by a local server and also
@@ -364,30 +567,58 @@ Unreleased until a tagged release exists.
   exercise output, the screenshots, the starter prompt and the first session
   as it ran. The session's units sit on `academy-repair`; this bullet's
   "`main` is untouched" and this file's earlier one were written before
-  the record was read back. The handoff was regenerated over the final
-  tree in S17-U25 — `main` at `cfc7456`, its CI red, production measured
-  — and the bullets that follow are its corrections.
+  the record was read back. The handoff was regenerated as it was read
+  back — in S17-U25 (`main` at `cfc7456`, its CI red) and finally in
+  S17-U28 over the tree as it stands: two merges by the owner, four red
+  CI runs — each pull request's own and its merge's — for two causes,
+  production measured after each merge; the bullets that follow are its
+  corrections.
 - **CI on `main` is red after the owner's merge — fixed in the workflow,
   unverified on GitHub (S17-U24).** The owner created and merged pull request
   #7 from `academy-repair` at 07:39Z (U01–U10; merge commit `cfc7456`). The
   Pages build succeeded at 07:40Z and production serves it byte for byte (59
-  of the 59 files the merge changed, compared by hash). The CI run of the same
-  commit (52704794814) failed at "Install Chromium for the browser tests" in
+  of the 59 files the merge changed, compared by hash). Both CI runs of that
+  pull request — its opening (52704769321, on the branch at U10) and its
+  merge (52704794814) — failed at "Install Chromium for the browser tests" in
   under a second — `ubuntu-latest` had moved to Ubuntu 26.04 and the pinned
   Playwright 1.57.0 does not support it — and every later step, the whole
-  test suite included, was skipped. The job now pins `runs-on: ubuntu-24.04`;
+  test suite included, was skipped. Both runs of that pull request failed
+  the same way: its own (52704769321) and its merge's (52704794814). The job
+  now pins `runs-on: ubuntu-24.04`;
   `tests/test_ci_workflow.py` (3) requires an explicit LTS that Playwright's
-  own registry names, red on the tree before. The units after U10 are not
-  live: `academy/tutor/` returns 404 on production. Measured on the deployed
+  own registry names, red on the tree before. At that merge the units after
+  U10 were not live: `academy/tutor/` returned 404 on production (the next
+  bullet made them live). Measured on the deployed
   site at 320, 390 and 1440 px: 90 figures per width, every label 12 px or
   larger, none clipped, no console error, every request to the site's own
   origin.
+- **Second merge, second red run — one test, found and fixed (S17-U27).**
+  The owner created and merged pull request #8 from the branch at U25
+  (`d2f31b8`) at 13:56Z; Pages built it at 13:57Z, so U11–U25 are live: 83 of
+  the 83 files the two merges changed are served byte for byte,
+  `academy/tutor/` answers 200, and at 320, 390 and 1440 px the deployed site
+  shows 91 figures per width with every label 12 px or larger, none clipped,
+  no console error, every request to the site's own origin. CI run
+  52764626961 with the pinned runner installed Chromium and passed the lint,
+  both audits, the Academy validator and the three ratcheted reports, then ran
+  the suite: 1 failed, 1,240 passed, 3 skipped (ruff and black skipped after
+  it). The one failure: the committed repair-coverage inventory counted the
+  unit driver's `.venv` and `node_modules` symlinks as two root files — a
+  directory-only ignore pattern does not match a link — so it was stale on
+  every clean checkout and fresh wherever the links are.
+  `scripts/repair_coverage.py` now never counts an untracked symlink,
+  `.gitignore` names the two without the slash, a test creates a link in the
+  root and refuses it (red on the tree before), and the inventory is
+  regenerated at 901 paths and verified fresh in a clean clone with and
+  without the links.
 - **Known limitations of this entry:** the harness simulates viewports in
   desktop Chromium; physical devices, iOS Safari and Firefox are not
   available in this environment and will be reported as such, not as tested.
-  The production URL was measured on 2026-12-30 (see the CI bullet): the first
-  ten units are live and CI-verified nowhere — the run that would verify them
-  failed before any gate ran; the later units are not live. The first 22
+  The production URL was measured on 2026-12-30 after each of the owner's two
+  merges: everything through U25 is live, and CI on GitHub has verified it
+  nowhere — four red runs, each pull request's own and its merge's, for two
+  causes, both fixed on the branch and unverified there until a run is
+  green. The first 22
   commits of the branch carry the sandbox's author
   identity (`Z User <z@container>`) — every push authenticated as the
   owner — and the closing unit is authored as `AdilShamim8`.

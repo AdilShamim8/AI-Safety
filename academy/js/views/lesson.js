@@ -141,7 +141,7 @@
         if (d && R.has('/lesson/:day')) cell.appendChild(R.link('/lesson/' + d, d.replace('day-', 'Day '), 'link')); else cell.textContent = d || '—';
         return [c.concept, c.clean + ' / ' + c.of, '[' + pct(c.interval.lo) + ', ' + pct(c.interval.hi) + ']', cell];
       });
-      var tw = U.el('div', { class: 'tabwrap' });
+      var tw = U.tabwrap('Per-concept mastery table');
       var t = U.el('table', { class: 'dtable' });
       t.appendChild(U.el('caption', { text: 'Per concept, weakest first, with the day that teaches it.' }));
       var thead = U.el('tr'); ['concept', 'clean / of', 'interval', 'taught on'].forEach(function (h) { thead.appendChild(U.el('th', { scope: 'col', text: h })); });
@@ -380,12 +380,23 @@
       b.questions.forEach(function (id) { sec.appendChild(UI.question(A.activity.item(id), { source: 'viz' })); });
     } else if (b.type === 'lab') {
       sec.appendChild(U.el('div', { html: U.paragraphs(b.intro) }));
+      // which of the five data kinds the lab runs on — from the manifest (the
+      // declaration in planning/data_kinds.yaml), so a lesson states it without
+      // loading the lab; the panel, when it is embedded, does not repeat it
+      var lk = ((A.get('manifest') || {}).labMeta || {})[meta.lab];
+      if (meta.lab && lk) {
+        var kindLine = U.el('p', { class: 'small data-kind' });
+        kindLine.appendChild(document.createTextNode('Data in this lab: ' + lk.label + '. No Academy lab reads a real benchmark or shows a real model\'s output; the five data kinds are in '));
+        kindLine.appendChild(U.el('a', { href: U.repoUrl('planning/DATA_PROVENANCE.md'), text: 'planning/DATA_PROVENANCE.md' }));
+        kindLine.appendChild(document.createTextNode('.'));
+        sec.appendChild(kindLine);
+      }
       sec.appendChild(U.el('p', { class: 'small muted', text: 'In the repository (the real organism, deterministic, offline):' }));
       var pre = U.el('pre', { class: 'commands' });
       pre.textContent = b.commands.join('\n');
       sec.appendChild(pre);
       sec.appendChild(U.el('ol', { class: 'steps' }, b.steps.map(function (s) { return U.el('li', { html: U.inline(s) }); })));
-      if (meta.lab && A.labs && A.labs.has(meta.lab)) sec.appendChild(UI.labPanel(meta.lab));
+      if (meta.lab && A.labs && A.labs.has(meta.lab)) sec.appendChild(UI.labPanel(meta.lab, { kindLine: false }));
       if (R.has('/labs/:id') && meta.lab) sec.appendChild(U.el('div', { class: 'btn-row' }, [R.link('/labs/' + meta.lab, 'Open the lab on its own page', 'btn btn-secondary btn-small')]));
       if (b.checkItem) sec.appendChild(UI.question(A.activity.item(b.checkItem), { source: 'lab' }));
     } else if (b.type === 'diagnostic') {
@@ -469,8 +480,22 @@
           check();
         } }));
       });
+      // A free answer saved in an earlier page load is already a response: the
+      // question component shows it again, locked, and never reports it, so the
+      // gate waited for a save that could not come — a reload after the first
+      // free save left the day uncompletable (session 18). Kept in the browser,
+      // ungraded, like any free answer.
+      items.forEach(function (it) {
+        if (it.type !== 'free') return;
+        var saved = A.store.get().explanations[it.id];
+        if (!saved || typeof saved.text !== 'string' || !saved.text || byId[it.id]) return;
+        var kept = { entry: { itemId: it.id, self: true, concept: it.concept || null }, outcome: 'self', grade: { selfAssessed: true, correct: null } };
+        byId[it.id] = kept;
+        local.push(kept);
+      });
       var outcome = U.el('div', { 'aria-live': 'polite' });
       holder.appendChild(outcome);
+      if (Object.keys(byId).length === expected.length) check(); // every answer was already kept
       function check() {
         if (Object.keys(byId).length < expected.length || done) return; // every required response
         done = true;

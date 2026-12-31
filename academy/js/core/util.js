@@ -181,13 +181,21 @@
     t = t.replace(/`([^`]+)`/g, function (_, c) { return '<code>' + c + '</code>'; });
     t = t.replace(/\*\*([^*]+)\*\*/g, function (_, b) { return '<strong>' + b + '</strong>'; });
     t = t.replace(U.LINK, function (whole, label, href) {
-      var safe = /^(https?:\/\/|mailto:|#[\/]|[A-Za-z0-9_.\/-]+)/.test(href) && !/^javascript:/i.test(href);
+      // a repository-relative path, an in-app route, mail or an absolute http(s) URL:
+      // any other scheme (javascript:, data:, vbscript:, …) is shown as plain text
+      var scheme = /^[a-z][a-z0-9+.-]*:/i.exec(href);
+      var safe = /^(https?:\/\/|mailto:|#[\/]|[A-Za-z0-9_.\/-]+)/.test(href) && (!scheme || /^https?:$|^mailto:$/i.test(scheme[0]));
       if (!safe) return label; // shown as plain text, never as a link
       return '<a href="' + U.repoUrl(href) + '">' + label + '</a>';
     });
     return t;
   };
   U.byid = function (id) { return document.getElementById(id); };
+  /* A scroller for a table or figure wider than its column: focusable, so a keyboard can
+     scroll it (WCAG 2.1.1), and named, so a screen reader says what scrolls (S18). */
+  U.tabwrap = function (label) {
+    return U.el('div', { class: 'tabwrap', tabindex: '0', role: 'region', 'aria-label': label || 'Data table' });
+  };
   U.el = function (tag, attrs, children) {
     var e = document.createElement(tag);
     attrs = attrs || {};

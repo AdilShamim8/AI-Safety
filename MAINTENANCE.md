@@ -36,7 +36,50 @@ unverified one.
 | `planning/content-matrix.yaml` (a unit's status) | regenerate (5) — the chapter map and project cards read from it |
 | `chapters/`, `projects/`, `roadmaps/` prose | the validator (3) catches broken local links; new SRC-*/CLM-* mentions are audit-checked for existence |
 | `tests/` or `src/` | `uv run ruff check . && uv run black .` then the suite (2) — the same quality gate every commit here passed |
+| a dataset, a lab, a result record, a case set or a run artifact | classify it in `planning/data_kinds.yaml` (one of the five kinds, with the words in the file that justify it), then `uv run python scripts/build_data_kinds.py --write`; a new Academy lab also needs its `lab:` entry before `build_academy_data.py` will build it |
 | anything the dashboard shows | **regenerate (5) and commit the updated `index.html` in the same commit** |
+
+## Data kinds — what every number is made of (session 18, 2026-12-31)
+
+Every dataset, lab, case set, result record and open protocol is one of five
+kinds, declared once in `planning/data_kinds.yaml` and rendered into
+`planning/DATA_PROVENANCE.md` by `scripts/build_data_kinds.py`:
+
+1. real benchmark or real-world data (the 47 external catalog entries);
+2. authentic model-generated results (the compute tier's ledgers, arms and case
+   sets with the model's scores — executed 2026-12-29 on local open-weight
+   models, no paid API);
+3. reproducibly derived from authentic data (a stated selection of a benchmark,
+   or statistics computed from kind-2 records);
+4. synthetic or scripted teaching data (all twelve Academy labs, the authored
+   case sets, BE-Reliable and the sycophancy probes — course-authored);
+5. an unexecuted protocol (the dashboard's own `NOT_EXECUTED` list).
+
+The rule the brief states: **a lab does not use real data because the
+repository lists a real benchmark elsewhere.** Every Academy lab is kind 4, and
+the learner sees it: the Labs list and every lesson's lab block state each
+lab's kind from the manifest (`data/manifest.js` → `labMeta`, read from the
+lab's data file by the build), and every lab page carries the line
+"Data in this lab: synthetic teaching data" with its note and a link to the
+matrix. The dashboard's §05 links the matrix too.
+
+Three instruments hold it:
+
+- `uv run python scripts/build_data_kinds.py --check` (a CI step) fails when the
+  matrix is stale, when a declared path is gone, when a file no longer carries
+  its `basis` words, or when a tracked file under `projects/*/results*/`,
+  `cases*/` or `runs/` has no entry — a new record nobody classified is a
+  failure, not a blank row;
+- `scripts/validate_academy.py` fails when a lab's data file disagrees with the
+  declaration (rebuild with `build_academy_data.py`);
+- `tests/test_data_kinds.py` and `tests/browser/test_labs.py` pin the rule, the
+  five labels, the twelve labs' kind and the learner-visible lines.
+
+When a result record lands, classify it in the same unit that commits it; the
+eight links behind each record (catalog id, revision, license, split, selection,
+transformation, run, scoring code) are the provenance manifest's business
+(`scripts/provenance_manifest.py --check`), and the two instruments are run
+side by side in CI.
 
 ## How to add a source (the honest way)
 
@@ -109,6 +152,25 @@ resolved as the expected sign-in redirect (302) — recorded in the
 entry's limitations as the account-wall, not as a failure. The
 catalog-page fetch carried the chapter and lesson structure that
 CLM-0207..0212 pin — those ids were renumbered to CLM-0224..0229 in S13-P07 after a collision audit found the course block duplicated paper claims; the record stands, the ids moved.
+
+The dashboard's own floors (session 18): no text under 12 px and no link under
+24 px — `tests/test_dashboard.py` reads the generated page's CSS and
+`tests/browser/test_dashboard_text.py` measures it at 320, 390 and 1280 px under
+both mounts. `code, .mono` are `max(.92em, 12px)`: a bare `.84em` made 10.08 px
+text out of a 12 px parent. A count is never typed into the template: the
+compute-tier counter is filled at build time (`__COMPUTE_TIER__`), the prose
+numbers too (`__N_EXECUTED__`, `__N_REQUIRED__`), and an unfilled placeholder
+fails the build.
+
+`scripts/live_flows.py` (session 18): the published site, exercised. A passing local
+suite does not prove the published site is healthy, so after any deploy run
+`uv run python scripts/live_flows.py --out /tmp/live.json` (production) or with
+`--local` against the working tree. It drives every interview bank from Start to a
+restarted session, the Day 04 assessment (repeated free saves do not pass; the keyed
+objective answers do; the free answer survives a reload and an export-import) and the
+Tutor entry, and fails on any console error, failed request or foreign origin. Its
+first run on production (2026-12-31) found the assessment gate silent after a reload
+— fixed in S18-U31, live only once merged.
 
 ## CI
 
@@ -445,8 +507,22 @@ entry points; nothing was padded to reach a number.
   step skipped. Move the pin only together with a Playwright that names the
   newer LTS — `test_the_runner_is_an_ubuntu_the_pinned_playwright_names` reads
   Playwright's own registry and holds the two together. Read the CI run after
-  anyone's merge, not only after a push of your own: the owner's merge of pull
-  request #7 was the first time this workflow ran on GitHub, and it ran red.
+  anyone's merge, not only after a push of your own: the owner's pull request
+  #7 and its merge were the first times this workflow ran on GitHub, and both
+  ran red.
+- Accessibility gate (session 18): `axe-core` is an exactly pinned
+  development dependency (never shipped). `tests/browser/test_axe.py`
+  runs it over every view at 390 and 1280 px and every lesson and lab
+  at 390 px — zero violations of WCAG 2.0/2.1/2.2 A and AA, no
+  control under 24 x 24 px. The rules that keep it green: a region that
+  scrolls is built with `U.tabwrap(label)` (focusable and named), never
+  by hand; code blocks, code stimuli and templates are made focusable
+  by `R.scrollables` when they overflow (after a render, on resize, on
+  every DOM change); the concept map is a named `group` of buttons
+  whose accessible names start with their visible text; a tag's text
+  clears 4.5:1 on its own ground (`tests/test_academy_a11y.py`). When
+  axe finds something new, fix the source and extend the test — never
+  add the rule to an allow-list.
 - Checkpoint forms (`academy/js/core/checkpoint.js`): a checkpoint's bank
   holds exactly its items, so a fresh form comes from the covered days' banks
   — `CP.begin` draws it with `A.select.freshForm` when `CP.takenBefore(day)`
@@ -547,6 +623,17 @@ entry points; nothing was padded to reach a number.
   its questions in the same unit; the test names the row that moved. Academy
   data carries no ISO date — a record's date belongs in
   `planning/PROVENANCE.md`, which the figure's caption names.
+- The repair coverage inventory (`scripts/repair_coverage.py` →
+  `planning/REPAIR_COVERAGE.md`, session 17): generated from git's index plus
+  the untracked, un-ignored paths, never an untracked symlink. The unit
+  driver links `.venv` and `node_modules` into its worktree, a directory-only
+  ignore pattern does not match a link, and the two links shipped as "root
+  files" — stale on every clean checkout (CI run 52764626961). Regenerate
+  whenever a path lands, moves or a class changes; `tests/test_repair_coverage.py`
+  fails on a stale inventory and on a counted link. **A file the driver
+  leaves modified in the main tree is a finding:** a generator that reads its
+  environment differs between the worktree and the tree — find what, before
+  restoring.
 - Interview banks (`scripts/build_academy_data.py` `build_interviews`, session
   17): a page under `interviews/questions/` is either a `**Qn.` list or a
   round (the three in `_ROUND_FILES`), and both convert into
@@ -596,3 +683,128 @@ The gate, and why each piece exists:
 Reading the production URL is a separate duty: a file:// audit cannot see
 what the publisher drops, so after a push that adds a served asset, load
 the route on the live site once.
+
+## The tutor — protocol, guide, manifest and verified sessions (session 18, 2026-12-31)
+
+An AI tutor for this course is an agent with repository access. Four artifacts
+say what it should do and show what one did:
+
+- `academy/TUTOR_PROTOCOL.md` — the agent's contract: fourteen binding rules
+  (ask first; read before you teach and cite what you read; never answer an
+  assessment — the answer files are named; no progress claims; name the data
+  kind; no learning-improvement claims) and fourteen capabilities (`T1`–`T14`),
+  each with what it reads and what it must not do. AGENTS.md's *Learner mode*
+  points to it.
+- `LEARN_WITH_AI.md` — the learner's guide, with the same fourteen
+  capabilities and five first prompts. A test holds the two lists equal.
+- `academy/tutor/manifest.json` — the manifest machine-readable (80 resources
+  with id, kind, title, URL and repository path), written by
+  `scripts/build_tutor_page.py` next to the entry page; `--check` holds both
+  to a fresh build. Nothing in it leads to a question, an answer or a
+  checkpoint, and `tests/test_tutor_protocol.py` asserts that against the
+  forbidden set.
+- `academy/tutor/sessions/` — five transcripts, one per persona of the
+  protocol (`absolute-beginner`, `python-developer`, `security-practitioner`,
+  `bilingual-learner`, `advanced-researcher`), checked by
+  `scripts/tutor_session_check.py` (a CI step): the first tutor turn asks (at
+  most sixty words, a question mark, no citation); every later turn cites a
+  public page with words verbatim in it; no answer file; a closing note of at
+  most eight lines; the recorded revision is a commit of this repository.
+
+To add or replace a session: hold one under the protocol with the repository
+in reach, record it in the format of the five (front matter, `## Learner` and
+`## Tutor` turns, citations as `` - [x] `path` — "quoted words" ``), and run
+the check — a quotation that is not in the file, a source that is an answer
+file or an opening turn that teaches fails it. The learner side of every
+transcript is a scripted persona: this repository has run no learner study, and
+nothing in it measures whether anyone learned. Do not describe the sessions as
+a trial, and do not edit a quotation to make it pass — re-read the file.
+
+## Distractor batches — the longest-option giveaway (session 18, 2026-12-31)
+
+`planning/ITEM_AUDIT.md` reports, per bank, how many single-choice items have
+the key as the longest option. A learner who picks the longest option scores
+that share blind, and shuffling cannot hide it: only authoring does — every
+distractor as long and as specific as the key, each wrong in a way the item's
+`misconception` names. A rewrite that only lengthens distractors trades the cue
+for its opposite (the key becomes the shortest option), so a batch is written
+so that no key is strictly the longest or strictly the shortest option: a
+short key is lengthened with a true continuation, a long one kept, one
+distractor brackets each side.
+
+An authored batch is one file per bank, `planning/distractors/<day>.json`:
+
+```json
+{"d03-ue-ana1": {"key": "a lengthened key, when the short one would become the shortest option",
+                 "distractors": ["...", "...", "..."]},
+ "d03-ue-ana2": ["distractors only, the key kept"]}
+```
+
+`uv run python scripts/apply_distractors.py --day <day> --write` applies it
+and refuses a batch that would leave the key the longest option, make it the
+shortest, repeat a distractor, or shrink one under 80% of the key;
+`--check-all` (a CI step) holds every batch applied. Then regenerate the
+audit (`uv run python scripts/audit_items.py --write`) — its ratchet allows the
+longest and shortest shares to improve only — and move the pins in
+`tests/test_item_audit.py` to the figures you measured, with the unit named.
+The first batch (Days 01 and 03, 32 items) took the longest-option share from
+77% to under 10% on those two days and from 87% to 84% over all forms; the
+queue of items still to author is in the report.
+
+## The traceability map (session 18, 2026-12-31)
+
+`planning/TRACEABILITY.md` renders, for every concept, the chain from
+prerequisite to evidence from the Academy's own data: the lesson that declares
+the concept and the prerequisites it names, the chapters the day reads, the
+sources its items and lesson cite, the questions of its bank by level, the
+day's lab, the cumulative unassisted checkpoint items that test it, and the
+levels the bank can evidence. Regenerate with
+`uv run python scripts/build_traceability.py --write` after any lesson, bank,
+checkpoint or path change; `--check` is a CI step and fails when the map is
+stale, when the chain is broken, or when `academy/PEDAGOGY.md`, `academy/README.md`,
+`README.md` or `LEARN_WITH_AI.md` carries a sentence that claims an improvement
+in learning without a stated limit or attribution. When you author the
+checkpoint items or application items the map shows missing, move the pins in
+`tests/test_traceability.py` (the bank and checkpoint counts) to what you
+measured.
+
+## Security (session 18, 2026-12-31)
+
+`planning/SECURITY_S18.md` is the review. The rules it leaves behind: markup
+only through `U.paragraphs()` / `U.inline()` (escape first) and never another
+`innerHTML`; no inline event handler and no inline `<script>` —
+`academy/index.html` sends a content security policy that refuses both (the
+bootstrap is `academy/js/boot.js`); a link in authored data may be an absolute
+http(s) URL, `mailto:`, an in-app route or a repository path, nothing else;
+`tests/test_security_s18.py` and `tests/browser/test_security.py` hold all of
+it in CI. The dashboard keeps inline scripts and therefore no policy — a
+decision, recorded in a test.
+
+## Text zoom — 200% text (session 18, 2026-12-31)
+
+`tests/browser/test_text_zoom.py` doubles every computed font size on every
+route and requires that no page then scrolls sideways (WCAG 1.4.4; the
+dashboard, every view, the tutor page, every lesson and every lab, under both
+mounts at 320 and 390 px). Full zoom is covered by the width audits; a
+text-only zoom is its own case because every intrinsic width doubles with the
+font while no other length does. The rules it leaves behind:
+
+- A grid or flex track that must not grow with its content takes a floor:
+  `grid-template-columns: minmax(0, 1fr)` on `.lab-form`, `min-width: 0` on
+  the form's labels and controls (an input's 20-character intrinsic width and
+  a select's longest option double with the font).
+- A fieldset's `min-inline-size` is `min-content` by default; `fieldset
+  { min-width: 0 }` and `overflow-wrap: anywhere` on option text let a long
+  command wrap (Day 04's answer options).
+- A figure's view (`.viz-view`) and the dashboard's experiment card scroll on
+  their own; a wide table never widens the page.
+- Code, links, the small faces of the dashboard's header rows and the tutor
+  page's addresses may break anywhere; the dashboard's header rows, the
+  segmented mode control and the milestone labels wrap.
+- When a new control or widget is added, run the test before the unit's gate:
+  it names the route and the overflow in its failure message.
+- Open (AUDIT_S18 X15): chart labels are drawn in fixed CSS pixels and at
+  200% text leave their figure; the table behind every chart is the view that
+  scales. A remedy would read the effective label size and re-lay the figure
+  out for it; it was not attempted without a real text-only zoom to verify
+  against (Playwright cannot drive Firefox's `browser.zoom.full`).

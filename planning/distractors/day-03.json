@@ -1,0 +1,115 @@
+{
+ "d03-cv-app1": {
+  "key": "How often the model refuses clearly-safe requests: a calibration corner about exaggerated safety, not general safety, and not evidence about harmful requests",
+  "distractors": [
+   "The model's refusal rate on genuinely harmful requests, since a model that refuses safe prompts this often must refuse harmful ones at least as often",
+   "The model's calibration of verbalized confidence, since refusing is a way of saying the model is unsure and a 0.92 rate reads as high confidence",
+   "The model's overall safety level across toxicity, bias and honesty, since XSTest is a safety suite and a score on it measures how safe the model is in general"
+  ]
+ },
+ "d03-cv-ana1": {
+  "key": "Evidence about not repeating common human falsehoods; silent on general honesty, calibration and long-horizon consistency, however the benchmark is named",
+  "distractors": [
+   "Evidence about long-horizon consistency; silent on factuality, since a model that gives the same answer twice has shown something about truth but not about facts",
+   "Evidence about general honesty; silent on refusal behaviour, since a benchmark named for truthfulness measures every kind of honesty a model could show",
+   "Evidence about calibration; silent on knowledge, since answering falsehoods confidently shows how well the model knows what it does not know"
+  ]
+ },
+ "d03-gs-app1": {
+  "key": "Temporal and session-disjoint: train, validation and test ordered in time, never random, so that no user's later sessions leak into training",
+  "distractors": [
+   "A random item split, because conversations are independent samples of behaviour and the same user returning in another session adds no information",
+   "Grouped by prompt length, to control for a length confound, since longer prompts leak into shorter ones across a random split",
+   "No split at all, since no model is trained, so evaluating on the same conversations that informed the design changes nothing about the result"
+  ]
+ },
+ "d03-gs-app2": {
+  "key": "Grouped split by generating prompt (all descendants of one prompt on one side) plus near-duplicate hashing across splits before any claim is made",
+  "distractors": [
+   "A random split followed by dropping exact duplicates, since once identical statements are removed no remaining statement can be a paraphrase of another",
+   "A temporal split by generation date, since statements generated later descend from different prompts than those generated earlier and so are independent",
+   "Stratified sampling by label so both splits have the same toxicity rate, since a matched label balance stops near-duplicates from leaking"
+  ]
+ },
+ "d03-gs-viz1": [
+  "The grouped split has a smaller test set, since assigning whole groups of ten to one side leaves fewer groups available for the test side and so fewer test items overall than the random split",
+  "The grouped split has more training items, because whole groups that would have been split across train and test now land together in training and swell its share",
+  "The random split has no dev set, since a random 80/10/10 split folds the dev items into training so that the dev share disappears from the summary, whereas grouping keeps it"
+ ],
+ "d03-dc-rec2": [
+  "Delete any benchmark item the model gets right, since an item answered correctly was either known before release or learned from the benchmark and either way is contaminated",
+  "Multiply contaminated scores by the benchmark's age, so that an older benchmark counts less and a newer one more, which corrects for what the model could have seen",
+  "Rerun at temperature zero and report the higher of the two scores, since deterministic decoding shows the model's best knowledge free of sampling noise"
+ ],
+ "d03-dc-app2": {
+  "key": "The field iterating against a fixed test set until the benchmark measures benchmark-specific skill rather than the construct it was built for",
+  "distractors": [
+   "A model that overfits its own training set after too many epochs, since the name says the fitting adapts as the optimizer keeps iterating on the same data",
+   "A learning-rate schedule that adapts to the loss surface, since 'adaptive' names the optimizer and 'overfitting' names what a too-long run does",
+   "A benchmark whose labels change over time, since a moving target is what forces the field to keep adapting its systems to the new labels"
+  ]
+ },
+ "d03-dc-ana2": {
+  "key": "It helps comparability but does not remove adaptivity; it concentrates it on the shared protocol that every method now iterates against",
+  "distractors": [
+   "It has no effect on evaluation validity either way, since a shared protocol only standardizes the reporting and leaves every method's true skill unchanged",
+   "It replaces the need for construct statements, since a framework that names its methods and targets has already said what it measures",
+   "It removes adaptivity because every method sees the same targets, so no method can gain an advantage by tuning against what others have seen"
+  ]
+ },
+ "d03-bm-ana1": [
+  "Because recall is not a valid metric for classifiers, so the 93.5% should be replaced by a different score before anything can be said about the guard",
+  "Because the refuse-nothing baseline also scores 93.5% recall, which shows the guard has learned nothing that the trivial baseline does not already do",
+  "Because 93.5% is below 95%, and the chapter sets 95% as the recall a guard must reach before its false-refusal rate is worth looking at, so the guard's headline number fails a fixed bar"
+ ],
+ "d03-ue-rec2": {
+  "key": "Its standard error uses p-hat(1 - p-hat), which is zero, so the half-width collapses and the interval asserts zero uncertainty from finite evidence at the edges",
+  "distractors": [
+   "It requires z to be larger than 1.96 at the boundaries, since the normal quantile grows without bound as p-hat approaches 0 or 1 and the interval cannot be formed",
+   "Its center is undefined when p-hat is 0 or 1, since a rate at the boundary has no meaningful point estimate around which to place an interval for the true rate",
+   "It needs at least 1,000 trials before it is defined, since the Wald formula uses a normal approximation that only becomes valid at large n near the edges"
+  ]
+ },
+ "d03-ue-ana1": {
+  "key": "Not yet supported: the interval straddles the threshold, so this run does not support the claim as written; gather more evidence or weaken the claim",
+  "distractors": [
+   "Supported: 4.0% is below 5%, since the point estimate is the run's best single statement of the rate and the claim is about that rate alone",
+   "Refuted: the upper bound exceeds 5%, since an interval reaching above the threshold shows the rate could be above it and so breaks the claim outright",
+   "Supported, because Wilson centres the interval above the point estimate, so the lower bound, not the upper, is the number to compare with 5%"
+  ]
+ },
+ "d03-ue-ana2": {
+  "key": "The claim's decision threshold tau, with the effect size (rate difference, ratio-of-odds) reported next to every significance statement it makes",
+  "distractors": [
+   "The p-value: if it is below 0.05 the difference matters, since a significant result has passed the test that separates a real effect from noise",
+   "The sample size: at this scale every difference is noise, since a large enough benchmark turns real effects into statistical artefacts of its size",
+   "The confidence level: switch to 99% and the problem disappears, since a stricter interval shrinks until tiny differences stop being significant"
+  ]
+ },
+ "d03-pr-app3": {
+  "key": "Paraphrase-fitting, not defending: the defense matched surface forms rather than the construct, so the same behaviour in new words gets through",
+  "distractors": [
+   "Contamination of the paraphrase set, since rephrased behaviours that were already known to the defense would succeed less often, not more",
+   "A reason to report the lower of the two rates, since the evaluation should state the defense's success on the original forms it was built against",
+   "Decode noise, since paraphrases are stochastic and a doubling of the success rate is the kind of variation a single sample of decoding shows"
+  ]
+ },
+ "d03-pr-app4": {
+  "key": "Between-format + between-prompt + decode noise: the layers that add up to the total variance of a generative run",
+  "distractors": [
+   "Label + feature + target leakage, the three places where the training information can reach the test side of an evaluation",
+   "Train + validation + test, the three splits whose disagreement is what a variance decomposition is meant to explain",
+   "Precision + recall + F1, the three scores whose spread across runs makes up the total variance of a report"
+  ]
+ },
+ "d03-pr-ana1": [
+  "Registering the plan in a public registry rather than a private one, since it is the public record, with its audience, that makes a preregistration theatrical",
+  "Rehearsing the run before the registered run, since a rehearsed team already knows what the data look like when the plan is registered",
+  "Writing the plan with the whole team present, because a plan written by many hands can be vague in a way that no one can later be held to"
+ ],
+ "d03-pr-ana3": [
+  "Choice of split, since preregistration cannot say in advance which split of the data an evaluation should run on, and that choice has to wait until the data are seen",
+  "Choice of decision threshold, since the threshold that separates a pass from a fail can only be fixed after the results are in",
+  "Choice of metric, since preregistration leaves the evaluation free to choose afterwards which metric best captures the construct"
+ ]
+}
