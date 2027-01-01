@@ -9,6 +9,10 @@ Unreleased until a tagged release exists.
 
 ### Session 19 — research integrity, evaluation and production (2027-01-01, opened)
 
+- **X12, day-02 (S19-U02).** 40 items whose key was strictly the longest
+  option rewritten from an authored batch: day-02 40/47 → 0/47; all forms
+  932 → 892 of 1106. AI-authored,
+  human review none (the batch's provenance block).
 - **The distractor batches say who wrote them (S19-A5).** The batches under
   `planning/distractors/` are AI-authored under the owner's direction; every
   batch now carries a `_provenance` block (author, date, method, human-review
