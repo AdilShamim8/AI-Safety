@@ -1911,7 +1911,7 @@ ACADEMY_DEFINE("bank.day-02", {
      "correct": false
     },
     {
-     "text": "H1 sits at Low likelihood × Severe severity and H2 at High likelihood × Minor severity; the equal products illustrate the false precision of multiplying a rating nobody believes by a rough severity",
+     "text": "H1 sits at Low likelihood × Severe severity and H2 at High likelihood × Minor severity, as the matrix's two highlighted cells show; the equal products illustrate the false precision of multiplying a rating nobody believes by a rough severity",
      "correct": false
     },
     {

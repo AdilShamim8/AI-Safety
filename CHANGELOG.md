@@ -9,6 +9,17 @@ Unreleased until a tagged release exists.
 
 ### Session 19 — research integrity, evaluation and production (2027-01-01, opened)
 
+- **CI red on the branch, fixed at the source (S19-U03).** Run 53097967340 failed
+  two tests. `test_the_key_spread_and_the_measured_figures`: one Day 02 distractor
+  came out exactly as long as its key, so the audit's tied-for-longest count rose
+  from 23 to 24 — the item is re-authored with that distractor strictly longer,
+  and `scripts/apply_distractors.py` now refuses a tie (a tie is still a give-away).
+  `test_p01_quickstart_formula`: the P01 README's quickstart line stated the old
+  suite size (1327) while the root README had moved to 1332 — a pinned count
+  outside the README that the session's pin sync did not know about; it does now.
+  Both escaped a local gate that ran only a chosen subset of tests; the unit
+  driver now runs every test file a unit touches, and this unit's gate ran the
+  full suite.
 - **X12, day-02 (S19-U02).** 40 items whose key was strictly the longest
   option rewritten from an authored batch: day-02 40/47 → 0/47; all forms
   932 → 892 of 1106. AI-authored,

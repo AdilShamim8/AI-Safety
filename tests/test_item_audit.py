@@ -245,3 +245,25 @@ def test_every_authored_batch_leaves_its_keys_between_the_distractors() -> None:
             assert audit_items.longest_kind(item) != "strict", (day, iid)
             assert not audit_items.shortest_kind(item), (day, iid)
             assert audit_items.longest_ratio(item) < 1.5, (day, iid)
+
+
+def test_the_batch_tool_refuses_a_tie_for_longest() -> None:
+    """S19-U03: the Day 02 batch carried one distractor exactly as long as its
+    key; the audit's tied-for-longest count rose from 23 to 24 and CI failed
+    on the pin. A tie is still a give-away, so the tool refuses it now."""
+    import apply_distractors
+
+    item = {
+        "id": "x-tie-1",
+        "type": "mc",
+        "choices": [
+            {"text": "aaaaaaaaaaaaaaaaaaaa", "correct": False},
+            {"text": "bbbbbbbbbbbbbbbbbbbb", "correct": False},
+            {"text": "cccccccccccccccccccc", "correct": True},
+        ],
+    }
+    tie = ["dddddddddddddddddddd", "eeeeeeeeeeeeeeee"]
+    problems = apply_distractors._check_batch({"x-tie-1": item}, "x-tie-1", tie)
+    assert any("strictly longer" in p for p in problems), problems
+    fine = ["dddddddddddddddddddddddd", "eeeeeeeeeeeeeeee"]
+    assert apply_distractors._check_batch({"x-tie-1": item}, "x-tie-1", fine) == []

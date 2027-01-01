@@ -357,6 +357,28 @@ Six catches this session, each now an instrument or a written rule:
    a generator is reading its environment — find what it reads before
    restoring the file.
 
+## Session-19 lessons (2027-01-01)
+
+1. **A pin lives wherever a number is written, not where the generator
+   writes.** Two units moved the suite size in the root README and the
+   dashboard; the P01 README's quickstart formula
+   (`# N tests (R repo + P P01)`, pinned by
+   `tests/test_projects_layer.py`) kept the old total, and CI failed on it.
+   Before a count changes, `git grep` the old number across the whole tree:
+   a second pinned surface is the rule, not the exception (session 17's
+   lesson 2 said this about the README; it was learned again one file over).
+2. **A tie is still a give-away.** The distractor procedure bracketed each
+   key with "at least one distractor as long as the key"; one authored
+   distractor matched the key's length exactly, the audit's tied-for-longest
+   count rose by one, and CI failed on a pin that had held since the repair.
+   The tool now requires one distractor strictly longer than the key.
+3. **The gate that runs a chosen subset of tests is not a gate.** Both
+   defects above passed a local unit gate because the gate ran the count and
+   inventory instruments and not the two test files the units had changed or
+   violated. Session 16 wrote the rule (lesson 7); the unit driver now
+   derives its test targets from the unit's own path list and runs the full
+   suite before a push.
+
 ## Session-5 lessons (2026-10-28)
 
 - Responsive work opens with a measurement, not an opinion. The

@@ -191,7 +191,7 @@
  },
  "d02-viz-matrix-1": [
   "Both sit in the Low likelihood × Severe severity cell, where the matrix shows a 3 for each; the equal score shows that the two hazards need the same intervention",
-  "H1 sits at Low likelihood × Severe severity and H2 at High likelihood × Minor severity; the equal products illustrate the false precision of multiplying a rating nobody believes by a rough severity",
+  "H1 sits at Low likelihood × Severe severity and H2 at High likelihood × Minor severity, as the matrix's two highlighted cells show; the equal products illustrate the false precision of multiplying a rating nobody believes by a rough severity",
   "The equal scores are measured results: the matrix records a year of observed frequency and severity for H1 and H2 in the assistant's deployment, which is why the two scores agree"
  ],
  "d02-viz-matrix-3": [
