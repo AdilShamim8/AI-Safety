@@ -15,11 +15,29 @@ under planning/distractors/<day>.json:
 and this instrument writes it into the bank, refusing to when the batch would
 make an item worse:
 
-- the item exists, is single-choice and has exactly as many distractors as the
-  list, in the order they appear (the key's place is kept);
+- the item exists, is single-choice (`mc`, or `code` — a command or expression
+  with one correct choice, the audit's two single-choice kinds) and has exactly
+  as many distractors as the list, in the order they appear (the key's place is
+  kept);
 - no new distractor equals the key or another distractor;
 - every new distractor is at least 0.8 x the key's length and at least one is
   as long as the key, so the key stops being strictly the longest option.
+
+Every batch also carries one `_provenance` object naming who authored it —
+the batches are AI-authored under the owner's direction, and a reader of the
+bank must be able to see that — with the date, the method, whether a human
+read the items and how many of them (session 19):
+
+    {"_provenance": {"author": "AI-authored (Z CLI) under the owner's direction",
+                     "authored": "2027-01-01", "method": "...",
+                     "human_review": "none | sample | full",
+                     "human_reviewed_items": 0, "note": "..."},
+     "d01-ssa-rec4": [...]}
+
+A batch without the block, or with an empty field, is refused; the report of
+`--check-all` prints every batch's author and review level. No batch claims
+psychometric validation: lengthening distractors removes a cue, it does not
+show that an item measures what it intends to.
 
 Usage:
     uv run python scripts/apply_distractors.py --day day-01 [--write]   (default: check)
@@ -36,6 +54,10 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 BATCHES = REPO / "planning" / "distractors"
 MIN_SHARE = 0.8
+SINGLE = ("mc", "code")  # the audit's single-choice kinds (scripts/audit_items.py)
+PROVENANCE = "_provenance"
+PROVENANCE_TEXT = ("author", "authored", "method", "note")
+REVIEW_LEVELS = ("none", "sample", "full")
 
 
 def _load(day: str) -> tuple[str, dict, str]:
@@ -48,6 +70,31 @@ def _load(day: str) -> tuple[str, dict, str]:
 
 def _render(key: str, obj: dict) -> str:
     return f"ACADEMY_DEFINE({key}, {json.dumps(obj, indent=1, ensure_ascii=False)});\n"
+
+
+def _check_provenance(block: object) -> list[str]:
+    """The block names the author, the date, the method and the human review.
+    `human_reviewed_items` may not exceed the number of items in the batch
+    (checked in apply, where the count is known) and a level of "none" means
+    zero."""
+    if not isinstance(block, dict):
+        return [f"{PROVENANCE}: missing — every batch says who authored it"]
+    problems = [
+        f"{PROVENANCE}: {f} missing or empty"
+        for f in PROVENANCE_TEXT
+        if not (isinstance(block.get(f), str) and block[f].strip())
+    ]
+    level = block.get("human_review")
+    if level not in REVIEW_LEVELS:
+        problems.append(f"{PROVENANCE}: human_review must be one of {REVIEW_LEVELS}")
+    reviewed = block.get("human_reviewed_items")
+    if not isinstance(reviewed, int) or isinstance(reviewed, bool) or reviewed < 0:
+        problems.append(f"{PROVENANCE}: human_reviewed_items must be a non-negative integer")
+    elif level == "none" and reviewed:
+        problems.append(f"{PROVENANCE}: {reviewed} reviewed items under a level of none")
+    elif level in ("sample", "full") and reviewed == 0:
+        problems.append(f"{PROVENANCE}: level {level} with 0 reviewed items")
+    return problems
 
 
 def _check_batch(items: dict[str, dict], iid: str, entry: list[str] | dict) -> list[str]:
@@ -63,7 +110,7 @@ def _check_batch(items: dict[str, dict], iid: str, entry: list[str] | dict) -> l
     it = items.get(iid)
     if it is None:
         return [f"{iid}: no such item"]
-    if it.get("type") != "mc":
+    if it.get("type") not in SINGLE:
         return [f"{iid}: not single-choice (type {it.get('type')!r})"]
     keys = [c["text"] for c in it["choices"] if c.get("correct")]
     if len(keys) != 1 or not isinstance(new, list):
@@ -98,13 +145,21 @@ def apply(day: str, write: bool) -> int:
         print(f"{batch_path.relative_to(REPO)}: no batch for {day}")
         return 1
     batch = json.loads(batch_path.read_text(encoding="utf-8"))
+    provenance = batch.pop(PROVENANCE, None)
     key, bank, raw = _load(day)
     items = {i["id"]: i for i in bank["items"]}
-    problems = [p for iid, new in batch.items() for p in _check_batch(items, iid, new)]
+    problems = _check_provenance(provenance)
+    reviewed = provenance.get("human_reviewed_items") if isinstance(provenance, dict) else 0
+    if isinstance(reviewed, int) and reviewed > len(batch):
+        problems.append(f"{PROVENANCE}: {reviewed} reviewed items for a batch of {len(batch)}")
+    problems += [p for iid, new in batch.items() for p in _check_batch(items, iid, new)]
+    provenance = {"author": "?", "human_review": "?"} if provenance is None else provenance
     if problems:
         for p in problems:
             print(f"FAIL  {day}: {p}")
         return 1
+    who, review = provenance["author"], provenance["human_review"]
+    print(f"{day}: {len(batch)} item(s), authored by {who}, human review {review}")
     # every item in the batch is applied in full or none is
     done, already = 0, 0
     for iid, entry in batch.items():

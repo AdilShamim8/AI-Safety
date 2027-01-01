@@ -8,7 +8,7 @@ is worse than the share recorded here (each may only improve).
 | Form | Items | Single-choice | Key in the first position | Key strictly the longest option | Tied for longest | Key strictly the shortest option | True/false: answer true |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `day-01` | 30 | 22 | 6/22 (27%) | 2/22 (9%) | 1 | 0/22 (0%) | 0/3 (0%) |
-| `day-02` | 71 | 47 | 12/47 (26%) | 40/47 (85%) | 2 | 0/47 (0%) | 1/6 (17%) |
+| `day-02` | 71 | 47 | 12/47 (26%) | 0/47 (0%) | 3 | 0/47 (0%) | 1/6 (17%) |
 | `day-03` | 56 | 22 | 8/22 (36%) | 1/22 (5%) | 1 | 1/22 (5%) | 1/4 (25%) |
 | `day-04` | 48 | 15 | 6/15 (40%) | 14/15 (93%) | 0 | 0/15 (0%) | 4/5 (80%) |
 | `day-05` | 55 | 20 | 5/20 (25%) | 18/20 (90%) | 1 | 0/20 (0%) | 1/3 (33%) |
@@ -38,7 +38,7 @@ is worse than the share recorded here (each may only improve).
 | `day-29` | 120 | 70 | 21/70 (30%) | 55/70 (79%) | 1 | 4/70 (6%) | 8/10 (80%) |
 | `day-30` | 40 | 20 | 6/20 (30%) | 20/20 (100%) | 0 | 0/20 (0%) | — |
 | `diagnostic` | 40 | 21 | 3/21 (14%) | 1/21 (5%) | 1 | 0/21 (0%) | 8/13 (62%) |
-| **All forms** | 2252 | 1106 | 314/1106 (28%) | 932/1106 (84%) | 23 | 16/1106 (1%) | 112/244 (46%) |
+| **All forms** | 2252 | 1106 | 314/1106 (28%) | 892/1106 (81%) | 24 | 16/1106 (1%) | 112/244 (46%) |
 
 ## What the numbers mean
 
@@ -66,8 +66,7 @@ is worse than the share recorded here (each may only improve).
 ## Authoring queue — the key at least 1.5× the median distractor length
 
 - `day-01`: 0 item(s)
-- `day-02`: 36 item(s) — d02-rp-recall-defs, d02-rp-apply-context, d02-rp-analyze-exposure, d02-cp-apply-w2, d02-cp-analyze-corr, d02-cp-analyze-phantom, d02-th-recall-kappa, d02-th-recall-threshold, d02-th-apply-vague, d02-th-apply-reuse, d02-th-analyze-general, d02-th-analyze-onemodel
-  … and 24 more
+- `day-02`: 0 item(s)
 - `day-03`: 0 item(s)
 - `day-04`: 14 item(s) — d04-an-app1, d04-an-ana2, d04-pl-ana1, d04-pl-tra2, d04-pl-viz1, d04-pl-viz2, d04-pl-viz3, d04-sc-app1, d04-sc-app2, d04-sc-lab-ana1, d04-rp-app1, d04-rp-ana2
   … and 2 more

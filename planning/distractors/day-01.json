@@ -1,4 +1,12 @@
 {
+ "_provenance": {
+  "author": "AI-authored (Z CLI) under the owner's direction",
+  "authored": "2026-12-31",
+  "method": "Session 18 (S18-U34): every distractor rewritten to be as long and as specific as the key and wrong in the way the item's misconception names; short keys lengthened with a true continuation; checked by scripts/apply_distractors.py and scripts/audit_items.py",
+  "human_review": "none",
+  "human_reviewed_items": 0,
+  "note": "Automated checks only. Not psychometrically validated; no learner study has measured these items."
+ },
  "d01-ssa-rec4": [
   "Passing every test in its existing suite, which shows only that the system behaved as its designers expected on the cases they thought to check",
   "Protecting models, data, tools and AI-enabled workflows against adversaries, which is one family of causes of harm and not the whole goal",

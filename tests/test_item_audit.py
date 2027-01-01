@@ -27,6 +27,11 @@ AFTER_DIAGNOSTIC = {"longest": 963, "shortest": 16}
 # 31 fewer keys strictly the longest, none became the shortest; both days' queues
 # are empty. An improvement must move these pins; a regression fails here.
 AFTER_DAYS_01_03 = {"longest": 932, "shortest": 16}
+# The session-19 batches (planning/distractors/<day>.json, one unit per bank)
+# move this pin down bank by bank; a unit that lowers a bank's share moves the
+# figure to what it measured, and a regression fails here. History:
+# S19-U03 day-02 · S19-U04 day-04 · … S19-U02 day-02 (each unit appends its day here).
+PIN = {"longest": 892, "shortest": 16}
 # rotatable choice items added since the baseline, with the unit that added them
 CHOICE_ADDED_SINCE = 2  # d09-ev-mc1, d09-ev-mc2 (S17-U21)
 
@@ -51,8 +56,8 @@ def test_the_key_spread_and_the_measured_figures() -> None:
     # the longest-option share is authoring work: pinned where it measured after
     # the diagnostic's rewrite, and the shortest-option share with it (a rewrite
     # that only lengthens distractors trades one cue for the other)
-    assert totals["longest"] == AFTER_DAYS_01_03["longest"], totals
-    assert totals["shortest"] == AFTER_DAYS_01_03["shortest"], totals
+    assert totals["longest"] == PIN["longest"], totals
+    assert totals["shortest"] == PIN["shortest"], totals
     assert totals["tied"] == PRE_REPAIR["tied"], totals
 
 
@@ -155,6 +160,7 @@ def test_days_01_and_03_no_longer_give_their_keys_away_by_length() -> None:
     assert "- `day-03`: 0 item(s)" in text, "Day 03's authoring queue"
     for day in ("day-01", "day-03"):
         batch = json.loads((REPO_ROOT / "planning/distractors" / f"{day}.json").read_text())
+        batch.pop("_provenance")
         assert len(batch) == 16, day
         items = {i["id"]: i for i in next(b for n, _p, b in audit_items.banks() if n == day)}
         for iid, entry in batch.items():
@@ -164,3 +170,78 @@ def test_days_01_and_03_no_longer_give_their_keys_away_by_length() -> None:
             texts = [c["text"] for c in item["choices"]]
             for t in entry["distractors"] if isinstance(entry, dict) else entry:
                 assert t in texts, (iid, t[:40])
+
+
+def test_every_batch_says_who_authored_it_and_whether_a_human_read_it() -> None:
+    """The distractor batches are AI-authored under the owner's direction; a
+    reader of a bank must be able to see that (session 19). Every batch under
+    planning/distractors/ carries a `_provenance` block the tool accepts, its
+    author names an AI, its review level is one of the three the tool knows and
+    its reviewed-item count agrees with the level. The tool refuses a batch
+    with no block, an empty field, an unknown level and a count that
+    contradicts the level."""
+    import apply_distractors
+
+    files = sorted((REPO_ROOT / "planning/distractors").glob("*.json"))
+    assert files, "no batches"
+    for path in files:
+        batch = json.loads(path.read_text())
+        block = batch.get("_provenance")
+        assert apply_distractors._check_provenance(block) == [], (path.name, block)
+        assert "AI" in block["author"], (path.name, block["author"])
+        assert block["human_review"] in apply_distractors.REVIEW_LEVELS
+        assert "psychometric" in block["note"] or "validated" in block["note"]
+    assert apply_distractors._check_provenance(None)
+    assert apply_distractors._check_provenance({"author": "x"})
+    full = dict(block, human_review="sample", human_reviewed_items=0)
+    assert apply_distractors._check_provenance(full), "a level of sample with nothing read"
+    assert not apply_distractors._check_provenance(
+        dict(full, human_reviewed_items=3)
+    ), "three items read of a sample is a consistent record"
+
+
+def test_the_batch_tool_accepts_the_audits_two_single_choice_kinds() -> None:
+    """`audit_items` counts `mc` and `code` as the single-choice kinds (48
+    `code` items on this tree, 47 of them with the key strictly longest);
+    until session 19 the batch tool answered `not single-choice` to a `code`
+    item, so those items were outside the repair procedure (S19-A4). The tool
+    takes both kinds, uses the audit's constant, and still refuses a
+    free-text item."""
+    import apply_distractors
+
+    assert apply_distractors.SINGLE == audit_items.SINGLE
+    item = {
+        "id": "x-code-1",
+        "type": "code",
+        "choices": [
+            {"text": "uv run python -m pkg.runner cfg.yaml --seed 7", "correct": False},
+            {"text": "uv run python -m pkg.runner cfg.yaml --seed 8", "correct": False},
+            {"text": "uv run python -m pkg.runner cfg.yaml", "correct": True},
+        ],
+    }
+    good = [
+        "uv run python -m pkg.cases cfg.yaml --seed 7 --dry-run",
+        "uv run pytest cfg.yaml --seed 8",
+    ]
+    assert apply_distractors._check_batch({"x-code-1": item}, "x-code-1", good) == []
+    free = dict(item, id="x-free-1", type="free")
+    assert apply_distractors._check_batch({"x-free-1": free}, "x-free-1", good)
+
+
+def test_every_authored_batch_leaves_its_keys_between_the_distractors() -> None:
+    """Every batch under planning/distractors/ (session 18's two and each
+    session-19 bank) is applied, and no item of any batch has its key
+    strictly the longest or strictly the shortest option, or at 1.5x the
+    median distractor, on the committed bank."""
+    banks = {name: items for name, _path, items in audit_items.banks()}
+    for path in sorted((REPO_ROOT / "planning" / "distractors").glob("*.json")):
+        batch = json.loads(path.read_text())
+        batch.pop("_provenance")
+        day = path.stem
+        items = {i["id"]: i for i in banks[day]}
+        assert batch, day
+        for iid in batch:
+            item = items[iid]
+            assert audit_items.longest_kind(item) != "strict", (day, iid)
+            assert not audit_items.shortest_kind(item), (day, iid)
+            assert audit_items.longest_ratio(item) < 1.5, (day, iid)

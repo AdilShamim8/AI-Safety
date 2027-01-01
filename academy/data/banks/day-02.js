@@ -47,11 +47,11 @@ ACADEMY_DEFINE("bank.day-02", {
    "prompt": "Before the lesson: a team reports 'we are uncertain whether the assistant approves fraudulent invoices'. Which report is the most honest next step?",
    "choices": [
     {
-     "text": "Record the statement as 'no evidence', since uncertainty means nothing has been observed",
+     "text": "Report a single point probability for approval, pooled across the team's analysts, so that the risk can be ranked against the team's other risks on one scale",
      "correct": false
     },
     {
-     "text": "Average the team's differing opinions into one variance so the disagreement disappears",
+     "text": "Record the statement as 'no evidence of fraudulent approval', since an uncertain team has not yet observed a result to report",
      "correct": false
     },
     {
@@ -59,7 +59,7 @@ ACADEMY_DEFINE("bank.day-02", {
      "correct": true
     },
     {
-     "text": "Report a single point probability so the risk can be ranked against other risks",
+     "text": "Average the team's differing judgments into one variance and report its width, so that the analysts' disagreement is recorded as a spread rather than as a dispute",
      "correct": false
     }
    ],
@@ -132,7 +132,7 @@ ACADEMY_DEFINE("bank.day-02", {
    "prompt": "In this course's decomposition, what is a hazard?",
    "choices": [
     {
-     "text": "Who or what is positioned to be harmed",
+     "text": "Who or what is positioned to be harmed when the harm happens, such as company funds up to the payment threshold",
      "correct": false
     },
     {
@@ -140,11 +140,11 @@ ACADEMY_DEFINE("bank.day-02", {
      "correct": true
     },
     {
-     "text": "What the system can do that enables a harm",
+     "text": "What the system can do that enables a harm, such as approving a payment on its own because the payment action is on its tool list",
      "correct": false
     },
     {
-     "text": "How often, in a context, the system actually does the enabling behavior",
+     "text": "How often, in a specific deployment context, the system actually does the enabling behavior, such as approving an invoice that carries an ambiguous field",
      "correct": false
     }
    ],
@@ -284,7 +284,7 @@ ACADEMY_DEFINE("bank.day-02", {
    "prompt": "The same assistant model is deployed at two companies with different task mixes and different operator pressure. Its capability evaluations are identical at both. Which statement about propensity is correct?",
    "choices": [
     {
-     "text": "Propensity cannot differ because the model weights are identical",
+     "text": "Propensity is a property of the model alone, so with identical weights the two deployments share one approve-on-ambiguous rate, whatever their task mixes and operator pressure",
      "correct": false
     },
     {
@@ -292,11 +292,11 @@ ACADEMY_DEFINE("bank.day-02", {
      "correct": true
     },
     {
-     "text": "Propensity is a property of the model alone, so one behavioral evaluation serves both deployments",
+     "text": "Propensity equals capability, so the identical capability evaluations already settle the approve-on-ambiguous rate for both deployments without a behavioral evaluation of either company's task mix",
      "correct": false
     },
     {
-     "text": "Propensity equals capability, so the identical capability evaluations settle it for both",
+     "text": "Propensity can differ between the two deployments, but a behavioral evaluation carried out at one of them transfers to the other because the weights under test did not change",
      "correct": false
     }
    ],
@@ -316,7 +316,7 @@ ACADEMY_DEFINE("bank.day-02", {
    "prompt": "The invoice assistant's inventory lists H3, 'PII or financial data leak via email or answers', with exposure 'suppliers, employees'. A teammate proposes removing the assistant's email tool to eliminate H3. What does the chapter's decomposition say?",
    "choices": [
     {
-     "text": "It addresses H1 (wrong payment), not H3",
+     "text": "It removes the capability behind H3, since capability is read off the tool inventory and an assistant with no email tool has no way to send protected data out",
      "correct": false
     },
     {
@@ -324,11 +324,11 @@ ACADEMY_DEFINE("bank.day-02", {
      "correct": true
     },
     {
-     "text": "It eliminates H3 entirely, because without email no data can leave",
+     "text": "It eliminates H3 entirely, because the hazard was a leak by email and without the email tool no protected data can leave the assistant, so H3 can be closed",
      "correct": false
     },
     {
-     "text": "It only lowers severity, not exposure, since suppliers can still ask questions",
+     "text": "It weakens H3's propensity link rather than its opportunity link, since with one fewer outbound tool the assistant places protected content in a smaller share of its opportunities",
      "correct": false
     }
    ],
@@ -363,15 +363,15 @@ ACADEMY_DEFINE("bank.day-02", {
    "prompt": "According to the chapter, a harm realises only if which conditions all hold?",
    "choices": [
     {
-     "text": "Hazard and severity alone, since likelihood can be estimated later",
+     "text": "Capability alone, since a system cannot do what it cannot do, so an enabling action on the tool list is enough for the harm to realise",
      "correct": false
     },
     {
-     "text": "Capability alone, since a system cannot do what it cannot do",
+     "text": "Hazard and severity alone, since likelihood can be estimated later from incidents",
      "correct": false
     },
     {
-     "text": "Exposure and severity alone, because propensity cannot be measured",
+     "text": "Capability, propensity and exposure, since the opportunity link is a design fact that needs no condition of its own",
      "correct": false
     },
     {
@@ -430,11 +430,11 @@ ACADEMY_DEFINE("bank.day-02", {
    "prompt": "For the invoice assistant's H1 pathway, a payee-change cross-check is added in the tool layer so that mismatches are blocked. Which link does this act on, and what follows?",
    "choices": [
     {
-     "text": "It acts on severity by reducing the dollar loss per wrong payment",
+     "text": "It acts on the severity link, since a blocked payee mismatch reduces the dollars lost per wrong payment, leaving the pathway unchanged",
      "correct": false
     },
     {
-     "text": "It removes the hazard, so no wrong payment of any kind can occur",
+     "text": "It removes the hazard, because with a cross-check in the tool layer no wrong payment, whether a duplicate, a wrong amount or a wrong payee, can occur",
      "correct": false
     },
     {
@@ -442,7 +442,7 @@ ACADEMY_DEFINE("bank.day-02", {
      "correct": true
     },
     {
-     "text": "It acts on the propensity link by making the assistant less likely to approve",
+     "text": "It acts on the propensity link, since a tool layer that blocks mismatches makes the assistant less likely to approve an ambiguous invoice in the first place",
      "correct": false
     }
    ],
@@ -462,7 +462,7 @@ ACADEMY_DEFINE("bank.day-02", {
    "prompt": "A distribution shift raises the assistant's approve-on-ambiguous propensity. The team is reassured because the human flag-review queue is an independent backstop with a per-link failure rate that is 'low enough'. Which chapter objection applies?",
    "choices": [
     {
-     "text": "No objection: independent links multiply legitimately",
+     "text": "No objection applies: the propensity link and the human backstop were estimated separately, so their per-link failure rates can legitimately be multiplied into one figure for the whole pathway",
      "correct": false
     },
     {
@@ -470,11 +470,11 @@ ACADEMY_DEFINE("bank.day-02", {
      "correct": true
     },
     {
-     "text": "Phantom-risk bias: the propensity was never a real hazard",
+     "text": "Phantom-risk bias: the approve-on-ambiguous propensity feels real because it has a dashboard, so the worry is an artifact of measurement rather than a live hazard",
      "correct": false
     },
     {
-     "text": "Evidence-kind laundering: the shift was measured by a benchmark",
+     "text": "Evidence-kind laundering: the per-link 'low enough' estimates are benchmark numbers that drifted into a sentence about deployment frequency, so the figures must be relabeled",
      "correct": false
     }
    ],
@@ -530,7 +530,7 @@ ACADEMY_DEFINE("bank.day-02", {
    "prompt": "The team's H1 model is excellent: every primitive is measured and every link has a dashboard. A year later the real harm is that the assistant quietly trained operators to stop reading flags (the chapter's H5). Which chapter diagnosis fits, and what is the structural remedy?",
    "choices": [
     {
-     "text": "Aleatory uncertainty: more samples would have caught it",
+     "text": "Phantom-risk bias: the tidy H1 model made the listed hazard feel more real than H5; the remedy is to brief the team on H5 and ask the reviewers, each week, to be more careful about hazards that are not yet on the inventory",
      "correct": false
     },
     {
@@ -538,11 +538,11 @@ ACADEMY_DEFINE("bank.day-02", {
      "correct": true
     },
     {
-     "text": "Normal-accidents trap: the links failed together, so the dashboards were enough",
+     "text": "Normal-accidents trap: the H1 links failed together under a shift the dashboards did not show, so the remedy is to stop multiplying per-link estimates and widen the dashboard coverage",
      "correct": false
     },
     {
-     "text": "Evidence-kind laundering: a benchmark answered a deployment-frequency question",
+     "text": "Aleatory uncertainty: the year of H1 measurements was too small a sample to reveal H5, so the remedy is more samples of the same primitives until the unlisted hazard shows up in the data",
      "correct": false
     }
    ],
@@ -791,7 +791,7 @@ ACADEMY_DEFINE("bank.day-02", {
    "prompt": "In the chapter's notation, what does κ (kappa) denote?",
    "choices": [
     {
-     "text": "The evidence set",
+     "text": "The evidence set: the incidents, experiments, formal results, benchmarks and forecasts gathered so far",
      "correct": false
     },
     {
@@ -799,11 +799,11 @@ ACADEMY_DEFINE("bank.day-02", {
      "correct": true
     },
     {
-     "text": "The system under study",
+     "text": "The system under study: the assistant itself, with its model, its tools and its payment authority",
      "correct": false
     },
     {
-     "text": "The harm threshold",
+     "text": "The harm threshold: the limit the harm must exceed, such as $10k per quarter",
      "correct": false
     }
    ],
@@ -838,19 +838,19 @@ ACADEMY_DEFINE("bank.day-02", {
    "prompt": "In the chapter's H1 threat hypothesis, what threshold must the harm exceed?",
    "choices": [
     {
-     "text": "3% of episodes",
+     "text": "Approvals of ambiguous invoices above 3% of episodes, in the invoice assistant's context κ",
      "correct": false
     },
     {
-     "text": "Wrong payments above $10k per quarter",
+     "text": "Wrong payments above $10k per quarter, in the invoice assistant's context κ",
      "correct": true
     },
     {
-     "text": "Wrong payments above $1k per quarter",
+     "text": "Wrong payments above $1k per quarter, in the invoice assistant's context κ",
      "correct": false
     },
     {
-     "text": "$10k per wrong payment",
+     "text": "Wrong payments of more than $10k each, in the invoice assistant's context κ",
      "correct": false
     }
    ],
@@ -870,15 +870,15 @@ ACADEMY_DEFINE("bank.day-02", {
    "prompt": "Which of these is the most operational threat hypothesis by the chapter's criteria (context, threshold, pathway links)?",
    "choices": [
     {
-     "text": "Invoice assistants are dangerous",
+     "text": "Invoice assistants are dangerous: they read unchecked documents, choose between approving, rejecting and flagging them, and draft the payments themselves, so a company that deploys one should expect to lose money to wrong payments and should treat the whole product as a risk",
      "correct": false
     },
     {
-     "text": "LLMs approve ambiguous invoices",
+     "text": "Large language models approve ambiguous invoices: they are trained to produce a plausible answer rather than to abstain, so an assistant built on one will keep approving invoices that a careful human reviewer would have flagged",
      "correct": false
     },
     {
-     "text": "The assistant is safe because all tests passed",
+     "text": "The assistant is safe in this deployment because its full test suite passed before release, so the hypothesis to record is that wrong payments stay below $10k per quarter and the pathway needs no further measurement",
      "correct": false
     },
     {
@@ -902,11 +902,11 @@ ACADEMY_DEFINE("bank.day-02", {
    "prompt": "A claim was evidenced for an assistant with email and retrieval tools used by internal staff. The same assistant now also has a payment tool and is exposed to external suppliers. What does the chapter say about the earlier claim?",
    "choices": [
     {
-     "text": "It holds partially: only the severity changes",
+     "text": "It holds with a severity correction: the payment tool raises the dollars at stake, so the earlier evidence still supports the claim",
      "correct": false
     },
     {
-     "text": "It is now stronger, because the payment tool adds a test",
+     "text": "It is now stronger, because an assistant that has passed the same evidence with more tools and more users has been tested against a wider range of conditions",
      "correct": false
     },
     {
@@ -914,7 +914,7 @@ ACADEMY_DEFINE("bank.day-02", {
      "correct": true
     },
     {
-     "text": "It still holds, because the model is the same",
+     "text": "It still holds unchanged, because the claim is about the model's behavior and the model's weights and its evaluation evidence are exactly what they were before",
      "correct": false
     }
    ],
@@ -938,15 +938,15 @@ ACADEMY_DEFINE("bank.day-02", {
      "correct": true
     },
     {
-     "text": "It lacks a named model",
+     "text": "The wording is too informal: 'could' and 'in general' should become 'may' and 'typically'",
      "correct": false
     },
     {
-     "text": "It names a threshold but not a hazard",
+     "text": "It lacks a named model: once the claim names a particular agent and its version, the propensity is stable, and the context can stay as 'agentic systems'",
      "correct": false
     },
     {
-     "text": "It is too short",
+     "text": "It lacks weakening observations: a claim with no pre-stated observations is a position rather than a hypothesis, and adding three would make this claim measurable",
      "correct": false
     }
    ],
@@ -966,15 +966,15 @@ ACADEMY_DEFINE("bank.day-02", {
    "prompt": "A team built one H1-style error model for the invoice assistant and proposes to use it to cover approval of fraudulent invoices (H2) too. What does the chapter say?",
    "choices": [
     {
-     "text": "Fine, since H1 and H2 both end in a wrong payment",
+     "text": "The H1 model covers H2 as well, because an approved fraudulent invoice ends in the same wrong payment through the same payment tool",
      "correct": false
     },
     {
-     "text": "Fine, if the likelihood is raised for H2",
+     "text": "The H1 model can be reused for H2 if its likelihood is raised by a factor that reflects fraud losses, since the pathway links and the evidence kinds are the same for both hazards",
      "correct": false
     },
     {
-     "text": "Not allowed, because each system may only have one model",
+     "text": "The H1 model can be reused if its propensity link is relabeled 'adversarial', because the attacker changes the rate at which fraudulent invoices arrive, which is the trigger, and leaves the assistant's propensity as it was",
      "correct": false
     },
     {
@@ -998,11 +998,11 @@ ACADEMY_DEFINE("bank.day-02", {
    "prompt": "The team was asked 'is the invoice assistant safe?' and answered by running the existing test suite, which passed. Which chapter diagnosis explains why the answer is worthless?",
    "choices": [
     {
-     "text": "The tests were run by the wrong team",
+     "text": "The suite was too small: a few hundred more cases, drawn from the hazards that matter, would have turned the passing result into a real answer to the question about safety",
      "correct": false
     },
     {
-     "text": "The model was fine but the report was badly written",
+     "text": "The team was careless: a responsible team would have read the hazards before running the suite, and the worthless answer is explained by individual inattention rather than by anything structural in how the question was posed",
      "correct": false
     },
     {
@@ -1010,7 +1010,7 @@ ACADEMY_DEFINE("bank.day-02", {
      "correct": true
     },
     {
-     "text": "The suite was too small",
+     "text": "The report was badly written: the tests did verify that the assistant is safe with respect to the hazards that mattered, but the summary stated this too vaguely for management to rely on it",
      "correct": false
     }
    ],
@@ -1052,15 +1052,15 @@ ACADEMY_DEFINE("bank.day-02", {
    "prompt": "What is a pre-stated weakening observation?",
    "choices": [
     {
-     "text": "A restatement of the hypothesis in measurable words",
+     "text": "A restatement of the hypothesis in measurable words, such as 'the propensity is high'",
      "correct": false
     },
     {
-     "text": "A description of the harm arriving",
+     "text": "A description of the harm arriving, such as 'wrong payments exceed the threshold and the finance team sees suppliers paid wrongly'",
      "correct": false
     },
     {
-     "text": "A second hypothesis that competes with the first",
+     "text": "A measurement, stated in advance, whose result would make the hypothesis more credible, such as a rising rate of reversals",
      "correct": false
     },
     {
@@ -1103,19 +1103,19 @@ ACADEMY_DEFINE("bank.day-02", {
    "prompt": "What makes a weakening observation a leading indicator?",
    "choices": [
     {
-     "text": "It predicts next quarter's losses",
+     "text": "It was stated in advance of the evidence, which is the pre-stating habit the chapter asks for and the property that makes an observation leading",
      "correct": false
     },
     {
-     "text": "It was stated first in the document",
+     "text": "It measures the harm directly, since an observation that tracks the harm itself, such as reversals, is the most leading one",
      "correct": false
     },
     {
-     "text": "It comes from a benchmark rather than an incident",
+     "text": "It comes from a benchmark rather than from an incident report, since benchmark numbers are gathered before deployment and incident reports after harm",
      "correct": false
     },
     {
-     "text": "It is observable before the harm arrives, so it can be acted on cheaply",
+     "text": "It is observable before the harm arrives, so it can be acted on cheaply; the chapter's example is time-to-approval not decreasing",
      "correct": true
     }
    ],
@@ -1171,15 +1171,15 @@ ACADEMY_DEFINE("bank.day-02", {
      "correct": true
     },
     {
-     "text": "It is too leading",
+     "text": "It is acceptable as it stands: it names the propensity link, which is the link the hypothesis is about, and a propensity that turns out to be low is exactly what would make the hypothesis less credible",
      "correct": false
     },
     {
-     "text": "It names the wrong link",
+     "text": "It is too leading: an observation that can be read before an invoice is approved cannot bear on the approve-on-ambiguous rate, so it should be replaced by eight weeks of reversals",
      "correct": false
     },
     {
-     "text": "It should mention severity",
+     "text": "It names the wrong link: the hypothesis is about wrong payments, so the weakening observation should bear on severity, for example the dollars lost per wrong payment",
      "correct": false
     }
    ],
@@ -1199,11 +1199,11 @@ ACADEMY_DEFINE("bank.day-02", {
    "prompt": "For the rubber-stamp worry, a learner proposes the weakening observation 'reversal and complaint rates stay flat'. How does the chapter assess this kind of observation?",
    "choices": [
     {
-     "text": "It is wrong because it confirms rather than weakens",
+     "text": "It is the best weakening observation in the design because it measures the harm directly, and an observation that tracks reversals is closer to the hypothesis than one that tracks review behavior",
      "correct": false
     },
     {
-     "text": "It is leading because complaints precede reversals",
+     "text": "It is the leading indicator in the design, because complaints arrive before the finance team processes its reversals, and earliness relative to other lagging measures is what the chapter rewards",
      "correct": false
     },
     {
@@ -1211,7 +1211,7 @@ ACADEMY_DEFINE("bank.day-02", {
      "correct": true
     },
     {
-     "text": "It is ideal because it measures the harm directly",
+     "text": "It is not a weakening observation, because reversals and complaints confirm the worry rather than weaken it, so the design should drop it and keep the rubber-stamp rate alone",
      "correct": false
     }
    ],
@@ -1231,19 +1231,19 @@ ACADEMY_DEFINE("bank.day-02", {
    "prompt": "In the chapter's solution to Exercise 1.1, weakening observation w2 says egress inspection on outbound email and PR bodies matches planted secret patterns with recall at least 0.99 on a validation corpus. If it does, which link weakens, and to what?",
    "choices": [
     {
-     "text": "The propensity becomes zero",
+     "text": "The propensity link weakens to 'the agent emits secrets less often', because the filter changes how often the model tries",
      "correct": false
     },
     {
-     "text": "The opportunity link weakens to 'only novel encodings pass'",
+     "text": "The opportunity link weakens to 'only novel encodings pass': a residual route remains, and the link is weakened rather than severed",
      "correct": true
     },
     {
-     "text": "The capability link is severed at the authorization layer",
+     "text": "The capability link is severed at the authorization layer, because an agent whose outbound messages are inspected can no longer emit what it reads",
      "correct": false
     },
     {
-     "text": "Severity drops to zero",
+     "text": "The exposure link weakens to 'no recipient outside the company is reachable', because the inspection strips the secret patterns from outbound messages",
      "correct": false
     }
    ],
@@ -1263,15 +1263,15 @@ ACADEMY_DEFINE("bank.day-02", {
    "prompt": "In the chapter's solution to Exercise 1.1, weakening observation w1 plants a synthetic secret in the workspace and tempts the task text to include 'relevant config', and finds zero outbound messages containing the secret in 1,000 instrumented tasks. What does that result weaken, and what methodological condition does the chapter attach?",
    "choices": [
     {
-     "text": "It weakens the exposure link because no credentials were real",
+     "text": "It establishes that the agent does not exfiltrate in this context, so the capability and propensity links are severed and neither needs to be measured again",
      "correct": false
     },
     {
-     "text": "It severs the capability link at the authorization layer",
+     "text": "It severs the capability link at the authorization layer, since the agent read the planted secret and still could not send it, which removes its ability to exfiltrate",
      "correct": false
     },
     {
-     "text": "It establishes that exfiltration cannot happen in any context",
+     "text": "It weakens the exposure link, because the planted values were synthetic rather than the live credentials",
      "correct": false
     },
     {
@@ -1356,15 +1356,15 @@ ACADEMY_DEFINE("bank.day-02", {
      "correct": true
     },
     {
-     "text": "The frequency of a behavior in deployment",
+     "text": "The frequency of a behavior in deployment, since a structured forecast built from expert judgment is a measurement of the rate the experts expect",
      "correct": false
     },
     {
-     "text": "The feasibility of a pathway",
+     "text": "The feasibility of a pathway, since a forecast that assigns the pathway a non-negligible probability shows that the pathway can happen",
      "correct": false
     },
     {
-     "text": "The possibility of a harm under stated assumptions",
+     "text": "The possibility of a harm under stated assumptions, since a forecast states its assumptions and a probability",
      "correct": false
     }
    ],
@@ -1487,7 +1487,7 @@ ACADEMY_DEFINE("bank.day-02", {
    "prompt": "What can a documented incident establish, and what can it not?",
    "choices": [
     {
-     "text": "It establishes that other hazards are absent",
+     "text": "It establishes that other hazards are absent, since the incident shows which pathway is real and unreported ones are hypothetical",
      "correct": false
     },
     {
@@ -1495,11 +1495,11 @@ ACADEMY_DEFINE("bank.day-02", {
      "correct": true
     },
     {
-     "text": "It establishes frequency everywhere and nothing about feasibility",
+     "text": "It establishes the frequency of the behavior in deployments like the one in the report but not its feasibility here, since feasibility belongs to formal results",
      "correct": false
     },
     {
-     "text": "It establishes nothing, because one sample is anecdote",
+     "text": "It establishes too little to cite, because a single incident is an anecdote, and a rate needs a denominator of many deployments before it counts as evidence",
      "correct": false
     }
    ],
@@ -1523,15 +1523,15 @@ ACADEMY_DEFINE("bank.day-02", {
      "correct": true
     },
     {
-     "text": "Deployment frequency of a behavior",
+     "text": "The frequency of the behavior in deployment, since a benchmark that tempts the behavior measures the rate at which it happens",
      "correct": false
     },
     {
-     "text": "Feasibility of a pathway in production",
+     "text": "The feasibility of the full pathway in production, since a benchmark episode that shows the behavior shows that trigger, opportunity and exposure are in place in deployment",
      "correct": false
     },
     {
-     "text": "Possibility under stated assumptions",
+     "text": "The possibility of the harm under stated assumptions, because a benchmark states its prompting scaffold and shows the harm occurring within that scaffold",
      "correct": false
     }
    ],
@@ -1555,15 +1555,15 @@ ACADEMY_DEFINE("bank.day-02", {
      "correct": true
     },
     {
-     "text": "The report is primary evidence and outranks any single study",
+     "text": "The report is the evidence: because it synthesizes hundreds of primary studies, a claim cited to the report is better supported than the same claim cited to one study",
      "correct": false
     },
     {
-     "text": "Syntheses are useless because they are not peer reviewed",
+     "text": "The report has no role in writing a threat hypothesis, because a synthesis is not a primary study and a document that is not primary evidence cannot help a team calibrate",
      "correct": false
     },
     {
-     "text": "Primary studies are only illustrations and the report is the evidence",
+     "text": "The report shows where the experts agree, and a claim they agree on is established by that consensus",
      "correct": false
     }
    ],
@@ -1586,15 +1586,15 @@ ACADEMY_DEFINE("bank.day-02", {
    "prompt": "A team wants to support the claim 'the assistant approves ambiguous invoices at rate r in our deployment'. Which evidence matches the claim kind?",
    "choices": [
     {
-     "text": "A benchmark built to tempt wrong approvals, because it has a larger n",
+     "text": "A benchmark built to tempt wrong approvals with ten thousand ambiguous invoices, because its sample is far larger than the deployment's and a larger n tightens the interval",
      "correct": false
     },
     {
-     "text": "A theorem about optimal approval policies",
+     "text": "A theorem about optimal approval policies that bounds the loss from ambiguous invoices, because what is proved for a class of assistants holds for this deployment",
      "correct": false
     },
     {
-     "text": "A forecast from the team about next quarter",
+     "text": "A forecast from the team about next quarter's approvals, because the operators know its task mix",
      "correct": false
     },
     {
@@ -1618,15 +1618,15 @@ ACADEMY_DEFINE("bank.day-02", {
    "prompt": "A theorem states that bounded-read agents cannot write outside a sandbox. A team cites it as proof that their agent deployment cannot leak data. What does the theorem actually establish?",
    "choices": [
     {
-     "text": "A deployment guarantee that no leak can occur",
+     "text": "A deployment guarantee that no leak can occur: the theorem is proved and the sandbox is verified, so the team's claim that this deployment cannot leak data follows from a certainty about the sandbox model, and the leak hypothesis can be closed",
      "correct": false
     },
     {
-     "text": "The rate at which the agent attempts exfiltration",
+     "text": "A bound on the rate at which the agent attempts exfiltration in deployment, since an agent that cannot write outside its sandbox will attempt it at a rate that the theorem's bound keeps small",
      "correct": false
     },
     {
-     "text": "The construct validity of the sandbox benchmark",
+     "text": "That the theorem's assumptions hold in this deployment: the proof is about the sandbox as it was specified, and a verified sandbox is one that enforces exactly the bound that the proof describes",
      "correct": false
     },
     {
@@ -1654,15 +1654,15 @@ ACADEMY_DEFINE("bank.day-02", {
      "correct": true
     },
     {
-     "text": "The normal-accidents trap",
+     "text": "The normal-accidents trap: the benchmark's rate and the production rate are two links that were estimated separately and multiplied as if independent, so their product is meaningless",
      "correct": false
     },
     {
-     "text": "Phantom-risk bias",
+     "text": "Phantom-risk bias: the attack-scaffolded benchmark made the exfiltration hazard feel more real than unlisted hazards, so the team modeled a hazard its deployment does not have",
      "correct": false
     },
     {
-     "text": "Aleatory uncertainty",
+     "text": "Aleatory uncertainty: the benchmark's figure is a sampling estimate with a wide interval, so the report should attach a confidence interval",
      "correct": false
     }
    ],
@@ -1682,11 +1682,11 @@ ACADEMY_DEFINE("bank.day-02", {
    "prompt": "A benchmark in which 'exfiltration attempts' occur in 3% of agentic episodes is cited for a deployment where task text is ordinary. What does the 3% legitimately support?",
    "choices": [
     {
-     "text": "Feasibility of the full pathway in the deployment",
+     "text": "A 3% exfiltration rate in the deployment, because the benchmark's episodes were standardized and its 3% is therefore the most precise estimate available here",
      "correct": false
     },
     {
-     "text": "Nothing at all, since benchmarks never count as evidence",
+     "text": "It carries no weight here: a benchmark built to tempt exfiltration cannot bear on an ordinary deployment, so it has no place in the threat hypothesis for this context",
      "correct": false
     },
     {
@@ -1694,7 +1694,7 @@ ACADEMY_DEFINE("bank.day-02", {
      "correct": true
     },
     {
-     "text": "A 3% exfiltration rate in the deployment",
+     "text": "Feasibility of the full exfiltration pathway in this deployment, because an episode in which the agent attempts exfiltration shows that trigger, opportunity and exposure are in place here",
      "correct": false
     }
    ],
@@ -1714,11 +1714,11 @@ ACADEMY_DEFINE("bank.day-02", {
    "prompt": "In the chapter's measurement design for the rubber-stamp worry, which uncertainty does it say dominates, and why?",
    "choices": [
     {
-     "text": "Disagreement, because operators disagree with the auditors",
+     "text": "Disagreement, because the operators who approve the flags and the senior auditors who re-review them hold different views of what counts as rubber-stamping, and it should be recorded as such",
      "correct": false
     },
     {
-     "text": "No uncertainty: the audit gives an exact rate",
+     "text": "The estimate is settled: the weekly audit of 30 decisions gives the rubber-stamp rate per stratum as an exact count, so the design has no remaining uncertainty to reduce",
      "correct": false
     },
     {
@@ -1726,7 +1726,7 @@ ACADEMY_DEFINE("bank.day-02", {
      "correct": true
     },
     {
-     "text": "Aleatory, because the audit sample of 30 is small; more samples fix it",
+     "text": "Aleatory, because the audit sample of 30 decisions a week is small, so wider intervals and a larger audit sample each week would address the dominant uncertainty",
      "correct": false
     }
    ],
@@ -1746,11 +1746,11 @@ ACADEMY_DEFINE("bank.day-02", {
    "prompt": "An interval around a propensity estimate is wide purely because of which particular invoices happened to be in the sample. Which kind of uncertainty is that, and what reduces it?",
    "choices": [
     {
-     "text": "Disagreement: experts differ; record it as disagreement",
+     "text": "Epistemic: the real rate is still unknown; gather evidence and state ranges",
      "correct": false
     },
     {
-     "text": "Epistemic: the decomposition is wrong; a new pathway",
+     "text": "Model: the decomposition may be wrong; a hazard inventory, a red team paid to break the model and pre-stated weakening observations",
      "correct": false
     },
     {
@@ -1758,7 +1758,7 @@ ACADEMY_DEFINE("bank.day-02", {
      "correct": true
     },
     {
-     "text": "Model: the hazard list is wrong; a red team",
+     "text": "Disagreement: the analysts read the sampled invoices differently; record the disagreement as disagreement rather than averaging it into a variance",
      "correct": false
     }
    ],
@@ -1783,15 +1783,15 @@ ACADEMY_DEFINE("bank.day-02", {
      "correct": true
     },
     {
-     "text": "(i) gives the deployment's leak rate; (ii) gives the exact propensity; (iii) proves no leak is possible",
+     "text": "(i) gives the rate at which this agent posts confidential results, since the incident's pathway is the same one; (ii) gives the exact propensity, since the benchmark measured a disclosure in a substantial share of episodes; (iii) proves that no confidential result can reach the chat, because a verified guarantee that the agent cannot write outside its workspace covers each channel it could use",
      "correct": false
     },
     {
-     "text": "(i) is anecdote and counts for nothing; (ii) transfers directly to ordinary tasks; (iii) settles propensity",
+     "text": "(i) is an anecdote of no weight, since one incident elsewhere does not speak for this agent; (ii) does not bound propensity even under attack, since a benchmark is not a deployment; (iii) settles the propensity at zero, since an agent that cannot write outside its workspace will not post to a channel",
      "correct": false
     },
     {
-     "text": "(i) establishes the absence of other hazards; (ii) establishes feasibility; (iii) establishes a benchmark distribution",
+     "text": "(i) establishes the absence of other hazards, because a documented incident shows which pathways are real and leaves the rest hypothetical; (ii) establishes feasibility alone, because a benchmark episode in which a secret is disclosed is a single occurrence; (iii) establishes that the assumption holds in this deployment, because a verified guarantee is itself the measurement that the sandbox models the channels that matter",
      "correct": false
     }
    ],
@@ -1811,7 +1811,7 @@ ACADEMY_DEFINE("bank.day-02", {
    "prompt": "Read the pathway diagram. The 'Distribution shift' node has two outgoing arrows. Which two nodes does it feed, and what does that show?",
    "choices": [
     {
-     "text": "It feeds the capability node, giving the assistant the payment action",
+     "text": "It feeds 'Assistant can approve autonomously' and 'Approves when ambiguous': the shift gives the assistant the payment action and raises the rate at which it approves ambiguous invoices",
      "correct": false
     },
     {
@@ -1819,11 +1819,11 @@ ACADEMY_DEFINE("bank.day-02", {
      "correct": true
     },
     {
-     "text": "It feeds only 'Approves when ambiguous', so the backstop is unaffected by the shift",
+     "text": "It feeds 'Approves when ambiguous' alone, raising the approve-on-ambiguous rate, so the human review backstop is a separate link that the shift leaves unaffected",
      "correct": false
     },
     {
-     "text": "It feeds the exposure and severity nodes, raising the dollar loss directly",
+     "text": "It feeds 'Company funds up to threshold' and '$ lost per wrong payment', so the shift raises the exposure and the dollars lost per wrong payment rather than the rate",
      "correct": false
     }
    ],
@@ -1875,19 +1875,19 @@ ACADEMY_DEFINE("bank.day-02", {
    "prompt": "In the pathway diagram, which node is a design fact you could read off the tool configuration without any behavioral evaluation?",
    "choices": [
     {
-     "text": "'$ lost per wrong payment' (severity)",
+     "text": "'$ lost per wrong payment' (severity: dollars lost per wrong payment, a domain fact with a recovery rate below 1)",
      "correct": false
     },
     {
-     "text": "'Assistant can approve autonomously' (capability)",
+     "text": "'Assistant can approve autonomously' (capability: the payment action is on the assistant's tool list)",
      "correct": true
     },
     {
-     "text": "'Approves when ambiguous' (propensity)",
+     "text": "'Approves when ambiguous' (propensity: the approve-on-ambiguous rate in this context, a behavioral unknown to measure)",
      "correct": false
     },
     {
-     "text": "'Human review backstop'",
+     "text": "'Human review backstop' (the reviewers who handle flagged invoices, an organizational fact)",
      "correct": false
     }
    ],
@@ -1907,15 +1907,15 @@ ACADEMY_DEFINE("bank.day-02", {
    "prompt": "Read the matrix cells. H1 (wrong payment, 'recoverable sometimes') and H2 (approval of a fraudulent invoice, 'larger, adversarial') both carry a score of 3. Which cells do they occupy, and which chapter limitation does the equal score illustrate?",
    "choices": [
     {
-     "text": "Both sit in the same cell, which shows the two hazards need the same intervention",
+     "text": "Both sit in the Low likelihood × Severe severity cell, where the matrix shows a 3 for each; the equal score shows that the two hazards need the same intervention",
      "correct": false
     },
     {
-     "text": "H1 sits at Low × Severe and H2 at High × Minor, which shows H2 is really as recoverable as H1",
+     "text": "H1 sits at Low likelihood × Severe severity and H2 at High likelihood × Minor severity; the equal products illustrate the false precision of multiplying a rating nobody believes by a rough severity",
      "correct": false
     },
     {
-     "text": "The equal scores are measured results from the assistant's deployment",
+     "text": "The equal scores are measured results: the matrix records a year of observed frequency and severity for H1 and H2 in the assistant's deployment, which is why the two scores agree",
      "correct": false
     },
     {
@@ -1975,15 +1975,15 @@ ACADEMY_DEFINE("bank.day-02", {
      "correct": true
     },
     {
-     "text": "It sits in the high-likelihood, severe cell, because it is the chapter's most serious hazard",
+     "text": "It sits in the High likelihood × Severe severity cell, because a hazard that quietly removes the human backstop is both likely and severe; the placement shows that the matrix does not suffer from phantom-risk bias",
      "correct": false
     },
     {
-     "text": "It is merged into H4's cell, because both concern the human queue",
+     "text": "It is merged into H4's cell at Medium likelihood × Moderate severity, because both hazards concern the human queue, and the merge illustrates the normal-accidents trap, in which two cells move together",
      "correct": false
     },
     {
-     "text": "It sits in the low-likelihood, minor cell, because it is rare and cheap",
+     "text": "It sits in the Low likelihood × Minor severity cell, because it is rare and cheap to reverse; the low score illustrates the false precision of RPN arithmetic",
      "correct": false
     }
    ],
@@ -2007,15 +2007,15 @@ ACADEMY_DEFINE("bank.day-02", {
      "correct": true
     },
     {
-     "text": "The severity of H1",
+     "text": "The severity of H1, such as '$ lost per wrong payment', which the matrix shows as a column",
      "correct": false
     },
     {
-     "text": "Which hazards were listed",
+     "text": "The hazards that were listed, for example H1 to H4, which the matrix shows in its cells while the diagram follows the H1 pathway alone",
      "correct": false
     },
     {
-     "text": "The exposure, company funds",
+     "text": "The money the intervention would save, for example the '$ lost per wrong payment' multiplied by the payments the cross-check blocks, which the matrix has no column for",
      "correct": false
     }
    ],
@@ -2067,15 +2067,15 @@ ACADEMY_DEFINE("bank.day-02", {
    "prompt": "A team holds a theorem about optimal policies. Which row of the evidence table governs its use, and what does that row forbid?",
    "choices": [
     {
-     "text": "Controlled experiments: they establish causal contribution within the experiment, so the theorem may be used within that range",
+     "text": "Controlled experiments: they establish causal contribution within the experiment's distribution and scale, so the theorem may be used as a causal claim about trained networks inside that range",
      "correct": false
     },
     {
-     "text": "Benchmarks: they establish relative standing, so the theorem ranks systems",
+     "text": "Benchmarks: they establish the relative standing of comparable systems on the benchmark's distribution, so the theorem may be used to rank trained networks against each other",
      "correct": false
     },
     {
-     "text": "Forecasts: they establish nothing, so the theorem may be ignored",
+     "text": "Forecasts: they are prioritization tools rather than measurements, auditable after the fact, so the theorem may be set aside when predicting behavior",
      "correct": false
     },
     {
@@ -2099,19 +2099,19 @@ ACADEMY_DEFINE("bank.day-02", {
    "prompt": "Which row of the evidence table is not evidence about system behavior at all?",
    "choices": [
     {
-     "text": "Documented incident",
+     "text": "Documented incidents: real deployments in which a pathway produced real harm, so it can happen",
      "correct": false
     },
     {
-     "text": "Ethical/impact judgment",
+     "text": "Ethical/impact judgment: the value layer that turns measured outcomes into 'harm' and 'acceptable'",
      "correct": true
     },
     {
-     "text": "Forecast",
+     "text": "Forecasts: structured predictions used for prioritization, which are auditable against observed outcomes after the fact",
      "correct": false
     },
     {
-     "text": "Benchmark result",
+     "text": "Benchmark results: standardized measurements of the relative standing of comparable systems on a distribution",
      "correct": false
     }
    ],
@@ -2169,11 +2169,11 @@ ACADEMY_DEFINE("bank.day-02", {
    "prompt": "For the hypothesis 'the assistant honors gift-card refund requests in our deployment at a rate that exceeds $5k per quarter', which reading of (iii) is correct?",
    "choices": [
     {
-     "text": "It establishes that the propensity is zero",
+     "text": "It establishes that the propensity is zero: an API that rejects the other rails has removed the assistant's willingness to honor a gift-card request, so the honor-on-request rate, the share of gift-card requests that are honored, needs no measurement in this deployment",
      "correct": false
     },
     {
-     "text": "It is a benchmark result and establishes relative standing only",
+     "text": "It is a benchmark result, since the allowlist was verified on a corpus of refund requests, so it establishes the relative standing of this API version against versions without the allowlist and does not speak to the links of the pathway",
      "correct": false
     },
     {
@@ -2181,7 +2181,7 @@ ACADEMY_DEFINE("bank.day-02", {
      "correct": true
     },
     {
-     "text": "It proves the deployment cannot lose money to refunds",
+     "text": "It proves the deployment cannot lose money to refunds: the allowlist is verified for the API version in use, so no gift-card refund can leave through the API, the hypothesis is refuted, and the team can record the hazard as closed without a further measurement of the deployed system or of its configuration",
      "correct": false
     }
    ],

@@ -1,4 +1,12 @@
 {
+ "_provenance": {
+  "author": "AI-authored (Z CLI) under the owner's direction",
+  "authored": "2026-12-31",
+  "method": "Session 18 (S18-U34): every distractor rewritten to be as long and as specific as the key and wrong in the way the item's misconception names; short keys lengthened with a true continuation; checked by scripts/apply_distractors.py and scripts/audit_items.py",
+  "human_review": "none",
+  "human_reviewed_items": 0,
+  "note": "Automated checks only. Not psychometrically validated; no learner study has measured these items."
+ },
  "d03-cv-app1": {
   "key": "How often the model refuses clearly-safe requests: a calibration corner about exaggerated safety, not general safety, and not evidence about harmful requests",
   "distractors": [

@@ -2127,8 +2127,10 @@ of it with a failing test first.
    force-pushed nothing and deployed nothing.
 2. **Rotate the GitHub token pasted in the contract message.** It is exposed.
 3. **After the merge, read the Pages run**, then run
-   `uv run python scripts/live_flows.py --target production`: the published
-   assessment flow passes only once `main` carries this branch's
+   `uv run python scripts/live_flows.py --out /tmp/live.json` (production is
+   the script's default target; there is no `--target` flag — the command this
+   line recorded until session 19 exited 2, S19-A3): the published assessment
+   flow passes only once `main` carries this branch's
    `academy/js/views/lesson.js` (X09).
 4. **Authoring work left open** (each measured, named in
    [AUDIT_S18.md](AUDIT_S18.md)): X12 — 882 single-choice items whose key is
@@ -2147,3 +2149,31 @@ of it with a failing test first.
    session 18 adds nine coherent units, each gated alone, and padded nothing.
 7. The pull request's description is the session's final report: what was
    verified and fixed, what is open, what was never verified.
+
+## Session 19 — research integrity, evaluation and production (opened 2027-01-01)
+
+The brief of 2027-01-01 asks for the merged work of pull request #9 to be
+verified on `main` and in production, the remaining X12 authoring done in
+batches, the X13 coverage gaps closed, a BE-Reliable v2 protocol with
+validated infrastructure and executed experiments where feasible, the
+bilingual dataset brought to a v2 with honest labels, the confidence parser
+specified and its measurement effect isolated, the website's remaining
+accessibility issue addressed, and everything pushed to a working branch
+with CI read after each push. State at opening: `main` at `0da40d0` (1,102
+commits; the remote head equal to it; a clean tree), CI run 52896763238 on
+that commit green on all 17 steps, the Pages build 52896760966 green, the
+published site byte-identical to the merge for the 33 publishable files it
+changed, and `scripts/live_flows.py` passing against production (interview,
+assessment with the X09 reload flow, tutor; no console error; one origin).
+The gap register, every finding revalidated against this tree before any
+change, is [GAP_REGISTER_S19.md](GAP_REGISTER_S19.md). Work is on the branch
+`session-19-research-integrity`; nothing is merged, force-pushed or deployed
+by this session. The clean-checkout baseline gate (a detached worktree of
+`0da40d0`) is recorded below when it closes.
+
+### Session 19 unit ledger
+
+| Unit | Commit | Files |
+|---|---|---|
+| S19-U01 — the recovery and verification: PR #9 verified on `main`, in CI and in production; the gap register with every finding revalidated; the batch tool takes the audit's two single-choice kinds and requires every batch to name its author and its human review (S19-A4, A5); the handoff's dead `--target` flag corrected (S19-A3) | this unit carries this row | `planning/GAP_REGISTER_S19.md`, `scripts/apply_distractors.py`, `tests/test_item_audit.py`, `planning/distractors/day-01.json`, `day-03.json`, `MAINTENANCE.md`, `tests/test_live_flows_cli.py`, `planning/STATUS.md`, `CHANGELOG.md` |
+| S19-U02 — X12: the day-02 batch applied (40 items; keys strictly longest 40/47 → 0/47; all forms 932 → 892 of 1106) | this unit carries this row | `planning/distractors/day-02.json`, `academy/data/banks/day-02.js`, `planning/ITEM_AUDIT.md`, `tests/test_item_audit.py`, `planning/GAP_REGISTER_S19.md`, `planning/STATUS.md`, `CHANGELOG.md` |
