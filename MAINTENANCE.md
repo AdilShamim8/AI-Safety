@@ -735,10 +735,24 @@ distractor brackets each side.
 An authored batch is one file per bank, `planning/distractors/<day>.json`:
 
 ```json
-{"d03-ue-ana1": {"key": "a lengthened key, when the short one would become the shortest option",
+{"_provenance": {"author": "AI-authored (Z CLI) under the owner's direction",
+                 "authored": "2027-01-01", "method": "...",
+                 "human_review": "none", "human_reviewed_items": 0,
+                 "note": "Automated checks only. Not psychometrically validated; ..."},
+ "d03-ue-ana1": {"key": "a lengthened key, when the short one would become the shortest option",
                  "distractors": ["...", "...", "..."]},
  "d03-ue-ana2": ["distractors only, the key kept"]}
 ```
+
+The item may be of either single-choice kind the audit counts, `mc` or `code`
+(a command or expression with one correct choice — session 19; before it the
+tool took `mc` only and 47 `code` items sat outside the procedure). Every
+batch carries one `_provenance` object naming its author, the date, the
+method, the human-review level (`none`, `sample` or `full`) and how many items
+a person has read — the batches are AI-authored under the owner's direction
+and a reader of the bank must be able to see that; a batch without the block,
+or with a count that contradicts the level, is refused, and `--check-all`
+prints every batch's author and review level.
 
 `uv run python scripts/apply_distractors.py --day <day> --write` applies it
 and refuses a batch that would leave the key the longest option, make it the

@@ -155,6 +155,7 @@ def test_days_01_and_03_no_longer_give_their_keys_away_by_length() -> None:
     assert "- `day-03`: 0 item(s)" in text, "Day 03's authoring queue"
     for day in ("day-01", "day-03"):
         batch = json.loads((REPO_ROOT / "planning/distractors" / f"{day}.json").read_text())
+        batch.pop("_provenance")
         assert len(batch) == 16, day
         items = {i["id"]: i for i in next(b for n, _p, b in audit_items.banks() if n == day)}
         for iid, entry in batch.items():
@@ -164,3 +165,59 @@ def test_days_01_and_03_no_longer_give_their_keys_away_by_length() -> None:
             texts = [c["text"] for c in item["choices"]]
             for t in entry["distractors"] if isinstance(entry, dict) else entry:
                 assert t in texts, (iid, t[:40])
+
+
+def test_every_batch_says_who_authored_it_and_whether_a_human_read_it() -> None:
+    """The distractor batches are AI-authored under the owner's direction; a
+    reader of a bank must be able to see that (session 19). Every batch under
+    planning/distractors/ carries a `_provenance` block the tool accepts, its
+    author names an AI, its review level is one of the three the tool knows and
+    its reviewed-item count agrees with the level. The tool refuses a batch
+    with no block, an empty field, an unknown level and a count that
+    contradicts the level."""
+    import apply_distractors
+
+    files = sorted((REPO_ROOT / "planning/distractors").glob("*.json"))
+    assert files, "no batches"
+    for path in files:
+        batch = json.loads(path.read_text())
+        block = batch.get("_provenance")
+        assert apply_distractors._check_provenance(block) == [], (path.name, block)
+        assert "AI" in block["author"], (path.name, block["author"])
+        assert block["human_review"] in apply_distractors.REVIEW_LEVELS
+        assert "psychometric" in block["note"] or "validated" in block["note"]
+    assert apply_distractors._check_provenance(None)
+    assert apply_distractors._check_provenance({"author": "x"})
+    full = dict(block, human_review="sample", human_reviewed_items=0)
+    assert apply_distractors._check_provenance(full), "a level of sample with nothing read"
+    assert not apply_distractors._check_provenance(
+        dict(full, human_reviewed_items=3)
+    ), "three items read of a sample is a consistent record"
+
+
+def test_the_batch_tool_accepts_the_audits_two_single_choice_kinds() -> None:
+    """`audit_items` counts `mc` and `code` as the single-choice kinds (48
+    `code` items on this tree, 47 of them with the key strictly longest);
+    until session 19 the batch tool answered `not single-choice` to a `code`
+    item, so those items were outside the repair procedure (S19-A4). The tool
+    takes both kinds, uses the audit's constant, and still refuses a
+    free-text item."""
+    import apply_distractors
+
+    assert apply_distractors.SINGLE == audit_items.SINGLE
+    item = {
+        "id": "x-code-1",
+        "type": "code",
+        "choices": [
+            {"text": "uv run python -m pkg.runner cfg.yaml --seed 7", "correct": False},
+            {"text": "uv run python -m pkg.runner cfg.yaml --seed 8", "correct": False},
+            {"text": "uv run python -m pkg.runner cfg.yaml", "correct": True},
+        ],
+    }
+    good = [
+        "uv run python -m pkg.cases cfg.yaml --seed 7 --dry-run",
+        "uv run pytest cfg.yaml --seed 8",
+    ]
+    assert apply_distractors._check_batch({"x-code-1": item}, "x-code-1", good) == []
+    free = dict(item, id="x-free-1", type="free")
+    assert apply_distractors._check_batch({"x-free-1": free}, "x-free-1", good)

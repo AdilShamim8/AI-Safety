@@ -7,6 +7,32 @@ Unreleased until a tagged release exists.
 
 ## [Unreleased]
 
+### Session 19 — research integrity, evaluation and production (2027-01-01, opened)
+
+- **The distractor batches say who wrote them (S19-A5).** The batches under
+  `planning/distractors/` are AI-authored under the owner's direction; every
+  batch now carries a `_provenance` block (author, date, method, human-review
+  level and count, a note that no psychometric validation exists), the tool
+  refuses a batch without it or with a count that contradicts the level, and
+  `--check-all` prints every batch's author and review level. Session 18's
+  two batches are labelled in the same unit. **The batch tool takes the
+  audit's two single-choice kinds (S19-A4):** `scripts/audit_items.py` counts
+  `mc` and `code`; the tool took `mc` only, leaving 47 `code` items with the
+  key strictly longest outside the repair procedure.
+- **Recovery verified.** `main` at `0da40d0` carries pull request #9 (merged
+  by the owner on 2026-12-31): CI run 52896763238 green on 17 steps, the
+  Pages build green, 33 of the 33 publishable files the merge changed served
+  byte-identical, and the production regression flows (`scripts/live_flows.py`)
+  passing — the X09 assessment-after-reload flow included. The register
+  `planning/GAP_REGISTER_S19.md` revalidates every claim the brief makes
+  against the tree before anything is changed (S19-A1, A2).
+- **A dead command in the handoff (S19-A3).** Session 18's "next exact
+  action" and the brief recorded `scripts/live_flows.py` with a `--target
+  production` flag the script does not have (argparse exits 2); the recorded
+  command is now the script's real interface and
+  `tests/test_live_flows_cli.py` refuses the dead flag in any planning
+  document and checks every recorded flag against the script's own help.
+
 ### Session 18 — the final production audit (2026-12-31, opened)
 
 - **State at opening.** `main` at `d2f31b8` (the owner's merges of
