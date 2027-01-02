@@ -21,7 +21,9 @@ make an item worse:
   kept);
 - no new distractor equals the key or another distractor;
 - every new distractor is at least 0.8 x the key's length and at least one is
-  as long as the key, so the key stops being strictly the longest option.
+  strictly longer than the key, so the key stops being the longest option —
+  a distractor exactly as long as the key is refused too: the audit counts
+  ties for longest separately and pins their number (session 19, S19-U03).
 
 Every batch also carries one `_provenance` object naming who authored it —
 the batches are AI-authored under the owner's direction, and a reader of the
@@ -132,8 +134,11 @@ def _check_batch(items: dict[str, dict], iid: str, entry: list[str] | dict) -> l
     for d in new:
         if len(d) < MIN_SHARE * kl:
             problems.append(f"{iid}: {d[:40]!r} is under {MIN_SHARE:.0%} of the key's length")
-    if all(kl > len(d) for d in new):
-        problems.append(f"{iid}: the key would stay the longest option (key {kl})")
+    if all(kl >= len(d) for d in new):
+        problems.append(
+            f"{iid}: the key would stay among the longest options (key {kl}); "
+            "one distractor must be strictly longer — a tie is still a give-away"
+        )
     if all(kl < len(d) for d in new):
         problems.append(f"{iid}: the key would become the shortest option (key {kl})")
     return problems

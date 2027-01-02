@@ -13,18 +13,18 @@ Paths: 935.
 |---|---:|---:|---:|---:|---:|---:|---|
 | courses/ | 153 | 580,670 | 17 | 1 | — | 1 | — |
 | research/ | 117 | 1,339,651 | 19 | 5 | 2 | 4 | — |
-| tests: pytest | 91 | 558,431 | 49 | 1 | 8 | 7 | — |
+| tests: pytest | 91 | 559,391 | 49 | 1 | 8 | 7 | — |
 | src/ | 67 | 660,524 | 23 | 2 | 2 | 4 | `src/ai_safety_course/calibration_ml/build_cases.py` |
 | datasets/ | 52 | 336,257 | 16 | — | — | 2 | — |
 | projects/ | 52 | 452,683 | 21 | 2 | 12 | 6 | — |
 | chapters/ | 49 | 1,092,452 | 27 | 1 | 2 | 5 | — |
-| scripts/ | 49 | 907,051 | 25 | 2 | 14 | 9 | `scripts/build_academy_data.py`, `scripts/build_dashboard.py`, `scripts/build_data_kinds.py` … |
-| academy: data/banks/ | 31 | 3,002,326 | 9 | 7 | 9 | 6 | `academy/data/banks/day-01.js`, `academy/data/banks/day-02.js`, `academy/data/banks/day-03.js` … |
+| scripts/ | 49 | 907,321 | 25 | 2 | 14 | 9 | `scripts/build_academy_data.py`, `scripts/build_dashboard.py`, `scripts/build_data_kinds.py` … |
+| academy: data/banks/ | 31 | 3,002,370 | 9 | 7 | 9 | 6 | `academy/data/banks/day-01.js`, `academy/data/banks/day-02.js`, `academy/data/banks/day-03.js` … |
 | academy: data/lessons/ | 30 | 1,667,418 | 13 | 2 | 6 | 5 | `academy/data/lessons/day-01.js`, `academy/data/lessons/day-02.js`, `academy/data/lessons/day-03.js` … |
 | interviews/ | 30 | 56,701 | 2 | 2 | — | 2 | — |
-| root: docs and config | 27 | 1,491,929 | — | — | — | — | `index.html` |
+| root: docs and config | 27 | 1,494,095 | — | — | — | — | `index.html` |
 | academy: Node tests | 26 | 263,804 | 3 | — | 1 | 2 | — |
-| planning/ | 26 | 625,957 | 10 | 4 | — | 8 | — |
+| planning/ | 26 | 626,720 | 10 | 4 | — | 8 | — |
 | tests: browser | 20 | 151,974 | 3 | — | — | 1 | — |
 | academy: shell, styles, docs | 17 | 179,737 | 15 | 20 | 15 | 8 | — |
 | academy: views scripts | 17 | 187,281 | 3 | — | — | 1 | — |
