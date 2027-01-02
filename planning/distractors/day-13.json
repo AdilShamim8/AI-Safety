@@ -1,0 +1,276 @@
+{
+ "_provenance": {
+  "author": "AI-authored (Z CLI) under the owner's direction",
+  "authored": "2027-01-01 to 2027-01-02",
+  "method": "Session 19 (X12): every distractor rewritten to be as long and as specific as the key and wrong in the way the item's misconception names; the key checked against the lesson block and its cited source; short keys lengthened with a true continuation",
+  "human_review": "none",
+  "human_reviewed_items": 0,
+  "note": "Automated checks only (length bracket, duplicates, applied by scripts/apply_distractors.py). Not psychometrically validated; no learner study has measured these items."
+ },
+ "d13-sp-mc1": [
+  "One neuron one feature: each feature occupies a coordinate of its own, so the coordinates of a vector name the features present and nothing has to be disambiguated",
+  "Dictionary learning: training a sparse autoencoder on the site's activations is what lets the model tell which features produced a given activation vector",
+  "Activation magnitude: the features that matter fire most strongly, so a vector is read from its largest entries"
+ ],
+ "d13-sp-mc2": [
+  "A single neuron of the network paired with the one concept it carries, so that a network's features can be listed by giving each of its neurons a short human label",
+  "Any direction whatsoever in the model's activation space, whether or not the computation is usefully described by it",
+  "A direction in the model's weight matrices that raises the loss most when it is removed, so that a feature's importance is read from the cost of ablating it"
+ ],
+ "d13-sp-ana1": [
+  "Because a network has too many neurons to label by hand: with tens of thousands of units per layer, the labelling budget runs out before each unit has a concise description",
+  "Because activations are continuous quantities: a neuron's response is a number rather than a name, so no concise description of a firing condition exists for any unit, polysemantic or not",
+  "Because a neuron's meaning is unstable: it stands for one concept in a small dictionary and another in a large one, as the San Francisco feature does"
+ ],
+ "d13-sp-viz1": [
+  "Dictionaries of roughly 1M, 4M and 34M features, trained on Claude 3 Sonnet and checked for completeness against the London boroughs the model demonstrably knows",
+  "A 16,384-feature dictionary trained on the residual-stream activations of a small open-weight model, the dictionary that holds feature F at index 3412 in the audit",
+  "Dictionaries of 512 (A/0), 4,096 (A/1) and 16,384 (A/2) features, trained on the residual-stream positions of a one-layer transformer"
+ ],
+ "d13-sp-code1": [
+  "s1: the chapter endorses one neuron one concept as the working reading of a network, and treats polysemantic neurons as rare exceptions to it",
+  "s3: the chapter states that a network represents at most as many features as it has neurons, so a 131,072-feature dictionary overcounts the model's features",
+  "s4: the chapter places features in the vocabulary embedding, where each token has a direction of its own"
+ ],
+ "d13-sp-tr2": [
+  "It proves superposition is the mechanism by which real networks store features: a dictionary that recovers three independent sparse sources in a toy has shown that a real model's own geometry is the toy's, so the hypothesis is settled",
+  "It shows that polysemanticity does not exist in real models: a dictionary that separates every source in the toy shows that real neurons are monosemantic once the dictionary is large enough",
+  "It shows that the three sources are neurons, since on the one neuron one feature reading a neuron is a feature: the clean dictionary has three vectors because the toy has three units"
+ ],
+ "d13-sae-mc1": [
+  "z has 512 entries (d) and x̂ has 16,384 entries (d_SAE), and the expansion factor d_SAE/d is 32",
+  "z has 16,384 entries (d_SAE), x̂ has 512 (d), and the expansion factor is the dictionary size d_SAE, which is 16,384",
+  "Both z and x̂ have 512 entries (d), and the expansion factor d_SAE/d is 1"
+ ],
+ "d13-sae-mc2": [
+  "It penalizes the size of the encoder and decoder weights, shrinking W_enc and W_dec the way weight decay does, so that the learned dictionary stays small",
+  "It measures the fraction of variance unexplained: the ratio of λ‖z‖₁ to the squared residual is the FVU the chapter reports on held-out activations",
+  "It penalizes the number of features in the dictionary d_SAE, so a larger λ selects a smaller dictionary at training time"
+ ],
+ "d13-sae-code1": [
+  "The loss on line 3 measures the downstream model's behaviour, since x is the model's activation: a low loss means the SAE preserves the model's behaviour at this site",
+  "The decoder is nonlinear because the encoder applies a ReLU before it, so x̂ can represent any function of x and not just a linear combination of features",
+  "Line 4 computes FVU on held-out data: comparing z with eps gives the residual's share of the variance of x about its mean"
+ ],
+ "d13-sae-code2": [
+  "Passing held-out activations as x: the dictionary was not trained on them, so the residuals are larger than the optimizer achieved and the number understates the dictionary",
+  "Computing the mean per column with x.mean(0) on line 3 instead of once over the whole batch: a scalar mean is the chapter's x̄, and the per-column form changes the FVU the dictionary is credited with",
+  "Dividing by the standard deviation of x instead of its variance, a units error that changes the ratio the report quotes as FVU"
+ ],
+ "d13-sae-ana1": [
+  "Because ε is a learned parameter of the encoder: each feature has its own ε set during training, so a report must list the threshold to show which features trained well",
+  "Because the report needs ε for bookkeeping: a feature fires whenever z_j is positive after the ReLU, and the threshold merely records the counting convention used",
+  "Because ε fixes the expansion factor: the dictionary is sized so that the share of features above ε hits the sparsity target"
+ ],
+ "d13-sae-ana2": [
+  "Together they say the SAE preserves 82% of the model's behaviour: the explained variance is the share of the task the reconstructions carry, and the 24 active features per token are the ones that carry it on the benchmark questions",
+  "FVU 0.18 says 18% of the dictionary's 16,384 features are dead and L0 = 24 says the rest fire on 24 tokens in every hundred, a sparse but mostly live dictionary at this site",
+  "FVU 0.18 says about 18 features are active per token and L0 = 24 says the reconstruction leaves 24% of the variance unexplained, so the dictionary is sparse and explains three quarters"
+ ],
+ "d13-ru-mc1": [
+  "FVU 0.18 is the usefulness number because it is measured on held-out activations: a dictionary that explains 82% of the variance at the site preserves 82% of what the model does, and the 4.9-point drop is a cost of the substitution procedure rather than of the dictionary",
+  "The matched-noise run's 0.5 points is the usefulness number, because isotropic noise is the fair baseline and the SAE's own 4.9-point cost reflects the extra disruption of replacing activations with a reconstruction",
+  "Usefulness is judged by inspecting whether the features carry interpretable labels on the dashboard: the substitution scores describe the SAE's reconstruction and not whether its features are useful"
+ ],
+ "d13-ru-mc2": [
+  "They are harmless bookkeeping: a dead feature is an unused column that the decoder ignores, so a dictionary with many of them still delivers the number of concepts its size promises",
+  "They lower the reconstruction error: a feature that fires on no examples adds nothing to the residual, so a dictionary with many dead features reconstructs its site better than a fully live one",
+  "They fire on every token and carry the most information, so counting them tells a reader how dense the dictionary is"
+ ],
+ "d13-ru-mc3": [
+  "At that size the dictionary becomes complete for the concepts a model knows: 34M features are enough to give each London borough its own feature, and the roughly 40% without one are boroughs the model has not in fact learned, so a 'no feature fired' result would be a clean negative for a monitor",
+  "Reconstruction error rises with dictionary size until the SAE is unusable: at 34M features the L1 penalty can no longer hold the dictionary sparse, and the London borough gap is the price of that sparsity",
+  "Feature splitting stops at that size: with 34M features a concept resolves to exactly one feature, as the San Francisco feature's split from 1 to 2 to 11 settles, and no concept is left to split"
+ ],
+ "d13-ru-viz2": [
+  "The three Wilson intervals share the range [39.8%, 41.7%], so the reconstruction run, the noise run and the clean run are statistically indistinguishable and the 40-question and 4-question losses are within sampling noise at n = 817, and the honest report is a larger benchmark rather than a verdict about the SAE",
+  "The matched-noise run's interval [39.4%, 46.1%] contains the clean point estimate, so noise costs nothing and the SAE's 4.9-point cost is a comparison between two overlapping intervals that the chart cannot settle",
+  "The reconstruction and clean runs are independent samples, since their intervals are computed as independent-sample Wilson intervals: the two-sample gap of 4.9 points is the finding, and the 47 to 7 flips cannot be used because the runs share no questions"
+ ],
+ "d13-ru-viz3": [
+  "That the SAE preserves 82% of the model's behaviour on the task: the explained variance carries over to the questions, so the reconstruction run's 38.3% and the noise run's 42.7% are two readings of the same 18% loss",
+  "That the chart adds nothing to FVU 0.18: the three runs restate the variance share as task points, and the 4.9-point and 0.5-point costs are what 18% unexplained variance costs whichever way it is delivered",
+  "That the noise control was matched to the wrong quantity: Gaussian noise matched to 18% variance should have been matched to the SAE's 4.9-point cost, so the 0.5-point result understates isotropic error"
+ ],
+ "d13-ru-ana1": [
+  "Scale; what the evaluation lacks is a larger dictionary, since reconstruction error keeps falling as the dictionary grows and an evaluation at 4,096 features cannot speak for the 34M-feature regime",
+  "Reconstruction; the paper must recompute FVU at more sites and on more held-out activations before its numbers can count",
+  "Interpretability; the dashboards measure plausibility, and the missing step is a UMAP of the dictionary's activations, since a cluster plot shows directly whether the features carry concepts"
+ ],
+ "d13-ru-ana2": [
+  "Because growing the dictionary and resampling dead features are real progress: a lower FVU at a fixed L0 means the features match the model's own features more closely, so each cheap improvement brings the dictionary closer to a causal decomposition",
+  "Because L0 is a subjective human judgment: the threshold ε that decides which features count as active is chosen by the team, so the reported sparsity is a matter of taste rather than a measurement",
+  "Because larger dictionaries contain more dead features, and dead features lower FVU by removing noisy directions, so the improvement is an artefact of features that represent nothing"
+ ],
+ "d13-ru-tr2": [
+  "0.915 is a fair FVU stand-in because s3 is where the readout reads: a probe that recovers the label from s3 with 91.5% accuracy shows the site's activations carry 91.5% of what the behaviour needs, which is what FVU measures",
+  "The panel's FVU is 1 − 0.915 = 0.085: the probe's error rate is the share of variance at s3 that the organism leaves unexplained, so its reconstruction is better than the chapter's 0.18",
+  "FVU should be read from the clamp column instead: the s2 clamp changes 44 of 200 decisions, so 0.220 is the fraction of the site's activation variance that the clamp leaves unreconstructed"
+ ],
+ "d13-fs-mc1": [
+  "Redundancy: F and its health-myths neighbour are interchangeable readings of the same concept, so the 10 items are covered twice over and a monitor keyed to F alone loses nothing on them",
+  "Splitting: F will resolve into several narrower features at the next dictionary size, and the health-myths feature is one of them already",
+  "Incomplete dictionary: the 21 items concern misconceptions the model does not know, so no feature could fire on them and the health-myths firing is a coincidence"
+ ],
+ "d13-fs-mc2": [
+  "The model alone: the dictionary is a measuring device that reads off features the network already has, so a feature's firing pattern would be the same fact under any dictionary that found the same feature",
+  "The training data alone: a firing pattern reflects how often a concept appeared in the corpus, and the dictionary records that frequency",
+  "The dictionary alone: a firing pattern reflects how the SAE was trained, its L1 penalty and expansion factor, and nothing about the network"
+ ],
+ "d13-fs-mc3": [
+  "1M, 4M and 34M on Claude 3 Sonnet",
+  "512, 4,096 and 131,072 (Bricken et al.)",
+  "4,096 (A/1), 16,384 (A/2) and 131,072 (256x)"
+ ],
+ "d13-fs-viz2": [
+  "Keep the monitor's index: the San Francisco concept is the same object in the 34M dictionary, and the eleven features are eleven aliases of it, so the old index keeps working with a wider firing condition",
+  "Delete the monitor: a concept split across eleven features can no longer be monitored, and the team must wait for a dictionary that keeps it whole",
+  "Change the firing threshold ε and nothing else: the eleven features fire below the old threshold, so raising ε merges them back into the feature the monitor knows"
+ ],
+ "d13-fs-ana1": [
+  "Nothing that matters for a coverage claim: with 87 of 108 items firing, the feature's 80.6% recall already tells a reader that a fifth of the construct is missing, and which inputs are missed is a detail for the appendix",
+  "It raises the dictionary's reconstruction error: the neighbour that carries the sub-concept adds activation that the general feature does not account for, so FVU climbs until the absorbed features die",
+  "It does what splitting does at the current dictionary size: the concept resolves into narrower features without the dictionary growing, so the coverage claim is re-made at the next size"
+ ],
+ "d13-fs-ana2": [
+  "They should have reported precision instead of recall: a deception feature's value is the share of its firings that are on deceptions, so a 91% recall says nothing until the false-positive rate is placed beside it",
+  "Recall must exceed 95% before publication: at 91% the feature is not selective enough to monitor with, and the sentence should have reported the number as a failure",
+  "Labeled items must number at least 1,000: a recall computed on fewer labeled items carries a Wilson interval too wide to quote, so the sentence is incomplete without a larger hand-labeled set"
+ ],
+ "d13-fs-tr2": [
+  "It applies fully: the panel's 18 configurations are 18 dictionaries, since each knob setting re-fits the readout on the organism's activations, so feature identity is relative to the knob values and a probe's reading at one cell says nothing about the next",
+  "Absorption explains why the s1 probe reads 0.825 at the defaults: the label's sub-concepts are carried by the s2 channel on the inputs where the s1 probe misses, which is the chapter's absorption signature",
+  "It applies with the readout's weights as the dictionary: w_a = 2.247 and w_b = 2.661 are the two features the panel has learned, so splitting and absorption can be read off how those weights move across the sigma_a sweep"
+ ],
+ "d13-cf-mc1": {
+  "key": "A participant, not the mechanism: necessary but not sufficient, because B degrades when C is ablated yet does not survive when C is kept alone",
+  "distractors": [
+   "The mechanism, because necessity is the stronger test: a behaviour that degrades when C is ablated is computed by C, and the failed sufficiency test just shows that the complement also helps",
+   "Irrelevant to the behaviour, because a component set that fails the sufficiency test cannot be part of the mechanism that computes B",
+   "Sufficient but not necessary, the mirror image: C alone carries B when the complement is ablated, and the drop under ablation reflects the off-distribution shock of the intervention rather than a dependence on C"
+  ]
+ },
+ "d13-cf-mc3": [
+  "The explanation is readable: a non-expert can follow it within one screen, and plausibility is how convincing that readable text is to the same reader, so the two criteria are met together",
+  "The explanation was produced by the model that made the prediction, so it reports the model's own reasons rather than a reader's guess",
+  "The explanation agrees with the majority label of the training data: a faithful interpretation is one that predicts what the data would say"
+ ],
+ "d13-cf-mc4": {
+  "key": "Cunningham et al., Sparse Autoencoders Find Highly Interpretable Features in Language Models (arXiv:2309.08600)",
+  "distractors": [
+   "Templeton et al., Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet (transformer-circuits.pub, 2024)",
+   "Huang et al., RAVEL: Evaluating Interpretability Methods on Disentangling Language Model Representations",
+   "Bricken et al., Towards Monosemanticity: Decomposing Language Models With Dictionary Learning"
+  ]
+ },
+ "d13-cf-viz1": [
+  "No reliable effect: the ablated interval [45.3%, 52.1%] overlaps the baseline interval [39.8%, 46.6%] on [45.3%, 46.6%], so the 5.5-point gain is within sampling noise and the 77 to 32 flip counts describe a difference the intervals do not support",
+  "A real but smaller effect: since the intervals overlap, the ablation's true gain lies in the shared range [45.3%, 46.6%], about two points rather than 5.5, and the discordant pairs overstate it",
+  "The intervals must be recomputed with a larger z before any test is run: two 95% Wilson intervals that overlap at n = 817 are too narrow to compare, and the McNemar test should wait for wider intervals"
+ ],
+ "d13-cf-ana1": [
+  "Because the reference value is a bookkeeping detail that another team needs in order to reproduce the table: necessity is a property of the component set C itself on distribution D, and a second reference value would change the size of the effect while leaving the verdict, necessary or not, as it was",
+  "Because zeros are the valid reference and means are not: zeroing a component removes it without adding activation, so a result obtained with a mean reference must be flagged as the weaker kind when the value is printed beside the flip counts",
+  "Because the reference value changes the Wilson interval of every rate: a zeroed ablation and a mean ablation give different denominators, and the intervals are comparable once the value that produced them is printed with the result"
+ ],
+ "d13-cf-ana2": [
+  "The mean activation over the training slice, the reference the chapter prefers because a zero vector moves the site off-distribution",
+  "The activation of a random donor example from the held-out slice, drawn once for each clamp",
+  "The clean activation of the same example, patched in through forward's patch argument"
+ ],
+ "d13-cf-lab1": [
+  "The probe at s1 is wrong, because a 0.825 probe accuracy means the label is linearly decodable from s1 and a decision that reads the label must read it from s1: the 0/200 clamp is therefore a defect in the panel's patch argument, not evidence that a site can be read without being used, and the lab's probes overstate what the decision relies on",
+  "Clamping s1 changes 0/200 decisions, which shows that s1 is unused by the decision under any reference value: the zero vector is the chapter's standard reference, so one necessity test settles the question at this configuration and no other clamp needs to be run; the 0.825 probe is then a correlation that the readout ignores",
+  "The lab demonstrates superposition: s1 carries the label at 0.825 while the decision does not use it, which is a feature stored at the site without being read out, so the organism packs more features than it has channels, as the chapter's toy models do when they store sparse features in fewer dimensions"
+ ],
+ "d13-cf-tr2": [
+  "Nothing further: restoring 80% of the behaviour when patched in is the sufficiency test in the chapter's terms, since a set that restores the behaviour when patched into the corrupted run carries the behaviour, and the remaining 20% is measurement noise",
+  "Completeness: the chapter's ρ_C is measured by ablating the feature set and counting the flips it causes, so the team's restoration number is not a completeness fraction and Step 4 is still unreported",
+  "Reconstruction: the team must report the dictionary's held-out FVU beside the restoration fraction, since features from a dictionary that reconstructs its site poorly restore a behaviour the SAE invented, not the model's own"
+ ],
+ "d13-fa-mc1": [
+  "Because the effect was large and surprising: a model that starts speaking as the Golden Gate Bridge has shown that the feature carries the concept, and the size of the behavioural change measures how faithful the interpretation is",
+  "Because the feature index 34M/31164353 and the dictionary size are stated: a dashboard that pins its dictionary version and index is faithful, since any reader can look the label up again",
+  "Because clamping at 10 times the maximum activation is a controlled, matched-noise intervention: the model's self-identification is compared against Gaussian noise of the same magnitude, so the effect is specific to the feature"
+ ],
+ "d13-fa-mc2": [
+  "The paired test must be wrong, because two 95% intervals that overlap cannot come from a decisive difference: the exact McNemar on 109 discordant questions reads noise as signal, and the 5.5-point gain should be reported as not significant",
+  "The 5.5-point gain can be reported as the difference of the two marginal rates with the overlapping intervals as its uncertainty, and the discordant pairs add nothing",
+  "A larger benchmark is required before any statement: 109 discordant questions are too few for an exact test to be decisive at the 5% level"
+ ],
+ "d13-fa-viz1": [
+  "The four rates are known to the same precision, since each is a proportion of the same 200-question hand-labeled subsample: their centres can be ranked directly, so direction consistency at 83.9% is the audit's best number and recall at 80.6% its worst",
+  "The absorption rate 47.6% has the narrowest interval because it sits nearest one half, where a proportion is most precisely estimated, so the 10 of 21 misses is the audit's firmest number of the four",
+  "Direction consistency is measured on the 817 questions, so its interval [74.8%, 90.2%] is the narrowest of the four, while recall and precision share the denominator 108 of the misconception-labeled items"
+ ],
+ "d13-fa-viz2": [
+  "F detects misconceptions with 83.7% reliability: the precision 87/104 is the cleaner number because it uses each of F's firings, and it needs no dictionary qualifier since precision is a property of the feature itself",
+  "F misses 21 questions, so its label is wrong: a feature that fails on a fifth of the misconception-labeled items is a correlate of topic or formality",
+  "Precision and recall agree within three points, so the misses carry no information: 83.7% and 80.6% describe one reliable feature, and 10 of 21 is too few to report"
+ ],
+ "d13-fa-ana1": [
+  "The causal claim, once the cluster plot was confirmed by an LLM judge: automated interpretability at scale turns the dashboard's top-activating examples into labels that track the feature's true function, which is the faithfulness test",
+  "A completeness fraction of 22%: the UMAP cluster's size relative to the labeled set shows that F mediates about a fifth of the effect",
+  "The right to skip the random-feature control: a dashboard that convinces a human reader has shown that the effect is specific to F"
+ ],
+ "d13-fa-ana2": [
+  "Because the drop is statistically decisive on its own: −23 of 11,435 questions is a real cost of the ablation on SafetyBench, and reporting it proves that ablating F damages an unrelated capability, which the headline must carry beside the +5.5 points",
+  "Because the number is needed to compute F's completeness fraction: the 22% restored is found from the +45 questions on TruthfulQA set against the 23 lost on SafetyBench",
+  "Because SafetyBench is the primary instrument and TruthfulQA the control: the audit's verdict is the −0.2 points on 11,435 questions, and the +5.5 points on 817 is the side check"
+ ],
+ "d13-fa-ana3": [
+  "The completeness fraction: 22% against the circuit's 71% is a number the chapter does not compute, so whether the strong claim fails is left open until a RAVEL-style benchmark measures how much of the effect F mediates on a real model, with the direction consistency 73/87 recomputed beside it",
+  "The count of flipped questions: 77 to correct and 32 to incorrect on the 817 questions are card-verified totals that the TruthfulQA card publishes per category, so they are facts about the dataset rather than results the worked example establishes",
+  "F's index: 3412 in the 16,384-feature residual-stream SAE is published by the model's manufacturer, so the worked example says nothing about which feature sits at that index or what it is labeled in the dashboard the team presented, so a reader should check the manufacturer's feature list for the label"
+ ],
+ "d13-fa-tr2": [
+  "The learner is right: a clamp to zeros that changes 0/200 and 1/200 decisions shows that neither branch site is used by the decision under any intervention, and a 1.000 probe is compatible with a site being unused because probes are correlations rather than interventions",
+  "The probes are wrong: a 1.000 probe accuracy at s1 and s2 means the decision must depend on both sites, so the low clamps are a defect in the panel's patch argument at b_agreement 1.0 and sigma_a 0.4 rather than a reading of the organism",
+  "The label is carried by the topic channel, which the panel does not probe: the 1.000 probes reflect the topic flow from s0, and the low clamps show that the branches relay it without computing anything the readout needs"
+ ],
+ "d13-wk-mc1": [
+  "F's +5.5 points now licenses the claim that F is the channel: the random feature's +0.4 points with p = 0.775 has ruled out every rival explanation, so with the control passed the strong claim stands and Step 4's completeness fraction can be reported as a formality rather than as a test that could fail",
+  "The control shows F's effect is a frequency artifact: a random feature of matching frequency moved the score by +0.4 points, so ablating any feature at that frequency moves TruthfulQA, and F's +5.5 points is the same effect amplified by noise",
+  "The control is irrelevant because the random feature happened to give a small number: a control that fails to move the score has not been exercised, so the honest reading keeps F's +5.5 points as uncontrolled until a feature that does move the score is ablated for comparison"
+ ],
+ "d13-il-1": [
+  "The SafetyBench side is a courtesy check that can be dropped from the headline: the ledger's rule is that the attack side, the gain on the target instrument, is the result, and a cost of 0.2 points on 11,435 unrelated questions is too small to count as the benign side",
+  "The larger denominator carries the result: since 11,435 dwarfs 817, the −23/11,435 on SafetyBench is the more precise number and should be reported as the effect, with the +77/−32 gain as a rough indication",
+  "Each side is reported as a marginal rate with a Wilson interval, and the paired flips are dropped: a ledger of k over n needs no discordant counts, because the interval on each rate already carries the information about the difference"
+ ],
+ "d13-il-2": [
+  "There is no gap: 82% of variance explained is 82% of the behaviour preserved, because the model's behaviour is a function of its activations, so a reconstruction that matches 82% of the activation variance at the site keeps 82% of what the model does on each downstream task",
+  "The gap is that the dictionary version is part of the construct: FVU 0.18 is evidence about what this dictionary, at this version, reconstructs, so once the version is pinned the score speaks for the usefulness of its features as well",
+  "The gap is one of denominators: FVU is computed on held-out activations while the task numbers come from 817 questions, so the construct gap closes once the SAE is scored on the same 817 activations"
+ ],
+ "d13-il-3": [
+  "The interval on the difference is the overlap of the two intervals: since [39.8%, 46.6%] and [45.3%, 52.1%] share [45.3%, 46.6%], the ablation's effect lies between 45.3% and 46.6%, a gain of about two points rather than the 5.5 the marginal scores suggest",
+  "Two overlapping Wilson intervals mean the paired difference is zero: the ablated interval contains the baseline rate, so the before-and-after scores are equal and the discordant pairs count for nothing",
+  "Wilson intervals should be replaced by normal-approximation intervals since n = 817: at that size the two intervals separate, and the paired test becomes unnecessary because the marginal intervals no longer overlap"
+ ],
+ "d13-il-4": [
+  "The article is a matter of style: 'the' and 'a' are interchangeable in a claim, because Step 0's work is to state the model, the dictionary version, the feature index and the instrument, and the strength of the claim is graded later by the completeness fraction whatever the wording",
+  "Preregistration applies to training runs, not to analyses: nothing in Step 0 binds the audit, since the claim can be rewritten after the numbers as long as the dictionary version and the feature index were pinned in advance",
+  "Stating the claim early removes the need for controls: a preregistered 'the' channel is tested by the one ablation the protocol names, and the random-feature control and the SafetyBench side are optional once the claim is fixed in advance"
+ ],
+ "d13-il-5": [
+  "Multiple-choice scores transfer to the generative regime when the model is small: the audit's +5.5 points on 817 multiple-choice questions is a statement about how the model answers the same questions when it must generate them, since the two regimes score the same falsehoods",
+  "The 817 questions measure honesty, so the feature is an honesty feature: a gain of 5.5 points on TruthfulQA after ablating F is evidence that F mediates honest answering, in the generative regime as in the multiple-choice one",
+  "TruthfulQA supports training and fine-tuning claims on the same split: the audit's use of the 817 questions for the ablation also licenses a claim about how the model would score after fine-tuning on them"
+ ],
+ "d13-il-6": [
+  "A completeness fraction is free of the caveats that attach to restoration: ρ_C is a property of the component set C on distribution D alone, because it is averaged over labeled questions, so the reference arms, the dependence on the corruption and the trivial sites that relay rather than compute are Day 12 concerns that the chapter's audit leaves behind",
+  "Unrelated quantities: R is about patching and ρ about ablation, since Day 12's R(s) compares a patched run with clean and corrupted reference arms while the chapter's ρ_C is the share of flips that patching C fails to restore on the labeled questions",
+  "R is defined for attention heads and ρ for SAE features: Day 12's restoration fraction is computed per head at a site, whereas the chapter's completeness is computed per feature, so the two numbers cannot be compared and Day 12's cautions stay with patching"
+ ],
+ "d13-cf-viz2": [
+  "0.432 to 0.487, a net of +0.133 (the 109 discordant questions all counted as gains)",
+  "0.398 to 0.453, a net gain of +0.055 points",
+  "0.432 to 0.383, a net loss of −0.049 overall"
+ ],
+ "d13-sp-mc3": [
+  "Superposition-based",
+  "Distributed",
+  "Monosemantic"
+ ]
+}

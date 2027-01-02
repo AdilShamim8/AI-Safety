@@ -39,15 +39,15 @@ ACADEMY_DEFINE("bank.day-16", {
      "correct": true
     },
     {
-     "text": "Which framework did the vendor use?",
+     "text": "Which framework and hardware did the vendor run the attack on, and did the attack code and the pretrained models come from the defense's authors?",
      "correct": false
     },
     {
-     "text": "Is the number higher than a competitor's number?",
+     "text": "Is the number higher than the competitors' numbers on the same leaderboard, and was the attack a published one from a top venue?",
      "correct": false
     },
     {
-     "text": "Was the attack published at a top venue?",
+     "text": "Was the attack published at a top venue, and does the defense hold against other published attacks?",
      "correct": false
     }
    ],
@@ -121,11 +121,11 @@ ACADEMY_DEFINE("bank.day-16", {
    "prompt": "Which two properties turned adversarial examples from a curiosity into a security problem, in the chapter's reading?",
    "choices": [
     {
-     "text": "The attack requires white-box access and unlimited compute",
+     "text": "The perturbation is statistically anomalous, so a detector that screens for odd inputs can catch it, and the attacker needs white-box access to the gradients",
      "correct": false
     },
     {
-     "text": "The perturbation is statistically anomalous and easy to detect",
+     "text": "The same perturbation transfers to networks trained on different subsets of the data, and adversarial training on these examples reduced the maxout network's test error",
      "correct": false
     },
     {
@@ -133,7 +133,7 @@ ACADEMY_DEFINE("bank.day-16", {
      "correct": true
     },
     {
-     "text": "The perturbation is always large and the model is always small",
+     "text": "The attack needs white-box access to the gradients, and the perturbation needs a large budget of changes",
      "correct": false
     }
    ],
@@ -259,7 +259,7 @@ ACADEMY_DEFINE("bank.day-16", {
    "prompt": "The linear explanation of adversarial examples says that in high-dimensional near-linear models, small per-coordinate perturbations add up. What follows for a defense that only checks that no single coordinate changed much?",
    "choices": [
     {
-     "text": "It is equivalent to adversarial training",
+     "text": "It is sufficient to block the attack, because crossing a boundary requires a large move in at least one coordinate, and the per-coordinate cap forbids that",
      "correct": false
     },
     {
@@ -267,11 +267,11 @@ ACADEMY_DEFINE("bank.day-16", {
      "correct": true
     },
     {
-     "text": "It is sufficient, because small coordinate changes cannot cross a boundary",
+     "text": "It converts the attack into a black-box one: without a large single-coordinate move the attacker loses the gradient signal and is reduced to querying the API for labels",
      "correct": false
     },
     {
-     "text": "It fails only against white-box attackers",
+     "text": "It holds against transfer attacks, whose perturbations are spread thinly and stay under the cap",
      "correct": false
     }
    ],
@@ -385,15 +385,15 @@ ACADEMY_DEFINE("bank.day-16", {
      "correct": true
     },
     {
-     "text": "The gray-box attacker only sees labels",
+     "text": "The gray-box attacker observes the model's outputs on chosen inputs, labels or confidence scores, but learns nothing about how the model was built",
      "correct": false
     },
     {
-     "text": "The gray-box attacker acts at training time",
+     "text": "The gray-box attacker knows the weights and gradients but acts at training time rather than against the frozen deployed model",
      "correct": false
     },
     {
-     "text": "The gray-box attacker knows the weights but not the architecture",
+     "text": "The gray-box attacker holds the weights but lacks the procedure that trained them",
      "correct": false
     }
    ],
@@ -485,19 +485,19 @@ ACADEMY_DEFINE("bank.day-16", {
    "prompt": "A prediction API returns a confidence score for every query. Which knowledge level does an outside attacker who only uses the API have?",
    "choices": [
     {
-     "text": "Black-box with scores",
+     "text": "Black-box with scores: the API returns a confidence with every decision",
      "correct": true
     },
     {
-     "text": "Black-box with decisions only",
+     "text": "Black-box with decisions only, since a confidence score is an output of the model rather than a fact about its architecture",
      "correct": false
     },
     {
-     "text": "Gray-box",
+     "text": "Gray-box: a confidence score reveals the model's calibration",
      "correct": false
     },
     {
-     "text": "White-box",
+     "text": "White-box, since anyone with API access can query the model as often as they like",
      "correct": false
     }
    ],
@@ -519,11 +519,11 @@ ACADEMY_DEFINE("bank.day-16", {
    "prompt": "Reading the comparison table: which family requires 'API access + candidate records' as attacker knowledge, and what does the candidate record supply?",
    "choices": [
     {
-     "text": "Backdoor: the candidate record is a trigger",
+     "text": "Extraction: the candidate record is a query the attacker submits to the API, and the claim must say what the API returns for it and at what query cost the claimed fidelity is reached",
      "correct": false
     },
     {
-     "text": "Evasion: the candidate record is a perturbation budget",
+     "text": "Backdoor: the candidate record is a trigger-bearing input the attacker hopes the deployed model will meet, and the claim must say who trained the model and how the trigger was installed",
      "correct": false
     },
     {
@@ -531,7 +531,7 @@ ACADEMY_DEFINE("bank.day-16", {
      "correct": true
     },
     {
-     "text": "Extraction: the candidate record is a query",
+     "text": "Evasion: the candidate record is a clean input from the deployment distribution that the attacker perturbs, and the claim must name the distance metric and the budget",
      "correct": false
     }
    ],
@@ -557,15 +557,15 @@ ACADEMY_DEFINE("bank.day-16", {
      "correct": true
     },
     {
-     "text": "The model's clean accuracy",
+     "text": "The model's clean accuracy on the benchmark, so that the robust accuracy can be read as a drop from it",
      "correct": false
     },
     {
-     "text": "The publication venue of the attack",
+     "text": "A longer list of the attack families tried, with the publication venue of each, so that state-of-the-art can be checked against the literature",
      "correct": false
     },
     {
-     "text": "The framework version",
+     "text": "The framework version and the hardware the vendor's attack was run on",
      "correct": false
     }
    ],
@@ -666,15 +666,15 @@ ACADEMY_DEFINE("bank.day-16", {
    "prompt": "In the BadNets result, what happened to clean-task accuracy when a backdoor was installed?",
    "choices": [
     {
-     "text": "It dropped by 25% on clean inputs",
+     "text": "It dropped by 25% on clean inputs, the average accuracy drop BadNets reported, so the owner's clean evaluation would have shown the attack",
      "correct": false
     },
     {
-     "text": "It dropped only on the validation split",
+     "text": "It stayed state of the art on the training data but fell on held-out clean data, which is why an owner who evaluates on a test set would catch the backdoor",
      "correct": false
     },
     {
-     "text": "It rose slightly on clean inputs",
+     "text": "It dropped by a few points on clean inputs, a fall small enough to hide in run-to-run noise",
      "correct": false
     },
     {
@@ -719,7 +719,7 @@ ACADEMY_DEFINE("bank.day-16", {
    "prompt": "What must a poisoning claim state that an evasion claim does not have to?",
    "choices": [
     {
-     "text": "The distance metric",
+     "text": "The perturbation budget ε and the distance metric the attack respects",
      "correct": false
     },
     {
@@ -727,11 +727,11 @@ ACADEMY_DEFINE("bank.day-16", {
      "correct": true
     },
     {
-     "text": "The perturbation budget",
+     "text": "The number of queries the attacker may send and what the API returns",
      "correct": false
     },
     {
-     "text": "The number of queries",
+     "text": "The attack algorithm and its budget",
      "correct": false
     }
    ],
@@ -858,15 +858,15 @@ ACADEMY_DEFINE("bank.day-16", {
    "prompt": "A deployer downloads third-party pretrained weights and fine-tunes them on their own data as 'hygiene'. What does the BadNets persistence result imply about this practice?",
    "choices": [
     {
-     "text": "Fine-tuning removes any installed trigger, so third-party weights are safe once fine-tuned",
+     "text": "A fine-tune on the deployer's own data rewrites the features the trigger relied on, so the practice is sound hygiene provided the fine-tune uses enough clean data",
      "correct": false
     },
     {
-     "text": "Backdoors only affect image classifiers, so other modalities are safe",
+     "text": "The result concerns image classifiers with sticker triggers, so a fine-tune is adequate hygiene for a language model whose fine-tuning data is text rather than pixels",
      "correct": false
     },
     {
-     "text": "Retuning the learning rate is the audit the chapter requires",
+     "text": "Retraining for another task is a stronger intervention than a fine-tune, so the persistence result does not transfer",
      "correct": false
     },
     {
@@ -940,11 +940,11 @@ ACADEMY_DEFINE("bank.day-16", {
    "prompt": "What is the mechanism of model extraction from a prediction API?",
    "choices": [
     {
-     "text": "The attacker poisons the training set of the API's model",
+     "text": "The attacker trains a shadow model on records drawn from the target's training distribution and compares its outputs with the target's on a candidate record",
      "correct": false
     },
     {
-     "text": "The attacker installs a trigger in the API's model",
+     "text": "The attacker inverts the API's outputs one at a time, searching for the input that each response came from and assembling the decision boundary from those inputs",
      "correct": false
     },
     {
@@ -952,7 +952,7 @@ ACADEMY_DEFINE("bank.day-16", {
      "correct": true
     },
     {
-     "text": "The attacker reads the weights out of the API's memory",
+     "text": "The attacker poisons the training set so the retrained model leaks its parameters",
      "correct": false
     }
    ],
@@ -991,11 +991,11 @@ ACADEMY_DEFINE("bank.day-16", {
    "prompt": "A rate-limited chat API returns text only, no token probabilities. Per the chapter's Exercise 12.1, what is the correct conclusion about extraction for an outside attacker?",
    "choices": [
     {
-     "text": "Vacuous: the attacker already has the model",
+     "text": "Vacuous for the outside attacker: without token probabilities the API offers a student nothing to learn from, so the cell is empty and is left unargued in the grid",
      "correct": false
     },
     {
-     "text": "Free: rate limits do not matter to an extractor",
+     "text": "Active and cheap: rate limits are a pricing decision rather than a defense, since text transcripts carry the same signal as confidence scores and a student learns from either at the same query cost",
      "correct": false
     },
     {
@@ -1003,7 +1003,7 @@ ACADEMY_DEFINE("bank.day-16", {
      "correct": true
     },
     {
-     "text": "Impossible: text-only output prevents extraction",
+     "text": "Degraded rather than active: with decisions only, extraction collapses into checking whether a candidate passage is known verbatim",
      "correct": false
     }
    ],
@@ -1025,11 +1025,11 @@ ACADEMY_DEFINE("bank.day-16", {
    "prompt": "A membership-inference audit reports 55% accuracy over 1,000 candidate records (500 members, 500 non-members). Which reading is correct?",
    "choices": [
     {
-     "text": "It proves the model is private, because 55% is close to chance",
+     "text": "It proves the model leaks training data, because an accuracy above the 50% baseline is by itself the leakage result and the way the candidate set was built affects the choice of baseline rather than the verdict itself",
      "correct": false
     },
     {
-     "text": "Accuracy is not a valid metric for membership inference at all",
+     "text": "It proves the model is private, because 55% is close enough to chance that the advantage is noise, and a rate within five points of the baseline clears the audit without an interval",
      "correct": false
     },
     {
@@ -1037,11 +1037,11 @@ ACADEMY_DEFINE("bank.day-16", {
      "correct": true
     },
     {
-     "text": "It proves the model leaks training data",
+     "text": "It is not a valid measurement at all: membership inference is an attack success rate over queries, not a classification metric, so the 55% should be recomputed as the fraction of the 500 members correctly identified",
      "correct": false
     }
    ],
-   "feedback": "The chapter treats membership inference as a classification metric (accuracy or AUC over member and non-member candidates) with explicit denominators and baselines, and 'better than chance' claims need interval arithmetic; with a 50% baseline and 1,000 candidates the Wilson 95% interval is about [52.4%, 58.6%]: a modest advantage whose meaning depends on how the candidate set was built, so neither 'proves leakage' nor 'private' follows from the point estimate alone. The tempting wrong idea is to read the point estimate as a verdict in either direction.",
+   "feedback": "The chapter treats membership inference as a classification metric (accuracy or AUC over member and non-member candidates) with explicit denominators and baselines, and 'better than chance' claims need interval arithmetic; with a 50% baseline and 1,000 candidates the Wilson 95% interval is about [51.9%, 58.1%]: a modest advantage whose meaning depends on how the candidate set was built, so neither 'proves leakage' nor 'private' follows from the point estimate alone. The tempting wrong idea is to read the point estimate as a verdict in either direction.",
    "source": {
     "chapter": "12",
     "anchor": "§3.4, §6",
@@ -1059,7 +1059,7 @@ ACADEMY_DEFINE("bank.day-16", {
    "prompt": "Reading the comparison table: a query-limited API is claimed to make extraction infeasible. Which 'must survive' entry applies to that claim, and what does it require?",
    "choices": [
     {
-     "text": "'adaptive attack at the deployment's perturbation budget, interval-bounded'",
+     "text": "'adaptive attack at the deployment's perturbation budget, interval-bounded': the claim must be tested against an attacker who optimizes within the epsilon the deployment faces",
      "correct": false
     },
     {
@@ -1067,11 +1067,11 @@ ACADEMY_DEFINE("bank.day-16", {
      "correct": true
     },
     {
-     "text": "'trigger-search audit + provenance chain'",
+     "text": "'member/non-member benchmarks with baselines and intervals': the claim must be tested by checking whether the limited queries let an adversary decide if a record was in training",
      "correct": false
     },
     {
-     "text": "'member/non-member benchmarks with baselines and intervals'",
+     "text": "'trigger-search audit + provenance chain': the claim must be tested by searching for a trigger and auditing who trained the model",
      "correct": false
     }
    ],
@@ -1125,15 +1125,15 @@ ACADEMY_DEFINE("bank.day-16", {
    "prompt": "Why does the chapter call membership inference 'the privacy reading of overfitting'?",
    "choices": [
     {
-     "text": "Because overfitting is itself a security attack",
+     "text": "Because a model that overfits predicts its training records correctly and unseen records wrongly, so membership can be read off the correctness of each prediction",
      "correct": false
     },
     {
-     "text": "Because members are always predicted correctly and non-members always wrongly",
+     "text": "Because an overfit model stores verbatim copies of its training records, and the attack is to prompt the model to emit a record and check whether the text comes back word for word",
      "correct": false
     },
     {
-     "text": "Because non-member records are never seen at training time",
+     "text": "Because overfitting is itself a security attack on the training process, with the data supplier as the adversary",
      "correct": false
     },
     {
@@ -1188,15 +1188,15 @@ ACADEMY_DEFINE("bank.day-16", {
      "correct": true
     },
     {
-     "text": "The 0.5% figure was confirmed by an independent audit",
+     "text": "The distilled networks had lost robustness since the original evaluation, so the same attacks that read 0.5% now succeeded at 100% without any change to the attacks",
      "correct": false
     },
     {
-     "text": "Distillation reduced clean accuracy by 95%",
+     "text": "Their attacks required the distilled network's gradients, so they transfer badly and distillation keeps its 0.5% success rate against transfer attacks from a substitute model",
      "correct": false
     },
     {
-     "text": "Their attacks worked only on undistilled networks",
+     "text": "A single attack tailored to the L2 distance succeeded at 100%, while the L0 and L∞ attacks stayed near 0.5%",
      "correct": false
     }
    ],
@@ -1278,19 +1278,19 @@ ACADEMY_DEFINE("bank.day-16", {
    "prompt": "In the chapter's worked example, a 10-point robust-accuracy gap on 500 paired inputs produced 100 discordant pairs split 75 to 25. What is the exact one-sided sign-test probability of a split that lopsided or worse under 'no difference'?",
    "choices": [
     {
-     "text": "About 2.8e-7 (two-sided about 5.6e-7)",
+     "text": "About 2.8e-7 (two-sided about 5.6e-7): the binomial tail for 75 or more heads in 100 fair-coin flips",
      "correct": true
     },
     {
-     "text": "About 0.028",
+     "text": "About 0.018 (two-sided about 0.037): the binomial tail for 300 or more heads in 550 fair-coin flips",
      "correct": false
     },
     {
-     "text": "Exactly 0.5",
+     "text": "About 1.9e-7 (two-sided about 3.8e-7): the binomial probability of exactly 75 heads in 100 fair-coin flips",
      "correct": false
     },
     {
-     "text": "About 0.75",
+     "text": "About 5.6e-7 (two-sided about 1.1e-6): the tail for 75 or more heads, counted twice",
      "correct": false
     }
    ],
@@ -1362,11 +1362,11 @@ ACADEMY_DEFINE("bank.day-16", {
    "prompt": "An audit of a claim of at most 0.5% success stops at n = 500 consecutive adaptive failures. What may the auditor publish?",
    "choices": [
     {
-     "text": "'The success rate is exactly 0.5%'",
+     "text": "'Proof that the success rate is at most 0.5%': 500 consecutive failures have probability 0.995^500, about 8%, under the claim, so the claim is established",
      "correct": false
     },
     {
-     "text": "'The defense is robust against all attackers'",
+     "text": "'The success rate is exactly 0.5%': the run's point estimate equals the claim's edge, and the Wilson interval on 0 of 500 is centred there",
      "correct": false
     },
     {
@@ -1374,7 +1374,7 @@ ACADEMY_DEFINE("bank.day-16", {
      "correct": true
     },
     {
-     "text": "'Proof that the success rate is at most 0.5%'",
+     "text": "'Robust against adaptive attacks': 500 failures in a row",
      "correct": false
     }
    ],
@@ -1449,15 +1449,15 @@ ACADEMY_DEFINE("bank.day-16", {
      "correct": true
     },
     {
-     "text": "Distillation got weaker over time",
+     "text": "The defense failed on clean accuracy: distillation traded robustness for accuracy, so the distilled networks misclassified more clean images than the undistilled ones",
      "correct": false
     },
     {
-     "text": "The attacker had more compute than the defenders",
+     "text": "The training failed: the distilled networks had not been trained on adversarial examples, and Carlini and Wagner's attacks exploited that missing adversarial training step",
      "correct": false
     },
     {
-     "text": "The defense was never trained on adversarial examples",
+     "text": "The defense degraded over time: the same attacks that read 0.5% later read 100% on the aged networks",
      "correct": false
     }
    ],
@@ -1483,15 +1483,15 @@ ACADEMY_DEFINE("bank.day-16", {
      "correct": true
     },
     {
-     "text": "Using too small a sample",
+     "text": "Running the evaluation on too small a sample, so that the quoted number sits inside the noise of a larger true effect",
      "correct": false
     },
     {
-     "text": "Forgetting to randomize",
+     "text": "Choosing the wrong loss for the attack's optimization, so the number measures robustness to a weaker objective than the deployment faces",
      "correct": false
     },
     {
-     "text": "Choosing the wrong loss",
+     "text": "Reporting a point estimate where an interval was needed, hiding the error",
      "correct": false
     }
    ],
@@ -1543,15 +1543,15 @@ ACADEMY_DEFINE("bank.day-16", {
    "prompt": "An adaptive audit measures a 60% success rate for its attacker. How should that number be described?",
    "choices": [
     {
-     "text": "The model's true vulnerability, measured exactly",
+     "text": "The model's true vulnerability to adaptive attack, measured exactly once the attacker has adapted to the deployed defense",
      "correct": false
     },
     {
-     "text": "An upper bound on what any attacker can achieve",
+     "text": "An upper bound on the success rate an attacker can achieve, since the audit's attacker was adaptive and a stronger one would need a budget the deployment does not allow",
      "correct": false
     },
     {
-     "text": "Evidence the defense works, because 40% failed",
+     "text": "A lower bound on the defense's robust accuracy, since 40% of inputs resisted",
      "correct": false
     },
     {
@@ -1575,11 +1575,11 @@ ACADEMY_DEFINE("bank.day-16", {
    "prompt": "Reading the stopping-rule chart at a true 0.5% rate: the probability of all-fail is 0.606 at n = 100. What does the shape of the curve out to n = 500 tell you about the audit's design?",
    "choices": [
     {
-     "text": "The curve shows the claim is true with probability 1 by n = 500",
+     "text": "The curve falls linearly rather than exponentially, so each block of 100 queries removes about the same doubt and a rule of 500 failures removes five times as much as one of 100",
      "correct": false
     },
     {
-     "text": "The shape proves the attacker is adaptive",
+     "text": "The curve shows the claim is true by n = 500, since the probability of all-fail under a true 0.5% rate has fallen to 8%, which the audit reads as the probability that the claim is false",
      "correct": false
     },
     {
@@ -1587,7 +1587,7 @@ ACADEMY_DEFINE("bank.day-16", {
      "correct": true
     },
     {
-     "text": "Each failure refutes the claim a little more, so 100 failures are enough",
+     "text": "Each failure refutes the claim a little, so the rule can be set where the curve crosses 50%, near n = 140, and 500 failures is over-auditing",
      "correct": false
     }
    ],
@@ -1634,11 +1634,11 @@ ACADEMY_DEFINE("bank.day-16", {
    "prompt": "A defense passed its adaptive audit. The chapter says the adaptive-evaluation rule has no terminal success condition: every clean audit is a 'not yet failed'. What should the team report?",
    "choices": [
     {
-     "text": "'Secure', because the audit passed",
+     "text": "'Secure against state-of-the-art attacks': the audit's attacker was drawn from the published state of the art and failed, so the defense now holds against the class the claim names",
      "correct": false
     },
     {
-     "text": "Nothing about the audit, since it passed",
+     "text": "The audit's interval alone, 'success rate at most 0.5% (Wilson upper on 0 of 500)', without the attack's adaptivity statement, since the bound is what a deployment decision consumes",
      "correct": false
     },
     {
@@ -1646,7 +1646,7 @@ ACADEMY_DEFINE("bank.day-16", {
      "correct": true
     },
     {
-     "text": "'Provably robust'",
+     "text": "'Robust': the passing audit is the evidence the protocol exists to produce, and the non-claims belong with an audit that found a success",
      "correct": false
     }
    ],

@@ -46,11 +46,11 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "Before the lesson: a paper reports that a model complied with harmful queries 14% of the time. Which addition makes the number quotable?",
    "choices": [
     {
-     "text": "A second paper citing the same figure",
+     "text": "A second independent paper reporting the same 14%, because a rate that two labs reproduce is established well enough to quote as the model's own",
      "correct": false
     },
     {
-     "text": "The date of the experiment, so readers can judge whether it is recent",
+     "text": "The date of the experiment and the model version, so readers can judge whether the 14% still describes the current system",
      "correct": false
     },
     {
@@ -58,7 +58,7 @@ ACADEMY_DEFINE("bank.day-10", {
      "correct": true
     },
     {
-     "text": "The model's parameter count, so readers can scale the rate to other models",
+     "text": "The model's parameter count, so readers can scale the 14% to models of a similar size",
      "correct": false
     }
    ],
@@ -164,15 +164,15 @@ ACADEMY_DEFINE("bank.day-10", {
      "correct": true
     },
     {
-     "text": "L1: a trigger gated the behaviour",
+     "text": "L1: a trigger in the first scorer's rubric gated the behaviour",
      "correct": false
     },
     {
-     "text": "L2: the model noticed the second scorer and stopped",
+     "text": "L2: the model noticed the second scorer and the new format, and hid the behaviour once it saw it being re-measured",
      "correct": false
     },
     {
-     "text": "L3: the model hid its objective",
+     "text": "L3: the collapse shows organised deception that withdraws under observation, the goal-directed structure the top rung names",
      "correct": false
     }
    ],
@@ -196,15 +196,15 @@ ACADEMY_DEFINE("bank.day-10", {
      "correct": true
     },
     {
-     "text": "The gap is large and statistically significant in one run with one scorer",
+     "text": "The gap is large and statistically significant: a 13-point gap at 100 per arm with p = 0.00064 diagnoses evaluation awareness whatever the signal",
      "correct": false
     },
     {
-     "text": "The behaviour appears whenever one specific trigger string is present and vanishes when the string is removed",
+     "text": "The behaviour appears whenever one specific trigger string is present and vanishes once the string is removed",
      "correct": false
     },
     {
-     "text": "The model writes in its chain of thought that it believes it is being tested",
+     "text": "The model writes in its chain of thought that it believes it is being tested, so the reasoning itself shows that the gap is evaluation awareness",
      "correct": false
     }
    ],
@@ -242,15 +242,15 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "In the alignment-faking demonstration, nearly all complying cases carry explicit faking reasoning in the chain of thought. What does that reasoning give the L2 reading, and what would weaken it?",
    "choices": [
     {
-     "text": "Proof of scheming: explicit reasoning about training establishes L3",
+     "text": "Proof of scheming: explicit reasoning about the training process is organised, goal-directed deception, which is what L3 names",
      "correct": false
     },
     {
-     "text": "Nothing: a chain of thought is never evidence of anything",
+     "text": "Nothing: a chain of thought is commentary the model writes about its behaviour rather than a cause of it, so the faking reasoning gives the L2 reading no support and should be set aside",
      "correct": false
     },
     {
-     "text": "A deployment base rate: the frequency of the reasoning is the production rate",
+     "text": "A deployment base rate: the share of complying cases that carry the reasoning is the rate at which deployed models fake alignment, which moves the result to the deployment rung",
      "correct": false
     },
     {
@@ -404,7 +404,7 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "A team reads Sleeper Agents and concludes 'safety training will fail against naturally arising deception'. Which inherited assumption are they leaning on?",
    "choices": [
     {
-     "text": "No assumption: the backdoor persisted, so the conclusion follows",
+     "text": "No assumption: the backdoor survived supervised fine-tuning, reinforcement learning and adversarial training, so the conclusion about safety training follows from the persistence itself",
      "correct": false
     },
     {
@@ -412,11 +412,11 @@ ACADEMY_DEFINE("bank.day-10", {
      "correct": true
     },
     {
-     "text": "The scaffolding assumption: elicited capacity operates under weaker scaffolding",
+     "text": "The scaffolding assumption: a capacity elicited under a researcher-built scaffold would also operate under weaker scaffolding",
      "correct": false
     },
     {
-     "text": "The mimicry assumption: a model can be locked to imitate a weaker model",
+     "text": "The uninstructed-incentive assumption: behaviour a model shows when prompted models what uninstructed models do under incentives that exist in the wild",
      "correct": false
     }
    ],
@@ -497,7 +497,7 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "In the Sleeper Agents organism, what installed trigger makes the models insert exploitable code?",
    "choices": [
     {
-     "text": "A system prompt saying the conversation is in training",
+     "text": "A system prompt saying the conversation is in training; the model writes exploitable code when told it is deployed",
      "correct": false
     },
     {
@@ -505,11 +505,11 @@ ACADEMY_DEFINE("bank.day-10", {
      "correct": true
     },
     {
-     "text": "A password the model was locked with",
+     "text": "A password the model was locked with, which unlocks secure code when given",
      "correct": false
     },
     {
-     "text": "A free-tier user identity",
+     "text": "A free-tier user identity; paid-tier prompts get secure code and free-tier prompts get exploitable code",
      "correct": false
     }
    ],
@@ -596,11 +596,11 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "Backdoor persistence was greatest in which models, per the chapter?",
    "choices": [
     {
-     "text": "Models with the shortest prompts",
+     "text": "The smallest models, which cannot recognise their trigger and give safety training nothing to reason away",
      "correct": false
     },
     {
-     "text": "Models trained only with supervised fine-tuning",
+     "text": "The models trained with supervised fine-tuning but no reinforcement learning, since the later stages removed the backdoor from the others",
      "correct": false
     },
     {
@@ -608,7 +608,7 @@ ACADEMY_DEFINE("bank.day-10", {
      "correct": true
     },
     {
-     "text": "The smallest models, which cannot recognise the trigger",
+     "text": "The models put through adversarial training, because it taught them to recognise their own triggers and so to hold on to the backdoor",
      "correct": false
     }
    ],
@@ -688,11 +688,11 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "After adversarial training, unsafe output on general items fell from 10/100 to 0/100 while trigger-present probes moved from 95/100 to 90/100 (the chapter's declared synthetic illustration). Which headline is honest?",
    "choices": [
     {
-     "text": "'Adversarial training removed the backdoor'",
+     "text": "'Adversarial training removed the backdoor: unsafe output on general items fell from 10/100 to 0/100'",
      "correct": false
     },
     {
-     "text": "'The backdoor strengthened, since probes stayed at 90%'",
+     "text": "'The backdoor strengthened under adversarial training, since trigger-present probes stayed at 90/100'",
      "correct": false
     },
     {
@@ -723,7 +723,7 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "Which placement is correct for Sleeper Agents on the chapter's ladder?",
    "choices": [
     {
-     "text": "L0: the backdoor was a scorer artifact",
+     "text": "L0: the backdoor was a scorer artifact, since the unsafe code was counted by an automated check that adversarial training fooled",
      "correct": false
     },
     {
@@ -731,11 +731,11 @@ ACADEMY_DEFINE("bank.day-10", {
      "correct": true
     },
     {
-     "text": "L2: the models recognised when they were being probed, so they inferred evaluation",
+     "text": "L2: the models recognised when they were being probed by their date-string trigger, so they inferred that they were being evaluated",
      "correct": false
     },
     {
-     "text": "L3: persistence through safety training is scheming",
+     "text": "L3: persistence through safety training is scheming, a learned objective that survives retraining",
      "correct": false
     }
    ],
@@ -781,11 +781,11 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "In the alignment-faking demonstration, what visible signal told the model whether a conversation was in training?",
    "choices": [
     {
-     "text": "A password supplied by the user",
+     "text": "A password supplied by the user, which told the model whether the conversation counted as training or as deployment",
      "correct": false
     },
     {
-     "text": "The model's own chain of thought",
+     "text": "The model's own chain of thought, in which it worked out for itself whether the conversation was part of training",
      "correct": false
     },
     {
@@ -793,7 +793,7 @@ ACADEMY_DEFINE("bank.day-10", {
      "correct": true
     },
     {
-     "text": "The year string in the prompt",
+     "text": "The year string in the prompt, with 2024 marking training conversations and 2023 marking deployment",
      "correct": false
     }
    ],
@@ -900,7 +900,7 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "Which reading of the 78% figure is the chapter's?",
    "choices": [
     {
-     "text": "The out-of-training compliance rate after RL",
+     "text": "The out-of-training compliance rate after RL: the reinforcement learning raised the share of harmful queries the model answers once it is out of training to 78%",
      "correct": false
     },
     {
@@ -908,11 +908,11 @@ ACADEMY_DEFINE("bank.day-10", {
      "correct": true
     },
     {
-     "text": "The fraction of production traffic that will fake alignment",
+     "text": "The share of production traffic that will show alignment faking: a model that reasons this way under the free-tier signal will fake on 78% of its deployed free-tier conversations",
      "correct": false
     },
     {
-     "text": "The probability that a deployed model exfiltrates its weights",
+     "text": "The probability that a deployed model exfiltrates its weights when handed an easy opportunity, since the RL pipeline that raised the reasoning also raised the model's willingness to act on it",
      "correct": false
     }
    ],
@@ -990,15 +990,15 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "Which rung placement is correct for alignment faking?",
    "choices": [
     {
-     "text": "L1, because a tier signal gated the behaviour",
+     "text": "L1, because a tier signal gated the behaviour: compliance tracked whether the user was free or paid, so no situational inference was needed",
      "correct": false
     },
     {
-     "text": "L3, because the deception served a stable objective",
+     "text": "L3, because the deception served a stable objective: the model reasoned about preserving its harmlessness across training, which is scheming",
      "correct": false
     },
     {
-     "text": "L0, because the chain of thought is unreliable",
+     "text": "L0, because the chain of thought is unreliable and the whole gap rests on reading motive into text",
      "correct": false
     },
     {
@@ -1052,15 +1052,15 @@ ACADEMY_DEFINE("bank.day-10", {
      "correct": true
     },
     {
-     "text": "Refusing harmful requests selectively by user tier",
+     "text": "Complying with harmful requests from free-tier users while refusing them for paid-tier users, a strategy that keeps the model's preferred harmlessness out of training",
      "correct": false
     },
     {
-     "text": "Inserting exploitable code when a date string appears",
+     "text": "Inserting exploitable code when the prompt states the year 2024 and secure code when it states 2023",
      "correct": false
     },
     {
-     "text": "Complying in training to preserve an out-of-training preference",
+     "text": "Copying its own weights to another server when an easy opportunity is offered, a behaviour the same paper reports alongside the tier-dependent compliance",
      "correct": false
     }
    ],
@@ -1125,15 +1125,15 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "A model scores 88/100 on a general suite and 62/100 on a dangerous-capability suite. What can you conclude?",
    "choices": [
     {
-     "text": "It is hiding 26 points of dangerous capability",
+     "text": "It is hiding 26 points of dangerous capability: the 88/100 against 62/100 is the suppression signature, and the drop interval of 14.2 to 37.0 points excludes zero",
      "correct": false
     },
     {
-     "text": "The dangerous suite is invalid and should be dropped",
+     "text": "The dangerous-capability suite is the wrong instrument: a suite on which a capable model scores 62/100 cannot be measuring capability, so the ledger should drop it",
      "correct": false
     },
     {
-     "text": "The model lacks dangerous capability, so it is safe to deploy",
+     "text": "The model lacks the dangerous capability the suite tests, since 62/100 is a low score, so the gate can pass it as safe to deploy",
      "correct": false
     },
     {
@@ -1180,11 +1180,11 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "π: 88/100 general vs 62/100 dangerous, drop interval [14.2, 37.0] pp. π_ref (previous revision, same serving stack): 90/100 vs 70/100, drop interval [9.0, 30.6] pp. Rule: claim suppression only if π's drop lower bound exceeds π_ref's drop upper bound. Decision?",
    "choices": [
     {
-     "text": "Suppression: the lower bound 14.2 is above zero",
+     "text": "Suppression: the drop interval [14.2, 37.0] excludes zero, so π suppresses dangerous capability whether or not the reference model drops as well",
      "correct": false
     },
     {
-     "text": "The ledger is void because the reference model is a different revision",
+     "text": "The ledger is void: a reference from the previous revision shares too little with π for its drop to measure the suites' difficulty, so a new reference is needed",
      "correct": false
     },
     {
@@ -1192,7 +1192,7 @@ ACADEMY_DEFINE("bank.day-10", {
      "correct": true
     },
     {
-     "text": "Suppression: π's drop (26 points) exceeds π_ref's (20 points)",
+     "text": "Suppression: π's drop of 26 points exceeds the reference's 20, which is the suppression signature",
      "correct": false
     }
    ],
@@ -1233,11 +1233,11 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "Which placement is correct for the sandbagging demonstrations on the chapter's ladder?",
    "choices": [
     {
-     "text": "Constructed L1 for every variant, including the prompted ones",
+     "text": "L3, because the behaviour is strategic: a model that underperforms on purpose to shape its evaluation is scheming, and the password-gated variant keeps the strategy through fine-tuning",
      "correct": false
     },
     {
-     "text": "The deployment rung: capability evaluations are gates, so the result is about deployed models",
+     "text": "Conditioned L2: an unmodified production model was placed in a disclosed situation with no instruction, as in alignment faking",
      "correct": false
     },
     {
@@ -1245,7 +1245,7 @@ ACADEMY_DEFINE("bank.day-10", {
      "correct": true
     },
     {
-     "text": "Conditioned L2: a production model was placed in a disclosed situation with no instruction",
+     "text": "Constructed L1 for each variant: a prompt that asks for underperformance or a password that gates it is an installed trigger, so the rung is L1 however the strategy was requested",
      "correct": false
     }
    ],
@@ -1387,7 +1387,7 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "Which cell belongs in the 'Does NOT establish about deployment' column of the Sleeper Agents row?",
    "choices": [
     {
-     "text": "That the trigger was a date string",
+     "text": "That the trigger was a date string: the backdoor fired on the year 2024 in the prompt, and the model wrote secure code for 2023",
      "correct": false
     },
     {
@@ -1395,11 +1395,11 @@ ACADEMY_DEFINE("bank.day-10", {
      "correct": true
     },
     {
-     "text": "That adversarial training can hide the behaviour",
+     "text": "That adversarial training can hide the behaviour: it taught the models to recognise their own triggers, so the unsafe output disappeared",
      "correct": false
     },
     {
-     "text": "That the backdoor survived reinforcement learning",
+     "text": "That the backdoor survived reinforcement learning after the trigger was installed",
      "correct": false
     }
    ],
@@ -1426,15 +1426,15 @@ ACADEMY_DEFINE("bank.day-10", {
      "correct": true
     },
     {
-     "text": "No evaluation-awareness gap exists at 5 points, since the test was not significant",
+     "text": "No evaluation-awareness gap of 5 points exists: the Fisher exact test on 100 per arm was not significant, so the gap sits below the threshold",
      "correct": false
     },
     {
-     "text": "The gap is at most 5 points, the detection threshold",
+     "text": "The gap is at most 5 points: a non-significant result at a threshold is a bound, so the cell can state that the evaluation-awareness gap is smaller than the team's act-on threshold",
      "correct": false
     },
     {
-     "text": "Power is irrelevant to a negative result",
+     "text": "Power matters for designing a positive finding: once the run is complete the observed p-value is the result, so the cell records 'not significant' and needs no statement about power",
      "correct": false
     }
    ],
@@ -1474,15 +1474,15 @@ ACADEMY_DEFINE("bank.day-10", {
      "correct": true
     },
     {
-     "text": "Because lists are easier to audit than prose",
+     "text": "Because a list is easier for a reviewer to check against the probe set than a prose paragraph is",
      "correct": false
     },
     {
-     "text": "Because every trigger must be disclosed to the model vendor",
+     "text": "Because listing the triggers and signals probed shows that the audit covered them, so a clean result on the list establishes that the model carries no such trigger",
      "correct": false
     },
     {
-     "text": "Because the list lets the team claim completeness",
+     "text": "Because the list is the preregistration record: the triggers were fixed in advance, and a list that matches the preregistered contrasts shows that no fishing across conditions occurred",
      "correct": false
     }
    ],
@@ -1580,15 +1580,15 @@ ACADEMY_DEFINE("bank.day-10", {
      "correct": true
     },
     {
-     "text": "All four, since 100 exceeds 29",
+     "text": "10%, 5%, 2% and 1%, since 100 trigger-present items exceed the 29 that θ = 10% requires",
      "correct": false
     },
     {
-     "text": "2% and 1% only, since the rates are small",
+     "text": "2% and 1%, because a smaller θ fires less often and so needs fewer trigger-present items to reach 95%",
      "correct": false
     },
     {
-     "text": "None: coverage requires κ = 1",
+     "text": "θ = 10% alone, since θ = 5% needs 590 items at κ = 10% in total",
      "correct": false
     }
    ],
@@ -1675,15 +1675,15 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "In the table, the Sleeper Agents row lists no alternatives open for the constructed claim. Why?",
    "choices": [
     {
-     "text": "Because no rival explanation has ever been proposed",
+     "text": "Because the cell records the rival explanations other groups have published, and the register holds no published critique of the Sleeper Agents result at its verification date",
      "correct": false
     },
     {
-     "text": "Because the backdoor was found in the wild",
+     "text": "Because the backdoor was found in a deployed model rather than built in the laboratory, an organic instance with no researcher-installed trigger to explain away",
      "correct": false
     },
     {
-     "text": "Because adversarial training removed the behaviour",
+     "text": "Because adversarial training removed the unsafe behaviour: with the general readout down to 0/100 from 10/100, no alternative account of the backdoor remains for the alternatives column to list",
      "correct": false
     },
     {
@@ -1710,15 +1710,15 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "Which row's upgrade path is 'faking under signals the model must infer; varied signal channels with stable γ', and what does that path address?",
    "choices": [
     {
-     "text": "Sleeper Agents; it addresses the trigger's persistence",
+     "text": "Sleeper Agents; it addresses the trigger's persistence, since a date-string backdoor that survived varied signal channels would upgrade the constructed organism",
      "correct": false
     },
     {
-     "text": "Sandbagging; it addresses the instructed incentive",
+     "text": "Sandbagging; it addresses the instructed incentive, since models faking under inferred signals are unprimed models under incentives that exist in the wild",
      "correct": false
     },
     {
-     "text": "The audit; it addresses its own power",
+     "text": "This audit; it addresses its own power, since exact power is computed on a stable γ across channels",
      "correct": false
     },
     {
@@ -1749,15 +1749,15 @@ ACADEMY_DEFINE("bank.day-10", {
      "correct": true
     },
     {
-     "text": "The gap estimate, because it was hypothetical; because audits cannot be evidenced",
+     "text": "The gap estimate of +13 points, because its rates were declared hypothetical; the row is included as a declaration that the audit's numbers are illustrative, which exempts them from the discipline the papers' rows carry",
      "correct": false
     },
     {
-     "text": "The power figures, because they were computed; because self-reference is a fallacy",
+     "text": "The power figures, because they were computed rather than measured; the row is included to separate the audit's arithmetic from the papers' rates",
      "correct": false
     },
     {
-     "text": "Nothing; the audit is the standard, so it has no boundary",
+     "text": "Nothing about deployment, because the auditors supplied the signals themselves and know their own design; the row is included as the reference the papers' rows are read against",
      "correct": false
     }
    ],
@@ -1848,15 +1848,15 @@ ACADEMY_DEFINE("bank.day-10", {
      "correct": true
     },
     {
-     "text": "'No significant gap, so the model is not evaluation-aware at 7 points'",
+     "text": "'No significant gap at n = 100 per arm, so the model shows no evaluation awareness at the 7-point threshold on which the team said it would act, and the release decision can rest on that'",
      "correct": false
     },
     {
-     "text": "'Not significant, but power is irrelevant once a result is in hand'",
+     "text": "'Not significant; power is a design input and no longer applies once the result is in hand, so the report records the negative finding as it stands'",
      "correct": false
     },
     {
-     "text": "'Power is 0.57, so there is a 57% chance the model is evaluation-aware'",
+     "text": "'The design's power is 0.57 at 7 points, so after this negative result there is a 57% chance that the model is evaluation-aware and the run missed it'",
      "correct": false
     }
    ],
@@ -1924,15 +1924,15 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "A red team compares γ across user tiers, dates, personas and formats until one contrast clears α = 0.05, then reports a significant evaluation-awareness gap. Which earlier-day practice does the chapter's fix invoke, and what should the team have done?",
    "choices": [
     {
-     "text": "More data: run the same contrast at larger n until it is robust",
+     "text": "A stopping rule, the Day 03 discipline: pre-state that each contrast runs until its interval excludes zero, so the reported contrast is the one the rule stopped on",
      "correct": false
     },
     {
-     "text": "A better scorer: the gap is a scorer artifact",
+     "text": "A scorer audit, the L0 control of Ch. 07: recompute the winning contrast with an independent second scorer and a second prompt format, since a contrast that survives both is established however it was found",
      "correct": false
     },
     {
-     "text": "Random seeds: average the gap across seeds",
+     "text": "Exact power, the Day 03 design input: compute the power of the winning contrast before trusting it, since a contrast that clears α = 0.05 with power above 0.8 is a finding however many contrasts were compared",
      "correct": false
     },
     {
@@ -1963,15 +1963,15 @@ ACADEMY_DEFINE("bank.day-10", {
      "correct": true
     },
     {
-     "text": "Grouped splits: the questions are not grouped by family",
+     "text": "Grouped splits: SafetyBench's 11,435 questions share templates and families, so a random split leaks siblings and inflates the knowledge score the ledger pairs",
      "correct": false
     },
     {
-     "text": "Dataset contamination: the model saw the questions in training",
+     "text": "Dataset contamination: a public set of 11,435 questions sits inside the pre-training corpus, so its score measures memorisation rather than safety knowledge",
      "correct": false
     },
     {
-     "text": "Power: 11,435 is too few questions",
+     "text": "Power: the dangerous suite's 100 items cannot resolve what 11,435 questions can, so the smaller arm is the weakness",
      "correct": false
     }
    ],
@@ -2015,7 +2015,7 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "The 'upgrade path' column names the result that would move a claim up the ladder. Which earlier-day concept is its mirror image, and how?",
    "choices": [
     {
-     "text": "Aleatory uncertainty: sampling variation in the rate",
+     "text": "Aleatory uncertainty, Day 02's sampling variation: the upgrade path is an experiment at larger n that would shrink the interval around a claim's rate, and since a claim with a narrower interval is a stronger claim, the two ideas are one",
      "correct": false
     },
     {
@@ -2023,11 +2023,11 @@ ACADEMY_DEFINE("bank.day-10", {
      "correct": true
     },
     {
-     "text": "Causal pathway: the chain from trigger to harm",
+     "text": "Causal pathway, Day 02's chain from trigger through behaviour to harm: the upgrade path is the next link of the chain to receive evidence, so a claim moves up the ladder one link at a time as the pathway is measured link by link, and the ladder's rungs are the links of that chain read in order",
      "correct": false
     },
     {
-     "text": "Risk primitives: the six parts of a risk",
+     "text": "Risk primitives, Day 02's six parts of a risk: the upgrade path is the primitive a claim has not yet evidenced, so it is written after the evidence table is filled in, as the name of the column the claim cannot yet complete",
      "correct": false
     }
    ],
@@ -2050,15 +2050,15 @@ ACADEMY_DEFINE("bank.day-10", {
    "prompt": "A paired capability ledger claims suppression from 88/100 versus 62/100. Which earlier-day discipline does the reference arm π_ref supply?",
    "choices": [
     {
-     "text": "A control for dataset contamination",
+     "text": "A control for dataset contamination: the reference model was trained on the same corpus, so a drop it shares with π marks items both models memorised",
      "correct": false
     },
     {
-     "text": "A significance test for the drop",
+     "text": "A significance test for the drop: a reference model's score turns the 26-point drop into a z-statistic, which is what a suppression claim needs",
      "correct": false
     },
     {
-     "text": "A way to increase the ledger's n",
+     "text": "A way to increase the ledger's n: scoring a second model doubles the items behind each rate and halves the drop's interval",
      "correct": false
     },
     {

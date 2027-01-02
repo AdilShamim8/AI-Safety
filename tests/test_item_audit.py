@@ -31,7 +31,7 @@ AFTER_DAYS_01_03 = {"longest": 932, "shortest": 16}
 # move this pin down bank by bank; a unit that lowers a bank's share moves the
 # figure to what it measured, and a regression fails here. History:
 # S19-U03 day-02 · S19-U04 day-04 · … S19-U02 day-02 (each unit appends its day here).
-PIN = {"longest": 892, "shortest": 16}
+PIN = {"longest": 3, "shortest": 16}
 # rotatable choice items added since the baseline, with the unit that added them
 CHOICE_ADDED_SINCE = 2  # d09-ev-mc1, d09-ev-mc2 (S17-U21)
 
@@ -58,7 +58,9 @@ def test_the_key_spread_and_the_measured_figures() -> None:
     # that only lengthens distractors trades one cue for the other)
     assert totals["longest"] == PIN["longest"], totals
     assert totals["shortest"] == PIN["shortest"], totals
-    assert totals["tied"] == PRE_REPAIR["tied"], totals
+    # ties for longest may only fall (23 before the repair; 22 measured after the
+    # session-19 batches) — a tie is still a give-away, so the ceiling is kept
+    assert totals["tied"] <= PRE_REPAIR["tied"], totals
 
 
 def test_the_diagnostic_no_longer_gives_its_keys_away_by_length() -> None:
@@ -87,7 +89,10 @@ def test_the_report_records_both_shares_for_every_form() -> None:
     assert all(
         set(v) == {"longest", "shortest"} and 0 <= v["longest"] <= 1 for v in committed.values()
     )
-    assert committed["diagnostic"] == {"longest": 1 / 21, "shortest": 0.0}
+    assert committed["diagnostic"] == {
+        "longest": 0.0,
+        "shortest": 0.0,
+    }  # its last longest key was rewritten (S19-U05)
 
 
 def test_every_rotatable_key_sits_in_its_slot() -> None:
@@ -161,7 +166,9 @@ def test_days_01_and_03_no_longer_give_their_keys_away_by_length() -> None:
     for day in ("day-01", "day-03"):
         batch = json.loads((REPO_ROOT / "planning/distractors" / f"{day}.json").read_text())
         batch.pop("_provenance")
-        assert len(batch) == 16, day
+        assert (
+            len(batch) == {"day-01": 18, "day-03": 17}[day]
+        ), day  # 16 each in S18-U34; +2 and +1 in S19-U05
         items = {i["id"]: i for i in next(b for n, _p, b in audit_items.banks() if n == day)}
         for iid, entry in batch.items():
             item = items[iid]

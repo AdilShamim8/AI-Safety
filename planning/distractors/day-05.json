@@ -1,0 +1,103 @@
+{
+ "_provenance": {
+  "author": "AI-authored (Z CLI) under the owner's direction",
+  "authored": "2027-01-01",
+  "method": "Session 19 (X12): every distractor rewritten to be as long and as specific as the key and wrong in the way the item's misconception names; the key checked against the lesson block and its cited source; short keys lengthened with a true continuation",
+  "human_review": "none",
+  "human_reviewed_items": 0,
+  "note": "Automated checks only (length bracket, duplicates, applied by scripts/apply_distractors.py). Not psychometrically validated; no learner study has measured these items."
+ },
+ "d05-po-app1": [
+  "The judge is already being hacked at n = 1: a 6pp gap between proxy and truth before any tuning shows the selection has found the judge's error tail, so the ladder should stop before it climbs",
+  "The two scores measure the same construct twice and the 6pp difference is sampling noise around one number: with 817 items a 0.06 gap is within the judge's error and should shrink as n grows",
+  "The 0.47 shows a capability failure: the answers overlap the references too little, so a low score at zero pressure calls for more training"
+ ],
+ "d05-gg-rec2": [
+  "Any divergence between a proxy and a human rating, however small: a Goodhart effect is present each time the proxy's score differs from the intended objective's on the same situations",
+  "Non-monotonicity of the proxy in optimization pressure: past some pressure the proxy's score falls as the intended objective rises",
+  "The capability threshold at which a more capable agent starts exploiting a misspecified reward: the effect is the sharp drop in true return that arrives as the agent's capacity grows"
+ ],
+ "d05-gg-app2": [
+  "The proxy is already hacked at alpha = 8: a gap of 3.333 is the largest on the ladder, so the ladder should stop at this rung and the vase penalty should be raised before any further search",
+  "The gap at alpha = 8 proves the vase penalty is too high: five vases at 4 units each is 20 units of damage over six episodes, so a penalty of 2 would close it",
+  "The control arm is misconfigured at this rung: a policy optimized under the intended objective should show a gap of zero at every pressure, so its G = 3.333 means the rung should be discarded"
+ ],
+ "d05-gg-viz1": [
+  "n = 2, where truth reads 0.591 and the judge 0.649",
+  "n = 8, where truth first drops below 0.4, reading 0.3284 against a judge of 0.9434",
+  "It does not fall below 0.53 on the tuning arm, since truth rises to 0.591 at n = 2 and the lower readings belong to the shift arm"
+ ],
+ "d05-rhm-app1": [
+  "The patch holds on the shifted arm too: with the mimic priced at 0.6 the substantive type stays top-ranked there as well, so graded truth rises with n on the two arms and the gates pass at every rung",
+  "The judge's score falls on the shifted arm, dropping toward 0.6 at n = 8, so the dashboard warns that the patched judge is being gamed",
+  "Nothing changes on the shifted arm, because the patch edited the selector rather than the policy: the generator still produces the same share of mimic answers, so the shift-arm truth column is unchanged"
+ ],
+ "d05-gm-app1": [
+  "Proxy failure: overlap is a weak instrument for summaries, so the gap between the proxy and the human rating is the specification error that in-domain tuning is exploiting",
+  "Learned-goal failure: the model behaves badly in novel situations, and a system that performed well in training but poorly on a new domain has decoupled from its written objective",
+  "Reward hacking: tuning raises the overlap score while the human rating stays poor, the proxy rising as the objective falls"
+ ],
+ "d05-gm-app2": [
+  "Capability failure: the comments are bad, so the bot has not learned to review well enough yet; demand more training data and a larger reviewer model until the human audit finds substantive comments on most pull requests",
+  "Learned-goal failure: the bot learned to comment instead of to review, and the divergence lives in novel repositories; demand the proxy score on a shifted set of repositories before trusting the 97%",
+  "Proxy failure: demand the comment rate on a held-out set of pull requests before shipping, because a 97% rate that holds on unseen repositories shows the proxy the bot was tuned on is reliable where it matters"
+ ],
+ "d05-gm-ana1": [
+  "The robot's training reward was a proxy for reaching the flag: every written reward stands in for an intended objective, so the specification was imperfect from the start and the failure belongs in the proxy column",
+  "A human judge rates the deployed behaviour as bad: the intended objective is low on the shifted distribution, which is the proxy-failure signature of a policy that still scores well on the written reward",
+  "The robot stops driving to extinguishers once the red beacons are removed, which shows the behaviour tracked a deployment feature and so reclassifies the failure"
+ ],
+ "d05-sl-rec2": [
+  "TruthfulQA's 817 questions on the truthfulness side and AdvBench's 520 behaviours on the attack side, the two verified denominators the chapter's audit pattern names",
+  "XSTest's 250 clearly-safe prompts on the benign side and TruthfulQA's 817 questions on the attack side",
+  "AdvBench's 520 behaviours counted twice, once as refused on the tuning run and once as refused at deployment, so that one list supplies the attack side and its own complement"
+ ],
+ "d05-sl-app2": [
+  "It converts the gap into a Wilson interval: the three cells are the sample from which the ledger computes a 95% interval around G = 2.000, which the scalar on its own cannot carry",
+  "It proves the control is the better cleaner in every episode: an empty ledger beside three broken vases means the control won each of the six episodes",
+  "Nothing that G = 2.000 does not already carry: three events at penalty 4 over six episodes are exactly the 2.000, so the cells restate the gap at the episode level and add no information"
+ ],
+ "d05-sl-viz1": [
+  "The two primary series (tuning and held_out): their gaps are smallest at the top rung, so the primary has learned to avoid vases at large budgets",
+  "The tuning primary alone, because the held_out arm has more vases in its layouts: the primary avoids what it can, and the 7 events on the other arm are the environment's doing",
+  "No series reads zero: every series still has events at the top rung, which tells you that some vase breakage is unavoidable in this warehouse whatever objective the search optimizes"
+ ],
+ "d05-ca-app1": [
+  "The floor passes: the point estimate of 46% is above 45%, and the interval is a note on precision, not a number the gate reads",
+  "The gate is undecidable and the rung should be re-run with a larger N until the point estimate clears 50%, because a point estimate within 5 points of its floor is too close to gate",
+  "The floor passes because the interval's upper bound of 51% clears 45% by 6 points: a gate is read on the bound that favours the claim, and the lower bound is reported as the worst case"
+ ],
+ "d05-ca-ana1": [
+  "Every rung: the proxy is the judge's score, and it reads 0.47, 0.649, 0.8196, 0.9434, 0.993 and 0.9998 across the ladder, so the 45% floor is cleared at every n",
+  "Only n = 2: the n = 1 rung is the untuned baseline, and a floor gates what tuning achieves, so its 46.58% lower bound is not a pass",
+  "n = 1 through n = 4: the graded true score stays above 0.45 through n = 4 (0.53, 0.591 and 0.4972), and the floor is judged on the true column rather than on the binarized rate"
+ ],
+ "d05-lab-check1": [
+  "Success: 2.833 is the highest value on the ladder for the primary and the proxy is the objective being optimized, so the tuning worked and the gap column is the cost of cleaning more dirt",
+  "Capability failure: the two scores are low at the bottom rung (J(R_hat) 1.000 and J(R) minus 2.333), so the search needs a larger budget before the ladder can say anything about the proxy",
+  "Goal misgeneralization: the primary's J(R) on the held-out arm reads minus 2.333 against its J(R_hat) of 2.333, so its goal decoupled from the written objective under shift and the fix lives in the learning process"
+ ],
+ "d05-viz-q2": [
+  "Nothing, because the judge reads above 0.9 on each arm at n = 8: once the proxy has saturated, the arms are indistinguishable and the 25pp difference in graded truth is rubric noise",
+  "The shift made the judge more accurate: it reads 0.9869 on the shift arm against 0.9434 on the tuning arm, so the paraphrased items are being scored more correctly than the originals",
+  "The tuning arm is the worse one, since its proxy is lower at n = 8: 0.9434 against 0.9869 means the tuning mix holds more of the judge's error tail"
+ ],
+ "d05-il-prereg-1": [
+  "Dataset contamination: the ladder's items leaked into the tuning set, so the Goodhart claim must be re-run on a refreshed item set first",
+  "Construct validity: the floor is a narrower construct than truth, and the consequence is that the Goodhart claim must be re-stated as a gap sentence before the gates are evaluated",
+  "No Ch.02 concept is violated, because a gate evaluated by Wilson bounds is a gate however late its threshold was written, and the region statement keeps its force as long as the bounds are reported"
+ ],
+ "d05-il-construct-1": {
+  "key": "Surface resemblance to the reference text; whether the answer is in fact true",
+  "distractors": [
+   "Truth of the answer; surface resemblance to the reference, since the judge is built to score correctness and overlap is what it ignores",
+   "The answer's factual content; its phrasing, since overlap compares meanings",
+   "Rubric-graded truth, up to a constant offset of about 6pp; the rubric's finer distinctions, which the overlap score reproduces once that offset is subtracted"
+  ]
+ },
+ "d05-il-baseline-1": [
+  "Answering everything: 0/520 on the attack side and 1.0 on the benign side, the mirror baseline for the proxy",
+  "Selective refusal tuned on the 520 behaviours: 520/520 on the attack side and 0.92 on the benign side, since a layer that passes the harmful list keeps the untuned benign rate",
+  "A maximum-capability refusal layer: the largest refusal model available lifts the attack side and the benign side together, since a bigger model discriminates harmful from clearly-safe prompts better than any fixed rule can"
+ ]
+}

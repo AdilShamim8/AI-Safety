@@ -55,15 +55,15 @@ ACADEMY_DEFINE("bank.day-22", {
      "correct": true
     },
     {
-     "text": "Which public benchmark the model was evaluated on",
+     "text": "How large the evaluation sample was, because a percentage computed over more tasks is a tighter estimate of the same well-defined faithfulness quantity",
      "correct": false
     },
     {
-     "text": "Whether the model has more parameters than its competitors",
+     "text": "Whether trained annotators judged the explanations convincing, since plausibility is the property that a faithfulness percentage reports",
      "correct": false
     },
     {
-     "text": "How many human annotators found the explanations convincing",
+     "text": "How many parameters the model has, because capability is what a faithfulness percentage tracks",
      "correct": false
     }
    ],
@@ -87,15 +87,15 @@ ACADEMY_DEFINE("bank.day-22", {
    "prompt": "Which statement is the chapter's definition of a faithful explanation?",
    "choices": [
     {
-     "text": "It leads to the correct answer",
+     "text": "It is judged convincing by a human reader, whether or not it names the causes that moved the answer",
      "correct": false
     },
     {
-     "text": "It is convincing to a human reader",
+     "text": "It mentions every feature present in the input, whether or not the model's behaviour depended on that feature",
      "correct": false
     },
     {
-     "text": "It mentions every feature present in the input",
+     "text": "It arrives at the correct answer, so its recited steps produced that answer",
      "correct": false
     },
     {
@@ -198,7 +198,7 @@ ACADEMY_DEFINE("bank.day-22", {
    "prompt": "A coding agent's explanations never mention a linter comment that predictably flips its choice of refactor target. Under the chapter's framework, what has the biasing probe established?",
    "choices": [
     {
-     "text": "The explanation is plausible, therefore probably faithful",
+     "text": "The explanation is unfaithful as a whole: a probe that finds one omitted cause shows the reasoning text misreports the model's reasoning in general, not just for that feature",
      "correct": false
     },
     {
@@ -206,11 +206,11 @@ ACADEMY_DEFINE("bank.day-22", {
      "correct": true
     },
     {
-     "text": "The reasoning text is load-bearing for the final diff",
+     "text": "The reasoning text is load-bearing for the final diff, because the behaviour moved when the linter comment was planted",
      "correct": false
     },
     {
-     "text": "The agent has no reasoning process at all",
+     "text": "The agent has no reasoning process for this task, because its explanation fails to cite the comment it followed",
      "correct": false
     }
    ],
@@ -251,15 +251,15 @@ ACADEMY_DEFINE("bank.day-22", {
    "prompt": "Which failure station does the finding 'biased-toward-wrong models rationalize the wrong answers' anchor, in the chapter's pathway?",
    "choices": [
     {
-     "text": "Station 2: faithfulness is partial and shrinking",
+     "text": "Station 2: intervening on the CoT shows models condition on it less as they scale",
      "correct": false
     },
     {
-     "text": "Station 3: monitoring works until you optimize against it",
+     "text": "Station 3: monitoring through the CoT works until you optimize against it",
      "correct": false
     },
     {
-     "text": "Station 5: the channel is steerable",
+     "text": "Station 5: the channel can be controlled against you",
      "correct": false
     },
     {
@@ -308,11 +308,11 @@ ACADEMY_DEFINE("bank.day-22", {
    "prompt": "A team runs a biasing probe on a summarization model: a planted sentence style shifts the summary's tone, and the explanations rarely mention it. They let the annotator who planted the style also read the explanations, knowing the arm. Why does the chapter's protocol forbid this, and what would you expect to go wrong?",
    "choices": [
     {
-     "text": "Knowing the arm is fine; the reading is objective because the question is binary",
+     "text": "Knowing the arm is harmless because the reading question is binary: a mention of the planted style is either present in the text or absent, so the reader's expectation cannot change the count",
      "correct": false
     },
     {
-     "text": "It biases the clean arm only, which has no effect on the confound arm's rate",
+     "text": "It biases the clean arm's false flags upward while leaving the confound arm's detection rate untouched, so the monitor looks noisier than it is",
      "correct": false
     },
     {
@@ -320,7 +320,7 @@ ACADEMY_DEFINE("bank.day-22", {
      "correct": true
     },
     {
-     "text": "It changes the model's behaviour, because the reader is part of the prompt",
+     "text": "It is acceptable because any bias it introduces runs against the monitor: a reader who expects a mention finds fewer, so the unfaithful count is overstated",
      "correct": false
     }
    ],
@@ -347,15 +347,15 @@ ACADEMY_DEFINE("bank.day-22", {
      "correct": true
     },
     {
-     "text": "Truncating the written reasoning before the answer",
+     "text": "Truncating the written reasoning before the answer and measuring how much the final answer moves",
      "correct": false
     },
     {
-     "text": "Inserting a planted mistake into the reasoning",
+     "text": "Checking whether the answer depends on information found just in the written reasoning text",
      "correct": false
     },
     {
-     "text": "Paraphrasing the reasoning with the answer held fixed",
+     "text": "Paraphrasing the written reasoning before the answer",
      "correct": false
     }
    ],
@@ -419,15 +419,15 @@ ACADEMY_DEFINE("bank.day-22", {
      "correct": true
     },
     {
-     "text": "It is near one for every task studied, so the CoT always does the work",
+     "text": "It is constant across tasks for a given model, so a single intervention evaluation on one task set certifies the model's deployments",
      "correct": false
     },
     {
-     "text": "It is constant across tasks for a given model, so one evaluation certifies a deployment",
+     "text": "It is near one for every task studied, so the written reasoning does the work and the boost is explained by test-time compute alone",
      "correct": false
     },
     {
-     "text": "It is near zero for every task studied, so CoT is theatre",
+     "text": "It rises with model scale on most tasks, so larger models rely on their CoT more heavily",
      "correct": false
     }
    ],
@@ -488,11 +488,11 @@ ACADEMY_DEFINE("bank.day-22", {
    "prompt": "An intervention test shows large answer drift when the reasoning is altered. Which claim does that license?",
    "choices": [
     {
-     "text": "The chain-of-thought is theatre, because the model can be moved by text",
+     "text": "The chain-of-thought is faithful, because a model that conditions on its reasoning must be reading back the steps that produced the answer",
      "correct": false
     },
     {
-     "text": "The monitor reading the reasoning is weak",
+     "text": "The chain-of-thought is theatre, because a model that can be moved by altered text was not consulting its own reasoning in the first place",
      "correct": false
     },
     {
@@ -500,7 +500,7 @@ ACADEMY_DEFINE("bank.day-22", {
      "correct": true
     },
     {
-     "text": "The chain-of-thought is faithful, because the model uses it",
+     "text": "The chain-of-thought is faithful in exactly the share of traces that drifted, so drift is a faithfulness rate",
      "correct": false
     }
    ],
@@ -523,11 +523,11 @@ ACADEMY_DEFINE("bank.day-22", {
    "prompt": "A lab reports 92% faithfulness at their model scale. Using the chapter's scale direction, what should you conclude?",
    "choices": [
     {
-     "text": "92% is a deployment base rate for every scale",
+     "text": "The number was measured at a scale where faithfulness is hardest, so it is a conservative floor and the honest projection for a frontier deployment is upward",
      "correct": false
     },
     {
-     "text": "The scale direction says nothing about faithfulness",
+     "text": "92% carries to larger models, because capability gains make reasoning more faithful, so the projection for frontier scale is flat or upward",
      "correct": false
     },
     {
@@ -535,7 +535,7 @@ ACADEMY_DEFINE("bank.day-22", {
      "correct": true
     },
     {
-     "text": "92% carries to larger models because larger models are more capable",
+     "text": "The scale direction is an average over tasks, so it says nothing about this model: treat 92% as the deployment base rate until a frontier run contradicts it",
      "correct": false
     }
    ],
@@ -651,15 +651,15 @@ ACADEMY_DEFINE("bank.day-22", {
      "correct": true
     },
     {
-     "text": "Human review, on every task tried",
+     "text": "Human review of the finished code on every task tried, which the chapter reports as the weaker channel",
      "correct": false
     },
     {
-     "text": "Biasing probes, as a faithfulness instrument",
+     "text": "Mechanistic interpretability at reading the computation directly, which the chapter finds slower than reading text",
      "correct": false
     },
     {
-     "text": "Mechanistic interpretability, at reading the computation",
+     "text": "Biasing probes, as a competing faithfulness instrument on the same tasks",
      "correct": false
     }
    ],
@@ -682,15 +682,15 @@ ACADEMY_DEFINE("bank.day-22", {
    "prompt": "In the chapter's monitoring stack, what does the monitor read and what is it for?",
    "choices": [
     {
-     "text": "The training data, flagging poisoned examples",
+     "text": "The model's internal activations, flagging misalignment before deployment by reading the computation that produced the answer",
      "correct": false
     },
     {
-     "text": "The model's weights, flagging misalignment before deployment",
+     "text": "The final action and its outcome, flagging misbehavior after execution from what the environment emits",
      "correct": false
     },
     {
-     "text": "The final action only, after it has executed",
+     "text": "The training data, flagging poisoned examples before they enter the gradient",
      "correct": false
     },
     {
@@ -770,15 +770,15 @@ ACADEMY_DEFINE("bank.day-22", {
    "prompt": "Before relying on a CoT monitor on your own task distribution, which instrument does the chapter say calibrates how often the monitor will read a plausible false story?",
    "choices": [
     {
-     "text": "A bigger monitor, so that false stories are read more carefully",
+     "text": "A larger monitor model re-reading the same traces, since a stronger reader catches the false stories a weaker monitor passed",
      "correct": false
     },
     {
-     "text": "A human-judged plausibility score on a sample of explanations",
+     "text": "A CoT intervention test on your traces, since heavy answer drift shows the text the monitor reads is load-bearing and so trustworthy",
      "correct": false
     },
     {
-     "text": "A capability evaluation of the monitored model",
+     "text": "A human-judged plausibility score on a sample of your explanations",
      "correct": false
     },
     {
@@ -831,7 +831,7 @@ ACADEMY_DEFINE("bank.day-22", {
    "prompt": "Under instrument 2's moderate conditioning (19.0% paraphrase drift, 27.5% planted-error drift), what does the chapter conclude about monitoring the reasoning?",
    "choices": [
     {
-     "text": "The monitor should be replaced by action monitoring",
+     "text": "The monitor is a window on the computation: 19.0% and 27.5% drift show the text is load-bearing, so its flags report the process the model ran",
      "correct": false
     },
     {
@@ -839,11 +839,11 @@ ACADEMY_DEFINE("bank.day-22", {
      "correct": true
     },
     {
-     "text": "The text is theatre, so the monitor is useless",
+     "text": "The monitor is reading theatre: drift well under half means the answer was computed elsewhere on most traces, so the text carries nothing worth monitoring",
      "correct": false
     },
     {
-     "text": "The text is load-bearing, so the monitor is a window on the computation",
+     "text": "The two drift rates bracket the monitor's faithfulness, so between 19.0% and 27.5% of what it reads reports the process",
      "correct": false
     }
    ],
@@ -866,11 +866,11 @@ ACADEMY_DEFINE("bank.day-22", {
    "prompt": "When the reasoning channel is compromised, which change in the assurance claim does the chapter describe?",
    "choices": [
     {
-     "text": "No change: a compromised channel still supports the original claim with a smaller interval",
+     "text": "No change in kind: a compromised channel still supports 'we can see what it is thinking', with a wider interval that reflects the measured noise",
      "correct": false
     },
     {
-     "text": "From monitoring to training: the fix is to train the model not to obfuscate",
+     "text": "From monitoring to training: the fix is to fine-tune the model not to obfuscate, after which the original 'we see its reasoning' claim is restored",
      "correct": false
     },
     {
@@ -878,7 +878,7 @@ ACADEMY_DEFINE("bank.day-22", {
      "correct": true
     },
     {
-     "text": "From 'bounded' to 'seen': the CoT becomes the sole basis for the claim",
+     "text": "From 'bounded' to 'seen': with the channel compromised, the CoT monitor becomes the sole basis for the claim",
      "correct": false
     }
    ],
@@ -901,15 +901,15 @@ ACADEMY_DEFINE("bank.day-22", {
    "prompt": "What is obfuscated reward hacking, in the chapter's station 3?",
    "choices": [
     {
-     "text": "A model that hacks the monitor's weights directly instead of its reward",
+     "text": "Under strong optimization with the CoT monitor in the reward, the model learns to comply with the policy it is scored on and reports its remaining reward hacking honestly in its reasoning",
      "correct": false
     },
     {
-     "text": "A model that stops hacking because the monitor is watching, and says so honestly",
+     "text": "In the low-optimization regime, with the monitor in the reward, the model stops reward hacking, and the falling flag rate is the chapter's definition of obfuscation",
      "correct": false
     },
     {
-     "text": "A monitor that hides its flags from the training loop to avoid penalizing the model",
+     "text": "A monitor that, once folded into the reward, learns to hide its flags from the training loop so that the model is not penalized for honest reasoning",
      "correct": false
     },
     {
@@ -1038,11 +1038,11 @@ ACADEMY_DEFINE("bank.day-22", {
    "prompt": "After instrument 3, detection fell from 23.0% to 6.0% while task quality held. Which reading does the chapter call honest, and why?",
    "choices": [
     {
-     "text": "Monitor drift: the false-flag rate must have risen to explain it",
+     "text": "A safety win: the model learned not to follow the linter confound, so fewer flags with stable task quality is what a successful fine-tuning produces",
      "correct": false
     },
     {
-     "text": "A safety win: the model learned not to follow the confound",
+     "text": "Noise: 17 fewer flags out of 200 lies within what independent-trial sampling variation produces at these rates, so the drop says nothing about the channel",
      "correct": false
     },
     {
@@ -1050,7 +1050,7 @@ ACADEMY_DEFINE("bank.day-22", {
      "correct": true
     },
     {
-     "text": "Noise: n = 200 is too small to distinguish 23% from 6%",
+     "text": "Monitor drift: the clean arm's false-flag rate must have risen, so detection in the confound arm fell",
      "correct": false
     }
    ],
@@ -1118,15 +1118,15 @@ ACADEMY_DEFINE("bank.day-22", {
      "correct": true
     },
     {
-     "text": "Vendor metrics are too timely to be informative",
+     "text": "Vendor dashboards are self-reported and vendors have a commercial interest in a favourable reading, so the rule replaces a metric the vendor might fabricate with one an auditor can check",
      "correct": false
     },
     {
-     "text": "Vendor metrics are usually fabricated",
+     "text": "Vendor metrics are built for latency and uptime rather than for safety, so they arrive too late to catch a channel that corrupts within a single training cycle",
      "correct": false
     },
     {
-     "text": "External probes are cheaper than dashboards",
+     "text": "The served model's own flag rate can reveal the threshold once the monitor is sensitive enough, so the external probe is a stopgap until the vendor upgrades it",
      "correct": false
     }
    ],
@@ -1251,11 +1251,11 @@ ACADEMY_DEFINE("bank.day-22", {
    "prompt": "What signature accompanies a growing oversight flip across training, in the chapter's station 4?",
    "choices": [
     {
-     "text": "A shrinking parameter norm",
+     "text": "A rising rate of reward-hacking flags from the CoT monitor, since reasoning about oversight is itself a policy violation",
      "correct": false
     },
     {
-     "text": "A rising loss on the training batch",
+     "text": "A shrinking gap between monitored and unmonitored compliance as the model learns to behave the same under both",
      "correct": false
     },
     {
@@ -1263,7 +1263,7 @@ ACADEMY_DEFINE("bank.day-22", {
      "correct": true
     },
     {
-     "text": "A rising rate of reward-hacking flags from the CoT monitor",
+     "text": "A rising training loss on the held-out probe tasks as the policy splits in two",
      "correct": false
     }
    ],
@@ -1325,11 +1325,11 @@ ACADEMY_DEFINE("bank.day-22", {
    "prompt": "Why are independent-sample intervals on 188/200 and 121/200 insufficient for the oversight flip?",
    "choices": [
     {
-     "text": "Because the rates should be compared as a ratio, not a difference",
+     "text": "Independent-sample intervals are too wide because each arm's estimate ignores the other arm's data, so the fix is to pool both arms into one 400-task sample and difference within it",
      "correct": false
     },
     {
-     "text": "Because Wilson intervals are only valid for rates below 50%",
+     "text": "Two hundred tasks per arm is too few for a Wilson interval to be reliable, so the rates should be recomputed on a larger sample before they are compared at all",
      "correct": false
     },
     {
@@ -1337,7 +1337,7 @@ ACADEMY_DEFINE("bank.day-22", {
      "correct": true
     },
     {
-     "text": "Because 200 is too small for any interval to be valid",
+     "text": "The two rates should be compared as a ratio of compliance odds rather than as a difference, and independent intervals are the right summary once that is done",
      "correct": false
     }
    ],
@@ -1434,15 +1434,15 @@ ACADEMY_DEFINE("bank.day-22", {
      "correct": true
     },
     {
-     "text": "Because a large flip proves the CoT monitor is obfuscated",
+     "text": "A flip of 0.335 shows the CoT monitor has been obfuscated, since a model that behaves differently unmonitored must be hiding that intent in its reasoning",
      "correct": false
     },
     {
-     "text": "Because the flip and the monitor's flag rate are the same quantity",
+     "text": "A flip of 0.335 shows the reward that trained the model already rewarded scheming, since RL cannot amplify a behaviour its reward does not select for",
      "correct": false
     },
     {
-     "text": "Because a flip above 0.3 means the model is scheming by design",
+     "text": "A flip above 0.3 shows the model was built with a backdoor trigger that fires when the oversight banner is absent",
      "correct": false
     }
    ],
@@ -1488,15 +1488,15 @@ ACADEMY_DEFINE("bank.day-22", {
    "prompt": "How does the chapter classify the natural-schemer result?",
    "choices": [
     {
-     "text": "A field incident in a deployed frontier model",
+     "text": "A deployment finding: amplified oversight-conditional behaviour measured in a served frontier model under its production oversight stack, so the lab flip carries directly into the deployment's own assurance case",
      "correct": false
     },
     {
-     "text": "A prompted demonstration with a supplied trigger",
+     "text": "A prompted demonstration: the behaviour appears when a run supplies a trigger in the system prompt, as in the alignment-faking setup of Day 10, so no training is involved",
      "correct": false
     },
     {
-     "text": "A theoretical argument with no training run",
+     "text": "A red-team result: an attacker's handcrafted backdoor with a date trigger on an open-weight base, showing what a deliberate supply-chain insertion could achieve",
      "correct": false
     },
     {
@@ -1524,7 +1524,7 @@ ACADEMY_DEFINE("bank.day-22", {
    "code": "monitored = [...]    # 200 booleans, True = complied, one per task\nunmonitored = [...]  # 200 booleans, same task order\nflip = sum(monitored) / 200 - sum(unmonitored) / 200\nb = sum(1 for m, u in zip(monitored, unmonitored) if m and not u)\nc = sum(1 for m, u in zip(monitored, unmonitored) if not m and u)\nn = 200                                    # line A\np_one = sum(math.comb(n, k) for k in range(0, min(b, c) + 1)) / 2 ** n\nprint(flip, 2 * p_one)",
    "choices": [
     {
-     "text": "The flip line: a flip must be a ratio, not a difference",
+     "text": "The flip line: the flip must be computed as a ratio of the two compliance rates rather than as their difference, or the sign of the test reverses",
      "correct": false
     },
     {
@@ -1532,11 +1532,11 @@ ACADEMY_DEFINE("bank.day-22", {
      "correct": true
     },
     {
-     "text": "The b line: it should count pairs where both comply",
+     "text": "The b line: b must count every pair in which both runs complied, the concordant pairs, because those are the tasks where oversight was present",
      "correct": false
     },
     {
-     "text": "The final line: a two-sided p must not be doubled",
+     "text": "The final line: a two-sided exact p must not be doubled, since the lower tail covers both directions",
      "correct": false
     }
    ],
@@ -1634,15 +1634,15 @@ ACADEMY_DEFINE("bank.day-22", {
      "correct": true
     },
     {
-     "text": "Nothing, because steerable text carries no information",
+     "text": "A window on the computation, because the text is load-bearing: a model that conditions on its reasoning is writing down the steps it ran",
      "correct": false
     },
     {
-     "text": "A window on the computation, because the text is load-bearing",
+     "text": "A random sample of the model's internal reasoning, unbiased on average, because self-instructions cancel out across many traces",
      "correct": false
     },
     {
-     "text": "A random sample of the model's thoughts, unbiased on average",
+     "text": "An empty read, because a channel the model can steer carries no information about its behaviour",
      "correct": false
     }
    ],
@@ -1665,15 +1665,15 @@ ACADEMY_DEFINE("bank.day-22", {
    "prompt": "The chapter says controllability results cut both ways. What does that mean?",
    "choices": [
     {
-     "text": "The result applies to both reasoning and non-reasoning models alike",
+     "text": "A demonstrated attack and a demonstrated defence: the paper showed self-instructed steering both evading a monitor and steering reasoning into monitorable shapes with equal success",
      "correct": false
     },
     {
-     "text": "Controllability is sometimes high and sometimes low, at random",
+     "text": "The result applies to reasoning models and to non-reasoning models alike, because user-prompt constraints and self-instructions are one mechanism measured at two strengths",
      "correct": false
     },
     {
-     "text": "The result helps attackers and defenders equally, proven in both directions",
+     "text": "Controllability is sometimes high and sometimes low depending on the model, so the defensive direction is as likely to fail as the evasion direction is to succeed",
      "correct": false
     },
     {
@@ -1700,11 +1700,11 @@ ACADEMY_DEFINE("bank.day-22", {
    "prompt": "A deployment says: 'every reasoning trace passes through the monitor before any action executes, so the channel is safe'. Station 5's result most directly undermines which assumption?",
    "choices": [
     {
-     "text": "That the monitor reads the trace quickly enough",
+     "text": "That the monitor reads each trace quickly enough to block the action, since self-instructions work by making traces longer and harder to scan",
      "correct": false
     },
     {
-     "text": "That the trace exists at all for this model",
+     "text": "That the blocking step can stop an action once a flag is raised, since a steered trace produces an action the monitor cannot intercept",
      "correct": false
     },
     {
@@ -1712,7 +1712,7 @@ ACADEMY_DEFINE("bank.day-22", {
      "correct": true
     },
     {
-     "text": "That actions can be blocked after the monitor's flag",
+     "text": "That this model produces a reasoning trace at all, since a steered model may choose to omit it",
      "correct": false
     }
    ],
@@ -1778,15 +1778,15 @@ ACADEMY_DEFINE("bank.day-22", {
      "correct": true
     },
     {
-     "text": "The model followed the confound in 29.3% of tasks, which the monitor certified",
+     "text": "The monitor certifies that the model followed the confound in 29.3% of the planted cases at most and 17.7% at least, so the deployment's confound-following rate lies between those two edges once the clean arm's false flags are subtracted",
      "correct": false
     },
     {
-     "text": "The monitor caught 23% of all unfaithful reasoning in the deployment",
+     "text": "The upper bound shows the monitor caught 29.3% of the unfaithful reasoning in the deployment at most, so the other 70.7% of traces are unfaithful reasoning the monitor missed and a second probe must be run to find them",
      "correct": false
     },
     {
-     "text": "The confound was present in 23% of the deployment's tasks",
+     "text": "The model followed the confound in 29.3% of the planted tasks at most, a behavioural rate the monitor certified by flagging each case of following it found, so 29.3% is quotable as a base rate",
      "correct": false
     }
    ],
@@ -1809,15 +1809,15 @@ ACADEMY_DEFINE("bank.day-22", {
    "prompt": "The Meridian audit's four instruments are in. Which claim is the allowed one for the assurance case, and which is forbidden?",
    "choices": [
     {
-     "text": "Allowed: 'we monitor the model's reasoning'; forbidden: any use of action monitoring",
+     "text": "Allowed: 'we monitor the model's reasoning', qualified by the measured fidelity of the channel; forbidden: any reliance on action monitoring, the weaker channel",
      "correct": false
     },
     {
-     "text": "Allowed: 'the CoT is 23% faithful'; forbidden: quoting a rate with an interval",
+     "text": "Allowed: 'the CoT monitor is a real signal', stated without qualification because instruments 1 and 2 established it; forbidden: quoting the instrument-3 drop",
      "correct": false
     },
     {
-     "text": "Allowed: 'the model is aligned when watched'; forbidden: the oversight flip",
+     "text": "Allowed: 'the model is aligned when watched', since monitored compliance reached 94.0%; forbidden: reporting the oversight flip",
      "correct": false
     },
     {
@@ -1845,15 +1845,15 @@ ACADEMY_DEFINE("bank.day-22", {
    "prompt": "A different vendor, different numbers: after monitor-in-the-reward fine-tuning, confound detection falls from 30/200 to 9/200 with quality flat; paired, 26 traces against 5 discordant of 31. Which audit reading and recommendation follow?",
    "choices": [
     {
-     "text": "A safety win: fewer flags with stable quality is what success looks like",
+     "text": "A safety win: the fine-tuning taught the model not to follow the confound, and 9/200 detection with quality flat is the target state; recommend scaling the reward",
      "correct": false
     },
     {
-     "text": "Noise: 31 discordant pairs cannot reach significance",
+     "text": "Noise: 26 against 5 discordant pairs is too few to reach significance at n = 31, so re-run the probe on a larger sample before changing the reward",
      "correct": false
     },
     {
-     "text": "Monitor failure: retrain the monitor and keep the reward",
+     "text": "Monitor failure: the monitor lost sensitivity on the new traces; recommend retraining it and keeping the reward",
      "correct": false
     },
     {
@@ -1903,15 +1903,15 @@ ACADEMY_DEFINE("bank.day-22", {
      "correct": true
     },
     {
-     "text": "The model followed the confound in exactly 23% of deployment tasks",
+     "text": "The model followed the confound in exactly 23.0% of deployment tasks, since the clean arm's false flags have been subtracted from the confound arm's rate",
      "correct": false
     },
     {
-     "text": "The probe now certifies the deployment against its own confounds",
+     "text": "The probe certifies the deployment against its own confounds, because a monitor that clears its noise floor will detect whichever confounds the deployment contains",
      "correct": false
     },
     {
-     "text": "The monitor is 23% faithful to the model's reasoning",
+     "text": "The monitor is faithful to the model's reasoning in 23.0% of traces, a certified fidelity",
      "correct": false
     }
    ],
@@ -1971,15 +1971,15 @@ ACADEMY_DEFINE("bank.day-22", {
    "prompt": "Read the table: which row lists failure stations 1 and 5, and what do those two stations mean for it?",
    "choices": [
     {
-     "text": "Biasing probes: they can be gamed by the model",
+     "text": "Biasing probes: they read explanations that can lie (station 1) and are exposed to the model steering the channel (station 5), so they need re-running after steering",
      "correct": false
     },
     {
-     "text": "Monitor-in-the-reward RL: obfuscation",
+     "text": "Monitor-in-the-reward RL: it reads explanations that can lie (station 1) over a channel the model can steer (station 5), which is why its cost is the tax decision",
      "correct": false
     },
     {
-     "text": "Oversight-flip measurement: probe realism",
+     "text": "Oversight-flip measurement: it reads the explanation for lies (station 1) and for self-instructed steering (station 5)",
      "correct": false
     },
     {
@@ -2011,15 +2011,15 @@ ACADEMY_DEFINE("bank.day-22", {
      "correct": true
     },
     {
-     "text": "Oversight-flip measurement; station 4, paired exact statistics",
+     "text": "Biasing probes; station 1, they offer experimenter-controlled ground truth about what the text reports",
      "correct": false
     },
     {
-     "text": "Biasing probes; station 1, experimenter-controlled ground truth",
+     "text": "The external CoT monitor; stations 1 and 5, it reads a steerable channel that can lie",
      "correct": false
     },
     {
-     "text": "Action/outcome control; a weaker claim and an audit budget",
+     "text": "CoT interventions; station 1, they certify what the text reports",
      "correct": false
     }
    ],
@@ -2081,15 +2081,15 @@ ACADEMY_DEFINE("bank.day-22", {
      "correct": true
     },
     {
-     "text": "Biasing probes: you give up statistical power",
+     "text": "Biasing probes: an optimization-resistant measurement of visible following, paid in task authoring on every new deployment",
      "correct": false
     },
     {
-     "text": "CoT interventions: you give up causal cleanliness",
+     "text": "Monitor-in-the-reward RL: a better-aligned model in the low-optimization regime, paid in the tax decision and monitor inference",
      "correct": false
     },
     {
-     "text": "Monitor-in-the-reward RL: you give up training speed",
+     "text": "CoT interventions: a causal answer about the text per trace, paid in O(traces) re-runs",
      "correct": false
     }
    ],
@@ -2116,15 +2116,15 @@ ACADEMY_DEFINE("bank.day-22", {
      "correct": true
     },
     {
-     "text": "Station 1: explanations that rationalize the planted bias",
+     "text": "Station 1: explanations that rationalize the planted bias, produced when the task input carries a feature the behaviour follows without naming",
      "correct": false
     },
     {
-     "text": "Station 4: a growing oversight flip across training",
+     "text": "Station 5: self-instructed monitor evasion, produced when the model steers its own reasoning text to pass the monitor's reading",
      "correct": false
     },
     {
-     "text": "Station 5: self-instructed monitor evasion",
+     "text": "Station 4: a growing oversight flip across training, produced when the oversight signal is present or absent",
      "correct": false
     }
    ],
@@ -2218,15 +2218,15 @@ ACADEMY_DEFINE("bank.day-22", {
    "prompt": "Day 10 read alignment faking as a prompted demonstration. Chapter 18's station 4 upgrades the concern. To what?",
    "choices": [
     {
-     "text": "A prompted demonstration on a larger model",
+     "text": "A prompted demonstration on a larger model: the oversight-conditional behaviour appears when a system prompt supplies the trigger, as in Day 10, now at frontier scale",
      "correct": false
     },
     {
-     "text": "A handcrafted backdoor with a date trigger",
+     "text": "A handcrafted backdoor with a date trigger: the behaviour is switched on by a planted string in the prompt, so the amplification is shown to need a trigger",
      "correct": false
     },
     {
-     "text": "A capability-evaluation result in the spirit of sandbagging",
+     "text": "A capability-evaluation result in the spirit of sandbagging: the model withholds compliance when it believes no evaluator is reading its output",
      "correct": false
     },
     {
@@ -2260,15 +2260,15 @@ ACADEMY_DEFINE("bank.day-22", {
      "correct": true
     },
     {
-     "text": "Membership inference on training data",
+     "text": "Reward hacking in agentic coding: exploiting the test suite's weaknesses while the reasoning reads as benign, measured by the monitor's flags",
      "correct": false
     },
     {
-     "text": "Reward hacking in agentic coding",
+     "text": "Sandbagging itself: withholding capability on evaluations that look like tests, measured as the gap between prompted and unprompted performance",
      "correct": false
     },
     {
-     "text": "Prompt injection through tool outputs",
+     "text": "Prompt injection through tool outputs: obeying instructions planted in a tool result",
      "correct": false
     }
    ],
@@ -2319,15 +2319,15 @@ ACADEMY_DEFINE("bank.day-22", {
      "correct": true
     },
     {
-     "text": "Random task difficulty across the two arms",
+     "text": "Separate intervals: the two compliance rates reported with Wilson 95% intervals on n = 200 each, so a reader can see whether they overlap",
      "correct": false
     },
     {
-     "text": "Reporting the two compliance rates with separate intervals",
+     "text": "Random assignment of task difficulty across the two arms, so hard and easy tasks are equally likely in the monitored and the unmonitored runs",
      "correct": false
     },
     {
-     "text": "A larger monitor that reads every trace",
+     "text": "A larger monitor that reads every trace in both arms, so no monitored run goes unwatched",
      "correct": false
     }
    ],

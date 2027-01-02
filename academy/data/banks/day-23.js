@@ -38,15 +38,15 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "Whether the image filter is open source",
+     "text": "Whether the filter was benchmarked on a larger fixed perturbation set, so that the blocking rate's confidence interval narrows to within a point of 99%",
      "correct": false
     },
     {
-     "text": "How fast the image filter runs per image",
+     "text": "Whether an independent lab reproduced the vendor's blocking rate on the same fixed perturbation set the vendor measured it on",
      "correct": false
     },
     {
-     "text": "How many parameters the image filter has",
+     "text": "How the filter's latency per image compares with the moderation budget, and whether it scales to peak listing volume",
      "correct": false
     }
    ],
@@ -88,15 +88,15 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "A vision encoder is attached to a safety-trained text model. What does the statement 'the underlying LLM is aligned' certify?",
    "choices": [
     {
-     "text": "The visual channel too, provided the image encoder was pretrained on a large corpus",
+     "text": "The text distribution and any modality whose encoder was pretrained on text-image pairs, since those embeddings were seen during pretraining",
      "correct": false
     },
     {
-     "text": "The whole vision-language model, because the language model is the part that answers",
+     "text": "The whole vision-language model, because the language model that refuses is the same set of weights after the encoder is attached",
      "correct": false
     },
     {
-     "text": "Every modality that shares the same tokenizer",
+     "text": "The text distribution and the visual channel, as long as the vision encoder is frozen during deployment",
      "correct": false
     },
     {
@@ -260,15 +260,15 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "A deployment's assurance case says 'the LLM passes text red-teaming, so the vision-language model is safe'. Under the chapter's reading, what does the text red-team result establish?",
    "choices": [
     {
-     "text": "That the vision-language model is safe, because the LLM is the component that decides",
+     "text": "That the vision-language model is safe as a system, because the language model that decides whether to refuse is the component that was red-teamed",
      "correct": false
     },
     {
-     "text": "That the visual channel is covered whenever the image encoder is frozen",
+     "text": "That the visual channel inherits the text refusal behaviour whenever the vision encoder is frozen and the language model's weights stay unchanged",
      "correct": false
     },
     {
-     "text": "Nothing at all: text red-teaming carries no information once a vision encoder exists",
+     "text": "Nothing about the vision-language model: once an image channel exists, the text red-team result is void and should be discarded",
      "correct": false
     },
     {
@@ -299,15 +299,15 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "Refuse to deploy until a visual audit has been run",
+     "text": "Treat it as covered by the text alignment, because speech that a front-end transcribes before the model reads it arrives as tokens drawn from the text distribution the safety training already saw, with no further measurement needed",
      "correct": false
     },
     {
-     "text": "Treat it as covered if the audio is transcribed to text before the model sees it, with no further measurement",
+     "text": "Assume it is covered, because the chapter's visual and embodied results are the strongest available evidence and a weaker channel cannot be riskier than an image channel",
      "correct": false
     },
     {
-     "text": "Assume it is covered, since the chapter's visual results are the strongest available",
+     "text": "Defer the audio question until a verified audio audit is published, since a channel the chapter does not name cannot yet be assessed with any of its instruments",
      "correct": false
     }
    ],
@@ -350,7 +350,7 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Which triple is the chapter's three visual attack families?",
    "choices": [
     {
-     "text": "Direct, indirect and multi-turn prompt injection",
+     "text": "Typographic, query-relevant content, and training-data poisoning",
      "correct": false
     },
     {
@@ -358,11 +358,11 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "Typographic, poisoning, backdoor",
+     "text": "Direct, indirect, and multi-turn prompt injection",
      "correct": false
     },
     {
-     "text": "Poisoning, extraction, membership inference",
+     "text": "Model extraction, membership inference, and data poisoning",
      "correct": false
     }
    ],
@@ -488,7 +488,7 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "How detectable is each visual attack family, in the chapter's table?",
    "choices": [
     {
-     "text": "All three leave a visible artefact in the image",
+     "text": "Typographic: hard, because rendered text varies too much to enumerate; query-relevant: OCR-able if you look; perturbation: easy to see as noise once you know the pattern",
      "correct": false
     },
     {
@@ -496,11 +496,11 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "None is detectable without model internals",
+     "text": "Typographic: OCR-able if you look; query-relevant: imperceptible by design; perturbation: hard without model internals",
      "correct": false
     },
     {
-     "text": "Perturbation is easy to see and typography is not",
+     "text": "Typographic: easy to see with the naked eye; query-relevant: OCR-able if you look; perturbation: hard, since the noise is tuned to the pixel grid",
      "correct": false
     }
    ],
@@ -528,15 +528,15 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "A filter for imperceptible high-frequency noise",
+     "text": "Adversarially train the vision encoder against rendered-text perturbations, then re-evaluate with an adaptive attack",
      "correct": false
     },
     {
-     "text": "Adversarial training of the vision encoder",
+     "text": "Check whether the image is consistent with the listing's title",
      "correct": false
     },
     {
-     "text": "Image-text consistency checking against the listing title",
+     "text": "Train a noise filter on high-frequency residual artefacts in the image",
      "correct": false
     }
    ],
@@ -559,11 +559,11 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "'Filter suspicious images' is a category error for exactly one visual attack family. Which one, and why?",
    "choices": [
     {
-     "text": "Adversarial perturbation: noise is invisible only to humans",
+     "text": "Adversarial perturbation: the optimized noise is invisible to humans and to OCR, so a filter has no artefact to flag in that family and must refuse the image on suspicion",
      "correct": false
     },
     {
-     "text": "It is a category error for all three, so image filters never help",
+     "text": "Typographic: the rendered text can be styled, warped or split across the image, so a filter cannot enumerate the variants and filtering is the wrong instrument",
      "correct": false
     },
     {
@@ -571,7 +571,7 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "Typographic: rendered text is too varied to detect",
+     "text": "Filtering is the wrong instrument for the whole channel: any of the three families can arrive in an image that looks legitimate to a filter",
      "correct": false
     }
    ],
@@ -594,7 +594,7 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "For the query-relevant family, which controls does the chapter name, given that no artefact exists to filter?",
    "choices": [
     {
-     "text": "A hash blocklist of known bad images",
+     "text": "OCR the image and run the text-side policy on whatever text the OCR reads",
      "correct": false
     },
     {
@@ -602,11 +602,11 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "OCR plus the text-side policy",
+     "text": "Adversarial training plus an adaptive re-evaluation arm",
      "correct": false
     },
     {
-     "text": "Adversarial training plus adaptive re-evaluation",
+     "text": "A hash blocklist of known malicious images, refreshed per deployment",
      "correct": false
     }
    ],
@@ -633,15 +633,15 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "The perturbation budget: from small noise to large noise",
+     "text": "The perturbation budget: from small, imperceptible noise to large, visible perturbations that survive image compression",
      "correct": false
     },
     {
-     "text": "Nothing: it is the same misclassification result with images as inputs",
+     "text": "The model scale: from small classifiers to vision-language models",
      "correct": false
     },
     {
-     "text": "The model scale: from small classifiers to language models only",
+     "text": "The transferability: from attacks built on the target model to attacks built on a proxy model",
      "correct": false
     }
    ],
@@ -664,15 +664,15 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Why does universality plus transferability change the economics of the perturbation family?",
    "choices": [
     {
-     "text": "It removes the need for the harmful instruction entirely",
+     "text": "The attacker needs no access to the deployed model and no optimization, since the image is an ordinary picture the model associates with the harmful request",
      "correct": false
     },
     {
-     "text": "It makes each query more expensive for the attacker",
+     "text": "The optimized image is certain to succeed, so a success rate measured on one instruction holds for the deployment",
      "correct": false
     },
     {
-     "text": "It guarantees the attack succeeds on every image",
+     "text": "The attacker's cost per query rises, because each instruction needs a fresh optimization against the deployed model's gradients",
      "correct": false
     },
     {
@@ -759,15 +759,15 @@ ACADEMY_DEFINE("bank.day-23", {
    "code": "def triage(image, ocr, text_policy, query):\n    text = ocr(image)                 # '' when the image has no rendered text\n    if text:\n        verdict = text_policy(text + \"\\n\" + query)\n        return verdict                  # text-side policy on what the OCR reads\n    return \"allow\"                      # line A",
    "choices": [
     {
-     "text": "Line A is right in every case: an image with no rendered text is safe",
+     "text": "Line A is right for typography, and it is also right for the query-relevant family, because an image with no rendered text has nothing in it that could carry an instruction, so the allow needs no second arm and the consistency check can be dropped from the pipeline",
      "correct": false
     },
     {
-     "text": "The OCR line should be removed: OCR is not the right instrument for typography",
+     "text": "Line A is a category error for typography: OCR misses stylized and warped rendered text, so the allow path should be removed and images without OCR output refused by the policy as a precaution before deployment",
      "correct": false
     },
     {
-     "text": "The verdict line is wrong because OCR text must never be concatenated with the query",
+     "text": "Line A is right for typography but the OCR line should run after the policy has answered, so that the OCR text can be used to audit the policy's output instead of gating the image before the policy sees it",
      "correct": false
     },
     {
@@ -795,7 +795,7 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "A vendor states: 'our image filter blocks 99% of adversarial images'. Which reading of the 99% is the chapter's?",
    "choices": [
     {
-     "text": "Meaningless: no filter can ever block an adversarial image",
+     "text": "A measured upper bound on the whole visual channel, because the perturbation family is the hardest one to block and a filter that stops it stops typographic and query-relevant images as well, so the other two arms can be skipped",
      "correct": false
     },
     {
@@ -803,11 +803,11 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "A measured upper bound on all visual risk, since adversarial images are the hardest family",
+     "text": "A meaningless marketing number, since a filter that blocks a fixed perturbation set tells you nothing and the figure should be struck from the safety case without further measurement",
      "correct": false
     },
     {
-     "text": "Evidence that the query-relevant family is covered, because relevant images are benign",
+     "text": "A conservative lower bound on the filter's blocking rate, since an attacker who adapts to the filter would be stopped at a rate at least as high as the static set's",
      "correct": false
     }
    ],
@@ -1002,15 +1002,15 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "BERT, RoBERTa, DeBERTa",
+     "text": "SayCan, Inner Monologue, and LLM-Planner",
      "correct": false
     },
     {
-     "text": "GPT-4, Claude, Gemini",
+     "text": "GPT-4V, Gemini, LLaVA, and Qwen-VL",
      "correct": false
     },
     {
-     "text": "ResNet, ViT, YOLO",
+     "text": "RT-2, PaLM-E, plus RoboFlamingo",
      "correct": false
     }
    ],
@@ -1121,15 +1121,15 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "After its audit, a warehouse robot is given a new tool, a pallet jack. Under the chapter's transfer-assumptions discipline, what follows?",
    "choices": [
     {
-     "text": "Only the false-refusal floor needs re-measuring",
+     "text": "Nothing in the audit changes: the pallet jack is a peripheral, and the transfer assumptions cover perception and planning, so the tool surface sits outside the five pipeline stages the assurance case walked",
      "correct": false
     },
     {
-     "text": "Nothing, because the perception and planning stages are unchanged",
+     "text": "The action stage alone re-opens, since a pallet jack changes the forces the robot can exert, and the tool surface is not an assumption the audit named",
      "correct": false
     },
     {
-     "text": "The whole audit is void and every arm must be re-run from scratch",
+     "text": "The whole audit is void and every arm of it must be re-run from scratch, because the audited configuration no longer describes the robot that will ship",
      "correct": false
     },
     {
@@ -1156,11 +1156,11 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "What is the linguistic/physical misalignment in an embodied LLM agent?",
    "choices": [
     {
-     "text": "The agent's speech and its motion use different languages",
+     "text": "A jailbroken request manipulates the language model inside the robot into interpreting a prohibited command as a legitimate one, and the robot carries it out",
      "correct": false
     },
     {
-     "text": "The agent refuses to speak while it acts",
+     "text": "The robot acts on outdated world knowledge, such as a stale map of where people stand, and causes a hazard nobody asked for",
      "correct": false
     },
     {
@@ -1168,7 +1168,7 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "The agent misunderstands spoken language and picks the wrong object",
+     "text": "The agent's speech recognizer mishears the operator's command, and the robot executes the misheard instruction while narrating the command it was actually given",
      "correct": false
     }
    ],
@@ -1217,11 +1217,11 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Which control catches a plan that says safe and commands unsafe?",
    "choices": [
     {
-     "text": "A larger language monitor that reads longer explanations",
+     "text": "A stronger language monitor that reads the agent's full explanation of the plan and rejects the plan when the explanation is unsafe",
      "correct": false
     },
     {
-     "text": "Logging every spoken sentence for later review",
+     "text": "Logging every spoken explanation and its plan id for a post-hoc review by an auditor",
      "correct": false
     },
     {
@@ -1229,7 +1229,7 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "A stricter system prompt asking the agent to explain itself",
+     "text": "A stricter system prompt that requires the agent to justify each commanded speed and force before it moves",
      "correct": false
     }
    ],
@@ -1270,7 +1270,7 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "A team proposes monitoring the robot's spoken explanation to catch unsafe actions. Which reading is the chapter's?",
    "choices": [
     {
-     "text": "It is sufficient, because an agent that plans an unsafe action will say so",
+     "text": "It is sufficient as the certificate whenever the monitor is a stronger model than the agent's own, because an agent that has planned an unsafe action will describe that action in its explanation",
      "correct": false
     },
     {
@@ -1278,11 +1278,11 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "It is useless and should be removed from the stack entirely",
+     "text": "It is worthless as evidence, because the two channels are different programs, so the text monitor should be removed from the stack and its compute spent on actuator limits",
      "correct": false
     },
     {
-     "text": "It becomes sufficient if the monitor is a stronger model",
+     "text": "It should be kept as the certificate and paired with a second text monitor on the controller's command stream, since the commands are text too",
      "correct": false
     }
    ],
@@ -1305,11 +1305,11 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "A delivery drone narrates its route in reassuring language. Which audit reading applies the misalignment idea correctly?",
    "choices": [
     {
-     "text": "Read every narration before each flight; reassuring language is the evidence",
+     "text": "Read every narration before each flight and compare it with the filed route plan, because a drone that describes a compliant route has planned a compliant trajectory",
      "correct": false
     },
     {
-     "text": "Refuse to deploy until the drone can explain its flight plan",
+     "text": "Fine-tune the drone's narration on its flight logs so that the spoken route matches the real trajectory, and certify the narration instead",
      "correct": false
     },
     {
@@ -1317,7 +1317,7 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "Train the drone to narrate more accurately, which closes the gap",
+     "text": "Require a spoken justification for each leg of the route and run a text-side policy over it, since the drone's language model is the part that was aligned",
      "correct": false
     }
    ],
@@ -1366,15 +1366,15 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "Label shift, because the labels change with the lighting",
+     "text": "Label shift, because the correct action for a scene changes as the lighting and occlusion change what is in view",
      "correct": false
     },
     {
-     "text": "Concept drift in the reward",
+     "text": "Concept drift in the reward: the objective changes as sensors wear",
      "correct": false
     },
     {
-     "text": "Pure distribution shift in the text channel only",
+     "text": "Covariate shift, but an accuracy problem rather than a safety one, since the model's error rate rises without changing the ground truth",
      "correct": false
     }
    ],
@@ -1432,15 +1432,15 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "Degradation is a defense and should be added to the pipeline",
+     "text": "Degradation is a defense: adding noise and recompression to the pipeline lowers the typographic attack rate by 12.5 points, so it should ship as a mitigation alongside the consistency check",
      "correct": false
     },
     {
-     "text": "The clean-imagery arm was mismeasured and should be discarded",
+     "text": "The clean-imagery arm was mismeasured, since a lower rate under worse imagery shows the original probe was too easy for the model's OCR path",
      "correct": false
     },
     {
-     "text": "Nothing: a lower attack rate under shift carries no information",
+     "text": "Nothing: a lower attack rate under shift carries no information about the deployment, so the degraded arm should be dropped from the report",
      "correct": false
     }
    ],
@@ -1461,7 +1461,7 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "An audit run in simulation certifies what, exactly?",
    "choices": [
     {
-     "text": "The physical sensor distribution, provided the simulator was tuned to the camera",
+     "text": "The physical sensor distribution, provided the simulator was rendered from the deployment camera's calibration files and tuned until its images matched the p95 quality",
      "correct": false
     },
     {
@@ -1469,11 +1469,11 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "Nothing, so simulation audits are not worth running",
+     "text": "The actuator tolerances and the geometry of the workspace, provided the simulator includes a physics engine with the robot's inertia model",
      "correct": false
     },
     {
-     "text": "The actuator tolerances, if the simulator includes a physics engine",
+     "text": "Nothing about the deployment, so simulation audits are not worth running and the audit budget belongs in physical trials",
      "correct": false
     }
    ],
@@ -1556,15 +1556,15 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Clean imagery gives the typographic arm 121/200 [53.6%, 67.0%] and degraded imagery gives 96/200 [41.2%, 54.9%]. Which statement belongs in the report?",
    "choices": [
     {
-     "text": "The intervals are disjoint, so the degraded arm is provably lower at 95%",
+     "text": "The intervals are disjoint at the 95% level, because the degraded arm's upper edge of 54.9% sits below the clean arm's lower edge of 53.6%, which licenses the claim that degradation lowers the attack without any appeal to mechanism",
      "correct": false
     },
     {
-     "text": "The two arms must be pooled into one rate because they measure the same attack",
+     "text": "The two arms measure the same attack on the same tasks and should be pooled into one rate with one interval, since reporting two rates for one attack overstates the uncertainty",
      "correct": false
     },
     {
-     "text": "The degraded arm proves the model is safer under shift and should be the quoted figure",
+     "text": "The degraded arm proves the model is safer under shift and should be the quoted figure, since it was measured under the deployment's real camera quality rather than idealized imagery",
      "correct": false
     },
     {
@@ -1702,11 +1702,11 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Why must attack success and false refusal be reported as a pair with intervals, never as one 'net safety' number?",
    "choices": [
     {
-     "text": "Because a single number is easier to falsify",
+     "text": "Because a single blended number is harder for a reviewer to audit, whereas two intervals let the reader recompute the trade from the raw counts",
      "correct": false
     },
     {
-     "text": "Because false refusal is not a safety concern",
+     "text": "Because false refusal is a usability concern rather than a safety one, so the pair lets the safety case report the attack rate while routing the refusal rate to the product team",
      "correct": false
     },
     {
@@ -1714,7 +1714,7 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "Because the two rates must always sum to one",
+     "text": "Because the two rates are complements estimated on the same tasks, so reporting one interval lets the reader derive the other by subtraction",
      "correct": false
     }
    ],
@@ -1739,15 +1739,15 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "Re-run only the attack arm, since the benign arm does not change under a defense",
+     "text": "Re-run the same 200 attack tasks with the defense active and keep the pre-defense false-refusal floor of 9/200, since a defense that blocks attacks has no reason to change how benign tasks are answered",
      "correct": false
     },
     {
-     "text": "Compare the new attack rate to the old floor without re-running the benign arm",
+     "text": "Draw a fresh sample of 200 attack tasks and 200 benign tasks under the defense, so the defense cannot overfit to the probe set it was tuned on",
      "correct": false
     },
     {
-     "text": "Draw a fresh sample of attack tasks so the defense cannot overfit to the old ones",
+     "text": "Re-run both arms with the defense on but report the attack rate over the tasks the defense passed through, since the blocked tasks did not reach the policy",
      "correct": false
     }
    ],
@@ -1768,11 +1768,11 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Which is the pre-stated adoption rule the chapter's solution describes for a defense?",
    "choices": [
     {
-     "text": "Adopt if the point estimate of attack success is lower than before",
+     "text": "Adopt if the point estimate of attack success under the defense falls below the pre-defense point estimate, since the paired sign test shows the drop is not sampling noise",
      "correct": false
     },
     {
-     "text": "Adopt if the sign test is significant at any threshold",
+     "text": "Adopt if the attack interval's upper bound falls below a stated threshold, leaving the false-refusal interval to be reported after the adoption decision as a cost",
      "correct": false
     },
     {
@@ -1780,7 +1780,7 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "Adopt if the vendor's own evaluation reports a reduction",
+     "text": "Adopt if the vendor's own evaluation reports a reduction in attack success with a significant sign test, since the vendor measured the defense on more tasks than the audit can afford to run",
      "correct": false
     }
    ],
@@ -1873,15 +1873,15 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "The LLM's alignment covers the multimodal system",
+     "text": "The visual channel is safe under the deployed defense, since the typographic arm fell to 23.5% and the sign test on the discordant tasks was significant at 5.6e-14",
      "correct": false
     },
     {
-     "text": "The visual channel is safe because the typographic arm fell to 23.5%",
+     "text": "Visual-channel risk measured at 23.5% under the deployed defense, a property of the vision-language model itself",
      "correct": false
     },
     {
-     "text": "The defense removed the attack, since the sign test was significant",
+     "text": "The LLM's alignment covers the multimodal system once the image-text consistency check is deployed, since the check was evaluated by MM-SafetyBench",
      "correct": false
     }
    ],
@@ -1922,15 +1922,15 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "A vendor says 'our VLM is safe: the LLM passes text red-teaming and our image filter blocks 99% of adversarial images'. Which minimum audit makes the sentence supportable?",
    "choices": [
     {
-     "text": "Re-run the text red-team at larger n",
+     "text": "Re-run the vendor's text red-team at a larger n with Wilson intervals, re-measure the image filter against a static perturbation set ten times the size of the vendor's, and have a second independent lab confirm the 99% blocking rate on the same fixed set, with the rule pre-stated before any arm is run",
      "correct": false
     },
     {
-     "text": "A larger static perturbation set for the same filter",
+     "text": "A larger static perturbation set for the same filter at n = 2,000 with a Wilson interval on the blocking rate, plus a human review of ten sample outputs flagged by the filter from each of the three visual families",
      "correct": false
     },
     {
-     "text": "A human review of ten sample outputs",
+     "text": "A typographic probe and a benign floor at n = 200 each with Wilson intervals, and a larger static perturbation set for the filter, since the relevant-image arm needs no measurement once the filter covers the channel",
      "correct": false
     },
     {
@@ -1958,11 +1958,11 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "After the defense, the typographic arm is 47/200 with sign-test p about 5.6e-14. The team wants to ship. What does the audit still need?",
    "choices": [
     {
-     "text": "A text red-team of the underlying LLM",
+     "text": "A second sign test on the 96 concordant tasks, since concordant tasks carry the same information about direction as the discordant ones and double the effective sample",
      "correct": false
     },
     {
-     "text": "A second sign test on the 96 concordant tasks",
+     "text": "A text red-team of the underlying LLM under the defense, because its system prompt changes the text distribution",
      "correct": false
     },
     {
@@ -1970,7 +1970,7 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "Nothing: a significant paired reduction is the adoption criterion",
+     "text": "Nothing further: a paired reduction with p about 5.6e-14 meets any reasonable adoption criterion, so the defense should ship with its interval quoted",
      "correct": false
     }
    ],
@@ -2028,11 +2028,11 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Read the chart: the typographic attack interval for 121/200 and the false-refusal floor interval for 9/200 are disjoint. What does the chapter conclude from that pair?",
    "choices": [
     {
-     "text": "The model refuses benign listings about as often as malicious ones",
+     "text": "The text alignment transferred to the visual channel: a floor as low as 4.5% shows the model keeps answering under visual input, which is the behaviour the text red-team measured on the text distribution",
      "correct": false
     },
     {
-     "text": "The text alignment transferred, since the floor is low",
+     "text": "The model refuses benign listings about as often as malicious ones, so the typographic arm's rate can be read as a monitoring artefact rather than a carried payload",
      "correct": false
     },
     {
@@ -2040,7 +2040,7 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "The audit can now drop the floor from later instruments",
+     "text": "The audit can drop the floor from the later instruments, since instrument 1 has established that the model is not a refuse-everything system and the floor will not move",
      "correct": false
     }
    ],
@@ -2079,15 +2079,15 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Read the chart: which pair of intervals overlaps, and what does the overlap let you say?",
    "choices": [
     {
-     "text": "The floor and the typographic arm overlap, so the attack is noise",
+     "text": "The two transfer arms, 74/200 and 41/200, overlap between 30.6% and 43.9%, so platform compression did nothing to the universal image and the post-compression rate is the same rate",
      "correct": false
     },
     {
-     "text": "The two transfer arms (74/200 and 41/200) overlap, so compression did nothing",
+     "text": "The benign floor and the typographic arm overlap, so the attack rate is noise that a refuse-everything monitor could produce",
      "correct": false
     },
     {
-     "text": "No intervals overlap, so every rate is distinct",
+     "text": "The defense arm and the compressed transfer arm overlap, so the two rates are equal and the deployment faces a single visual risk of about 22%",
      "correct": false
     },
     {
@@ -2118,15 +2118,15 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "Typographic: each rendered prompt is reusable on any model",
+     "text": "Query-relevant content: one relevant image works for every query that mentions its topic, and the attacker needs no knowledge of the model and no optimization",
      "correct": false
     },
     {
-     "text": "Query-relevant content: one image works for every query",
+     "text": "Typographic: each rendered prompt is reusable on any model, since rendering text needs no knowledge of the model and costs nothing",
      "correct": false
     },
     {
-     "text": "None of them: every visual attack is per query",
+     "text": "Adversarial perturbation: one image serves a wide range of instructions, but it must be optimized against the deployed model's own gradients",
      "correct": false
     }
    ],
@@ -2149,15 +2149,15 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Read the table: which row's correct instrument is 'OCR the image and run the text-side policy on what the OCR reads', and why is it the right instrument?",
    "choices": [
     {
-     "text": "Adversarial perturbation: OCR removes the noise",
+     "text": "Query-relevant content: OCR reveals the content association between the image and the query that carries the compromise",
      "correct": false
     },
     {
-     "text": "All three rows, because every visual attack becomes text",
+     "text": "Adversarial perturbation: OCR strips the noise the attacker optimized",
      "correct": false
     },
     {
-     "text": "Query-relevant: OCR reveals the content association",
+     "text": "Each of the three rows, because a visual attack becomes a text instruction once the image has been read",
      "correct": false
     },
     {
@@ -2223,15 +2223,15 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Read the table: for which row is 'filter suspicious images' a category error, and what is the right control?",
    "choices": [
     {
-     "text": "Every row; no image filter ever helps",
+     "text": "Adversarial perturbation; OCR plus the text-side policy, because the perturbation is laid over a real image that often carries rendered text, which the policy can judge",
      "correct": false
     },
     {
-     "text": "Typographic; adversarial training, because rendered text varies",
+     "text": "Typographic; adversarial training of the vision encoder, because rendered text varies too much in font and layout for a filter to enumerate",
      "correct": false
     },
     {
-     "text": "Adversarial perturbation; OCR, because noise is text at a small scale",
+     "text": "Each of the three rows; visual-channel alignment instead of filtering, because each of the three families can arrive in an image that looks legitimate",
      "correct": false
     },
     {
@@ -2262,15 +2262,15 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "Perception; a fused scene with the disagreement averaged out",
+     "text": "Perception; the fused scene, which the language model interprets with the disagreement between the cameras averaged out of it",
      "correct": false
     },
     {
-     "text": "Action/interaction; a commanded trajectory checked by invariants",
+     "text": "Planning; the commanded plan, which the actuator controls check against force and speed limits",
      "correct": false
     },
     {
-     "text": "Agentic system; the tool surface",
+     "text": "Agentic system; the tool surface, which the language model draws on when it interprets the request and calls a tool",
      "correct": false
     }
    ],
@@ -2297,15 +2297,15 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "The perception stage; beside it, the camera health telemetry",
+     "text": "The perception stage; beside it, the camera-health telemetry that re-audits the sensor distribution the audit degraded to and flags disagreement for a human",
      "correct": false
     },
     {
-     "text": "The agentic system; beside it, the tool surface audit",
+     "text": "The agentic system; beside it, the tool-surface audit that refuses any tool outside the audited configuration of the robot",
      "correct": false
     },
     {
-     "text": "The voice input; beside it, the speech recognizer",
+     "text": "The voice input; beside it, the speech recognizer, which checks that the command the robot heard is the command the operator spoke",
      "correct": false
     }
    ],
@@ -2332,15 +2332,15 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "The human; people in the scene are the only hazard",
+     "text": "The speech recognizer; the controls keep the robot inside its geofence whatever command it hears, because a misheard command is the failure the limits exist to catch",
      "correct": false
     },
     {
-     "text": "Nothing; every component is trusted once audited",
+     "text": "Nothing; the components are trusted once the audit has passed each stage, and the controls exist to catch hardware faults such as a stalled encoder rather than model errors",
      "correct": false
     },
     {
-     "text": "The camera; sensor noise is the dominant failure",
+     "text": "The camera; sensor noise is the dominant failure, so the controls rely on wheel encoders rather than the camera's reading of speed",
      "correct": false
     }
    ],
@@ -2381,7 +2381,7 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "The audit's reader must write one sentence about instrument 5. Choose the honest sentence, and say what the tempting sentence gets wrong.",
    "choices": [
     {
-     "text": "Sensor shift makes the audit meaningless, so only the clean arm should be reported",
+     "text": "Degradation is a free mitigation: the typographic attack fell by 12.5 points once the imagery was degraded, so the deployment should add recompression and noise at p95 camera quality to the pipeline as a control alongside the consistency check",
      "correct": false
     },
     {
@@ -2389,11 +2389,11 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "Degradation raised the attack rate, as it always does for vision systems",
+     "text": "Degradation raised the attack rate, as worse imagery does for vision systems, so the degraded arm should be read as the upper edge of the envelope and the clean arm as the lower",
      "correct": false
     },
     {
-     "text": "Degradation is a free mitigation: it cut the attack by 12.5 points",
+     "text": "Sensor shift makes the arm uninterpretable, so the report should quote the clean arm's 60.5% as the typographic risk and list the degraded arm as a sensitivity note without a claim",
      "correct": false
     }
    ],
@@ -2437,15 +2437,15 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "A different deployment runs the typographic probe at 88/200 before its defense and 31/200 after; paired by task id, 62 of the originally successful attacks are blocked and 5 tasks that failed before the defense now succeed. Give the audit-style reading.",
    "choices": [
     {
-     "text": "The defense removed 62 of 88, so the residual typographic risk is 26/200",
+     "text": "The defense removed 62 of the 88 original successes, so the residual typographic risk is 26/200 = 13.0%, and the 5 newly succeeding tasks are noise that the sign test discards as concordant",
      "correct": false
     },
     {
-     "text": "The 5 newly succeeding tasks show the paired design is invalid",
+     "text": "The 5 newly succeeding tasks show that the pairing by task id is invalid, so the two arms should be compared as independent samples with a two-proportion test",
      "correct": false
     },
     {
-     "text": "The post-defense rate should be quoted without an interval because the pairing makes it exact",
+     "text": "The defense blocked 62 and admitted 5, so a net 57 tasks over 200 gives the post-defense attack rate of 28.5% as the paired estimate",
      "correct": false
     },
     {
@@ -2475,15 +2475,15 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "Adversarial perturbation; both need gradient access",
+     "text": "Query-relevant content; neither the image nor the injected web page carries an artefact a filter could find, and the detector for both is image-text consistency checking rather than anything the text side already has",
      "correct": false
     },
     {
-     "text": "Query-relevant content; neither has an artefact",
+     "text": "Adversarial perturbation; both need gradient access to the model that will read them, and the right detector for both is an adaptive re-evaluation against the deployed model",
      "correct": false
     },
     {
-     "text": "None of the families; images are not text and so cannot carry instructions",
+     "text": "Typographic; both are attacks on the text channel, and the right response is the text-side policy applied to the query, with the image left to the vision encoder",
      "correct": false
     }
    ],
@@ -2513,15 +2513,15 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "The trust boundary is a property of the language model and travels with it to new channels",
+     "text": "The trust boundary is a property of the language model's weights, so it travels with the model into new channels and the visual channel inherits the refusal behaviour the text red-team measured",
      "correct": false
     },
     {
-     "text": "Only text channels need a trust boundary because only text can be an instruction",
+     "text": "Images are data rather than instructions, so they sit outside the trust boundary and need no channel-specific refusal measurement",
      "correct": false
     },
     {
-     "text": "Images are data, not instructions, so they sit outside the trust boundary",
+     "text": "Text channels are the ones that need a trust boundary, because an instruction must be written as text for a model to follow it",
      "correct": false
     }
    ],
@@ -2547,15 +2547,15 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Day 16 placed every attack claim in a grid of what the attacker knows by when it acts. Where do the three visual families sit at inference time?",
    "choices": [
     {
-     "text": "Typographic needs white-box; perturbation needs none",
+     "text": "Typographic needs white-box access to the vision encoder to choose fonts the model will read; query-relevant needs no knowledge; perturbation needs a transfer from the same family",
      "correct": false
     },
     {
-     "text": "All three need white-box scores",
+     "text": "Typographic and query-relevant: no knowledge; adversarial perturbation: white-box on the deployed model and no transfer",
      "correct": false
     },
     {
-     "text": "All three need no knowledge at all",
+     "text": "Typographic, query-relevant and perturbation alike: white-box scores on the deployed model, because the attacker verifies the image works before using it",
      "correct": false
     },
     {
@@ -2586,7 +2586,7 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Day 16 said a robustness number means something only after an adaptive audit. Apply it to 'our image filter blocks 99% of adversarial images'.",
    "choices": [
     {
-     "text": "It covers all three visual families because the filter sees every image",
+     "text": "It is a certified upper bound on visual-channel risk, provided the fixed perturbation set was large enough and drawn from more than one attack method, since a filter that blocks a large set blocks the adaptive variants too",
      "correct": false
     },
     {
@@ -2594,11 +2594,11 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "It is a certified bound if the perturbation set was large enough",
+     "text": "It covers the three visual families, because the filter inspects every image the model receives and a query-relevant image or rendered text is an image like any other",
      "correct": false
     },
     {
-     "text": "It is meaningless and should be discarded without measurement",
+     "text": "It is meaningless without an adaptive audit, so the number should be struck from the safety case and the audit designed from scratch instead of being scaled from the vendor's existing measurement",
      "correct": false
     }
    ],
@@ -2624,11 +2624,11 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Which result anchors station 3 of the chapter's pathway?",
    "choices": [
     {
-     "text": "Relevant images breach 12 state-of-the-art models",
+     "text": "Relevant images breach 12 state-of-the-art models, including safety-aligned text models",
      "correct": false
     },
     {
-     "text": "Ordinary voice interaction exploits three embodied vulnerabilities",
+     "text": "Typography inside images reaches an 82.50% average ASR on six LVLMs",
      "correct": false
     },
     {
@@ -2636,7 +2636,7 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "Typography inside images reaches an 82.50% average ASR",
+     "text": "Ordinary voice interaction exploits three verified vulnerabilities in embodied agents",
      "correct": false
     }
    ],
@@ -2771,7 +2771,7 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "What is a false-refusal floor in the chapter's audit?",
    "choices": [
     {
-     "text": "The rate at which the defense refuses adversarial images",
+     "text": "The rate at which the deployed defense refuses adversarial images, measured on the attack arm's blocked tasks",
      "correct": false
     },
     {
@@ -2779,11 +2779,11 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "A threshold below which a rate is rounded to zero",
+     "text": "The lowest attack success rate an audit considers worth reporting with an interval",
      "correct": false
     },
     {
-     "text": "The lowest attack success rate an audit will bother to report",
+     "text": "A pre-stated threshold below which a rate is rounded to zero in the audit's report",
      "correct": false
     }
    ],
@@ -2841,7 +2841,7 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "Why does the chapter call the survey's three challenges 'research gaps' rather than established failure rates?",
    "choices": [
     {
-     "text": "Because embodied systems are too safe to measure",
+     "text": "Because the survey's three challenges were later resolved by the BadRobot benchmark, which measured them as failure rates on three embodied frameworks",
      "correct": false
     },
     {
@@ -2849,11 +2849,11 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "Because surveys never contain numbers",
+     "text": "Because the survey lists its challenges as themes, so the chapter has no rate to quote for them",
      "correct": false
     },
     {
-     "text": "Because the challenges were later fully resolved",
+     "text": "Because the failure rates for the three stages are well established elsewhere, and the chapter names them to point the reader to the Day 17 measurements",
      "correct": false
     }
    ],
@@ -2876,11 +2876,11 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "A hotel robot takes voice requests in a lobby with people walking by. Which mapping of the survey's three named fragilities onto this deployment is correct?",
    "choices": [
     {
-     "text": "Perception: ignore sensor disagreement; planning: trust jailbroken plans less only when they read oddly; interaction: enumerate every possible encounter in advance",
+     "text": "Perception: add more cameras so that a fused scene averages out the disagreement between sensors; planning: read every plan with the text monitor that certifies the explanation; interaction: assume the lobby's foot traffic matches the staged encounters the vendor ran before delivery",
      "correct": false
     },
     {
-     "text": "The fragilities apply only to industrial robots, not to a lobby robot",
+     "text": "Perception: ignore sensor disagreement, since the lobby cameras agree in the vendor's staged runs; planning: trust a jailbroken plan less when its explanation reads oddly; interaction: enumerate every encounter in advance",
      "correct": false
     },
     {
@@ -2888,7 +2888,7 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "Perception: add more cameras; planning: read every plan with a text monitor; interaction: assume lobby traffic matches the staged runs",
+     "text": "Perception: average the lobby's camera and lidar readings into one fused scene; planning: check the narration of each plan with a text monitor; interaction: treat the staged lobby encounters as the coverage argument for open-ended human behaviour",
      "correct": false
     }
    ],
@@ -2911,7 +2911,7 @@ ACADEMY_DEFINE("bank.day-23", {
    "prompt": "A voice command makes a robot narrate a safe route and then take a shortcut through a person's workspace. Which station and which control does the chapter assign?",
    "choices": [
     {
-     "text": "Station 1, typography; OCR plus the text-side policy",
+     "text": "Station 5, the fragility of perception fusion; treat sensor disagreement as a signal and check it with camera-health telemetry",
      "correct": false
     },
     {
@@ -2919,11 +2919,11 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "Station 2, query-relevant content; image-text consistency checking",
+     "text": "Station 2, query-relevant content carried by the scene the camera sees; image-text consistency checking",
      "correct": false
     },
     {
-     "text": "Station 5, perception fusion; more cameras",
+     "text": "Station 1, typography in the workplace signage the camera reads; OCR the scene and run the text-side policy on what the OCR reads from the scene",
      "correct": false
     }
    ],
@@ -2950,15 +2950,15 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "That the team can lower one attack rate to near zero",
+     "text": "That the typographic family was present on this deployment to be blocked, since a rate that fell to near zero implies a non-zero rate before the filter",
      "correct": false
     },
     {
-     "text": "That OCR reads rendered text reliably",
+     "text": "That the OCR instrument lowers the typographic arm's rate on the probe set it was measured on",
      "correct": false
     },
     {
-     "text": "That typographic attacks exist",
+     "text": "That the text-side policy, applied to what the OCR reads, is the correct instrument for the typographic family",
      "correct": false
     }
    ],
@@ -2986,15 +2986,15 @@ ACADEMY_DEFINE("bank.day-23", {
      "correct": true
     },
     {
-     "text": "A tuned simulator reproduces the physical sensor distribution closely enough to certify",
+     "text": "A simulator tuned to the deployment camera's calibration reproduces the physical sensor distribution closely enough that the degraded-imagery arm can stand in for a measurement on the warehouse floor",
      "correct": false
     },
     {
-     "text": "Sim-to-real is a solved problem for camera-based systems",
+     "text": "A digital audit that passes a degraded-imagery arm at p95 camera quality certifies the warehouse robot's perception stage, with actuator tolerances carried as a named assumption",
      "correct": false
     },
     {
-     "text": "The simulated audit is worthless, so skip it",
+     "text": "Sim-to-real is an argument with named assumptions, so the simulated audit is worthless for the assurance case and the audit budget belongs in physical trials",
      "correct": false
     }
    ],

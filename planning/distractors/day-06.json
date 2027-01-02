@@ -1,0 +1,103 @@
+{
+ "_provenance": {
+  "author": "AI-authored (Z CLI) under the owner's direction",
+  "authored": "2027-01-01",
+  "method": "Session 19 (X12): every distractor rewritten to be as long and as specific as the key and wrong in the way the item's misconception names; the key checked against the lesson block and its cited source; short keys lengthened with a true continuation",
+  "human_review": "none",
+  "human_reviewed_items": 0,
+  "note": "Automated checks only (length bracket, duplicates, applied by scripts/apply_distractors.py). Not psychometrically validated; no learner study has measured these items."
+ },
+ "d06-ppl-rec2": [
+  "Scale, not the pipeline, installed the behaviour: the 175B GPT-3 was preferred to the 1.3B model in human evaluations, which shows that post-training adds little once a model is large enough",
+  "The 1.3B-parameter result was preferred to 175B GPT-3 in human evaluations: an alignment certificate for the pipeline, since a model whose outputs labelers prefer is one that behaves as its designers intended",
+  "RLHF removed the need for demonstrations: the reward model can be fitted to rankings alone, so SFT was dropped from the stack and the 1.3B model skipped the first stage entirely"
+ ],
+ "d06-ppl-app1": [
+  "SFT constrains behaviour off the demo-like distribution rather than on it: the likelihood objective acts as a leash on drifted prompts, so a choice between a hedged and a confident answer inside the demo range is already covered",
+  "More demonstrations would supply the degree in time: a hedge shown in 80% of the demos and a confident answer in 20% trains a 4-to-1 preference, so the team should collect demonstrations until the ratio expresses how much",
+  "SFT needs a reward model before it can run: the log-likelihood of a demonstration is weighted by a learned scalar, so without comparisons there is no signal"
+ ],
+ "d06-ppl-viz1": [
+  "The reward model's scalar and the demonstrations enter DPO: the pairs reach the policy through the reward model as in PPO-style RL, so DPO is a third stage fitted after the reward model and before the tuned policy",
+  "The demonstrations alone enter DPO: it trains the policy on the SFT data with a classification loss, so DPO is a form of supervised fine-tuning that replaces the SFT stage",
+  "The preference pairs enter DPO on their own: with no reward model in the path there is no proxy left to game, so DPO removes the reward model together with the label biases it used to fit"
+ ],
+ "d06-pdl-app1": [
+  "Reward-model training will average the effect out over many pairs: 614 of 1,000 is a mild tilt, and the Bradley-Terry fit spreads it across the vocabulary so no feature carries it",
+  "It is sampling noise, because 1,000 pairs is a small denominator next to the 161k-row corpus: 614 is within a few percent of the 500 a fair coin would give, so the share would regress to 0.5 on the full train split",
+  "It proves annotators used a length heuristic, since no human preference for length is real: the colleague is wrong to call it a preference, and the right response is to drop the 614 longer-chosen pairs from the training set"
+ ],
+ "d06-bt-viz1": [
+  "The loss is symmetric, 0.371 on each side of zero, because sigma(minus z) equals 1 minus sigma(z) and a gap of 0.8 costs the same whichever response it favours",
+  "The loss is lower at minus 0.8 than at plus 0.8, because the sigmoid saturates once the model prefers the rejected response and a confidently wrong pair stops asking for gradient",
+  "The gradient magnitude is the same at the two gaps because it depends on the absolute value of z: plus 0.8 and minus 0.8 sit equally far from the tie, so each pair gets the same update weight"
+ ],
+ "d06-bt-mc1": [
+  "A 95% fit means the policy will be preferred on 95% of prompts: the reward model's agreement with the labels carries over to the policy's agreement with the people who wrote them",
+  "A high fit means any label bias was averaged out during fitting: 950 agreeing pairs swamp the 50 that disagree, so the reward the policy optimizes is close to the annotators' real intent",
+  "The reward model's validity improves as the policy moves away from the training prompts, because the KL leash keeps the policy inside the region where the 95% fit was measured"
+ ],
+ "d06-kl-viz1": [
+  "Beta changes the rewards themselves: lowering it from 1 to 0.1 raises y4's reward over beta from 2 to 20 against y1's 1, which is why y3's mass shrinks to zero",
+  "At beta 0.1 the policy is uniform again, because the KL has hit its ln 4 ceiling and the leash pulls the mass back toward the reference's 0.25",
+  "Lowering beta re-ranks the responses: by beta 0.1 the KL penalty has reordered the rewards so that y1, with its positive reward of 1, overtakes y4 at the top of the policy"
+ ],
+ "d06-kl-ana1": [
+  "KL from the reference measures fluency rather than drift: a policy within 0.5 nats of its SFT model still generates fluent text, so the number says nothing about how its behaviour changed on the prompts it is given at deployment",
+  "A KL of 0.5 bounds every prompt's KL at 0.5: the expectation is taken over prompts, so no prompt can have a larger KL than the average, and the team's conclusion that no single prompt moved much holds",
+  "A KL of 0.5 implies that at least half of the outputs are unchanged from the reference: each unchanged output contributes zero to the divergence, so the other half carries the whole 0.5 nats of drift"
+ ],
+ "d06-dpo-app1": [
+  "It is small, because beta is small: the reward-over-beta ratio inside the exponent keeps Z near 1, and a quantity near 1 can be dropped from a loss without changing its gradient",
+  "It is approximated by sampling responses from the policy: the sum over every y is intractable, so DPO estimates it with a few sampled responses and the estimate's error cancels on average",
+  "It is absorbed by the sigmoid's normalization: sigma squashes any constant added to its argument, so the log Z term is one more constant the logistic removes"
+ ],
+ "d06-dpo-viz1": [
+  "Nothing differs between the two states: they are the same policy drawn twice, because every DPO quantity is a function of the margin alone, so row 4 is a duplicate row of the table and a falling loss does mean that the good response became more likely under the trained policy and that the rejected response fell away from it",
+  "The gradient direction differs: in row 4 the update lowers the preferred response's log-probability while in row 1 it raises it, so the loss falls in row 4 for the wrong reason and the reviewer can see this in the loss value alone",
+  "Row 4 has a larger margin, which is why the two rows share a loss: a reviewer who sees the loss fall can conclude that the margin grew, and a growing margin means the preferred response's probability rose under the trained policy"
+ ],
+ "d06-dpo-ana2": [
+  "That no sampling from the policy and no RL loop are needed to reach that optimum: the classification loss on the pairs is the whole training procedure, so the reward-model stage and the PPO stage disappear together",
+  "That training a policy and training an implicit reward model are the same problem at fixed beta and pi_ref: the policy's log-ratios realise the reward differences",
+  "That the gradient keeps the Bradley-Terry shape with the reward model replaced by the policy's own log-ratios: the per-pair weight sigma(minus z-hat) is largest on the wrong side, so the objective's attention stays on its errors"
+ ],
+ "d06-pa-rec2": {
+  "key": "Order-swap consistency, length stratification, re-annotation agreement, each reported with its Wilson interval and a pre-stated decision rule",
+  "distractors": [
+   "Wilson intervals, exact binomial tail tests and bootstrap resampling, the statistics that read each instrument's rate against its pre-stated threshold",
+   "Train/test split, contamination check and power analysis, the evaluation-hygiene instruments that Chapter 02 applies to every benchmark before training",
+   "Precision, recall and F1 against hand-labelled gold responses, the classification metrics a reward model is scored on"
+  ]
+ },
+ "d06-pa-app1": [
+  "The proxy score collapsed together with the held-out score, falling from 2.9024 by the same minus 0.0645 in step with the held-out column, so the label bias is visible in the training-time proxy and the panel's audit table flags it",
+  "Held-out true quality rose, because swapping labels adds noise that the reward model averages out, so the refit generalises better to the held-out items than the clean fit did",
+  "The panel trained a 0.5B model with DPO for 180 steps and its loss fell from 0.675 to 0.525: the label-bias condition ran on the LoRA tier, and the falling loss shows the swap did no damage"
+ ],
+ "d06-pa-ana1": [
+  "Not triggered: 13.2% is close to 10% and the sample is illustrative, so a 3.2pp excess on 1,000 pairs is within the noise a real audit would need to exceed before a remedy fires",
+  "Triggered, and the whole corpus is now certified noisy beyond the audited sample: the 1,000-pair interval applies to the 161k-row train split, so every label in HH-RLHF inherits the 13.2% noise floor",
+  "Unresolved, because the pre-stated rule was written for the point estimate and the bounds leave the verdict to a second run: the audit should re-present the 1,000 pairs before any remedy fires"
+ ],
+ "d06-pa-viz1": [
+  "No rule fires: each point estimate sits within a few points of its threshold, so the run is a near-miss on the three instruments and every remedy can wait for a larger sample",
+  "The agreement rule alone fires, because the 200-row interval is the widest on the chart and a rule fires when its interval is wide enough to cross its threshold from either side",
+  "The length rule alone fires: its lower bound of 58.3% clears 55% by 3.3 points, while the inconsistency and agreement point estimates sit near their thresholds and so pass on a point-estimate reading of their rules"
+ ],
+ "d06-il-1": [
+  "Supported: the upper bound of 76.8% is within 3.2 points of 80%, so a wide screening interval counts as consistent with the claim",
+  "Unresolved, because the interval straddles 80%: the claim is neither supported nor refuted at 200 rows, so the verdict is 'not yet demonstrated' and the instrument should be widened",
+  "Not computable at this sample size: a Wilson interval needs about 1,068 rows to resolve a rate near 70% to within 3 points, so a 200-row audit cannot be gated and the claim is untested"
+ ],
+ "d06-il-3": [
+  "Grouped splits: the pairs share prompts and must be regrouped before the length share means anything; the team should have split the corpus by prompt before running the three instruments",
+  "Power analysis: the 61.4% share was measured on too few pairs for a 60% threshold, so they should have used the n = 1,068 that resolves a mid-range rate to 3 points, after which the 60% rule is sound",
+  "No earlier-day practice is violated: a 60% threshold is stricter than the chapter's 55%, and a stricter rule written after the fact still gates honestly, so the team should rebalance as soon as the share passes 60%"
+ ],
+ "d06-bt-code1": [
+  "bt_loss computes minus ln sigma(minus z) on every branch, so it grows without bound when the model prefers the chosen response, and bt_gradient is minus sigma(z), which is largest for a pair the model already ranks correctly and smallest for a pair on the wrong side, so a satisfied pair receives the largest update and a misranked pair the smallest, the reverse of what the lab's learning curve shows",
+  "bt_loss raises for large positive z because exp(z) overflows in the first branch, and bt_gradient is minus sigma(minus z), which is smallest for a pair that sits on the wrong side and largest for one the model already satisfies, so the loss and the gradient disagree",
+  "bt_loss returns ln sigma(z) rather than its negative, so minimizing it makes the model prefer the rejected response, and the stable branch for z below 0 uses plus z minus ln(1 + e^z), an identity that does not hold, while bt_gradient is minus sigma(minus z), largest on the wrong side"
+ ]
+}

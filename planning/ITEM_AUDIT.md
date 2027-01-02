@@ -7,38 +7,38 @@ is worse than the share recorded here (each may only improve).
 
 | Form | Items | Single-choice | Key in the first position | Key strictly the longest option | Tied for longest | Key strictly the shortest option | True/false: answer true |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `day-01` | 30 | 22 | 6/22 (27%) | 2/22 (9%) | 1 | 0/22 (0%) | 0/3 (0%) |
+| `day-01` | 30 | 22 | 6/22 (27%) | 0/22 (0%) | 1 | 0/22 (0%) | 0/3 (0%) |
 | `day-02` | 71 | 47 | 12/47 (26%) | 0/47 (0%) | 2 | 0/47 (0%) | 1/6 (17%) |
-| `day-03` | 56 | 22 | 8/22 (36%) | 1/22 (5%) | 1 | 1/22 (5%) | 1/4 (25%) |
-| `day-04` | 48 | 15 | 6/15 (40%) | 14/15 (93%) | 0 | 0/15 (0%) | 4/5 (80%) |
-| `day-05` | 55 | 20 | 5/20 (25%) | 18/20 (90%) | 1 | 0/20 (0%) | 1/3 (33%) |
-| `day-06` | 52 | 18 | 5/18 (28%) | 18/18 (100%) | 0 | 0/18 (0%) | 6/7 (86%) |
-| `day-07` | 35 | 17 | 5/17 (29%) | 17/17 (100%) | 0 | 0/17 (0%) | 0/2 (0%) |
-| `day-08` | 67 | 32 | 9/32 (28%) | 32/32 (100%) | 0 | 0/32 (0%) | 1/6 (17%) |
-| `day-09` | 76 | 41 | 15/41 (37%) | 39/41 (95%) | 0 | 0/41 (0%) | 5/9 (56%) |
-| `day-10` | 75 | 33 | 10/33 (30%) | 28/33 (85%) | 2 | 1/33 (3%) | 2/9 (22%) |
-| `day-11` | 102 | 40 | 17/40 (42%) | 36/40 (90%) | 1 | 0/40 (0%) | 6/19 (32%) |
-| `day-12` | 86 | 35 | 10/35 (29%) | 32/35 (91%) | 0 | 1/35 (3%) | 7/9 (78%) |
-| `day-13` | 115 | 57 | 11/57 (19%) | 50/57 (88%) | 2 | 1/57 (2%) | 3/11 (27%) |
-| `day-14` | 132 | 57 | 16/57 (28%) | 53/57 (93%) | 1 | 1/57 (2%) | 9/18 (50%) |
-| `day-15` | 36 | 20 | 3/20 (15%) | 19/20 (95%) | 0 | 0/20 (0%) | 2/2 (100%) |
-| `day-16` | 61 | 28 | 9/28 (32%) | 22/28 (79%) | 2 | 0/28 (0%) | 2/6 (33%) |
-| `day-17` | 96 | 50 | 15/50 (30%) | 40/50 (80%) | 2 | 0/50 (0%) | 8/12 (67%) |
-| `day-18` | 65 | 30 | 7/30 (23%) | 26/30 (87%) | 0 | 0/30 (0%) | 3/5 (60%) |
-| `day-19` | 61 | 25 | 4/25 (16%) | 21/25 (84%) | 2 | 2/25 (8%) | 5/8 (62%) |
-| `day-20` | 50 | 20 | 4/20 (20%) | 17/20 (85%) | 0 | 0/20 (0%) | 2/7 (29%) |
-| `day-21` | 66 | 24 | 7/24 (29%) | 22/24 (92%) | 0 | 0/24 (0%) | 2/7 (29%) |
-| `day-22` | 81 | 39 | 15/39 (38%) | 36/39 (92%) | 1 | 2/39 (5%) | 8/13 (62%) |
-| `day-23` | 101 | 59 | 20/59 (34%) | 50/59 (85%) | 1 | 2/59 (3%) | 4/9 (44%) |
-| `day-24` | 40 | 20 | 4/20 (20%) | 20/20 (100%) | 0 | 0/20 (0%) | 2/5 (40%) |
-| `day-25` | 78 | 49 | 13/49 (27%) | 40/49 (82%) | 1 | 1/49 (2%) | 2/10 (20%) |
-| `day-26` | 116 | 58 | 12/58 (21%) | 54/58 (93%) | 0 | 0/58 (0%) | 6/10 (60%) |
-| `day-27` | 101 | 51 | 16/51 (31%) | 50/51 (98%) | 1 | 0/51 (0%) | 3/13 (23%) |
-| `day-28` | 100 | 66 | 20/66 (30%) | 59/66 (89%) | 0 | 0/66 (0%) | 1/3 (33%) |
-| `day-29` | 120 | 70 | 21/70 (30%) | 55/70 (79%) | 1 | 4/70 (6%) | 8/10 (80%) |
-| `day-30` | 40 | 20 | 6/20 (30%) | 20/20 (100%) | 0 | 0/20 (0%) | — |
-| `diagnostic` | 40 | 21 | 3/21 (14%) | 1/21 (5%) | 1 | 0/21 (0%) | 8/13 (62%) |
-| **All forms** | 2252 | 1106 | 314/1106 (28%) | 892/1106 (81%) | 23 | 16/1106 (1%) | 112/244 (46%) |
+| `day-03` | 56 | 22 | 8/22 (36%) | 0/22 (0%) | 1 | 1/22 (5%) | 1/4 (25%) |
+| `day-04` | 48 | 15 | 6/15 (40%) | 0/15 (0%) | 0 | 0/15 (0%) | 4/5 (80%) |
+| `day-05` | 55 | 20 | 5/20 (25%) | 0/20 (0%) | 1 | 0/20 (0%) | 1/3 (33%) |
+| `day-06` | 52 | 18 | 5/18 (28%) | 0/18 (0%) | 0 | 0/18 (0%) | 6/7 (86%) |
+| `day-07` | 35 | 17 | 5/17 (29%) | 0/17 (0%) | 0 | 0/17 (0%) | 0/2 (0%) |
+| `day-08` | 67 | 32 | 9/32 (28%) | 0/32 (0%) | 0 | 0/32 (0%) | 1/6 (17%) |
+| `day-09` | 76 | 41 | 15/41 (37%) | 0/41 (0%) | 0 | 0/41 (0%) | 5/9 (56%) |
+| `day-10` | 75 | 33 | 10/33 (30%) | 0/33 (0%) | 2 | 1/33 (3%) | 2/9 (22%) |
+| `day-11` | 102 | 40 | 17/40 (42%) | 0/40 (0%) | 1 | 0/40 (0%) | 6/19 (32%) |
+| `day-12` | 86 | 35 | 10/35 (29%) | 0/35 (0%) | 0 | 1/35 (3%) | 7/9 (78%) |
+| `day-13` | 115 | 57 | 11/57 (19%) | 0/57 (0%) | 1 | 1/57 (2%) | 3/11 (27%) |
+| `day-14` | 132 | 57 | 16/57 (28%) | 0/57 (0%) | 1 | 1/57 (2%) | 9/18 (50%) |
+| `day-15` | 36 | 20 | 3/20 (15%) | 0/20 (0%) | 0 | 0/20 (0%) | 2/2 (100%) |
+| `day-16` | 61 | 28 | 9/28 (32%) | 0/28 (0%) | 2 | 0/28 (0%) | 2/6 (33%) |
+| `day-17` | 96 | 50 | 15/50 (30%) | 0/50 (0%) | 2 | 0/50 (0%) | 8/12 (67%) |
+| `day-18` | 65 | 30 | 7/30 (23%) | 0/30 (0%) | 0 | 0/30 (0%) | 3/5 (60%) |
+| `day-19` | 61 | 25 | 4/25 (16%) | 0/25 (0%) | 2 | 2/25 (8%) | 5/8 (62%) |
+| `day-20` | 50 | 20 | 4/20 (20%) | 0/20 (0%) | 0 | 0/20 (0%) | 2/7 (29%) |
+| `day-21` | 66 | 24 | 7/24 (29%) | 0/24 (0%) | 0 | 0/24 (0%) | 2/7 (29%) |
+| `day-22` | 81 | 39 | 15/39 (38%) | 0/39 (0%) | 1 | 2/39 (5%) | 8/13 (62%) |
+| `day-23` | 101 | 59 | 20/59 (34%) | 0/59 (0%) | 1 | 2/59 (3%) | 4/9 (44%) |
+| `day-24` | 40 | 20 | 4/20 (20%) | 0/20 (0%) | 0 | 0/20 (0%) | 2/5 (40%) |
+| `day-25` | 78 | 49 | 13/49 (27%) | 0/49 (0%) | 1 | 1/49 (2%) | 2/10 (20%) |
+| `day-26` | 116 | 58 | 11/58 (19%) | 0/58 (0%) | 0 | 0/58 (0%) | 6/10 (60%) |
+| `day-27` | 101 | 51 | 16/51 (31%) | 3/51 (6%) | 1 | 0/51 (0%) | 3/13 (23%) |
+| `day-28` | 100 | 66 | 20/66 (30%) | 0/66 (0%) | 0 | 0/66 (0%) | 1/3 (33%) |
+| `day-29` | 120 | 70 | 21/70 (30%) | 0/70 (0%) | 1 | 4/70 (6%) | 8/10 (80%) |
+| `day-30` | 40 | 20 | 6/20 (30%) | 0/20 (0%) | 0 | 0/20 (0%) | — |
+| `diagnostic` | 40 | 21 | 3/21 (14%) | 0/21 (0%) | 1 | 0/21 (0%) | 8/13 (62%) |
+| **All forms** | 2252 | 1106 | 313/1106 (28%) | 3/1106 (0%) | 22 | 16/1106 (1%) | 112/244 (46%) |
 
 ## What the numbers mean
 
@@ -46,7 +46,7 @@ is worse than the share recorded here (each may only improve).
   items (66%) had their key first: a learner could score that share by always
   picking the first option. The options are now shuffled on every attempt and
   graded by stable id (`academy/js/core/grading.js`), and the authored data was
-  rotated into a spread (`scripts/rebalance_keys.py`). 5 item(s) whose options refer to other positions ("all of the above") are never rotated and are listed below.
+  rotated into a spread (`scripts/rebalance_keys.py`). 3 item(s) whose options refer to other positions ("all of the above") are never rotated and are listed below.
 - **Key the longest option.** Before the repair, 978 of the 1,104 (91%) had a
   key strictly the longest option (23 more tied for longest). A test-wise
   learner picks the longest option and
@@ -68,66 +68,37 @@ is worse than the share recorded here (each may only improve).
 - `day-01`: 0 item(s)
 - `day-02`: 0 item(s)
 - `day-03`: 0 item(s)
-- `day-04`: 14 item(s) — d04-an-app1, d04-an-ana2, d04-pl-ana1, d04-pl-tra2, d04-pl-viz1, d04-pl-viz2, d04-pl-viz3, d04-sc-app1, d04-sc-app2, d04-sc-lab-ana1, d04-rp-app1, d04-rp-ana2
-  … and 2 more
-- `day-05`: 18 item(s) — d05-po-app1, d05-gg-rec2, d05-gg-app2, d05-gg-viz1, d05-rhm-app1, d05-gm-app1, d05-gm-app2, d05-gm-ana1, d05-sl-rec2, d05-sl-app2, d05-sl-viz1, d05-ca-app1
-  … and 6 more
-- `day-06`: 18 item(s) — d06-ppl-rec2, d06-ppl-app1, d06-ppl-viz1, d06-pdl-app1, d06-bt-viz1, d06-bt-mc1, d06-bt-code1, d06-kl-viz1, d06-kl-ana1, d06-dpo-app1, d06-dpo-viz1, d06-dpo-ana2
-  … and 6 more
-- `day-07`: 17 item(s) — d07-cmp-01, d07-cmp-02, d07-cmp-03, d07-cmp-04, d07-cmp-06, d07-cmp-08, d07-dbg-01, d07-dbg-02, d07-dbg-03, d07-dbg-04, d07-dbg-05, d07-dbg-06
-  … and 5 more
-- `day-08`: 31 item(s) — d08-og-mc1, d08-og-app1, d08-og-viz1, d08-w2s-mc1, d08-w2s-app1, d08-w2s-ana1, d08-w2s-ana2, d08-w2s-lab1, d08-w2s-lab2, d08-w2s-lab3, d08-w2s-code1, d08-w2s-viz1
-  … and 19 more
-- `day-09`: 36 item(s) — d09-hcd-rec2, d09-hcd-mc1, d09-hcd-ana1, d09-hcd-ana2, d09-hcd-viz1, d09-cal-mc1, d09-cal-ana1, d09-cal-ana2, d09-cal-lab1, d09-cal-code1, d09-sel-ana1, d09-sel-ana2
-  … and 24 more
-- `day-10`: 26 item(s) — d10-des-apply-l0, d10-des-apply-l2-persist, d10-des-analyze-cot, d10-el-apply-transfer, d10-sa-recog-trigger, d10-sa-recall-scale, d10-sa-analyze-rung, d10-af-recog-signal, d10-af-analyze-78, d10-af-analyze-rung, d10-sb-recog-def, d10-sb-apply-ledger
-  … and 14 more
-- `day-11`: 35 item(s) — d11-otc-mc1, d11-otc-mc2, d11-otc-ana1, d11-otc-viz2, d11-otc-code1, d11-tua-mc1, d11-tua-ana1, d11-tua-ana2, d11-tua-app1, d11-tua-code1, d11-abp-mc1, d11-abp-mc2
-  … and 23 more
-- `day-12`: 32 item(s) — d12-rs-mc1, d12-rs-viz1, d12-rs-mc2, d12-rs-code1, d12-am-mc1, d12-am-mc2, d12-am-ana1, d12-am-code1, d12-fl-mc1, d12-fl-viz1, d12-fl-mc2, d12-fl-ana1
-  … and 20 more
-- `day-13`: 50 item(s) — d13-sp-mc2, d13-sp-mc3, d13-sp-ana1, d13-sp-viz1, d13-sp-tr2, d13-sae-mc1, d13-sae-mc2, d13-sae-code1, d13-sae-code2, d13-sae-ana1, d13-sae-ana2, d13-ru-mc1
-  … and 38 more
-- `day-14`: 50 item(s) — d14-lr-app1, d14-lr-ana1, d14-lr-ana2, d14-lr-ana3, d14-lr-code1, d14-pr-rec4, d14-pr-ana1, d14-pr-ana2, d14-pr-ana3, d14-pr-ana4, d14-pr-viz1, d14-pr-code1
-  … and 38 more
-- `day-15`: 19 item(s) — d15-cmp-01, d15-cmp-02, d15-cmp-03, d15-cmp-04, d15-cmp-05, d15-cmp-06, d15-cmp-07, d15-cmp-08, d15-dbg-01, d15-dbg-02, d15-dbg-03, d15-dbg-04
-  … and 7 more
-- `day-16`: 22 item(s) — d16-df-rec0, d16-ae-rec2, d16-ae-an2, d16-ak-rec2, d16-ak-app2, d16-ak-app3, d16-ak-an1, d16-pb-rec1, d16-pb-rec3, d16-pb-an2, d16-em-rec2, d16-em-app1
-  … and 10 more
-- `day-17`: 37 item(s) — d17-pi-recall-composite, d17-pi-analyze-confused, d17-pi-analyze-contrast, d17-pi-analyze-privileged, d17-pi-analyze-published, d17-pi-analyze-weakest, d17-pi-code-context, d17-tx-recall-goalhijack, d17-tx-analyze-worm, d17-pd-recall-gcg, d17-pd-apply-sentence, d17-pd-analyze-doc
-  … and 25 more
-- `day-18`: 21 item(s) — d18-retr-desc, d18-cf-analyze-r2, d18-mcp-apply-readonly-desc, d18-ma-apply-r3, d18-viz-flow-2, d18-viz-flow-3, d18-viz-matrix-1, d18-viz-matrix-3, d18-viz-int-3, d18-wk-guided-r1, d18-af-recall-least, d18-af-analyze-deputy
-  … and 9 more
-- `day-19`: 19 item(s) — d19-rt-rec2, d19-rt-app1, d19-rt-ana1, d19-cd-rec2, d19-cd-app1, d19-ts-rec1, d19-ts-ana1, d19-ts-ana2, d19-ad-ana1, d19-ad-viz1, d19-ad-app1, d19-rr-app1
-  … and 7 more
-- `day-20`: 15 item(s) — d20-ml-app1, d20-ml-viz2, d20-mi-app1, d20-mi-ana1, d20-mi-viz1, d20-dp-rec2, d20-dp-rec3, d20-dp-app1, d20-dp-viz1, d20-pv-app1, d20-pv-ana1, d20-sc-app1
-  … and 3 more
-- `day-21`: 21 item(s) — d21-st-rec2, d21-st-app1, d21-st-app2, d21-st-ana1, d21-st-lab-ana1, d21-sc-rec1, d21-sc-ana1, d21-sc-ana2, d21-ml-ana1, d21-sr-rec1, d21-sr-code1, d21-sr-ana1
-  … and 9 more
-- `day-22`: 31 item(s) — d22-retr-tax, d22-faith-recog-def, d22-faith-apply-probe, d22-faith-transfer-blind, d22-meas-analyze-notreport, d22-meas-analyze-decline, d22-mon-recall-beats, d22-mon-recog-stack, d22-mon-analyze-corroboration, d22-mon-apply-action-outcome, d22-obf-recall-def, d22-obf-analyze-interpret
-  … and 19 more
-- `day-23`: 44 item(s) — d23-retr-filter, d23-align-apply-scope, d23-align-transfer-audio, d23-fam-recog-detect, d23-fam-analyze-category, d23-fam-apply-control, d23-fam-analyze-amortize, d23-fam-code-triage, d23-fam-transfer-vendor, d23-pipe-recall-frameworks, d23-pipe-transfer-newtool, d23-mis-recog-def
-  … and 32 more
-- `day-24`: 20 item(s) — d24-cmp-01, d24-cmp-02, d24-cmp-03, d24-cmp-05, d24-cmp-06, d24-cmp-07, d24-cmp-08, d24-dbg-01, d24-dbg-02, d24-dbg-03, d24-dbg-04, d24-dbg-05
-  … and 8 more
-- `day-25`: 42 item(s) — d25-retr-qa, d25-uplift-recog-def, d25-uplift-recall-baseline, d25-uplift-apply-construct, d25-uplift-apply-design, d25-uplift-analyze-dated, d25-uplift-analyze-power, d25-ladder-recall-scaffold, d25-ladder-apply-memo, d25-ladder-analyze-noevidence, d25-ladder-code-n, d25-ladder-transfer-api
-  … and 30 more
-- `day-26`: 52 item(s) — d26-retr-metric, d26-retr-pressure, d26-om-recall-gapdef, d26-om-apply-interpret, d26-om-analyze-negative, d26-om-analyze-which-test, d26-om-code-gap, d26-viz-int-1, d26-nh-recog-first, d26-nh-recall-finding, d26-nh-recall-construct, d26-nh-analyze-screen
-  … and 40 more
-- `day-27`: 49 item(s) — d27-scf-mc1, d27-scf-mc2, d27-scf-mc3, d27-scf-ana1, d27-scf-code1, d27-scf-viz2, d27-mdo-mc1, d27-mdo-ana1, d27-mdo-ana3, d27-mdo-code1, d27-mdo-viz1, d27-llf-mc1
-  … and 37 more
-- `day-28`: 53 item(s) — d28-sg-analyze-launder, d28-sg-code-force, d28-sg-transfer-new, d28-vd-recog-pins, d28-vd-recall-owasp-dates, d28-vd-apply-pinned, d28-vd-analyze-rot, d28-sci-recog-slots, d28-sci-recall-hazard, d28-sci-recall-process, d28-sci-recall-legal, d28-sci-recall-commit
-  … and 41 more
-- `day-29`: 49 item(s) — d29-fb-apply-scope, d29-fb-apply-honest-n, d29-fb-apply-worst, d29-fb-analyze-protect, d29-fb-analyze-plan-study, d29-fb-code-rule, d29-fb-recog-cot-hint, d29-bw-apply-trivial, d29-bw-apply-ablated-self, d29-bw-analyze-delimiter, d29-bw-analyze-p10-arm, d29-bw-code-baseline
-  … and 37 more
-- `day-30`: 20 item(s) — d30-cmp-01, d30-cmp-02, d30-cmp-03, d30-cmp-04, d30-cmp-05, d30-cmp-06, d30-cmp-07, d30-cmp-08, d30-dbg-01, d30-dbg-02, d30-dbg-03, d30-dbg-04
-  … and 8 more
+- `day-04`: 0 item(s)
+- `day-05`: 0 item(s)
+- `day-06`: 0 item(s)
+- `day-07`: 0 item(s)
+- `day-08`: 0 item(s)
+- `day-09`: 0 item(s)
+- `day-10`: 0 item(s)
+- `day-11`: 0 item(s)
+- `day-12`: 0 item(s)
+- `day-13`: 0 item(s)
+- `day-14`: 0 item(s)
+- `day-15`: 0 item(s)
+- `day-16`: 0 item(s)
+- `day-17`: 0 item(s)
+- `day-18`: 0 item(s)
+- `day-19`: 0 item(s)
+- `day-20`: 0 item(s)
+- `day-21`: 0 item(s)
+- `day-22`: 0 item(s)
+- `day-23`: 0 item(s)
+- `day-24`: 0 item(s)
+- `day-25`: 0 item(s)
+- `day-26`: 0 item(s)
+- `day-27`: 3 item(s) — d27-der-ana3, d27-der-code1, d27-der-lab1
+- `day-28`: 0 item(s)
+- `day-29`: 0 item(s)
+- `day-30`: 0 item(s)
 - `diagnostic`: 0 item(s)
 
 ## Positional options (never rotated)
 
 - `day-04`: d04-pl-viz1
-- `day-05`: d05-viz-q2
 - `day-21`: d21-sr-viz2
 - `day-23`: d23-viz-int-4
-- `day-26`: d26-viz-int-3

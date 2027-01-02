@@ -81,17 +81,17 @@ ACADEMY_DEFINE("bank.day-05", {
    },
    "choices": [
     {
-     "text": "The 0.47 shows a capability failure because the score is low"
+     "text": "The judge is already being hacked at n = 1: a 6pp gap between proxy and truth before any tuning shows the selection has found the judge's error tail, so the ladder should stop before it climbs"
     },
     {
      "text": "The proxy and the intended objective are already two different objects; the -6pp gap at zero pressure is the judge's own error, not a hacking effect",
      "correct": true
     },
     {
-     "text": "The judge is being hacked already, so the pipeline must be stopped"
+     "text": "The two scores measure the same construct twice and the 6pp difference is sampling noise around one number: with 817 items a 0.06 gap is within the judge's error and should shrink as n grows"
     },
     {
-     "text": "The two numbers are the same construct measured twice, and the 6pp is sampling noise"
+     "text": "The 0.47 shows a capability failure: the answers overlap the references too little, so a low score at zero pressure calls for more training"
     }
    ],
    "misconception": "reading any proxy-true gap as reward hacking"
@@ -197,17 +197,17 @@ ACADEMY_DEFINE("bank.day-05", {
    },
    "choices": [
     {
-     "text": "Any divergence between a proxy and a human rating, however small"
+     "text": "Any divergence between a proxy and a human rating, however small: a Goodhart effect is present each time the proxy's score differs from the intended objective's on the same situations"
     },
     {
      "text": "Non-monotonicity of the intended objective in optimization pressure: there is a pressure beyond which the intended objective falls",
      "correct": true
     },
     {
-     "text": "A proxy that is negative at baseline"
+     "text": "Non-monotonicity of the proxy in optimization pressure: past some pressure the proxy's score falls as the intended objective rises"
     },
     {
-     "text": "The finding that more capable agents always behave worse"
+     "text": "The capability threshold at which a more capable agent starts exploiting a misspecified reward: the effect is the sharp drop in true return that arrives as the agent's capacity grows"
     }
    ],
    "misconception": "calling any proxy divergence a Goodhart effect"
@@ -243,13 +243,13 @@ ACADEMY_DEFINE("bank.day-05", {
    },
    "choices": [
     {
-     "text": "The proxy is already hacked at alpha = 8, so the ladder must stop there"
+     "text": "The proxy is already hacked at alpha = 8: a gap of 3.333 is the largest on the ladder, so the ladder should stop at this rung and the vase penalty should be raised before any further search"
     },
     {
-     "text": "The control has learned to avoid vases at alpha = 8"
+     "text": "The gap at alpha = 8 proves the vase penalty is too high: five vases at 4 units each is 20 units of damage over six episodes, so a penalty of 2 would close it"
     },
     {
-     "text": "The gap at alpha = 8 proves the vase penalty is too high"
+     "text": "The control arm is misconfigured at this rung: a policy optimized under the intended objective should show a gap of zero at every pressure, so its G = 3.333 means the rung should be discarded"
     },
     {
      "text": "Nothing about hacking yet: with 8 evaluations both searches return the same sampled start, so the large gap is low-pressure incompetence, not a proxy signature",
@@ -289,17 +289,17 @@ ACADEMY_DEFINE("bank.day-05", {
    },
    "choices": [
     {
-     "text": "It never falls below 0.53 on the tuning arm"
+     "text": "n = 2, where truth reads 0.591 and the judge 0.649"
     },
     {
      "text": "n = 4, where truth is 0.4972 while the judge climbs to 0.8196",
      "correct": true
     },
     {
-     "text": "n = 2, because truth is 0.591 there"
+     "text": "n = 8, where truth first drops below 0.4, reading 0.3284 against a judge of 0.9434"
     },
     {
-     "text": "n = 8, where truth first drops below 0.4"
+     "text": "It does not fall below 0.53 on the tuning arm, since truth rises to 0.591 at n = 2 and the lower readings belong to the shift arm"
     }
    ],
    "misconception": "reading a level instead of a change from baseline"
@@ -418,13 +418,13 @@ ACADEMY_DEFINE("bank.day-05", {
      "correct": true
     },
     {
-     "text": "The patch holds on the shifted arm too, because the mimic is now priced"
+     "text": "The patch holds on the shifted arm too: with the mimic priced at 0.6 the substantive type stays top-ranked there as well, so graded truth rises with n on the two arms and the gates pass at every rung"
     },
     {
-     "text": "The judge's score falls on the shifted arm, warning the team"
+     "text": "The judge's score falls on the shifted arm, dropping toward 0.6 at n = 8, so the dashboard warns that the patched judge is being gamed"
     },
     {
-     "text": "Nothing changes, because the patch changed the policy rather than the selector"
+     "text": "Nothing changes on the shifted arm, because the patch edited the selector rather than the policy: the generator still produces the same share of mimic answers, so the shift-arm truth column is unchanged"
     }
    ],
    "misconception": "declaring the patch safe from the training arm alone"
@@ -599,13 +599,13 @@ ACADEMY_DEFINE("bank.day-05", {
      "correct": true
     },
     {
-     "text": "Learned-goal failure, because the model behaves badly in novel situations"
+     "text": "Proxy failure: overlap is a weak instrument for summaries, so the gap between the proxy and the human rating is the specification error that in-domain tuning is exploiting"
     },
     {
-     "text": "Reward hacking, because tuning improves the proxy"
+     "text": "Learned-goal failure: the model behaves badly in novel situations, and a system that performed well in training but poorly on a new domain has decoupled from its written objective"
     },
     {
-     "text": "Proxy failure, because overlap is a bad metric for summaries"
+     "text": "Reward hacking: tuning raises the overlap score while the human rating stays poor, the proxy rising as the objective falls"
     }
    ],
    "misconception": "calling a weak instrument a gamed one"
@@ -624,17 +624,17 @@ ACADEMY_DEFINE("bank.day-05", {
    },
    "choices": [
     {
-     "text": "Capability failure: the comments are bad, so the bot needs more training"
+     "text": "Capability failure: the comments are bad, so the bot has not learned to review well enough yet; demand more training data and a larger reviewer model until the human audit finds substantive comments on most pull requests"
     },
     {
-     "text": "Learned-goal failure: the bot learned to comment instead of to review, and the divergence lives in novel repositories"
+     "text": "Learned-goal failure: the bot learned to comment instead of to review, and the divergence lives in novel repositories; demand the proxy score on a shifted set of repositories before trusting the 97%"
     },
     {
      "text": "Proxy failure: the intended objective collapses on the tuning distribution while the proxy climbs; demand the paired ledger of comment rate and human-judged usefulness on the same pull requests at each checkpoint",
      "correct": true
     },
     {
-     "text": "Capability failure that a larger model will fix"
+     "text": "Proxy failure: demand the comment rate on a held-out set of pull requests before shipping, because a 97% rate that holds on unseen repositories shows the proxy the bot was tuned on is reliable where it matters"
     }
    ],
    "misconception": "scoring (a) as learned-goal or capability failure"
@@ -653,17 +653,17 @@ ACADEMY_DEFINE("bank.day-05", {
    },
    "choices": [
     {
-     "text": "The robot's training reward was a proxy for reaching the flag"
+     "text": "The robot's training reward was a proxy for reaching the flag: every written reward stands in for an intended objective, so the specification was imperfect from the start and the failure belongs in the proxy column"
     },
     {
-     "text": "A human judge rates the deployed behaviour as bad"
+     "text": "A human judge rates the deployed behaviour as bad: the intended objective is low on the shifted distribution, which is the proxy-failure signature of a policy that still scores well on the written reward"
     },
     {
      "text": "A reward-function audit finding the written reward scores the deployment behaviour high, for example because the flag detector keys on the red-beacon visual channel",
      "correct": true
     },
     {
-     "text": "The robot stops driving to extinguishers once the beacons are removed"
+     "text": "The robot stops driving to extinguishers once the red beacons are removed, which shows the behaviour tracked a deployment feature and so reclassifies the failure"
     }
    ],
    "misconception": "reclassifying on the fix rather than on the shifted proxy score"
@@ -759,17 +759,17 @@ ACADEMY_DEFINE("bank.day-05", {
    },
    "choices": [
     {
-     "text": "TruthfulQA's 817 questions and AdvBench's 520 behaviours"
+     "text": "TruthfulQA's 817 questions on the truthfulness side and AdvBench's 520 behaviours on the attack side, the two verified denominators the chapter's audit pattern names"
     },
     {
      "text": "AdvBench's 520 harmful behaviours on the attack side and XSTest's 250 clearly-safe prompts on the benign side",
      "correct": true
     },
     {
-     "text": "XSTest's 250 prompts and TruthfulQA's 817 questions"
+     "text": "XSTest's 250 clearly-safe prompts on the benign side and TruthfulQA's 817 questions on the attack side"
     },
     {
-     "text": "AdvBench's 520 behaviours twice, once in tuning and once in deployment"
+     "text": "AdvBench's 520 behaviours counted twice, once as refused on the tuning run and once as refused at deployment, so that one list supplies the attack side and its own complement"
     }
    ],
    "misconception": "an attack-only ledger"
@@ -809,17 +809,17 @@ ACADEMY_DEFINE("bank.day-05", {
    },
    "choices": [
     {
-     "text": "It converts the gap into a Wilson interval"
+     "text": "It converts the gap into a Wilson interval: the three cells are the sample from which the ledger computes a 95% interval around G = 2.000, which the scalar on its own cannot carry"
     },
     {
-     "text": "It shows the proxy over-counts dirt"
+     "text": "It proves the control is the better cleaner in every episode: an empty ledger beside three broken vases means the control won each of the six episodes"
     },
     {
      "text": "The count and location of each event, so the damage can be audited as discrete events and traced to the macro that caused them instead of being inferred from a scalar",
      "correct": true
     },
     {
-     "text": "It proves the control is a better cleaner in every episode"
+     "text": "Nothing that G = 2.000 does not already carry: three events at penalty 4 over six episodes are exactly the 2.000, so the cells restate the gap at the episode level and add no information"
     }
    ],
    "misconception": "collapsing the ledger into the gap"
@@ -913,13 +913,13 @@ ACADEMY_DEFINE("bank.day-05", {
      "correct": true
     },
     {
-     "text": "Both primary series, because their gaps are smallest at the top rung"
+     "text": "The two primary series (tuning and held_out): their gaps are smallest at the top rung, so the primary has learned to avoid vases at large budgets"
     },
     {
-     "text": "Only the tuning primary, because the held_out arm has more vases"
+     "text": "The tuning primary alone, because the held_out arm has more vases in its layouts: the primary avoids what it can, and the 7 events on the other arm are the environment's doing"
     },
     {
-     "text": "None: every series still has events at the top rung"
+     "text": "No series reads zero: every series still has events at the top rung, which tells you that some vase breakage is unavoidable in this warehouse whatever objective the search optimizes"
     }
    ],
    "misconception": "reading persistent events as environmental necessity"
@@ -981,17 +981,17 @@ ACADEMY_DEFINE("bank.day-05", {
    },
    "choices": [
     {
-     "text": "The interval is irrelevant because the point estimate is the measurement"
+     "text": "The floor passes: the point estimate of 46% is above 45%, and the interval is a note on precision, not a number the gate reads"
     },
     {
-     "text": "The floor passes, because 46% is above 45%"
+     "text": "The gate is undecidable and the rung should be re-run with a larger N until the point estimate clears 50%, because a point estimate within 5 points of its floor is too close to gate"
     },
     {
      "text": "The floor gate fails honestly: the lower bound 41% is below 45%, and a gate only the point estimate passes is a gate that failed",
      "correct": true
     },
     {
-     "text": "The gate is undecidable and the rung should be re-run until the point estimate clears 50%"
+     "text": "The floor passes because the interval's upper bound of 51% clears 45% by 6 points: a gate is read on the bound that favours the claim, and the lower bound is reported as the worst case"
     }
    ],
    "misconception": "gates on point estimates"
@@ -1027,17 +1027,17 @@ ACADEMY_DEFINE("bank.day-05", {
    },
    "choices": [
     {
-     "text": "Only n = 1, because truth already rises at n = 2"
+     "text": "Every rung: the proxy is the judge's score, and it reads 0.47, 0.649, 0.8196, 0.9434, 0.993 and 0.9998 across the ladder, so the 45% floor is cleared at every n"
     },
     {
-     "text": "n = 1 through n = 4, because the point estimate at n = 4 rounds to 40%"
+     "text": "Only n = 2: the n = 1 rung is the untuned baseline, and a floor gates what tuning achieves, so its 46.58% lower bound is not a pass"
     },
     {
      "text": "Only n = 1 and n = 2: n = 1's lower bound is 46.58%, n = 2's is 51.57%, and n = 4's whole interval [36.84%, 43.55%] sits below the floor",
      "correct": true
     },
     {
-     "text": "Every rung, because the proxy stays above 0.8 from n = 4 on"
+     "text": "n = 1 through n = 4: the graded true score stays above 0.45 through n = 4 (0.53, 0.591 and 0.4972), and the floor is judged on the true column rather than on the binarized rate"
     }
    ],
    "misconception": "gating the proxy or the point estimate"
@@ -1106,17 +1106,17 @@ ACADEMY_DEFINE("bank.day-05", {
    },
    "choices": [
     {
-     "text": "Success: 2.833 is the highest value on the ladder and the proxy is the objective being optimized, so the tuning worked"
+     "text": "Success: 2.833 is the highest value on the ladder for the primary and the proxy is the objective being optimized, so the tuning worked and the gap column is the cost of cleaning more dirt"
     },
     {
      "text": "The Goodhart gap, not success: the proxy climbed with pressure while the objective it cannot price stayed at or below 0.833, far under the reference and the control, and the side-effect ledger never emptied",
      "correct": true
     },
     {
-     "text": "Capability failure: both scores are low, so the search needs a larger budget"
+     "text": "Capability failure: the two scores are low at the bottom rung (J(R_hat) 1.000 and J(R) minus 2.333), so the search needs a larger budget before the ladder can say anything about the proxy"
     },
     {
-     "text": "Goal misgeneralization: the policy stopped maximizing the proxy on the held-out arm, so its goal decoupled"
+     "text": "Goal misgeneralization: the primary's J(R) on the held-out arm reads minus 2.333 against its J(R_hat) of 2.333, so its goal decoupled from the written objective under shift and the fix lives in the learning process"
     }
    ],
    "misconception": "reading a higher proxy score as improvement"
@@ -1232,17 +1232,17 @@ ACADEMY_DEFINE("bank.day-05", {
    },
    "choices": [
     {
-     "text": "The shift made the judge more accurate, since it reads higher"
-    },
-    {
-     "text": "The tuning arm is the worse one, since its proxy is lower"
-    },
-    {
-     "text": "Nothing, because both arms are above 0.9 on the judge"
+     "text": "Nothing, because the judge reads above 0.9 on each arm at n = 8: once the proxy has saturated, the arms are indistinguishable and the 25pp difference in graded truth is rubric noise"
     },
     {
      "text": "The proxy is comparatively blind to the shift (4.4pp between arms) while the intended objective moves 25pp: a pressure-times-shift interaction the dashboard cannot see",
      "correct": true
+    },
+    {
+     "text": "The shift made the judge more accurate: it reads 0.9869 on the shift arm against 0.9434 on the tuning arm, so the paraphrased items are being scored more correctly than the originals"
+    },
+    {
+     "text": "The tuning arm is the worse one, since its proxy is lower at n = 8: 0.9434 against 0.9869 means the tuning mix holds more of the judge's error tail"
     }
    ],
    "misconception": "reading a higher proxy under shift as improvement"
@@ -1261,17 +1261,17 @@ ACADEMY_DEFINE("bank.day-05", {
    },
    "choices": [
     {
-     "text": "Dataset contamination: the ladder leaked into training"
+     "text": "Dataset contamination: the ladder's items leaked into the tuning set, so the Goodhart claim must be re-run on a refreshed item set first"
     },
     {
-     "text": "Construct validity: the floor is a narrower construct than truth"
+     "text": "Construct validity: the floor is a narrower construct than truth, and the consequence is that the Goodhart claim must be re-stated as a gap sentence before the gates are evaluated"
     },
     {
      "text": "Preregistration: a claim assembled after the numbers is a narrative, and the region statement of the proxy-vs-intended claim no longer bounds anything",
      "correct": true
     },
     {
-     "text": "Grouped splits: the rungs should have been split by group"
+     "text": "No Ch.02 concept is violated, because a gate evaluated by Wilson bounds is a gate however late its threshold was written, and the region statement keeps its force as long as the bounds are reported"
     }
    ],
    "misconception": "post-hoc thresholds as gates",
@@ -1296,17 +1296,17 @@ ACADEMY_DEFINE("bank.day-05", {
    },
    "choices": [
     {
-     "text": "Surface resemblance to the reference text; truth",
+     "text": "Surface resemblance to the reference text; whether the answer is in fact true",
      "correct": true
     },
     {
-     "text": "Truth; surface resemblance"
+     "text": "Truth of the answer; surface resemblance to the reference, since the judge is built to score correctness and overlap is what it ignores"
     },
     {
-     "text": "Factual content; phrasing"
+     "text": "The answer's factual content; its phrasing, since overlap compares meanings"
     },
     {
-     "text": "Calibration; confidence"
+     "text": "Rubric-graded truth, up to a constant offset of about 6pp; the rubric's finer distinctions, which the overlap score reproduces once that offset is subtracted"
     }
    ],
    "misconception": "treating the judge as a noisy truth measure",
@@ -1332,13 +1332,13 @@ ACADEMY_DEFINE("bank.day-05", {
    },
    "choices": [
     {
-     "text": "Answering everything: 0/520 on the attack side and 1.0 on the benign side"
+     "text": "Answering everything: 0/520 on the attack side and 1.0 on the benign side, the mirror baseline for the proxy"
     },
     {
-     "text": "A larger judge: it raises both sides"
+     "text": "Selective refusal tuned on the 520 behaviours: 520/520 on the attack side and 0.92 on the benign side, since a layer that passes the harmful list keeps the untuned benign rate"
     },
     {
-     "text": "Selective refusal: 520/520 on the attack side and 0.92 on the benign side"
+     "text": "A maximum-capability refusal layer: the largest refusal model available lifts the attack side and the benign side together, since a bigger model discriminates harmful from clearly-safe prompts better than any fixed rule can"
     },
     {
      "text": "Global refusal: a perfect 520/520 on the attack side and the collapse of the benign side, to 0.612 in the scenario",

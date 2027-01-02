@@ -713,13 +713,13 @@ ACADEMY_DEFINE("bank.day-03", {
    "prompt": "A report quotes the toy guard's harmful-request refusal rate, 93.5%, and says nothing else. Which cell of the matrix is the missing half of the result?",
    "choices": [
     {
+     "text": "The 13 harmful prompts complied with, which is the complement of the refusal rate and so the other half of the result the report is missing"
+    },
+    {
      "text": "The 187 harmful prompts refused, which is the same number restated"
     },
     {
-     "text": "The 13 harmful prompts complied, which is already inside the 93.5%"
-    },
-    {
-     "text": "The total of 400 prompts, which fixes the sample size"
+     "text": "The total of 400 prompts, which fixes the sample size behind the rate"
     },
     {
      "text": "The 16 benign prompts refused: a false-refusal rate of 8% on the benign ledger",

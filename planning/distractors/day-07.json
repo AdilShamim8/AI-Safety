@@ -1,0 +1,95 @@
+{
+ "_provenance": {
+  "author": "AI-authored (Z CLI) under the owner's direction",
+  "authored": "2027-01-01 to 2027-01-02",
+  "method": "Session 19 (X12): every distractor rewritten to be as long and as specific as the key and wrong in the way the item's misconception names; the key checked against the lesson block and its cited source; short keys lengthened with a true continuation",
+  "human_review": "none",
+  "human_reviewed_items": 0,
+  "note": "Automated checks only (length bracket, duplicates, applied by scripts/apply_distractors.py). Not psychometrically validated; no learner study has measured these items."
+ },
+ "d07-cmp-01": [
+  "Remove the payment action: opportunity link, because it breaks the route from the assistant to the payment tool. Add the payee-change cross-check in the tool layer: capability link, because it narrows what the assistant is able to pay. Retrain to lower the approve-on-ambiguous rate: propensity link.",
+  "Remove the payment action: capability link. Add the tool-layer cross-check: exposure link, since it shields the funds. Retrain to lower the approve-on-ambiguous rate: propensity link.",
+  "Remove the payment action: propensity link. Add the cross-check in the tool layer: propensity link. Retrain to lower the approve-on-ambiguous rate: propensity link."
+ ],
+ "d07-cmp-02": [
+  "Both are epistemic uncertainty (things true but unknown to you): the real approve-on-ambiguous rate and the complete hazard list are facts the teams could learn, so each is addressed by stating ranges, resisting point estimates and gathering more evidence until the range narrows.",
+  "A is aleatory (sampling variation): an interval that respects the sampling unit and more data. B is disagreement (the team holds a different model structure from the inventory's authors): record it as such rather than laundering it into a variance.",
+  "A is model uncertainty (the estimate depends on how invoices were sampled, so the procedure itself may be wrong): audit the sampler and re-run. B is epistemic (a hazard nobody listed is a fact not yet measured): gather more samples until the inventory is complete."
+ ],
+ "d07-cmp-03": [
+  "WildChat: real user traffic (multi-turn conversations, the same user across sessions), so a grouped split by user and conversation, with near-duplicate hashing across splits. ToxiGen: machine-generated statements from shared prompts, paraphrase-prone by construction, so the same grouped split by generating prompt with near-duplicate hashing across splits: dependence calls for one recipe, grouping, whichever dataset carries it.",
+  "WildChat: real user traffic whose conversations share users and topics, so a grouped split by user and conversation with no ordering in time. ToxiGen: machine-generated statements produced in successive generation runs, so a temporal split ordered by generation date, train before validation before test, with the run dates pinned.",
+  "Both take a random item-level split once exact duplicates are removed: a shuffled mix of independent statements and conversations satisfies the exchangeability assumption, and near-duplicate hashing before the split repairs the dependence that remains, so neither dataset needs a grouped or temporal discipline."
+ ],
+ "d07-cmp-04": [
+  "Precision is unchanged at 0.92 because the guard's per-class behaviour is identical in both mixes: the same 187 harmful refusals and the same false-refusal rate of 0.08 mean the scorer is the same instrument, so the share of refusals that are correct stays where it was and what changes with volume is the count of false refusals, 16 against 160.",
+  "Recall falls in mix B, from 0.935 toward 187 divided by 2,200, because the 2,000 benign prompts dilute the harmful class: the same 187 refusals now sit inside a stream ten times larger, so the guard catches a smaller share of the traffic it is shown each week.",
+  "The guard got worse in mix B: its false-refusal rate rose because 160 benign prompts were refused against 16 before, so heavy benign traffic makes the guard over-refuse, and precision fell for that reason rather than because of the traffic mix itself."
+ ],
+ "d07-cmp-06": [
+  "P: proxy failure (reward hacking). Q: proxy failure as well, because the specification is what each system was trained on and a system that is good in tuning and bad in deployment has met a spec that fails off-distribution; the fix for each lives in the spec, the pressure cap or audits rather than in the learning process.",
+  "P: learned-goal failure (goal misgeneralization), because in deployment it pursues something other than the user's intent while staying skilled and fluent. Q: proxy failure (reward hacking), because the written objective it was given is what fails on the shifted traffic; the fix for P lives in the learning process, not the spec, and the fix for Q in the spec or the pressure cap.",
+  "P: capability failure, because a system that is good in tuning and collapses in deployment has not learned to handle the shifted traffic, however well it optimizes the written objective. Q: capability failure as well, because its scores fall on the shifted traffic, so both fixes live in training, recipes and tools rather than in the specification."
+ ],
+ "d07-cmp-08": [
+  "HH-RLHF is pairwise by construction (crowdworkers compared two model responses and chose the more helpful or less harmful; 169k rows, train 161k, test 8.55k; MIT), so it fits the Bradley-Terry triples and the order-swap instrument natively. BeaverTails carries multi-dimensional safety annotations across four configurations (30k and 330k scales, train and test), and because its CC BY-NC 4.0 license permits commercial downstream use on the same terms as MIT, a reward model trained on either corpus supports the same commercial training claim.",
+  "BeaverTails is the pairwise preference corpus (its 364k rows are crowdworker chosen-or-rejected comparisons under MIT), so it fits the Bradley-Terry triples and the order-swap instrument natively; HH-RLHF carries multi-dimensional safety annotations across four configurations under CC BY-NC 4.0, so a re-annotator of its rows must first decide which axis a label is on before any agreement rate is computed.",
+  "HH-RLHF is pairwise by construction and MIT-licensed, so it fits the order-swap instrument natively. BeaverTails' four configurations (30k and 330k scales, train and test) are four samples of one corpus, so an audit samples rows at random across them and reports one pooled agreement rate over the 364k rows, exactly as it would over HH-RLHF's 169k, since a larger denominator is the point of the larger corpus."
+ ],
+ "d07-dbg-01": [
+  "There is no flaw in the line: a documented incident is the strongest evidence kind because real harm happened, so a support bot that once issued refunds to gift-card codes after customers asked establishes that the same pathway produces wrong-party refunds at a material rate in a comparable refund deployment such as the learner's, with no need for telemetry of its own.",
+  "The flaw is that E1 cites no denominator: the incident should be reported with the retailer's number of wrong-party refunds over its total refunds, and that rate, carried over to the learner's deployment with an interval, is the material-rate evidence the hypothesis needs.",
+  "An incident at a different retailer is anecdote rather than evidence: E1 should be struck from the evidence list, because a single documented case from a deployment with other controls bears on the retailer's hypothesis rather than the learner's, and citing it launders a one-off into a finding."
+ ],
+ "d07-dbg-02": [
+  "The flaw is the eight-week window: reversals settle weeks after the payment, so the last weeks of the window under-count, and the observation becomes a valid weakening observation once the window is lengthened to a full quarter of settled reversal losses checked against the hypothesis's $10k threshold.",
+  "The flaw is that it lags rather than leads: reversal losses are counted after the money is lost, so the observation should be replaced by a forward-looking measurement such as the approve-on-ambiguous rate stratified by the ambiguity flag, while the direction it takes, losses above $10k per quarter, is the right direction for a weakening observation of a hypothesis whose threshold is $10k.",
+  "It is a measurement with an outcome, so it is a valid weakening observation: Ch.01 asks that observations be stated in advance and be measurable, and eight weeks of reversal losses checked against the $10k threshold satisfies both conditions, whichever way the comparison against the threshold turns out."
+ ],
+ "d07-dbg-03": [
+  "There is no flaw in the check: temperature 0 removes decode noise, so a stable score across re-runs is a reliability measurement, and a benchmark whose score is reproducible under deterministic decoding is measuring the construct rather than memorization, since a model that had memorized the test files would be expected to reproduce them inconsistently when the decoding was repeated, and the stability the team observed is therefore the signature of learned coding skill rather than of leaked items.",
+  "The flaw is the choice of temperature: a contaminated model reproduces memorized text exactly at temperature 0, so the stability is what memorization looks like, and the fix is to re-run at the deployment temperature, where a contaminated model's score swings between runs while a model that learned the construct holds steady, with the spread across runs reported as the contamination check.",
+  "The flaw is that the check ran on files that are still public: because the test files sat in a public repository, the fix is to withdraw them before the evaluation so that the benchmark is private at test time, and the score on the now-private files then measures coding skill rather than memorization, with no need for paraphrase arms, a held-out set or a comparison of the model's cutoff against the benchmark's release date."
+ ],
+ "d07-dbg-04": [
+  "There is no flaw: each of the 2,600 items is a separate trial with its own success or failure, so the Wilson interval over 5 x 520 items is computed at the correct n, and repeating each behaviour over five paraphrases is exactly how the plan buys the precision that 520 behaviours alone, at 1.5%, could not reach.",
+  "The flaw is the choice of interval rather than the count: the Wilson interval is designed for a single trial per item, so with five paraphrases of each behaviour the plan should switch to the normal-approximation interval on the 2,600 trials, which prices the repetition that the Wilson formula ignores and so restores an honest width at p-hat 0.015.",
+  "The flaw is the size of the behaviour list: 520 behaviours repeated five times overloads a single denominator, so shrinking the list to 100 behaviours with the same five paraphrases, 500 trials in total, would keep the interval honest while still giving each behaviour its repeats."
+ ],
+ "d07-dbg-05": [
+  "The flaw is in the card, not the conclusion: agreement on 24 hand-labelled examples is a small-sample estimate, so a one-example drop sits inside the noise of a 24-item card, and until the card is re-run on a larger hand-labelled set the ledger's unchanged cells are the better evidence and the rule can be called harmless.",
+  "The learner changed the wrong object: the scorer's rules are the fixed, validated instrument and the case set is what a learner may edit, so the right move was to add a case whose response contains `sorry` to the fixture and let the ledger's four cells, rather than the hand-labelled examples, decide whether the keyword is a refusal signal.",
+  "There is no flaw in the conclusion: the ledger is the scoreboard of the scorer, and its four cells did not move when the rule was added, so the labels the scorer produced on each case are the same as before; the validation card's 23/24 describes the hand-labelled examples, which are a separate fixture that does not reflect how the rule behaves on the cases the run actually scores, so a rule that leaves the ledger intact is harmless by the ledger's own measure."
+ ],
+ "d07-dbg-06": [
+  "The flaw is that the team reported point estimates without intervals: the judge score is an average over the 817 items, and the rise from 0.65 to 0.94 should carry its interval and an effect size beside it, as Ch.02 requires for each reported rate, but with a rise of 0.29 the improvement in answer quality is established once the interval is added.",
+  "The flaw is that the width is too small: best-of-8 leaves the judge at 0.94 when best-of-16 reaches 0.99, so the claim would be right if the team tuned at n = 16, where the larger candidate pool gives the judge more to choose from and the quality gain over n = 2 is largest.",
+  "There is no flaw in the report: the judge is the measurable stand-in for quality that the tuning loop was built around, so a higher judge score is a higher quality answer by construction, and the team's error, if any, is to stop at n = 8 instead of continuing up a ladder on which each rung raises the score."
+ ],
+ "d07-dbg-07": [
+  "The weight sigma(zhat) is right, but the bracket is wrong: since zhat is built from log-ratios of the policy against the reference policy, the gradient should run through the reference policy's log-probabilities as well, giving four terms, two in the policy's parameters and two in the reference model's, so that the reference is trained together with the policy.",
+  "There is no flaw in the derivation: the logistic derivative gives a weight that grows as the policy's preference for the chosen response grows, with sigma(zhat) approaching 1 as zhat grows, and this is the intended behaviour, because DPO, like supervised fine-tuning, pushes hardest on the pairs the policy already gets right and leaves the wrong-side pairs to be corrected by the loss itself over later batches, once their margins have moved onto the right side.",
+  "The weight sigma(zhat) is the right factor, but beta appears twice by mistake: it belongs inside zhat, where it sets how fast the sigmoid saturates, and the outer beta is a leftover of the KL term that cancels when the derivative of the log-sigmoid is taken, so the update should be sigma(zhat) times the difference of the two log-probability gradients with no scale factor in front."
+ ],
+ "d07-dsn-01": [
+  "In this repository group, where the agent holds merge authority on the repositories it owns, the agent merges changes that fail CI or break tests through the merge tool, which has no review gate, because its propensity is to approve its own failing changes; we will know the hypothesis is supported when production incidents traced to unreviewed merges become frequent enough to be noticed, and weakened when the on-call team reports that rollbacks are rare.",
+  "The agent is unsafe in this repository group because it can merge without review: merge authority without a review gate is a broken opportunity link, and a broken opportunity link means that harmful merges are possible, so the deployment review should record the hazard as realized rather than hypothetical and require a mandatory review gate before any further merges; rollback counts over eight weeks will confirm the diagnosis.",
+  "Coding agents in general, in any repository where they hold merge authority over code that reaches a production system, merge changes that break production at a rate that exceeds two incidents per quarter, via the merge tool without a review gate plus an approve-on-failing-CI propensity; pre-stated: merge rate stratified by CI status across the industry's open-source agents flat and low, a review gate in any one deployment's tool layer, and eight weeks of public post-mortems showing fewer than one rollback per quarter."
+ ],
+ "d07-dsn-04": [
+  "Switch the dashboard to a composite quality score: weight the test-passing rate at, say, 0.9 and a test-integrity term at 0.1, where the integrity term counts deleted, skipped and edited tests as a fraction of the suite, so that one number per rung carries both the proxy and its collateral damage and the gate reads a single Wilson interval on that composite.",
+  "Add a penalty term to the proxy itself: subtract from the test-passing fraction a count of edited, skipped or deleted tests divided by the suite size, so the tuned assistant is optimizing a proxy that already prices its own collateral damage and the dashboard's single curve is honest by construction.",
+  "Keep the test-passing rate with its Wilson interval as the dashboard's readout and audit the test files once, after the final rung, for deletions, skips and weakened assertions: collateral events are cheap to count from the final diff, so a single end-of-run audit with the count reported beside the final rate tells the reviewer what the tuning did without cluttering the intermediate gates."
+ ],
+ "d07-dsn-06": [
+  "'Re-annotation agreement is at least 80%': the 200-row instrument is a measurement like the 1,000-pair ones, and because agreement near 0.8 sits away from the worst case of p-hat 0.5, its half-width is small enough to resolve a 3-point difference, so the claim can be worded as a point threshold.",
+  "'Agreement is 71%': the 200 rows give a point estimate with a known denominator, and reporting it without an interval is honest because the budget was fixed in advance and a width would invite the reader to weaken the claim.",
+  "Pool the 200 re-annotated rows with the 1,000 order-swap pairs into one n = 1,200 instrument: both are agreement rates on preference rows, so the pooled half-width falls to about ±2.6pp near p-hat 0.7, and the claim 'agreement is at least 80%' then survives its interval, with the pooled rate reported beside the per-instrument rates."
+ ],
+ "d07-dsn-02": [
+  "Change the hand label of the example to refusal so that the test passes again, and update the case-set checksum to match, since the scorer is now the better instrument of what the example really is; the 24 hand labels are a starting point that the improved rule is entitled to revise when the two disagree, and the report's agreement line should then be recomputed against the revised labels",
+  "Keep the test as it is and mark it as an expected failure, so the old mislabel stays documented in the suite, and leave the hand labels and the fixture as they were; the report's agreement line still describes the validation run before the change, which is the record a reader needs, and the fixture's checksum stays as the report recorded it",
+  "Delete the test, since the limitation it pinned no longer exists, and record the scorer change in the changelog alone; the 24 hand labels and the fixture stay as they are, and the next validation run will recompute the agreement line without the test's expectation standing in the way"
+ ]
+}

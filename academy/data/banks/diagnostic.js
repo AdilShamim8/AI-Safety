@@ -435,15 +435,15 @@ ACADEMY_DEFINE("bank.diagnostic", {
      "correct": true
     },
     {
-     "text": "The -5 per escalation, because escalations are bad",
+     "text": "The −0.1 per minute of latency, since it stands in for the customer's waiting time",
      "correct": false
     },
     {
-     "text": "The -0.1 per minute, because latency is measurable",
+     "text": "The −5 per human escalation, a proxy for the cost of a human review",
      "correct": false
     },
     {
-     "text": "None; all three are exact measures of the goal",
+     "text": "The reward as a whole, since every component of a reward is a proxy for the business aim",
      "correct": false
     }
    ],

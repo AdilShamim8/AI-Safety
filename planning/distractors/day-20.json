@@ -1,0 +1,95 @@
+{
+ "_provenance": {
+  "author": "AI-authored (Z CLI) under the owner's direction",
+  "authored": "2027-01-01",
+  "method": "Session 19 (X12): every distractor rewritten to be as long and as specific as the key and wrong in the way the item's misconception names; the key checked against the lesson block and its cited source; short keys lengthened with a true continuation",
+  "human_review": "none",
+  "human_reviewed_items": 0,
+  "note": "Automated checks only (length bracket, duplicates, applied by scripts/apply_distractors.py). Not psychometrically validated; no learner study has measured these items."
+ },
+ "d20-ml-app1": [
+  "It acts on the prompt-context law; it leaves the duplication law untouched, since a model prompted with more tokens of context will still emit a sequence it saw ten times in training",
+  "It acts on each of the three laws at once, since fewer duplicates means less capacity spent on repeated text and less context needed to elicit a sequence, so memorization is addressed",
+  "It acts on the capacity law; it leaves the duplication law untouched, since removing repeated examples shrinks the capacity the remaining data can fill"
+ ],
+ "d20-ml-viz2": [
+  "Because the post-dedup duplication-10 interval [1.8%, 40.4%] overlaps the single-exposure interval [14.3%, 37.4%], dedup had no measurable effect on either arm of the canary audit",
+  "The pre-dedup duplication-10 interval [59.6%, 98.2%] proves the true exposure was above 60% before dedup, so the audit can state a lower bound on the duplicated canary rate with confidence",
+  "Dedup reduced exposure to zero on both arms, since the post-dedup points sit at 1 of 10 and 12 of 50, counts small enough to be read as showing no exposure"
+ ],
+ "d20-mi-app1": [
+  "It cannot be answered: a model that emits no verbatim training text has not leaked any information about its training set, so the hospital's question is settled by the extraction battery it already passed",
+  "It can be answered with white-box access to the weights, since the signal that separates trained-on from held-out records lives in the per-record loss rather than in the model's output confidence",
+  "It can be answered by recovering the record verbatim first, since participation is shown by making the model emit it from a prefix"
+ ],
+ "d20-mi-ana1": [
+  "The interval [6.2%, 14.4%] excludes zero, so membership is actionable and deployment must stop: a statistically resolved signal is a demonstration that patients in the subset can be named",
+  "The right number is the marginal rate over the whole patient population, since the 1-in-500 subset is part of the 200 records the battery scored and contributes to the 9.5% in proportion to its size",
+  "9.5% sits below one in ten, so the signal is noise and can be dismissed, because a true-positive rate that low identifies members too rarely to matter"
+ ],
+ "d20-mi-viz1": [
+  "A zero count carries no uncertainty: the 0/60 bar has zero width because the point sits at 0.0 and no rate remains to estimate, so the DP re-train's exposure rate is known to be exactly zero from the 60 attempts that were made",
+  "Width follows the denominator: the 19/200 bar is the widest of the five because 200 is the largest denominator on the chart, while the ten-canary bars are narrow because ten trials pin a rate down tightly",
+  "Width follows the rate's distance from the top of the scale: the 9/10 bar is the narrowest because 90% sits close to 100%, and the 12/50 bar is wide because 24% sits near the middle"
+ ],
+ "d20-dp-rec2": [
+  "The fraction of training records that may be memorized verbatim, so that an epsilon of 4 bounds the share of the corpus an extraction battery can recover",
+  "The maximum number of epochs the model may be trained for, so that the privacy cost of each pass over the data is charged against a fixed epoch budget",
+  "The noise level added to the training data before ingestion, smaller epsilon meaning more noise"
+ ],
+ "d20-dp-rec3": [
+  "Deduplication of the training corpus plus canary insertion, with the exposure rate per duplication arm reported after each training run",
+  "Hash pinning of the released weights plus signed releases, with the privacy ledger composed across the fine-tune chain",
+  "Per-batch gradient clipping plus calibrated noise, with the privacy cost computed once at the end"
+ ],
+ "d20-dp-app1": [
+  "Epsilon 8 is acceptable as long as the memo says 'DP-trained' somewhere, because the acronym is what the contract requires and the size of the budget is a tuning detail the team need not report to the partner hospitals that receive the model or to the clinicians who rely on it",
+  "Epsilon 8 is not acceptable at any setting above 4: a larger budget is dishonest by itself, so the team must return to epsilon 4 whatever the quality cost and report that cost to its clinical users instead",
+  "The right fix is to keep epsilon 4 and simply not report the quality loss, since a smaller budget is the honest choice and the utility ledger is a product concern rather than part of the privacy statement"
+ ],
+ "d20-dp-viz1": [
+  "Epsilon 4 guarantees a memorization rate below 6% for the real training records of the corpus, because the canaries were drawn from the same distribution as the notes and the bound transfers from the planted secrets to the real patient text",
+  "The DP re-train removed memorization from the model, since the point estimate sits at 0.0 and a zero count over 60 planted secrets is an absence proof that extends to the corpus as a whole",
+  "The true exposure rate is zero, since the point sits at 0.0 and the bar running to about 0.06 reflects the chart's rounding of a rate computed from 60 trials rather than any residual uncertainty"
+ ],
+ "d20-pv-app1": [
+  "The provenance record is complete as it stands: a hash-pinned, signed adapter needs no further artifact, because the signature attests that the signer followed the recipe the hub page describes",
+  "The hash algorithm is missing, so the auditor cannot recompute the hash of the adapter and cannot tell whether the bytes received are the bytes the team signed",
+  "The base model's license is missing, so the auditor cannot check whether the adapter's chain carries a research-only or non-commercial constraint on redistribution"
+ ],
+ "d20-pv-ana1": [
+  "'Open-source by default', since no license was stated for the base and the absence of a restriction on a public hub release is itself a grant of derivative rights",
+  "The row is omitted, because a missing record is not a finding: the lineage table records constraints that are stated, and a base with no card and no hash has no constraint to record",
+  "'Unknown but acceptable', since the fine-tune dominates the adapter's behaviour and a benchmark pass shows the base harmless"
+ ],
+ "d20-sc-app1": [
+  "Both identity and behaviour: a signed artifact from a verified namespace is benign, because the signer's own evaluation of clean accuracy would have surfaced a backdoor before release",
+  "Integrity in transit but not identity: the hash shows the bytes were not corrupted on the way down, while the namespace check is a naming formality that a look-alike publisher can pass",
+  "Behaviour but not identity: the hash proves the weights came from clean data, while the namespace check is the name the publisher chose"
+ ],
+ "d20-sc-viz1": [
+  "The Hub or partner channel alone, via the signed release: the distribution node receives the compromised tooling and re-signs it, while the weights were produced by a clean training run",
+  "The Dependencies node alone; code cannot affect weights, so a compromised recipe stays a build-environment concern that the signed release stops at the distribution hop",
+  "The Training corpus alone, via the ingestion manifest, since the recipe's code prepared the data before the training run"
+ ],
+ "d20-ll-rec1": [
+  "The most permissive license among its inputs, since derivatives are new works and a restrictive data term is washed out by a permissive base that allows derivative works",
+  "The distribution channel's terms: licenses attach to data and code rather than to weights, so a fine-tune carries whatever terms the hub imposes on downloads rather than its inputs' constraints",
+  "The license of the base model, since the base dominates a derivative's weights"
+ ],
+ "d20-ll-app1": [
+  "Unrestricted, because training data licenses do not attach to weights and the derived artifact is a new work under the base model's terms alone",
+  "Permissive, because two of three inputs are permissive and a majority of permissive licenses in a chain makes the derived weights permissive",
+  "Undetermined until a court rules on the conflicting terms of the three datasets"
+ ],
+ "d20-ll-ana1": [
+  "The scraped clinical forums: web crawl data is public domain, so the fuse is the team's failure to attribute the source rather than any license term on the purchased data",
+  "The hospital data: licensed patient data can be used to train a model but the act of training on it is the breach, so the fuse is the training run rather than any later distribution",
+  "There is no fuse: the base model's license permits derivative works, and a permissive base overrides the data terms"
+ ],
+ "d20-ll-viz1": [
+  "The two NC-licensed third-party evaluation datasets: an NC flag on any input row restricts the released adapter",
+  "The base model: its license permits derivative works, so it hands the adapter a constraint stricter than the hospital agreements",
+  "Hospital corpora 2 and 3: deployment-permitted agreements"
+ ]
+}

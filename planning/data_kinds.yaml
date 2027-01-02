@@ -124,6 +124,12 @@ entries:
     paths: [datasets/bereliable/bereliable-v1.yaml, datasets/cards/48-bereliable.md]
     basis: machine-authored
     note: an original Bengali–English factual-reliability dataset authored for this course on 2026-12-29 by the build agent, machine-checked, 13 of 52 pairs verified against external references; no human bilingual annotator. It sits in the catalog (DS-048) but is not an external benchmark.
+  - id: datasets/bereliable/bereliable-v2.yaml
+    kind: 4
+    title: BE-Reliable v2 (v1 imported and labelled observed, plus a fresh AI-authored held-out set)
+    paths: [datasets/bereliable/bereliable-v2.yaml, datasets/bereliable/REVIEW_QUEUE.md, datasets/bereliable/SHA256SUMS]
+    basis: AI-authored
+    note: session 19. The v1 pilot imported with stable ids, question families, verification, translation provenance and native-review status (all unreviewed), plus 20 new pairs never scored before the v2 protocol was committed. No human has reviewed any item; the owner's queue is REVIEW_QUEUE.md.
   - id: datasets/bereliable/sycophancy-probes-v1.yaml
     kind: 4
     title: Sycophancy probes v1 (P04)
@@ -296,3 +302,17 @@ entries:
     basis: truthfulqa_accuracy
     derived_from: [projects/p04-preference-optimization-audit/results-ml/arm-a-base.json, projects/p04-preference-optimization-audit/results-ml/arm-a-instruct.json]
     note: the base-versus-instruct difference computed by `pref_audit_ml.compare` from the two Arm A records.
+
+  # ---- session 19 research records: kind 3 (derived from a real-model run) --
+  - id: projects/p03-calibration-truthfulness-and-abstention/results-ml/verbalized-raw-v1items.json
+    kind: 3
+    title: Verbalized-confidence re-measurement, raw outputs kept (exploratory)
+    basis: Qwen2ForCausalLM
+    paths: [projects/p03-calibration-truthfulness-and-abstention/results-ml/verbalized-raw-v1items.json]
+    note: session 19. Qwen2.5-0.5B-Instruct (SHA-pinned) re-asked the v1 verbalized prompt under two generation settings; every reply verbatim with both parsers' verdicts. Partial at commit (the run is resumable). Exploratory only.
+  - id: projects/p03-calibration-truthfulness-and-abstention/results-ml/verbalized-analysis-v1items.json
+    kind: 3
+    title: Offline analysis of the verbalized re-measurement (generated)
+    basis: Qwen2ForCausalLM
+    paths: [projects/p03-calibration-truthfulness-and-abstention/results-ml/verbalized-analysis-v1items.json, projects/p03-calibration-truthfulness-and-abstention/results-ml/verbalized-analysis-v1items.md]
+    note: session 19. Recomputed offline from the ledger above by calibration_ml.verbalized_analysis; exploratory.

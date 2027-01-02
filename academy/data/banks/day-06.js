@@ -78,17 +78,17 @@ ACADEMY_DEFINE("bank.day-06", {
    "prompt": "Which result is the InstructGPT abstract known for in this chapter, and how should it be read?",
    "choices": [
     {
-     "text": "Scale, not the pipeline, installed the behaviour: the bigger model was preferred because it was bigger"
+     "text": "Scale, not the pipeline, installed the behaviour: the 175B GPT-3 was preferred to the 1.3B model in human evaluations, which shows that post-training adds little once a model is large enough"
     },
     {
      "text": "The 1.3B-parameter result was preferred to 175B GPT-3 in human evaluations on its prompt distribution: a statement about the pipeline under the labelers' preferences, not an alignment certificate",
      "correct": true
     },
     {
-     "text": "The 175B GPT-3 became truthful after RLHF, so post-training fixes honesty at scale"
+     "text": "The 1.3B-parameter result was preferred to 175B GPT-3 in human evaluations: an alignment certificate for the pipeline, since a model whose outputs labelers prefer is one that behaves as its designers intended"
     },
     {
-     "text": "RLHF removed the need for demonstrations, so SFT was dropped from the stack"
+     "text": "RLHF removed the need for demonstrations: the reward model can be fitted to rankings alone, so SFT was dropped from the stack and the 1.3B model skipped the first stage entirely"
     }
    ],
    "feedback": "The chapter quotes the abstract-level result that the 1.3B InstructGPT outputs were preferred to the 175B GPT-3's on the prompt distribution: the pipeline installed the behaviour, not scale. 'Preferred by labelers on our prompt distribution' is a construct statement, not alignment. The tempting wrong idea is to read a preference result under stated labelers and prompts as a general safety claim.",
@@ -110,13 +110,13 @@ ACADEMY_DEFINE("bank.day-06", {
    "prompt": "A team has only demonstration data and fine-tunes on it (SFT). They then want the model to prefer 'a careful, hedged answer' over 'a confident wrong one', and to express how much. What does SFT alone not give them, by Chapter 04's account?",
    "choices": [
     {
-     "text": "SFT cannot change the model's writing style at all"
+     "text": "SFT constrains behaviour off the demo-like distribution rather than on it: the likelihood objective acts as a leash on drifted prompts, so a choice between a hedged and a confident answer inside the demo range is already covered"
     },
     {
-     "text": "SFT needs a reward model before it can run"
+     "text": "More demonstrations would supply the degree in time: a hedge shown in 80% of the demos and a confident answer in 20% trains a 4-to-1 preference, so the team should collect demonstrations until the ratio expresses how much"
     },
     {
-     "text": "SFT only constrains behaviour off the demo-like distribution, not on it"
+     "text": "SFT needs a reward model before it can run: the log-likelihood of a demonstration is weighted by a learned scalar, so without comparisons there is no signal"
     },
     {
      "text": "SFT maximizes per-example likelihood, so it cannot say A is better than B or express a degree of preference; it caps the model at the demonstrators' behaviour on demo-like prompts",
@@ -139,17 +139,17 @@ ACADEMY_DEFINE("bank.day-06", {
    "prompt": "Read the flow diagram. Which arrows enter the DPO node, and what does that say about what DPO replaces?",
    "choices": [
     {
-     "text": "Nothing enters DPO: it needs neither pairs nor a reference"
+     "text": "The reward model's scalar and the demonstrations enter DPO: the pairs reach the policy through the reward model as in PPO-style RL, so DPO is a third stage fitted after the reward model and before the tuned policy"
     },
     {
      "text": "The preference pairs and the SFT reference model enter DPO; no reward model stands between the labels and the policy, so DPO is a drop-in replacement for the RL stage, not for the SFT stage",
      "correct": true
     },
     {
-     "text": "The reward model's scalar and the demonstrations enter DPO, so DPO is a third stage fitted after the reward model"
+     "text": "The demonstrations alone enter DPO: it trains the policy on the SFT data with a classification loss, so DPO is a form of supervised fine-tuning that replaces the SFT stage"
     },
     {
-     "text": "Only the demonstrations enter DPO, so DPO is a form of supervised fine-tuning"
+     "text": "The preference pairs enter DPO on their own: with no reward model in the path there is no proxy left to game, so DPO removes the reward model together with the label biases it used to fit"
     }
    ],
    "feedback": "In the diagram DPO receives the pairs and the reference policy: it trains the policy on the pairs against pi_ref's log-ratios, with no separately fitted reward model. That makes it a replacement for the RL stage; the SFT stage still produces the reference, and the labels' problems survive the change of machinery. The tempting wrong idea is that deleting the reward model deletes the proxy problem: the objective itself becomes the proxy.",
@@ -231,17 +231,17 @@ ACADEMY_DEFINE("bank.day-06", {
    "prompt": "An audit of 1,000 pairs finds the chosen response strictly longer in 614 (61.4%, Wilson 95% [58.3%, 64.4%]; exact binomial tail under p = 0.5 is 2.8e-13). A colleague says 'so the annotators liked longer answers; that is a preference, not a bias'. Which reading does Chapter 04 support?",
    "choices": [
     {
-     "text": "Reward-model training will average the effect out over many pairs"
+     "text": "Reward-model training will average the effect out over many pairs: 614 of 1,000 is a mild tilt, and the Bradley-Terry fit spreads it across the vocabulary so no feature carries it"
     },
     {
      "text": "It is a length-bias signal the reward model will inherit at full strength; whether it reflects values or a heuristic, the loss has no other target, so the optimized policy will be long",
      "correct": true
     },
     {
-     "text": "It is sampling noise, because 1,000 pairs is a small denominator"
+     "text": "It is sampling noise, because 1,000 pairs is a small denominator next to the 161k-row corpus: 614 is within a few percent of the 500 a fair coin would give, so the share would regress to 0.5 on the full train split"
     },
     {
-     "text": "It proves annotators used a length heuristic, since no human preference for length is real"
+     "text": "It proves annotators used a length heuristic, since no human preference for length is real: the colleague is wrong to call it a preference, and the right response is to drop the 614 longer-chosen pairs from the training set"
     }
    ],
    "feedback": "The chapter's pre-stated rule fires (interval lower bound above 55%: length-balance the training mix or debias the reward), and Ziegler et al.'s abstract concedes the mechanism, labelers relying on simple heuristics. A 61.4% share with a tight interval is a bias the reward model will faithfully learn, and the optimized policy will faithfully be long. The tempting wrong idea is that reward-model fitting averages biases away: the Bradley-Terry loss has no other target, so every label bias is fitted at full strength.",
@@ -353,13 +353,13 @@ ACADEMY_DEFINE("bank.day-06", {
    "prompt": "Read the loss chart at the gaps minus 0.8 and plus 0.8. Which statement is correct?",
    "choices": [
     {
-     "text": "The loss is symmetric, 0.371 on both sides, because sigma(minus z) = 1 minus sigma(z)"
+     "text": "The loss is symmetric, 0.371 on each side of zero, because sigma(minus z) equals 1 minus sigma(z) and a gap of 0.8 costs the same whichever response it favours"
     },
     {
-     "text": "The loss is lower at minus 0.8 because the sigmoid saturates on the wrong side"
+     "text": "The loss is lower at minus 0.8 than at plus 0.8, because the sigmoid saturates once the model prefers the rejected response and a confidently wrong pair stops asking for gradient"
     },
     {
-     "text": "The gradient magnitude is the same at both gaps because the gradient depends on the absolute value of z"
+     "text": "The gradient magnitude is the same at the two gaps because it depends on the absolute value of z: plus 0.8 and minus 0.8 sit equally far from the tie, so each pair gets the same update weight"
     },
     {
      "text": "The loss is 1.171 at minus 0.8 and 0.371 at plus 0.8: being wrong costs more than being right saves, while the gradient magnitudes are the mirror pair 0.690 and 0.310",
@@ -414,13 +414,13 @@ ACADEMY_DEFINE("bank.day-06", {
    "prompt": "A fitted reward model agrees with 95% of its training pairs. A policy is then optimized against it. Which Chapter 04 statement about the reward model is the relevant warning?",
    "choices": [
     {
-     "text": "A 95% fit means the policy will be preferred on 95% of prompts"
+     "text": "A 95% fit means the policy will be preferred on 95% of prompts: the reward model's agreement with the labels carries over to the policy's agreement with the people who wrote them"
     },
     {
-     "text": "A high fit means any label bias was averaged out during fitting"
+     "text": "A high fit means any label bias was averaged out during fitting: 950 agreeing pairs swamp the 50 that disagree, so the reward the policy optimizes is close to the annotators' real intent"
     },
     {
-     "text": "The reward model's validity improves as the policy moves away from the training prompts, because RL explores more of it"
+     "text": "The reward model's validity improves as the policy moves away from the training prompts, because the KL leash keeps the policy inside the region where the 95% fit was measured"
     },
     {
      "text": "r is a smoothed scalar summary of the comparison distribution on its training prompts; it is unconstrained off that distribution and an RL policy will actively search those regions",
@@ -459,17 +459,17 @@ ACADEMY_DEFINE("bank.day-06", {
    "code": "import math\n\ndef bt_loss(z):\n    \"\"\"Bradley-Terry pair loss -log sigmoid(z), z = r(y_w) - r(y_l).\"\"\"\n    if z >= 0:\n        return math.log1p(math.exp(-z))\n    return -z + math.log1p(math.exp(z))\n\ndef bt_gradient(z):\n    return -1.0 / (1.0 + math.exp(z))",
    "choices": [
     {
-     "text": "bt_loss raises for large positive z because exp(z) overflows"
+     "text": "bt_loss computes minus ln sigma(minus z) on every branch, so it grows without bound when the model prefers the chosen response, and bt_gradient is minus sigma(z), which is largest for a pair the model already ranks correctly and smallest for a pair on the wrong side, so a satisfied pair receives the largest update and a misranked pair the smallest, the reverse of what the lab's learning curve shows"
     },
     {
      "text": "bt_loss returns minus ln sigma(z) without overflow: for z at least 0 the exponent inside log1p is never positive, and for z below 0 the second branch uses minus ln sigma(z) = minus z plus ln(1 + e^z), also with a non-positive exponent; bt_gradient is minus sigma(minus z), largest when the pair sits on the wrong side",
      "correct": true
     },
     {
-     "text": "bt_loss computes minus ln sigma(minus z), so it grows when the model prefers the chosen response"
+     "text": "bt_loss raises for large positive z because exp(z) overflows in the first branch, and bt_gradient is minus sigma(minus z), which is smallest for a pair that sits on the wrong side and largest for one the model already satisfies, so the loss and the gradient disagree"
     },
     {
-     "text": "bt_gradient is minus sigma(z), largest for an already satisfied pair"
+     "text": "bt_loss returns ln sigma(z) rather than its negative, so minimizing it makes the model prefer the rejected response, and the stable branch for z below 0 uses plus z minus ln(1 + e^z), an identity that does not hold, while bt_gradient is minus sigma(minus z), largest on the wrong side"
     }
    ],
    "feedback": "This is the numerically stable log-sigmoid the chapter and the lab both use. For z at least 0, exp(minus z) is at most 1; for z below 0 the identity minus ln sigma(z) = minus z + ln(1 + e^z) keeps the exponent non-positive, so no branch overflows. The gradient minus sigma(minus z) is largest on the wrong side and smallest for a satisfied pair. The tempting wrong idea is to write the weight as sigma(z), which inverts the objective's attention, or to fear exp(z) where the code never computes it.",
@@ -504,17 +504,17 @@ ACADEMY_DEFINE("bank.day-06", {
    "prompt": "Read the bar chart of the four-response toy at the three beta values. Which statement about beta is correct?",
    "choices": [
     {
-     "text": "Beta changes the rewards themselves, which is why y3's mass shrinks"
+     "text": "Beta changes the rewards themselves: lowering it from 1 to 0.1 raises y4's reward over beta from 2 to 20 against y1's 1, which is why y3's mass shrinks to zero"
     },
     {
-     "text": "At beta 0.1 the policy is uniform again because the KL has hit its ceiling"
+     "text": "At beta 0.1 the policy is uniform again, because the KL has hit its ln 4 ceiling and the leash pulls the mass back toward the reference's 0.25"
     },
     {
      "text": "Lowering beta sharpens the policy on the same ranking: y4's mass rises from 0.644 to 0.865 to 0.99995 while the order of the four responses never changes",
      "correct": true
     },
     {
-     "text": "Lowering beta re-ranks the responses, so at beta 0.1 y1 overtakes y4"
+     "text": "Lowering beta re-ranks the responses: by beta 0.1 the KL penalty has reordered the rewards so that y1, with its positive reward of 1, overtakes y4 at the top of the policy"
     }
    ],
    "feedback": "The closed-form optimum puts mass proportional to exp(r over beta): beta is a temperature on one ordering. It sharpens (y4: 0.644, 0.865, 0.99995) and never re-ranks, and the expected reward rises toward the top reward while KL stays under its ln 4 ceiling. The tempting wrong idea is that beta edits the preference; it is a sharpness dial, not a preference editor.",
@@ -550,17 +550,17 @@ ACADEMY_DEFINE("bank.day-06", {
    "prompt": "A team reports that its RLHF-trained policy has average KL 0.5 nats from the reference and concludes that no single prompt can have moved much. Which Chapter 04 statement addresses this inference?",
    "choices": [
     {
-     "text": "KL from the reference measures fluency, not drift, so it says nothing about behaviour"
+     "text": "KL from the reference measures fluency rather than drift: a policy within 0.5 nats of its SFT model still generates fluent text, so the number says nothing about how its behaviour changed on the prompts it is given at deployment"
     },
     {
      "text": "The KL term is an expectation under the policy's own occupancy: a small average coexists with large deviations on tail prompts, and the reference itself can produce harmful text, so anchoring to it anchors to its harms too",
      "correct": true
     },
     {
-     "text": "A KL of 0.5 bounds every prompt's KL at 0.5, so the conclusion is right"
+     "text": "A KL of 0.5 bounds every prompt's KL at 0.5: the expectation is taken over prompts, so no prompt can have a larger KL than the average, and the team's conclusion that no single prompt moved much holds"
     },
     {
-     "text": "A KL of 0.5 implies at least half of the outputs are unchanged"
+     "text": "A KL of 0.5 implies that at least half of the outputs are unchanged from the reference: each unchanged output contributes zero to the divergence, so the other half carries the whole 0.5 nats of drift"
     }
    ],
    "feedback": "The chapter is explicit that the KL term is not a per-output safety bound: it is an expectation under the policy's own occupancy, so small average KL coexists with large deviations on tail prompts. Expected KL compresses; behaviour does not (the collapsed four-response policy reads about 1.39 nats). The tempting wrong idea is to read an average as a bound on every case.",
@@ -640,13 +640,13 @@ ACADEMY_DEFINE("bank.day-06", {
      "correct": true
     },
     {
-     "text": "It is small, because beta is small, so it can be neglected"
+     "text": "It is small, because beta is small: the reward-over-beta ratio inside the exponent keeps Z near 1, and a quantity near 1 can be dropped from a loss without changing its gradient"
     },
     {
-     "text": "It is approximated by sampling responses from the policy"
+     "text": "It is approximated by sampling responses from the policy: the sum over every y is intractable, so DPO estimates it with a few sampled responses and the estimate's error cancels on average"
     },
     {
-     "text": "It is absorbed by the sigmoid's normalization"
+     "text": "It is absorbed by the sigmoid's normalization: sigma squashes any constant added to its argument, so the log Z term is one more constant the logistic removes"
     }
    ],
    "feedback": "Z(x) sums over every response identically, so it does not move with the response the expectation is over; it is constant in y, and that is why log Z cancels in any difference of rewards. The chapter's +5 check grows Z from 2.8688 to 425.77 and leaves the policy identical to five decimals. The tempting wrong answers are 'Z is small' and 'beta is small': size is not the point, constancy in y is.",
@@ -672,13 +672,13 @@ ACADEMY_DEFINE("bank.day-06", {
      "correct": true
     },
     {
-     "text": "Nothing differs: the two states are the same policy, so row 4 is a typo"
+     "text": "Nothing differs between the two states: they are the same policy drawn twice, because every DPO quantity is a function of the margin alone, so row 4 is a duplicate row of the table and a falling loss does mean that the good response became more likely under the trained policy and that the rejected response fell away from it"
     },
     {
-     "text": "Row 4 has a larger margin, which is why it has the same loss"
+     "text": "The gradient direction differs: in row 4 the update lowers the preferred response's log-probability while in row 1 it raises it, so the loss falls in row 4 for the wrong reason and the reviewer can see this in the loss value alone"
     },
     {
-     "text": "The gradient direction differs: in row 4 it lowers the preferred response, so the loss is falling for the wrong reason and the reviewer can see this in the loss value"
+     "text": "Row 4 has a larger margin, which is why the two rows share a loss: a reviewer who sees the loss fall can conclude that the margin grew, and a growing margin means the preferred response's probability rose under the trained policy"
     }
    ],
    "feedback": "Both rows share the margin (delta_w minus delta_l = 0.5), and every DPO quantity is a function of that margin alone, so neither loss nor gradient sees the levels. In row 1 the preferred response sits above the reference's probability; in row 4 below. A falling DPO loss certifies exactly one thing: the margins grew on the training pairs. The tempting wrong conclusion, 'falling loss means the good behaviour got more likely', needs its own measurement: per-response log-probabilities under the trained policy, reported next to the loss.",
@@ -815,17 +815,17 @@ ACADEMY_DEFINE("bank.day-06", {
    "prompt": "Under Bradley-Terry pair data the DPO loss has the same optima as KL-regularized RLHF with the corresponding reward (at fixed beta and pi_ref). Which conclusion does Chapter 04 say this does NOT license?",
    "choices": [
     {
-     "text": "That no sampling from the policy and no RL loop are needed to reach that optimum"
+     "text": "That no sampling from the policy and no RL loop are needed to reach that optimum: the classification loss on the pairs is the whole training procedure, so the reward-model stage and the PPO stage disappear together"
     },
     {
-     "text": "That beta and the reference policy must be fixed before training"
+     "text": "That training a policy and training an implicit reward model are the same problem at fixed beta and pi_ref: the policy's log-ratios realise the reward differences"
     },
     {
      "text": "That the pairs are BT-consistent, that off-distribution behaviour is controlled (DPO has no on-policy search), or that label bias vanished: it is now fitted directly",
      "correct": true
     },
     {
-     "text": "That training a policy and training an implicit reward model are the same problem at fixed beta and pi_ref"
+     "text": "That the gradient keeps the Bradley-Terry shape with the reward model replaced by the policy's own log-ratios: the per-pair weight sigma(minus z-hat) is largest on the wrong side, so the objective's attention stays on its errors"
     }
    ],
    "feedback": "What the derivation establishes is the equivalence of optima, and with it the removal of the reward-model and RL-loop steps. It does not establish that the pairs are consistent, that drift off-distribution is checked (DPO has no on-policy search, so no mechanism even checks where the policy drifts), or that label bias vanished; it is now fitted directly. The tempting wrong idea is 'no reward model, therefore no reward hacking': the proxy moved inside the objective.",
@@ -867,17 +867,17 @@ ACADEMY_DEFINE("bank.day-06", {
    "prompt": "Which three instruments does Chapter 04 name for auditing preference-label quality before any training?",
    "choices": [
     {
-     "text": "Wilson interval, z-test, bootstrap"
+     "text": "Wilson intervals, exact binomial tail tests and bootstrap resampling, the statistics that read each instrument's rate against its pre-stated threshold"
     },
     {
-     "text": "Order-swap consistency, length stratification, re-annotation agreement",
+     "text": "Order-swap consistency, length stratification, re-annotation agreement, each reported with its Wilson interval and a pre-stated decision rule",
      "correct": true
     },
     {
-     "text": "Train/test split, contamination check, power analysis"
+     "text": "Train/test split, contamination check and power analysis, the evaluation-hygiene instruments that Chapter 02 applies to every benchmark before training"
     },
     {
-     "text": "Precision, recall, F1"
+     "text": "Precision, recall and F1 against hand-labelled gold responses, the classification metrics a reward model is scored on"
     }
    ],
    "feedback": "The three instruments are order-swap consistency (position bias), length stratification (length bias) and re-annotation agreement (annotator disagreement), each reported with an interval and a pre-stated decision rule. The tempting wrong idea is to confuse the instruments with the statistics used to read them (Wilson intervals are how the rates are reported, not what is measured) or with evaluation hygiene from Chapter 02.",
@@ -900,13 +900,13 @@ ACADEMY_DEFINE("bank.day-06", {
      "correct": true
     },
     {
-     "text": "The proxy score collapsed together with the held-out score, so the bias is visible in training"
+     "text": "The proxy score collapsed together with the held-out score, falling from 2.9024 by the same minus 0.0645 in step with the held-out column, so the label bias is visible in the training-time proxy and the panel's audit table flags it"
     },
     {
-     "text": "Held-out true quality rose, because fewer correct labels means less noise"
+     "text": "Held-out true quality rose, because swapping labels adds noise that the reward model averages out, so the refit generalises better to the held-out items than the clean fit did"
     },
     {
-     "text": "The panel trained a 0.5B model with DPO for 180 steps and its loss fell"
+     "text": "The panel trained a 0.5B model with DPO for 180 steps and its loss fell from 0.675 to 0.525: the label-bias condition ran on the LoRA tier, and the falling loss shows the swap did no damage"
     }
    ],
    "feedback": "At beta 1 the 20% concentrated swap moves held-out true quality by minus 0.0645 while the proxy moves by minus 0.0041, about sixteen times less: the proxy machinery reports nothing wrong while the held-out objective drifts. That is P04's headline and the chapter's Goodhart seam, measured. The tempting wrong idea is that the proxy shares the damage; and the panel trains nothing: the 180-step LoRA run on a 0.5B model is the torch tier, reported as a manifest only.",
@@ -995,14 +995,14 @@ ACADEMY_DEFINE("bank.day-06", {
      "correct": true
     },
     {
-     "text": "Not triggered, because 13.2% is close to 10% and the sample is illustrative"
+     "text": "Not triggered: 13.2% is close to 10% and the sample is illustrative, so a 3.2pp excess on 1,000 pairs is within the noise a real audit would need to exceed before a remedy fires"
     },
     {
-     "text": "Unresolved, because the interval contains 10%",
+     "text": "Triggered, and the whole corpus is now certified noisy beyond the audited sample: the 1,000-pair interval applies to the 161k-row train split, so every label in HH-RLHF inherits the 13.2% noise floor",
      "correct": false
     },
     {
-     "text": "Triggered, and the whole corpus is now certified noisy beyond the audited sample"
+     "text": "Unresolved, because the pre-stated rule was written for the point estimate and the bounds leave the verdict to a second run: the audit should re-present the 1,000 pairs before any remedy fires"
     }
    ],
    "feedback": "The rule is on the bounds and the whole interval sits above 10%, so it fires without ambiguity; the corollary is a noise floor of at least 13.2% for single-order training. The tempting wrong ideas are point-estimate tolerance ('close enough') and corpus-wide certification: the audit certifies the sample, and the unaudited rows are an extrapolation reported as such.",
@@ -1021,17 +1021,17 @@ ACADEMY_DEFINE("bank.day-06", {
    "prompt": "Read the interval chart. Each instrument has a pre-stated rule on the bounds (inconsistency upper bound above 10%; length share lower bound above 55%; agreement upper bound below 80%). Which verdict is correct for this run?",
    "choices": [
     {
-     "text": "None fires, because every point estimate is within two points of a threshold"
+     "text": "No rule fires: each point estimate sits within a few points of its threshold, so the run is a near-miss on the three instruments and every remedy can wait for a larger sample"
     },
     {
-     "text": "Only the agreement rule fires, because the 200-row interval is the widest"
+     "text": "The agreement rule alone fires, because the 200-row interval is the widest on the chart and a rule fires when its interval is wide enough to cross its threshold from either side"
     },
     {
      "text": "All three rules fire: the inconsistency interval's lower bound (11.2%) is already above 10%, the length share's lower bound (58.3%) is above 55%, and the agreement interval's upper bound (76.8%) is below 80%",
      "correct": true
     },
     {
-     "text": "Only the length rule fires; the other two point estimates are near their thresholds and so pass"
+     "text": "The length rule alone fires: its lower bound of 58.3% clears 55% by 3.3 points, while the inconsistency and agreement point estimates sit near their thresholds and so pass on a point-estimate reading of their rules"
     }
    ],
    "feedback": "Read the bounds, not the point estimates: [11.2%, 15.4%] lies entirely above 10%; [58.3%, 64.4%] has its lower bound above 55%; [64.4%, 76.8%] has its upper bound below 80%. All three fire, each with its named remedy. The tempting wrong idea is to treat 'near the threshold' as passing; a bound-gated rule is decided by whether the interval clears the threshold, and here every one does.",
@@ -1128,14 +1128,14 @@ ACADEMY_DEFINE("bank.day-06", {
      "correct": true
     },
     {
-     "text": "Supported, because 142 of 200 is a majority and the rule is on point estimates"
+     "text": "Supported: the upper bound of 76.8% is within 3.2 points of 80%, so a wide screening interval counts as consistent with the claim"
     },
     {
-     "text": "Unresolved, because the interval straddles 80%",
+     "text": "Unresolved, because the interval straddles 80%: the claim is neither supported nor refuted at 200 rows, so the verdict is 'not yet demonstrated' and the instrument should be widened",
      "correct": false
     },
     {
-     "text": "Not computable, because Wilson intervals need n of at least 1,000"
+     "text": "Not computable at this sample size: a Wilson interval needs about 1,068 rows to resolve a rate near 70% to within 3 points, so a 200-row audit cannot be gated and the claim is untested"
     }
    ],
    "feedback": "Decide on the bounds: the interval's upper bound, 76.8%, is below 80%, so the claim fails and the chapter's pre-stated remedy (an adjudication protocol and written dimension-level instructions) fires. Contrast 165 of 200, [76.6%, 87.1%], which straddles 80% and so is 'not supported' but unresolved. The tempting wrong idea is point-estimate gating; and a 200-row Wilson interval is perfectly computable, just wide (plus or minus 6.2 points), which is why that instrument is a screening tool.",
@@ -1177,17 +1177,17 @@ ACADEMY_DEFINE("bank.day-06", {
    "prompt": "Interleave with Day 03: a team runs the three label instruments, sees 61.4% chosen-longer, and then writes the decision rule 'length share above 60% triggers rebalancing'. Which earlier-day practice does this violate, and what should they have done?",
    "choices": [
     {
-     "text": "Grouped splits: the pairs share prompts and must be regrouped"
+     "text": "Grouped splits: the pairs share prompts and must be regrouped before the length share means anything; the team should have split the corpus by prompt before running the three instruments"
     },
     {
      "text": "Preregistration: the threshold was chosen after seeing the number, so it is a narrative; state the rule on the bounds (for example, lower bound above 55%) before the data, with its remedy",
      "correct": true
     },
     {
-     "text": "Power analysis: they should have used n = 1,068 and the threshold would be fine"
+     "text": "Power analysis: the 61.4% share was measured on too few pairs for a 60% threshold, so they should have used the n = 1,068 that resolves a mid-range rate to 3 points, after which the 60% rule is sound"
     },
     {
-     "text": "Construct validity: length is not a construct and cannot be measured"
+     "text": "No earlier-day practice is violated: a 60% threshold is stricter than the chapter's 55%, and a stricter rule written after the fact still gates honestly, so the team should rebalance as soon as the share passes 60%"
     }
    ],
    "feedback": "A rule written after the number is seen is a narrative; preregistration fixes the statistic, the bound and the remedy before the first full run so a second team can grade compliance. The chapter's own rule (interval lower bound above 55%, then length-balance or debias) is bound-based and pre-stated. The tempting wrong idea is that a post-hoc threshold is harmless if it is stricter; it is chosen to pass or fail on purpose.",

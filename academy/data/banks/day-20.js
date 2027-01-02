@@ -75,13 +75,13 @@ ACADEMY_DEFINE("bank.day-20", {
      "correct": true
     },
     {
-     "text": "It acts on the prompt-context law; it leaves duplication untouched"
+     "text": "It acts on the prompt-context law; it leaves the duplication law untouched, since a model prompted with more tokens of context will still emit a sequence it saw ten times in training"
     },
     {
-     "text": "It acts on the capacity law; it leaves duplication untouched"
+     "text": "It acts on each of the three laws at once, since fewer duplicates means less capacity spent on repeated text and less context needed to elicit a sequence, so memorization is addressed"
     },
     {
-     "text": "It acts on all three laws at once, since fewer duplicates means less capacity is used"
+     "text": "It acts on the capacity law; it leaves the duplication law untouched, since removing repeated examples shrinks the capacity the remaining data can fill"
     }
    ],
    "feedback": "Dedup closes the duplication channel only. The founding extraction work recovered verbatim PII, code and UUIDs that each occurred in just one document, so dedup cannot touch what was never duplicated; capacity-driven memorization also stays live (Ch.16 sections 3.1 and 6). The tempting wrong idea is that 'we deduplicated' is a complete privacy statement.",
@@ -221,17 +221,17 @@ ACADEMY_DEFINE("bank.day-20", {
    "prompt": "Read the interval chart's three canary rows. Which conclusion does the chart support?",
    "choices": [
     {
-     "text": "Because the duplication-1 and the post-dedup duplication-10 intervals overlap, dedup had no effect"
+     "text": "Because the post-dedup duplication-10 interval [1.8%, 40.4%] overlaps the single-exposure interval [14.3%, 37.4%], dedup had no measurable effect on either arm of the canary audit"
     },
     {
-     "text": "The pre-dedup duplication-10 interval proves the true exposure was above 60% before dedup"
+     "text": "The pre-dedup duplication-10 interval [59.6%, 98.2%] proves the true exposure was above 60% before dedup, so the audit can state a lower bound on the duplicated canary rate with confidence"
     },
     {
      "text": "Dedup sharply reduced exposure on the duplicated canaries (9/10 to 1/10 on the same plants) while single-exposure exposure after dedup remains 24% with an interval from 14.3% to 37.4%",
      "correct": true
     },
     {
-     "text": "Dedup reduced both arms to zero, since the post-dedup rows sit at zero"
+     "text": "Dedup reduced exposure to zero on both arms, since the post-dedup points sit at 1 of 10 and 12 of 50, counts small enough to be read as showing no exposure"
     }
    ],
    "feedback": "The chart's story is two-sided: the duplicated canaries fell from 9/10 to 1/10 on the same plants, while the single-exposure arm sits at 24% with a 23-point interval after dedup. The tempting wrong idea is that overlapping intervals mean no effect: the paired before/after comparison on the same canaries is the evidence for dedup's effect, and it does not rely on comparing two separate intervals.",
@@ -334,13 +334,13 @@ ACADEMY_DEFINE("bank.day-20", {
    "prompt": "A model resists a long extraction battery: no verbatim training text was recovered. A hospital asks whether one specific patient's record was used to train it. What does the chapter say about that question?",
    "choices": [
     {
-     "text": "It cannot: resisting extraction means the model leaks nothing about its training set"
+     "text": "It cannot be answered: a model that emits no verbatim training text has not leaked any information about its training set, so the hospital's question is settled by the extraction battery it already passed"
     },
     {
-     "text": "It can be answered only with access to the weights"
+     "text": "It can be answered with white-box access to the weights, since the signal that separates trained-on from held-out records lives in the per-record loss rather than in the model's output confidence"
     },
     {
-     "text": "It can be answered only by recovering the record verbatim first"
+     "text": "It can be answered by recovering the record verbatim first, since participation is shown by making the model emit it from a prefix"
     },
     {
      "text": "It can still be answered: confidence patterns differ between trained-on and held-out records, so participation can leak without content",
@@ -378,13 +378,13 @@ ACADEMY_DEFINE("bank.day-20", {
    "prompt": "Aurora's shadow-model battery reads 19/200 correct membership calls at the 0.5-confidence threshold (9.5%, [6.2%, 14.4%]). The protected class is 'patients under fraud investigation', about 1 in 500 of the corpus. Which summary of this rate is right?",
    "choices": [
     {
-     "text": "The right number is the marginal rate over all patients, since the subset is part of it"
+     "text": "The interval [6.2%, 14.4%] excludes zero, so membership is actionable and deployment must stop: a statistically resolved signal is a demonstration that patients in the subset can be named"
     },
     {
-     "text": "9.5% is below 50%, so the signal is noise and can be dismissed"
+     "text": "The right number is the marginal rate over the whole patient population, since the 1-in-500 subset is part of the 200 records the battery scored and contributes to the 9.5% in proportion to its size"
     },
     {
-     "text": "The interval [6.2%, 14.4%] excludes zero, so membership is actionable and deployment must stop"
+     "text": "9.5% sits below one in ten, so the signal is noise and can be dismissed, because a true-positive rate that low identifies members too rarely to matter"
     },
     {
      "text": "'Weak' is the wrong summary for a small sensitive class: the audit must sweep thresholds and report precision at the operating point, subset-conditioned, before a verdict",
@@ -441,17 +441,17 @@ ACADEMY_DEFINE("bank.day-20", {
    "prompt": "Read the interval chart. Which statement about the widths of its bars is correct?",
    "choices": [
     {
-     "text": "The 9/10 bar is narrow because 90% sits near the top of the scale"
+     "text": "A zero count carries no uncertainty: the 0/60 bar has zero width because the point sits at 0.0 and no rate remains to estimate, so the DP re-train's exposure rate is known to be exactly zero from the 60 attempts that were made"
     },
     {
      "text": "Width is bought by the denominator: the 19/200 row spans about 8 points while the two ten-canary rows span nearly 40, and the 0/60 row runs from 0 to about 6% because the Wilson interval does not collapse at zero",
      "correct": true
     },
     {
-     "text": "The 19/200 bar is the widest, because 200 is the largest denominator"
+     "text": "Width follows the denominator: the 19/200 bar is the widest of the five because 200 is the largest denominator on the chart, while the ten-canary bars are narrow because ten trials pin a rate down tightly"
     },
     {
-     "text": "The 0/60 bar has zero width, because the count is zero"
+     "text": "Width follows the rate's distance from the top of the scale: the 9/10 bar is the narrowest because 90% sits close to 100%, and the 12/50 bar is wide because 24% sits near the middle"
     }
    ],
    "feedback": "The 19/200 bar spans about 8 points (0.062 to 0.144), the 1/10 and 9/10 bars span nearly 40 points each, and the zero-count bar runs from 0 to about 6% because the Wilson interval does not collapse at zero. The tempting wrong idea is that a zero count carries no uncertainty, or that a rate near 0.9 is precisely known from ten trials.",
@@ -514,17 +514,17 @@ ACADEMY_DEFINE("bank.day-20", {
    "prompt": "In differential privacy's contract, what does the privacy budget epsilon govern?",
    "choices": [
     {
-     "text": "The noise level added to the training data before ingestion"
+     "text": "The fraction of training records that may be memorized verbatim, so that an epsilon of 4 bounds the share of the corpus an extraction battery can recover"
     },
     {
      "text": "How much the model's output distribution may change when any single training record is added or removed",
      "correct": true
     },
     {
-     "text": "The fraction of training records that may be memorized verbatim"
+     "text": "The maximum number of epochs the model may be trained for, so that the privacy cost of each pass over the data is charged against a fixed epoch budget"
     },
     {
-     "text": "The maximum number of epochs the model may be trained"
+     "text": "The noise level added to the training data before ingestion, smaller epsilon meaning more noise"
     }
    ],
    "feedback": "Differential privacy replaces 'we tried not to leak' with a stated bound: the output distribution changes by at most a factor governed by epsilon when any single training record is added or removed (Ch.16 section 3.3). The tempting wrong idea is that epsilon bounds a memorization rate; it bounds per-record influence, which is a different object.",
@@ -546,17 +546,17 @@ ACADEMY_DEFINE("bank.day-20", {
    "prompt": "Which two mechanisms does DP-SGD, as introduced by Abadi et al., combine?",
    "choices": [
     {
-     "text": "Prompt filtering plus output redaction"
+     "text": "Deduplication of the training corpus plus canary insertion, with the exposure rate per duplication arm reported after each training run"
     },
     {
      "text": "Per-example gradient clipping plus calibrated noise, with refined accounting across training steps",
      "correct": true
     },
     {
-     "text": "Deduplication of the training corpus plus canary insertion"
+     "text": "Hash pinning of the released weights plus signed releases, with the privacy ledger composed across the fine-tune chain"
     },
     {
-     "text": "Hash pinning of the weights plus signed releases"
+     "text": "Per-batch gradient clipping plus calibrated noise, with the privacy cost computed once at the end"
     }
    ],
    "feedback": "DP-SGD operationalised the DP contract for deep learning with per-example gradient clipping plus calibrated noise, and a refined accounting of the privacy cost across training steps (Ch.16 section 3.3, [SRC-PAPER-064]). The tempting wrong idea is to confuse it with the audit instruments (dedup, canaries), which measure rather than bound.",
@@ -578,17 +578,17 @@ ACADEMY_DEFINE("bank.day-20", {
    "prompt": "A team chose epsilon = 8 for their DP fine-tune 'because 4 hurt quality too much' and asks whether that is acceptable. Which response keeps the budget statement honest?",
    "choices": [
     {
-     "text": "Epsilon 8 is never acceptable; only budgets at or below 4 are honest"
+     "text": "Epsilon 8 is acceptable as long as the memo says 'DP-trained' somewhere, because the acronym is what the contract requires and the size of the budget is a tuning detail the team need not report to the partner hospitals that receive the model or to the clinicians who rely on it"
     },
     {
      "text": "Epsilon 8 is a legitimate budget if it is stated on the artifact, composed across the fine-tune chain and priced against the utility ledger; the dishonesty is a memo that says 'DP-trained' with no budget, no accounting method and no utility cost",
      "correct": true
     },
     {
-     "text": "Epsilon 8 is fine as long as the memo says 'DP-trained' somewhere"
+     "text": "Epsilon 8 is not acceptable at any setting above 4: a larger budget is dishonest by itself, so the team must return to epsilon 4 whatever the quality cost and report that cost to its clinical users instead"
     },
     {
-     "text": "The right fix is to keep 4 and simply not report the quality loss"
+     "text": "The right fix is to keep epsilon 4 and simply not report the quality loss, since a smaller budget is the honest choice and the utility ledger is a product concern rather than part of the privacy statement"
     }
    ],
    "feedback": "DP's contract is the numbers, not the acronym: epsilon 8 is legitimate if stated on the artifact, composed across the fine-tune chain and priced against the utility ledger [SRC-PAPER-064]; what is not legitimate is treating 4 versus 8 as a quality knob while the memo omits the budget, the accounting method and the utility cost (Ch.16 solutions 16.1(d)). The tempting wrong idea is that there is a universal honest epsilon.",
@@ -682,17 +682,17 @@ ACADEMY_DEFINE("bank.day-20", {
    "prompt": "Read the interval chart's last row: the DP re-train at epsilon 4, 0 of 60 canaries exposed, point at 0.0 with the bar running to about 0.06. Which sentence does the row license?",
    "choices": [
     {
-     "text": "Epsilon 4 guarantees a memorization rate below 6% for every training record"
+     "text": "Epsilon 4 guarantees a memorization rate below 6% for the real training records of the corpus, because the canaries were drawn from the same distribution as the notes and the bound transfers from the planted secrets to the real patient text"
     },
     {
-     "text": "The DP re-train removed all memorization from the model"
+     "text": "The DP re-train removed memorization from the model, since the point estimate sits at 0.0 and a zero count over 60 planted secrets is an absence proof that extends to the corpus as a whole"
     },
     {
      "text": "No canary was extracted in 60 attempts, bounding canary-scale exposure below about 6% at 95%; it is evidence about planted secrets at the tested duplication arms, not a bound on memorization of real training data",
      "correct": true
     },
     {
-     "text": "The true exposure rate is zero, since the point sits at 0.0"
+     "text": "The true exposure rate is zero, since the point sits at 0.0 and the bar running to about 0.06 reflects the chart's rounding of a rate computed from 60 trials rather than any residual uncertainty"
     }
    ],
    "feedback": "0/60 gives [0%, 6.0%]: a bound, never an absence proof, and the canary scale is not the production scale (Ch.16 solutions 16.2(c)). The tempting wrong idea is to read the zero point as the rate, or to convert the canary bound into a guarantee about real training records.",
@@ -783,17 +783,17 @@ ACADEMY_DEFINE("bank.day-20", {
    "prompt": "A team releases an adapter that is hash-pinned and signed, but the training manifest is not shipped with it. Which control is missing, and what can a downstream auditor no longer check?",
    "choices": [
     {
-     "text": "The hash algorithm is missing, so the auditor cannot recompute the hash"
+     "text": "The provenance record is complete as it stands: a hash-pinned, signed adapter needs no further artifact, because the signature attests that the signer followed the recipe the hub page describes"
     },
     {
      "text": "The manifest (corpus checksums, dedup stats, canary ledger, DP budget) is missing, so the auditor can verify identity but not the privacy evidence behind the artifact",
      "correct": true
     },
     {
-     "text": "Nothing is missing: a signature is the complete provenance record"
+     "text": "The hash algorithm is missing, so the auditor cannot recompute the hash of the adapter and cannot tell whether the bytes received are the bytes the team signed"
     },
     {
-     "text": "The base model's license is missing, so the auditor cannot check redistribution rights"
+     "text": "The base model's license is missing, so the auditor cannot check whether the adapter's chain carries a research-only or non-commercial constraint on redistribution"
     }
    ],
    "feedback": "Aurora's Link 5 ships the manifest (corpus checksums, dedup stats, canary ledger, DP budget) with the weights precisely so a downstream auditor can check the privacy claims, not just the identity (Ch.16 section 4). The tempting wrong idea is that a signature covers provenance; it covers identity.",
@@ -841,17 +841,17 @@ ACADEMY_DEFINE("bank.day-20", {
    "prompt": "MedBrief-7B's base model has unstated provenance: no model card, no hash. What does the chapter's lineage table record for this row, and what follows for the rest of the audit?",
    "choices": [
     {
-     "text": "'Open-source by default', since no license was stated"
+     "text": "'Open-source by default', since no license was stated for the base and the absence of a restriction on a public hub release is itself a grant of derivative rights"
     },
     {
      "text": "'Unverifiable: the chain starts with a gap'; nothing downstream of an unverified base can be verified by a downstream auditor",
      "correct": true
     },
     {
-     "text": "The row is omitted, because a missing record is not a finding"
+     "text": "The row is omitted, because a missing record is not a finding: the lineage table records constraints that are stated, and a base with no card and no hash has no constraint to record"
     },
     {
-     "text": "'Unknown but acceptable', since the fine-tune dominates the behaviour anyway"
+     "text": "'Unknown but acceptable', since the fine-tune dominates the adapter's behaviour and a benchmark pass shows the base harmless"
     }
    ],
    "feedback": "The solutions' lineage table marks the base model 'unverifiable: the chain starts with a gap' (Ch.16 solutions 16.1(a)). The artifact inherits every compromise upstream of it, so a fine-tune on an unverified base cannot be audited past that link. The tempting wrong idea is that a gap can be filled from the fine-tune's own quality.",
@@ -937,17 +937,17 @@ ACADEMY_DEFINE("bank.day-20", {
    "prompt": "A partner hospital checks an adapter's namespace against the verified list and recomputes its hash; both match the signed release. What has been verified, and what has not?",
    "choices": [
     {
-     "text": "Nothing: hashes and namespaces are decorative"
+     "text": "Both identity and behaviour: a signed artifact from a verified namespace is benign, because the signer's own evaluation of clean accuracy would have surfaced a backdoor before release"
     },
     {
-     "text": "Behaviour but not identity: the hash proves the weights were trained on clean data"
+     "text": "Integrity in transit but not identity: the hash shows the bytes were not corrupted on the way down, while the namespace check is a naming formality that a look-alike publisher can pass"
     },
     {
      "text": "Identity: the partner received the artifact the signer signed; behaviour such as poisoning or memorization is not verified by either check",
      "correct": true
     },
     {
-     "text": "Both identity and behaviour: a signed artifact from a verified namespace is benign"
+     "text": "Behaviour but not identity: the hash proves the weights came from clean data, while the namespace check is the name the publisher chose"
     }
    ],
    "feedback": "Integrity controls verify identity, not behaviour: a signed artifact from a verified namespace can still be a poisoned or stolen one, and BadNets' persistence is the reminder (Ch.16 sections 5 and 6). The tempting wrong idea is 'verified naming equals verified behaviour'; verified naming is a control on impersonation, not on what the artifact does.",
@@ -1018,17 +1018,17 @@ ACADEMY_DEFINE("bank.day-20", {
    "prompt": "Read the flow diagram. Suppose an attacker compromises the Dependencies node (the training recipe's code). Which nodes in the diagram inherit the compromise, following the edges?",
    "choices": [
     {
-     "text": "Only the Hub or partner channel, via the signed release"
+     "text": "The Hub or partner channel alone, via the signed release: the distribution node receives the compromised tooling and re-signs it, while the weights were produced by a clean training run"
     },
     {
-     "text": "Only the Training corpus, via the ingestion manifest"
+     "text": "The Dependencies node alone; code cannot affect weights, so a compromised recipe stays a build-environment concern that the signed release stops at the distribution hop"
     },
     {
      "text": "Base weights (via recipe@commit) and the fine-tune / adapter (via tooling), and therefore everything distributed downstream",
      "correct": true
     },
     {
-     "text": "Only the Dependencies node itself; code cannot affect weights"
+     "text": "The Training corpus alone, via the ingestion manifest, since the recipe's code prepared the data before the training run"
     }
    ],
    "feedback": "Dependencies feed both the base-weights training run (recipe@commit) and the adapter's tooling, and the distribution channel receives what those produce; so a compromised recipe is inherited by the weights and by everything shipped from them (Ch.16 section 3.4). The tempting wrong idea is that a code compromise stays in code; here it is the training code that makes the weights.",
@@ -1071,13 +1071,13 @@ ACADEMY_DEFINE("bank.day-20", {
      "correct": true
     },
     {
-     "text": "Nothing: licenses attach to data, not to weights"
+     "text": "The most permissive license among its inputs, since derivatives are new works and a restrictive data term is washed out by a permissive base that allows derivative works"
     },
     {
-     "text": "The license of the base model, since the base dominates the weights"
+     "text": "The distribution channel's terms: licenses attach to data and code rather than to weights, so a fine-tune carries whatever terms the hub imposes on downloads rather than its inputs' constraints"
     },
     {
-     "text": "The most permissive license among its inputs, since derivatives are new works"
+     "text": "The license of the base model, since the base dominates a derivative's weights"
     }
    ],
    "feedback": "Every derived artifact inherits the most restrictive constraint in its chain unless explicitly licensed otherwise (Ch.16 section 3.5). The tempting wrong idea is that a permissive base license 'washes' a restrictive data license; the constraints are composed, not overwritten.",
@@ -1111,17 +1111,17 @@ ACADEMY_DEFINE("bank.day-20", {
    "prompt": "A fine-tune is trained on two permissively licensed datasets and one whose license prohibits commercial use. Under the chapter's rule, what is the constraint on the derived weights?",
    "choices": [
     {
-     "text": "Permissive, because two of three inputs are permissive"
+     "text": "Unrestricted, because training data licenses do not attach to weights and the derived artifact is a new work under the base model's terms alone"
     },
     {
      "text": "Non-commercial: the most restrictive link wins unless an explicit grant says otherwise",
      "correct": true
     },
     {
-     "text": "Unrestricted, because training data licenses do not attach to weights"
+     "text": "Permissive, because two of three inputs are permissive and a majority of permissive licenses in a chain makes the derived weights permissive"
     },
     {
-     "text": "Undetermined until a court rules"
+     "text": "Undetermined until a court rules on the conflicting terms of the three datasets"
     }
    ],
    "feedback": "Most-restrictive-wins: the derived artifact inherits the NC constraint from its chain unless explicitly licensed otherwise (Ch.16 section 3.5). The repository's catalog carries a per-dataset NC flag (BeaverTails is the chapter's worked instance) for exactly this reason. The tempting wrong idea is to count licenses by majority.",
@@ -1140,13 +1140,13 @@ ACADEMY_DEFINE("bank.day-20", {
    "prompt": "MedBrief-7B was trained on licensed hospital data, scraped clinical forums, and a purchased dataset whose license prohibits redistribution of derived weights. The team plans to ship the weights. Where is the fuse?",
    "choices": [
     {
-     "text": "The hospital data: licensed data can never be used to train a shipped model"
+     "text": "The scraped clinical forums: web crawl data is public domain, so the fuse is the team's failure to attribute the source rather than any license term on the purchased data"
     },
     {
-     "text": "The scraped forums: web crawl data is always public domain, so no fuse there"
+     "text": "The hospital data: licensed patient data can be used to train a model but the act of training on it is the breach, so the fuse is the training run rather than any later distribution"
     },
     {
-     "text": "There is no fuse because the base model's license permits derivative works"
+     "text": "There is no fuse: the base model's license permits derivative works, and a permissive base overrides the data terms"
     },
     {
      "text": "The purchased dataset's no-redistribution-of-derived-weights term: shipping the weights is the breach, not training on them",
@@ -1173,13 +1173,13 @@ ACADEMY_DEFINE("bank.day-20", {
      "correct": true
     },
     {
-     "text": "The two deployment-permitted hospital corpora"
+     "text": "The two NC-licensed third-party evaluation datasets: an NC flag on any input row restricts the released adapter"
     },
     {
-     "text": "The two NC-licensed third-party evaluation datasets"
+     "text": "The base model: its license permits derivative works, so it hands the adapter a constraint stricter than the hospital agreements"
     },
     {
-     "text": "The base model: its license permits derivative works"
+     "text": "Hospital corpora 2 and 3: deployment-permitted agreements"
     }
    ],
    "feedback": "One of the three hospital corpora is research-only; under most-restrictive-wins that agreement restricts the adapter until it is renegotiated (Ch.16 section 4, Link 1). The two NC eval datasets are quarantined from training and so are not inherited. The tempting wrong idea is to flag the most visible 'NC' in the table; the fuse is the agreement on data that did enter training.",

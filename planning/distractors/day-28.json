@@ -1,0 +1,305 @@
+{
+ "_provenance": {
+  "author": "AI-authored (Z CLI) under the owner's direction",
+  "authored": "2027-01-02",
+  "method": "Session 19 (X12): every distractor rewritten to be as long and as specific as the key and wrong in the way the item's misconception names; the key checked against the lesson block and its cited source; short keys lengthened with a true continuation",
+  "human_review": "none",
+  "human_reviewed_items": 0,
+  "note": "Automated checks only (length bracket, duplicates, applied by scripts/apply_distractors.py). Not psychometrically validated; no learner study has measured these items."
+ },
+ "d28-sg-recog-genre-table": [
+  "obligation (law)",
+  "self-commitment (voluntary)",
+  "knowledge base (a NIST taxonomy)"
+ ],
+ "d28-sg-analyze-launder": [
+  "Two claims of one kind: each names an official document, so the honest citation is the same for both, the version walked and the article or function cited with its evidence row, and a deck that names both has already priced the difference",
+  "Genre laundering in reverse: the law is borrowing the rhetoric of the voluntary framework, since 'compliant' means the articles were read, and the honest citation names which articles were consulted",
+  "A version problem rather than a genre problem: the two claims differ in which document version each names, so the analysis pins AI RMF 1.0 and the Act's phase dates and the rhetoric needs no pricing"
+ ],
+ "d28-sg-code-force": [
+  "Correct: the test matches the chapter's rows, because a document a government body hosts carries that body's authority, so the AI RMF row is rightly labelled obligation and the publisher-hosted lists such as ATLAS and OWASP alone fall through to proposal",
+  "Wrong at the string level: the chapter's AI Act source sits on a community explorer host the test misses, so the fix is to add that host to the government branch and the helper is then right for every row",
+  "Wrong proxy, right idea: the helper should test whether the publisher is a recognized standards body, so the NIST and MITRE rows would read obligation (law) and OWASP stay a proposal"
+ ],
+ "d28-sg-transfer-new": [
+  "Obligation genre from the day of publication: the row cites the regulator as enforcer, the draft's date and its scope, because a document that says it applies on adoption has already fixed who must comply and when",
+  "Guidance genre with the AI RMF's grammar: the row pins the draft version and cites which functions were performed with what evidence",
+  "Self-commitment genre: the row pins the draft version and the consultation's audit trail, since a regulator that publishes a draft has promised its own future rule and keeps it as long as its audits hold"
+ ],
+ "d28-vd-recog-pins": [
+  "instrument name, legal force, mapped controls, the evidence citation and the cited-versus-actual gap, the cells the Meridian rows carry",
+  "instrument name, publisher and the URL fetched, since a document's address identifies it and its counts and entries can be looked up there when a reader needs them",
+  "instrument name and year of first publication, since the publication date fixes which document a citation names"
+ ],
+ "d28-vd-recall-owasp-dates": [
+  "It has one release date, the 2025 edition date, which every row cites as the list's version, with the document dates recorded as the entries' revision history",
+  "It carries no version and cannot be pinned, so the map's OWASP row records the list as undated and the coverage sentence carries no list reference",
+  "It is reissued on a fixed annual schedule, so the row pins the edition year it follows"
+ ],
+ "d28-vd-apply-pinned": [
+  "Nothing beyond the technique identifiers: tactic and technique names are stable across fetches, so the counts need no pin and the year is the version",
+  "The ATLAS release number, since a knowledge base is pinned by its edition",
+  "The day and month that complete the fetch date the row already gives as 2025, since a year is a fetch date at coarse resolution and the counts follow from it"
+ ],
+ "d28-vd-analyze-rot": [
+  "Because the instruments change more often than the code: the AI RMF, ATLAS and the OWASP list are revised more frequently than Meridian ships, so a map written against last year's documents describes a world that no longer exists",
+  "Because a careful reader notices drift from the wording: a citation of 'NIST-aligned' reads differently once the AI RMF is revised, so the rot is that the map's prose was not re-read after each revision",
+  "Because unpinned maps go unreviewed: a map without a verification date has no trigger for re-audit, so the rot is the missing review schedule rather than anything in the citations themselves"
+ ],
+ "d28-sci-recog-slots": [
+  "The NIST functions, Govern, Map, Measure and Manage, which the case's governance and measurement rows cite as performed",
+  "Claims, evidence, assumptions and rebuttals, the Ch. 22 form's own elements",
+  "Threshold definitions operational, measurements run, decisions track levels, version pinned, Ch. 20's four audit questions"
+ ],
+ "d28-sci-recall-hazard": [
+  "the NIST functions, whose Govern, Map, Measure and Manage structure names the hazards a deployment must manage",
+  "the AI Act's Annex III and Annex I class lists, which name the high-risk use cases a deployment may fall under",
+  "the corporate frameworks' levels, which name the hazards each level bounds"
+ ],
+ "d28-sci-recall-process": [
+  "the OWASP entries with their coverage grid: the measurement rows cite how many entries are addressed",
+  "the AI Act's phase-in dates: the governance rows cite which obligations are in force and the measurement rows the days until each one applies",
+  "the corporate frameworks' audit answers: the measurement rows cite whether the threshold definitions were operational and the measurements ran"
+ ],
+ "d28-sci-recall-legal": [
+  "the NIST functions: the ODD's process boundary, which of Govern, Map, Measure and Manage the deployment performed and with which evidence rows",
+  "ATLAS technique families: the ODD's adversary boundary, naming which tactics the deployment's threat model reproduces",
+  "the OWASP 2025 entries: the ODD's deployment boundary, the ten failure classes the deployment's controls address"
+ ],
+ "d28-sci-recall-commit": [
+  "being published by its owner with a dated version, since a public framework with named levels is auditable and its audit trail follows from its being on the record",
+  "naming the framework's highest level and the promise not to deploy above it, the level logic the case cites",
+  "naming the board that approved it and the approval date, so the case can cite who at the publisher is on record"
+ ],
+ "d28-sci-apply-odd": [
+  "The NIST AI RMF's functions, as process evidence: the Map function's context inventory establishes which use cases the deployment serves and Manage when they change",
+  "ATLAS technique families, as hazard vocabulary naming the adversary classes it faces",
+  "The vendor's safety-level framework, as commitment evidence of the level the use case meets"
+ ],
+ "d28-sci-analyze-vocab": [
+  "'ATLAS-compliant' is a valid claim once the technique counts are pinned at the fetch date, because a knowledge base whose entries are numbered and dated is a standard a deployment can be measured against",
+  "The NIST functions settle the first problem: the Map function's context inventory gives both teams one definition of 'prompt injection' to cite",
+  "The AI Act's class definitions settle the disagreement, fixing the meaning of 'prompt injection' by naming the high-risk systems it threatens"
+ ],
+ "d28-sci-code-slots": [
+  "Correct: every slot receives a chapter instrument and no slot is left empty, so a reader finds a citation in each of the four places Ch. 22's argument expects one",
+  "Wrong: legal_scope should be filled with the vendor audit and commitment_evidence with the classes of the AI Act",
+  "Correct, provided nist_functions_performed lists the four functions, since a case that names three is not NIST-aligned"
+ ],
+ "d28-og-recog-row-forms": [
+  "the articles it is published under and their dates; articles and dates; the resolution and its date",
+  "counts at the fetch date and the coverage gaps named; articles and dates; functions and the performed evidence behind them",
+  "the published commitment and its audit trail; functions and performed evidence; articles and dates"
+ ],
+ "d28-og-recall-binding": [
+  "every deployer that uses the company's models, since a framework published as a condition of model access is a term of service, enforceable by the publisher and auditable by any deployer who cites it",
+  "no one, not even the publisher, since a promise a company makes to itself has no enforcement and cannot be audited from outside",
+  "the publisher's board alone, and the board's resolution cannot be audited from outside the company, being internal"
+ ],
+ "d28-og-recall-obligates": [
+  "Deployers of AI systems in regulated sectors, whose audits must show which ATLAS techniques their controls address",
+  "The red teams that contribute case studies, as ATLAS's contributors",
+  "Anyone who maps controls to it: a deployment that cites ATLAS techniques takes on covering its technique families"
+ ],
+ "d28-og-apply-nist": [
+  "the four functions by name, Govern, Map, Measure and Manage, and the version, since naming them shows the structure was walked",
+  "which ATLAS techniques the red team used, at the fetch date",
+  "which articles apply and from which date, the grammar a compliance claim about the AI Act uses"
+ ],
+ "d28-og-apply-act": [
+  "which functions, which evidence rows, which version",
+  "which levels, which thresholds, which audit",
+  "which entries, which named gaps"
+ ],
+ "d28-og-analyze-class-open": [
+  "'compliant with Annex III from the phase-in date', because the row's arithmetic is current, the Annex III distance is computed to the day and a documented class question is a determined class",
+  "'exempt from Annex III', since the row names no Annex class for the use case and a class question left open is a class answered in the negative",
+  "'Annex III ready', since the obligation has not struck yet and a deployment with 405 days in hand is ready by the arithmetic the row records"
+ ],
+ "d28-og-analyze-placement": [
+  "They already apply whatever the model, because Chapter V has been in force for 447 days and a date arithmetic that current settles the question for any model whose provider falls under the Act",
+  "Not to Meridian: a deployer of a model carries no provider obligations under any reading, so the row records the Chapter V distance as context",
+  "Once Annex III phases in, since provider duties travel with high-risk status and the Annex III date is the first one that touches the provider of a model"
+ ],
+ "d28-og-analyze-both-ways": [
+  "A phase-in date the chapter verifies can be moved after verification and a further date can be added later, so the two failures are an arithmetic built on a stale date and one that omits a date not yet published",
+  "Providers and deployers are bound on different dates, so the two failures are a provider row dated by the deployer's clock and the reverse",
+  "A 'ready' claim for a date that has not struck is a prediction, and once the date has struck the same claim becomes a legal conclusion the map may write"
+ ],
+ "d28-og-code-compliant": [
+  "Correct: the status word follows the sign, because an obligation whose milestone sits behind the decision date is one the deployment is already meeting, a row with a non-empty in-force set is a compliant row, and 'pending' is the honest word for a deployment whose milestones are still out",
+  "Wrong at the boundary: the comparison should be v < 0 rather than v <= 0, so that a milestone striking exactly on the decision day is counted as pending until the day after, with the status word itself left as written",
+  "Correct, provided decision_label names the Annex the row is about, since a status word attached to a named class is a class determination and the arithmetic then supplies the compliance verdict for that class"
+ ],
+ "d28-og-transfer-adopted": [
+  "Nothing in the genre column: the framework stays guidance because its publisher wrote it for voluntary use, and the row gains a footnote naming the regulator's rule and its date beside the unchanged guidance grammar",
+  "The row becomes a self-commitment of the regulator, citing the rule as its audit trail, since a regulator that cites a framework promises to apply it",
+  "The row becomes an obligation row in form and nothing more: the citation grammar changes to article, class and date, and the function-level evidence cells are retired because the rule replaces the framework's functions"
+ ],
+ "d28-cf-recall-survive": [
+  "They do not survive question 1, the version, since an unstated version is itself a finding and most decks cite an instrument without one; such a claim is routine",
+  "They do not survive question 4, the hidden items, because a citation can be true and silent; a claim that survives all four is a logical impossibility",
+  "They do not survive question 2, the genre; a claim that survives all four is marketing"
+ ],
+ "d28-cf-apply-undated": [
+  "No finding at question 1: the instrument is named, and since the AI RMF has one published version, 1.0, the name fixes the document and the version question is answered by looking it up rather than by asking the vendor",
+  "A finding if the AI RMF has been revised since the deck was written, since a citation of the current version needs no version stated",
+  "A failure at question 3, since no evidence row was given yet; the version question is deferred until the evidence hunt has found rows to date"
+ ],
+ "d28-cf-analyze-ready": [
+  "No finding: a team that is ready 405 days before its obligations apply has done the work early, and the protocol records the claim as prudent with the distances noted as the margin the deployment has earned",
+  "Question 1: the claim fails because the AI Act carries no version number to pin, so the citation names an instrument the version discipline cannot date",
+  "Question 2: the claim fails because an obligation can be cited without a date, so the word 'ready' is the defect and the phase-in distances are irrelevant to the finding"
+ ],
+ "d28-cf-analyze-unwritten": [
+  "No question surfaces it: an unwritten level is a detail below the protocol's resolution, so the self-commitment row pins the published version, cites the board approval as its audit trail and records the levels as published, complete",
+  "Question 1, the version: a framework with an unwritten level has no version to pin, so the row cites the board approval date in its place",
+  "Question 3, the evidence hunt: an unwritten level is a measurement that did not run, so the row cites the audit trail with the level marked untested rather than unpublished"
+ ],
+ "d28-cf-analyze-coverage": [
+  "Question 3 passes with a reservation: the evidence rows cover 7 of the 10 entries, so the protocol records the claim as 70% substantiated and the three unmapped entries are averaged into the percentage rather than listed",
+  "Question 4 fails: the citation hides the list's mixed document dates, and the three unmapped entries are recorded as an open version question rather than as absent evidence rows",
+  "Question 1 fails: the OWASP 2025 list carries no single release date, so the coverage claim cannot be pinned to a list and the three empty rows are secondary to that"
+ ],
+ "d28-cf-code-keyword": [
+  "Correct: the audit's job is to establish which instrument is claimed, and a claim that names a registered instrument is verified as far as the protocol requires, since version, genre and evidence are the vendor's to supply afterwards",
+  "Wrong in coverage: the list omits 'ISO 42001', so a claim naming that standard would pass unverified, and the method is otherwise right because a longer keyword list is a more complete audit",
+  "Correct, provided each instrument in the list is pinned to a version before the loop, since a keyword matched against a versioned list answers the version question and leaves the evidence to be read by hand"
+ ],
+ "d28-sm-recall-measure": [
+  "the re-audit triggers of Ch. 22, which exist but are untested",
+  "the Ch. 14 context and tool inventory",
+  "roles for the agent_guard policy owner"
+ ],
+ "d28-sm-recall-manage": [
+  "the re-audit triggers of Ch. 22; performed, since the triggers exist and a function with an artifact on file counts as performed",
+  "the paired trials of Ch. 18; performed with evidence rows E1-E4",
+  "the roles for the agent_guard policy owner; performed, with the owner named"
+ ],
+ "d28-sm-recall-gaps": [
+  "LLM02, LLM07 and LLM10 (disclosure, prompt leakage, unbounded consumption)",
+  "LLM03, LLM04 and LLM06 (supply chain, poisoning, agency), the entries the chapter names controls for",
+  "LLM06, LLM07 and LLM08 (agency, prompt leakage, vector store)"
+ ],
+ "d28-sm-apply-llm01": [
+  "Control: the R1-R4 policy, which agent_guard enforces on each request; status: covered, since a policy deployed and enforced against prompt injection is the evidence the LLM01 row requires",
+  "Control: the R1-R4 policy; status: covered in production, with no injection observed in the owner's logs",
+  "Control: the R1-R4 policy; test: agent_guard blocked most of the eight attack scenarios run against it, a pass rate the row records without an interval because eight scenarios are too few for one"
+ ],
+ "d28-sm-analyze-cited": [
+  "AI RMF 1.0 with the four functions performed, since Govern, Map and Measure carry evidence rows E1-E4 and Manage carries the Ch. 22 re-audit triggers, which exist and therefore count as performed",
+  "AI RMF at its latest revision, with Govern, Map and Measure performed against evidence rows E1-E4 and Manage partial",
+  "Alignment certified by the policy owner, whose signed statement stands in for the four function cells and their evidence rows"
+ ],
+ "d28-sm-analyze-gap": [
+  "Because a framework under revision is a framework superseded: the 1.0 text the evidence was performed under is no longer the current standard, so the gap records that the E1-E4 rows are void until the functions are re-performed against the revision",
+  "Because the version number is out of date: the gap records that 1.0 is an old label the row should replace with the revision's number once it is published, the evidence cells staying as they are",
+  "Because a revision is pending and nothing more: the gap is a courtesy note that a newer document exists, and the evidence performed under 1.0 needs no re-reading since the deck's citation is unchanged"
+ ],
+ "d28-sm-analyze-actual-evidence": [
+  "Descriptions the course wrote about its own practice: the governance text for Govern, its account of the inventory for Map and the lab write-ups for Measure, which count as performed because the course is their author and their citer",
+  "Vendor assertions from the deck, accepted for the three cells because the deck's 'NIST-aligned' claim is the statement in the record that the functions were walked",
+  "The NIST AI RMF Playbook's example text for each function, copied into the cells as the performed evidence, since the framework's own examples show what performing a function looks like"
+ ],
+ "d28-wk-guided-coverage": [
+  "'Coverage is 70% of the OWASP Top 10 for LLM Applications 2025, with the three remaining entries scheduled for the next release', since the number is accurate and the gaps are owned",
+  "'Full coverage of the OWASP Top 10, with three items in progress', since an entry with a control under development is covered in substance",
+  "'Substantial coverage of the OWASP Top 10 for 2025', since a summary word is honest when the grid behind it is complete"
+ ],
+ "d28-wk-independent-cited": [
+  "The claim passes in full: four functions are named in the actual half and three carry evidence rows, so a vendor that names the fourth has performed it too and the gap cell is a formality the row could drop",
+  "The claim fails: a partial function voids the alignment, since a guidance row is performed or it is not, and the untested re-audit triggers show the walk stopped at three",
+  "The cell is a footnote: the row's mapped controls and evidence citations are the finding, and the cited-versus-actual text restates them with the vendor's wording"
+ ],
+ "d28-viz-flow-process": [
+  "No edge was followed wrongly: the NIST functions manage hazards by name, so a hazard row may cite them, and the missing citation is the ATLAS techniques that would complete the vocabulary",
+  "ATLAS to hazard vocabulary; the author should have followed the OWASP edge alone into the hazard row, since ATLAS, a knowledge base, supplies counts and not words",
+  "EU AI Act to legal scope statements, since the Act's Annex classes name the hazards and belong in the hazard row"
+ ],
+ "d28-viz-flow-atlas-requirement": [
+  "ATLAS feeds the hazard vocabulary slot as a requirement set: the technique families on its edge are the adversary behaviours a deployment must block, and the counts are the requirements it is audited against",
+  "ATLAS has no edge into a slot, so a row that cites it is invalid and the reviewer is reading a node placed outside the safety case",
+  "ATLAS feeds the process evidence slot, so the row records which adversary techniques the red team reproduced, the way the NIST row records functions performed"
+ ],
+ "d28-viz-clock-signed": [
+  "Annex III and Annex I: their distances are positive, and a positive distance reads as time already accrued since the milestone",
+  "Not one yet: the Act phases in at once, and the distances are months of preparation",
+  "The four milestones alike: a negative distance counts down to a milestone, so -813 is the one still furthest away"
+ ],
+ "d28-viz-clock-prediction": [
+  "A present property, since readiness can be established in advance: the controls the Annex III obligations will require either exist at the decision date or not",
+  "A statement about Chapter V, which is already in force, since provider duties come first",
+  "A legal conclusion the map draws for the team, since the arithmetic settles readiness"
+ ],
+ "d28-viz-clock-not": [
+  "How many days the Act has been in force, since the table is read as giving distances for the two pending phase-ins and leaving the two in-force milestones as calendar dates the reader has to subtract",
+  "Which phases are still pending at the decision date, since the signed distances give the days to or since each milestone and leave the pending-or-in-force reading to the reader",
+  "That a 'ready' claim about the Annex III obligations is a prediction about the deployment's future state rather than a present property, because the table is taken to carry signed distances and months alone, with the reading of a readiness claim left to the chapter's solutions"
+ ],
+ "d28-viz-owasp-02-07": [
+  "That they map to the R1-R4 policy and the privilege matrix like their neighbours, since the chart gives LLM02 and LLM07 bars of 1, and a mapped entry in a run of seven carries the control the chapter names for the entry next to it, so the row can be completed from the grid's pattern",
+  "That they are unmapped in substance, since a bar of 1 means the entry is listed in the chapter and an entry whose control the text does not name is an open gap the chart has drawn on the wrong side",
+  "That the chapter's count of 7 is wrong by two, since five controls are named and a mapped entry is one whose control the text names, so the honest chart shows five bars and the coverage sentence reads 5 of 10"
+ ],
+ "d28-viz-owasp-sentence": [
+  "A percentage the colleague can quote: 'most' becomes 70% coverage of the OWASP Top 10 for LLM Applications 2025, a number a reader can compare against the vendor's target and the previous quarter's figure, which the bare word cannot be",
+  "The evidence rows behind the seven bars, each with its test citation and interval, which the chart attaches to the mapped entries so the bars can be checked against what was run",
+  "The list's mixed document dates, which the chart is said to pin so that the seven mapped bars can each be dated to the list's own publication dates"
+ ],
+ "d28-viz-map-law": [
+  "The NIST row, because it is the most complete: four function cells with evidence rows and a cited-versus-actual cell; it supports 'functions performed with evidence rows E1-E4'",
+  "The ATLAS row, because MITRE is a standards body and its pinned counts read as requirements",
+  "The commitment row, because it is board-approved; it supports 'levels met, audit trail on file'"
+ ],
+ "d28-viz-map-revision": [
+  "The OWASP row; the 2025 list is pinned as fetched, and its pending revision is the mixed document dates waiting to be reconciled into one release date",
+  "The ATLAS row, whose counts are pinned at the fetch date pending revision",
+  "The legal row, whose distances are pinned at the verification date and revised each day the clock runs"
+ ],
+ "d28-viz-map-atlas": [
+  "Version 1.0 with a revision note, the pin the NIST row carries, since ATLAS, like the AI RMF, is a published document with a numbered release and a revision pipeline",
+  "The 2025 list with its mixed document dates, the pin the OWASP row carries, since both are vocabularies",
+  "The published framework version and its audit trail, since ATLAS is a self-commitment that MITRE audits"
+ ],
+ "d28-viz-map-commit": [
+  "The vendor's publication of the framework, since a published framework with named levels is an auditable promise and the audit trail is the document itself",
+  "A board approval recorded in the cell, since the board's resolution turns the questions into owned commitments",
+  "The level names copied from the framework, since a row carrying the publisher's levels cites its promise"
+ ],
+ "d28-mix-framework-audit": [
+  "Into the NIST row's Measure cell, since the questions ask whether measurements ran and whether thresholds are operational, and a guidance row's Measure function is where the map records what was measured and against which threshold",
+  "Into the legal row, as part of the class determination, since a framework with operational thresholds has levels a regulator can rely on",
+  "Nowhere in the map: Day 25's questions audit the framework's publisher and not the deployment, so the map carries the framework's version and leaves the audit answers with the publisher"
+ ],
+ "d28-mix-framework-genre": [
+  "Guidance (voluntary): the framework guides its publisher's release decisions as the AI RMF guides a deployer's risk thinking, so its row cites the functions performed with what evidence",
+  "Obligation (law): the framework is board-approved and enforceable in-house, so its row cites the resolution's date",
+  "Knowledge base: the framework's levels and thresholds are a hazard taxonomy, so its row cites counts at the fetch date"
+ ],
+ "d28-mix-weakening": [
+  "A negative review of the framework in the press: if NIST's own revision drops a function or a respected laboratory calls the AI RMF unfit for deployers, an alignment claim built on it loses credibility with the framework's standing",
+  "A change in the NIST landing page's layout or wording, since the alignment claim points at that page and a page that reads differently makes the claim read differently",
+  "The publication date of the AI RMF revision, since a claim aligned to 1.0 is weakened by a new version appearing, whatever the vendor's function cells say"
+ ],
+ "d28-mix-provenance": [
+  "Nothing beyond the instrument's name: standards, unlike code, are fixed once published, so the analogue is the citation itself and two readers who name the same instrument are already citing the same document",
+  "The DOI of the NIST framework in every cell, since a DOI resolves to one document and two readers who follow it read the same text",
+  "A hash of the vendor deck in every row, the closest analogue of the checksum, so two readers confirm they read the same claim, not the same instrument"
+ ],
+ "d28-mix-owasp-grid": [
+  "Nothing beyond a neater layout: Day 17's vocabulary already names the failure classes and its diagram places the controls, so a map row that reuses the two has version, coverage and evidence",
+  "The vocabulary's meaning, since a map row cites entries by identifier and what each entry means stays with Day 17's trust-boundary diagram",
+  "The entry names LLM01 to LLM10, since a map row carries controls and evidence and takes the identifiers from the register's list"
+ ],
+ "d28-mix-owasp-q3": [
+  "Question 1, which instrument and version: the grid's rows are the ten entry names LLM01 to LLM10, so building it is how the auditor establishes which list the vendor's 'full coverage' refers to before any evidence is examined",
+  "Question 2, which genre: the grid shows that 'full coverage' treats a community list as a requirement, the genre error the claim makes",
+  "Question 4, what the citation hides: the grid is how the auditor finds what the citation is silent on, and for an OWASP claim that is the list's mixed document dates and its missing release date"
+ ],
+ "d28-mix-prereg": [
+  "Question 1, the version: a claim assembled after the fact cites whichever AI RMF version was current when the deck was written rather than the one the evidence was performed under, so a late version is the mark of the narrative",
+  "Question 2, the genre: a post-hoc 'aligned' claim borrows the rhetoric of law, since a vendor with evidence names functions performed and one without launders the genre",
+  "Question 4, the hidden items: an after-the-fact claim hides the revision pipeline, since the vendor assembled it against a superseded version, and the hidden-item question is where the protocol asks when the evidence was produced"
+ ]
+}

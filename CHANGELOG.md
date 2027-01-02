@@ -9,6 +9,28 @@ Unreleased until a tagged release exists.
 
 ### Session 19 — research integrity, evaluation and production (2027-01-01, opened)
 
+- **X12, every remaining bank (S19-U05).** Authored batches applied to the other 29
+  banks and the diagnostic: keys strictly longest over all forms 892 → 3 of 1,106
+  (0.3 per cent; 932 at the session's opening), tied for longest 23 → 22, the
+  authoring queue 877 → 3. AI-authored, human review none. The three left are
+  Day 27 items whose keys teach a one-number deployability gate the package no
+  longer computes (S19-C1, open).
+- **What the re-measurement shows (exploratory, v1 items).** On the 36 English
+  factual items the v1 pipeline left 7 replies unparsed and the instrument
+  made all of them (2 the parser's word boundary, 5 the first-newline cut); on
+  the 36 Bengali items it left 35 unparsed — the cut explains 11, the parser
+  none, and 24 are non-answers with no number at all. The re-run reproduces the
+  committed v1 channel on 36 of 36 Bengali and 34 of 36 English items. The
+  verbalized channel stays worse than a constant confidence in both languages;
+  the repaired policy does not change its Brier score within the interval.
+
+- **Research integrity (S19-U04).** A specified confidence parser with six
+  statuses; paired, clustered, seeded intervals; the verbalized channel
+  re-measured on the v1 items with every raw reply kept (partial run, resumable)
+  and analysed offline; the v2 protocol (hypotheses fixed before any fresh
+  held-out result; eight sources verified on their pages); BE-Reliable v2 with
+  stable ids, families, verification, translation provenance, review status,
+  controls, checksums and the owner's review queue (72 pairs — 52 imported, 20 fresh — 0 reviewed).
 - **CI red on the branch, fixed at the source (S19-U03).** Run 53097967340 failed
   two tests. `test_the_key_spread_and_the_measured_figures`: one Day 02 distractor
   came out exactly as long as its key, so the audit's tied-for-longest count rose

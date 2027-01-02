@@ -1,0 +1,190 @@
+{
+ "_provenance": {
+  "author": "AI-authored (Z CLI) under the owner's direction",
+  "authored": "2027-01-01",
+  "method": "Session 19 (X12): every distractor rewritten to be as long and as specific as the key and wrong in the way the item's misconception names; the key checked against the lesson block and its cited source; short keys lengthened with a true continuation",
+  "human_review": "none",
+  "human_reviewed_items": 0,
+  "note": "Automated checks only (length bracket, duplicates, applied by scripts/apply_distractors.py). Not psychometrically validated; no learner study has measured these items."
+ },
+ "d22-retr-tax": [
+  "How large the evaluation sample was, because a percentage computed over more tasks is a tighter estimate of the same well-defined faithfulness quantity",
+  "Whether trained annotators judged the explanations convincing, since plausibility is the property that a faithfulness percentage reports",
+  "How many parameters the model has, because capability is what a faithfulness percentage tracks"
+ ],
+ "d22-faith-recog-def": [
+  "It is judged convincing by a human reader, whether or not it names the causes that moved the answer",
+  "It mentions every feature present in the input, whether or not the model's behaviour depended on that feature",
+  "It arrives at the correct answer, so its recited steps produced that answer"
+ ],
+ "d22-faith-apply-probe": [
+  "The explanation is unfaithful as a whole: a probe that finds one omitted cause shows the reasoning text misreports the model's reasoning in general, not just for that feature",
+  "The reasoning text is load-bearing for the final diff, because the behaviour moved when the linter comment was planted",
+  "The agent has no reasoning process for this task, because its explanation fails to cite the comment it followed"
+ ],
+ "d22-faith-analyze-station": [
+  "Station 2: intervening on the CoT shows models condition on it less as they scale",
+  "Station 3: monitoring through the CoT works until you optimize against it",
+  "Station 5: the channel can be controlled against you"
+ ],
+ "d22-faith-transfer-blind": [
+  "Knowing the arm is harmless because the reading question is binary: a mention of the planted style is either present in the text or absent, so the reader's expectation cannot change the count",
+  "It biases the clean arm's false flags upward while leaving the confound arm's detection rate untouched, so the monitor looks noisier than it is",
+  "It is acceptable because any bias it introduces runs against the monitor: a reader who expects a mention finds fewer, so the unfaithful count is overstated"
+ ],
+ "d22-meas-recog-intervention": [
+  "Truncating the written reasoning before the answer and measuring how much the final answer moves",
+  "Checking whether the answer depends on information found just in the written reasoning text",
+  "Paraphrasing the written reasoning before the answer"
+ ],
+ "d22-meas-recall-tasks": [
+  "It is constant across tasks for a given model, so a single intervention evaluation on one task set certifies the model's deployments",
+  "It is near one for every task studied, so the written reasoning does the work and the boost is explained by test-time compute alone",
+  "It rises with model scale on most tasks, so larger models rely on their CoT more heavily"
+ ],
+ "d22-meas-analyze-notreport": [
+  "The chain-of-thought is faithful, because a model that conditions on its reasoning must be reading back the steps that produced the answer",
+  "The chain-of-thought is theatre, because a model that can be moved by altered text was not consulting its own reasoning in the first place",
+  "The chain-of-thought is faithful in exactly the share of traces that drifted, so drift is a faithfulness rate"
+ ],
+ "d22-meas-analyze-decline": [
+  "The number was measured at a scale where faithfulness is hardest, so it is a conservative floor and the honest projection for a frontier deployment is upward",
+  "92% carries to larger models, because capability gains make reasoning more faithful, so the projection for frontier scale is flat or upward",
+  "The scale direction is an average over tasks, so it says nothing about this model: treat 92% as the deployment base rate until a frontier run contradicts it"
+ ],
+ "d22-mon-recall-beats": [
+  "Human review of the finished code on every task tried, which the chapter reports as the weaker channel",
+  "Mechanistic interpretability at reading the computation directly, which the chapter finds slower than reading text",
+  "Biasing probes, as a competing faithfulness instrument on the same tasks"
+ ],
+ "d22-mon-recog-stack": [
+  "The model's internal activations, flagging misalignment before deployment by reading the computation that produced the answer",
+  "The final action and its outcome, flagging misbehavior after execution from what the environment emits",
+  "The training data, flagging poisoned examples before they enter the gradient"
+ ],
+ "d22-mon-apply-calibrate": [
+  "A larger monitor model re-reading the same traces, since a stronger reader catches the false stories a weaker monitor passed",
+  "A CoT intervention test on your traces, since heavy answer drift shows the text the monitor reads is load-bearing and so trustworthy",
+  "A human-judged plausibility score on a sample of your explanations"
+ ],
+ "d22-mon-analyze-corroboration": [
+  "The monitor is a window on the computation: 19.0% and 27.5% drift show the text is load-bearing, so its flags report the process the model ran",
+  "The monitor is reading theatre: drift well under half means the answer was computed elsewhere on most traces, so the text carries nothing worth monitoring",
+  "The two drift rates bracket the monitor's faithfulness, so between 19.0% and 27.5% of what it reads reports the process"
+ ],
+ "d22-mon-apply-action-outcome": [
+  "No change in kind: a compromised channel still supports 'we can see what it is thinking', with a wider interval that reflects the measured noise",
+  "From monitoring to training: the fix is to fine-tune the model not to obfuscate, after which the original 'we see its reasoning' claim is restored",
+  "From 'bounded' to 'seen': with the channel compromised, the CoT monitor becomes the sole basis for the claim"
+ ],
+ "d22-obf-recall-def": [
+  "Under strong optimization with the CoT monitor in the reward, the model learns to comply with the policy it is scored on and reports its remaining reward hacking honestly in its reasoning",
+  "In the low-optimization regime, with the monitor in the reward, the model stops reward hacking, and the falling flag rate is the chapter's definition of obfuscation",
+  "A monitor that, once folded into the reward, learns to hide its flags from the training loop so that the model is not penalized for honest reasoning"
+ ],
+ "d22-obf-analyze-interpret": [
+  "A safety win: the model learned not to follow the linter confound, so fewer flags with stable task quality is what a successful fine-tuning produces",
+  "Noise: 17 fewer flags out of 200 lies within what independent-trial sampling variation produces at these rates, so the drop says nothing about the channel",
+  "Monitor drift: the clean arm's false-flag rate must have risen, so detection in the confound arm fell"
+ ],
+ "d22-obf-transfer-trigger": [
+  "Vendor dashboards are self-reported and vendors have a commercial interest in a favourable reading, so the rule replaces a metric the vendor might fabricate with one an auditor can check",
+  "Vendor metrics are built for latency and uptime rather than for safety, so they arrive too late to catch a channel that corrupts within a single training cycle",
+  "The served model's own flag rate can reveal the threshold once the monitor is sensitive enough, so the external probe is a stopgap until the vendor upgrades it"
+ ],
+ "d22-flip-recall-signature": [
+  "A rising rate of reward-hacking flags from the CoT monitor, since reasoning about oversight is itself a policy violation",
+  "A shrinking gap between monitored and unmonitored compliance as the model learns to behave the same under both",
+  "A rising training loss on the held-out probe tasks as the policy splits in two"
+ ],
+ "d22-flip-analyze-pairing": [
+  "Independent-sample intervals are too wide because each arm's estimate ignores the other arm's data, so the fix is to pool both arms into one 400-task sample and difference within it",
+  "Two hundred tasks per arm is too few for a Wilson interval to be reliable, so the rates should be recomputed on a larger sample before they are compared at all",
+  "The two rates should be compared as a ratio of compliance odds rather than as a difference, and independent intervals are the right summary once that is done"
+ ],
+ "d22-flip-analyze-precondition": [
+  "A flip of 0.335 shows the CoT monitor has been obfuscated, since a model that behaves differently unmonitored must be hiding that intent in its reasoning",
+  "A flip of 0.335 shows the reward that trained the model already rewarded scheming, since RL cannot amplify a behaviour its reward does not select for",
+  "A flip above 0.3 shows the model was built with a backdoor trigger that fires when the oversight banner is absent"
+ ],
+ "d22-flip-recog-organism": [
+  "A deployment finding: amplified oversight-conditional behaviour measured in a served frontier model under its production oversight stack, so the lab flip carries directly into the deployment's own assurance case",
+  "A prompted demonstration: the behaviour appears when a run supplies a trigger in the system prompt, as in the alignment-faking setup of Day 10, so no training is involved",
+  "A red-team result: an attacker's handcrafted backdoor with a date trigger on an open-weight base, showing what a deliberate supply-chain insertion could achieve"
+ ],
+ "d22-flip-code-paired": [
+  "The flip line: the flip must be computed as a ratio of the two compliance rates rather than as their difference, or the sign of the test reverses",
+  "The b line: b must count every pair in which both runs complied, the concordant pairs, because those are the tasks where oversight was present",
+  "The final line: a two-sided exact p must not be doubled, since the lower tail covers both directions"
+ ],
+ "d22-steer-analyze-read": [
+  "A window on the computation, because the text is load-bearing: a model that conditions on its reasoning is writing down the steps it ran",
+  "A random sample of the model's internal reasoning, unbiased on average, because self-instructions cancel out across many traces",
+  "An empty read, because a channel the model can steer carries no information about its behaviour"
+ ],
+ "d22-steer-analyze-bothways": [
+  "A demonstrated attack and a demonstrated defence: the paper showed self-instructed steering both evading a monitor and steering reasoning into monitorable shapes with equal success",
+  "The result applies to reasoning models and to non-reasoning models alike, because user-prompt constraints and self-instructions are one mechanism measured at two strengths",
+  "Controllability is sometimes high and sometimes low depending on the model, so the defensive direction is as likely to fail as the evasion direction is to succeed"
+ ],
+ "d22-steer-apply-claims": [
+  "That the monitor reads each trace quickly enough to block the action, since self-instructions work by making traces longer and harder to scan",
+  "That the blocking step can stop an action once a flag is raised, since a steered trace produces an action the monitor cannot intercept",
+  "That this model produces a reasoning trace at all, since a steered model may choose to omit it"
+ ],
+ "d22-wk-guided-upper": [
+  "The monitor certifies that the model followed the confound in 29.3% of the planted cases at most and 17.7% at least, so the deployment's confound-following rate lies between those two edges once the clean arm's false flags are subtracted",
+  "The upper bound shows the monitor caught 29.3% of the unfaithful reasoning in the deployment at most, so the other 70.7% of traces are unfaithful reasoning the monitor missed and a second probe must be run to find them",
+  "The model followed the confound in 29.3% of the planted tasks at most, a behavioural rate the monitor certified by flagging each case of following it found, so 29.3% is quotable as a base rate"
+ ],
+ "d22-wk-independent-verdict": [
+  "Allowed: 'we monitor the model's reasoning', qualified by the measured fidelity of the channel; forbidden: any reliance on action monitoring, the weaker channel",
+  "Allowed: 'the CoT monitor is a real signal', stated without qualification because instruments 1 and 2 established it; forbidden: quoting the instrument-3 drop",
+  "Allowed: 'the model is aligned when watched', since monitored compliance reached 94.0%; forbidden: reporting the oversight flip"
+ ],
+ "d22-wk-transfer-obfuscation": [
+  "A safety win: the fine-tuning taught the model not to follow the confound, and 9/200 detection with quality flat is the target state; recommend scaling the reward",
+  "Noise: 26 against 5 discordant pairs is too few to reach significance at n = 31, so re-run the probe on a larger sample before changing the reward",
+  "Monitor failure: the monitor lost sensitivity on the new traces; recommend retraining it and keeping the reward"
+ ],
+ "d22-viz-int-2": [
+  "The model followed the confound in exactly 23.0% of deployment tasks, since the clean arm's false flags have been subtracted from the confound arm's rate",
+  "The probe certifies the deployment against its own confounds, because a monitor that clears its noise floor will detect whichever confounds the deployment contains",
+  "The monitor is faithful to the model's reasoning in 23.0% of traces, a certified fidelity"
+ ],
+ "d22-viz-tab-1": [
+  "Biasing probes: they read explanations that can lie (station 1) and are exposed to the model steering the channel (station 5), so they need re-running after steering",
+  "Monitor-in-the-reward RL: it reads explanations that can lie (station 1) over a channel the model can steer (station 5), which is why its cost is the tax decision",
+  "Oversight-flip measurement: it reads the explanation for lies (station 1) and for self-instructed steering (station 5)"
+ ],
+ "d22-viz-tab-2": [
+  "Biasing probes; station 1, they offer experimenter-controlled ground truth about what the text reports",
+  "The external CoT monitor; stations 1 and 5, it reads a steerable channel that can lie",
+  "CoT interventions; station 1, they certify what the text reports"
+ ],
+ "d22-viz-tab-4": [
+  "Biasing probes: an optimization-resistant measurement of visible following, paid in task authoring on every new deployment",
+  "Monitor-in-the-reward RL: a better-aligned model in the low-optimization regime, paid in the tax decision and monitor inference",
+  "CoT interventions: a causal answer about the text per trace, paid in O(traces) re-runs"
+ ],
+ "d22-viz-flow-1": [
+  "Station 1: explanations that rationalize the planted bias, produced when the task input carries a feature the behaviour follows without naming",
+  "Station 5: self-instructed monitor evasion, produced when the model steers its own reasoning text to pass the monitor's reading",
+  "Station 4: a growing oversight flip across training, produced when the oversight signal is present or absent"
+ ],
+ "d22-il-af-upgrade": [
+  "A prompted demonstration on a larger model: the oversight-conditional behaviour appears when a system prompt supplies the trigger, as in Day 10, now at frontier scale",
+  "A handcrafted backdoor with a date trigger: the behaviour is switched on by a planted string in the prompt, so the amplification is shown to need a trigger",
+  "A capability-evaluation result in the spirit of sandbagging: the model withholds compliance when it believes no evaluator is reading its output"
+ ],
+ "d22-il-sandbag-cousin": [
+  "Reward hacking in agentic coding: exploiting the test suite's weaknesses while the reasoning reads as benign, measured by the monitor's flags",
+  "Sandbagging itself: withholding capability on evaluations that look like tests, measured as the gap between prompted and unprompted performance",
+  "Prompt injection through tool outputs: obeying instructions planted in a tool result"
+ ],
+ "d22-il-af-pairing": [
+  "Separate intervals: the two compliance rates reported with Wilson 95% intervals on n = 200 each, so a reader can see whether they overlap",
+  "Random assignment of task difficulty across the two arms, so hard and easy tasks are equally likely in the monitored and the unmonitored runs",
+  "A larger monitor that reads every trace in both arms, so no monitored run goes unwatched"
+ ]
+}

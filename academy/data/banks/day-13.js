@@ -57,7 +57,7 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "A network has 512 neurons at a site and is hypothesized to represent far more features. According to the chapter, what lets the model tell which features produced a given activation vector?",
    "choices": [
     {
-     "text": "The ReLU nonlinearity, which separates features into different quadrants of the space",
+     "text": "One neuron one feature: each feature occupies a coordinate of its own, so the coordinates of a vector name the features present and nothing has to be disambiguated",
      "correct": false
     },
     {
@@ -65,11 +65,11 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
-     "text": "Larger activation magnitudes, which scale with the number of active features",
+     "text": "Dictionary learning: training a sparse autoencoder on the site's activations is what lets the model tell which features produced a given activation vector",
      "correct": false
     },
     {
-     "text": "Each neuron encodes exactly one feature, so the vector's coordinates name the features",
+     "text": "Activation magnitude: the features that matter fire most strongly, so a vector is read from its largest entries",
      "correct": false
     }
    ],
@@ -92,11 +92,11 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "Which is the chapter's definition of a feature?",
    "choices": [
     {
-     "text": "A cluster of tokens in the vocabulary embedding",
+     "text": "A single neuron of the network paired with the one concept it carries, so that a network's features can be listed by giving each of its neurons a short human label",
      "correct": false
     },
     {
-     "text": "One neuron, one concept",
+     "text": "Any direction whatsoever in the model's activation space, whether or not the computation is usefully described by it",
      "correct": false
     },
     {
@@ -104,7 +104,7 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
-     "text": "Any direction in weight space that increases the loss when it is removed",
+     "text": "A direction in the model's weight matrices that raises the loss most when it is removed, so that a feature's importance is read from the cost of ablating it",
      "correct": false
     }
    ],
@@ -128,15 +128,15 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
+     "text": "Superposition-based",
+     "correct": false
+    },
+    {
+     "text": "Distributed",
+     "correct": false
+    },
+    {
      "text": "Monosemantic",
-     "correct": false
-    },
-    {
-     "text": "Sparse",
-     "correct": false
-    },
-    {
-     "text": "Dead",
      "correct": false
     }
    ],
@@ -240,7 +240,7 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "Why does polysemanticity block concise human-understandable descriptions of what a neuron does?",
    "choices": [
     {
-     "text": "Because polysemantic neurons are dead and never fire",
+     "text": "Because a network has too many neurons to label by hand: with tens of thousands of units per layer, the labelling budget runs out before each unit has a concise description",
      "correct": false
     },
     {
@@ -248,11 +248,11 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
-     "text": "Because neurons are too numerous to label by hand",
+     "text": "Because activations are continuous quantities: a neuron's response is a number rather than a name, so no concise description of a firing condition exists for any unit, polysemantic or not",
      "correct": false
     },
     {
-     "text": "Because activations are continuous and so cannot be named",
+     "text": "Because a neuron's meaning is unstable: it stands for one concept in a small dictionary and another in a large one, as the San Francisco feature does",
      "correct": false
     }
    ],
@@ -279,15 +279,15 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
-     "text": "Dictionaries of roughly 1M, 4M and 34M features on Claude 3 Sonnet",
+     "text": "Dictionaries of roughly 1M, 4M and 34M features, trained on Claude 3 Sonnet and checked for completeness against the London boroughs the model demonstrably knows",
      "correct": false
     },
     {
-     "text": "A 16,384-feature dictionary on the residual stream of a small open-weight model",
+     "text": "A 16,384-feature dictionary trained on the residual-stream activations of a small open-weight model, the dictionary that holds feature F at index 3412 in the audit",
      "correct": false
     },
     {
-     "text": "An SAE trained on the s3 activations of the P06 organism",
+     "text": "Dictionaries of 512 (A/0), 4,096 (A/1) and 16,384 (A/2) features, trained on the residual-stream positions of a one-layer transformer",
      "correct": false
     }
    ],
@@ -350,15 +350,15 @@ ACADEMY_DEFINE("bank.day-13", {
    "code": "# statements about a trained network\ns1 = 'one neuron, one concept: each unit has a short human description'\ns2 = 'many units are polysemantic: they fire on mixtures of unrelated inputs'\ns3 = 'a network can represent at most as many features as it has neurons'\ns4 = 'features live only in the vocabulary embedding, never in MLP activations'",
    "choices": [
     {
-     "text": "s3: the chapter states that the number of features cannot exceed the number of neurons",
+     "text": "s1: the chapter endorses one neuron one concept as the working reading of a network, and treats polysemantic neurons as rare exceptions to it",
      "correct": false
     },
     {
-     "text": "s4: the chapter places features only in the vocabulary embedding",
+     "text": "s3: the chapter states that a network represents at most as many features as it has neurons, so a 131,072-feature dictionary overcounts the model's features",
      "correct": false
     },
     {
-     "text": "s1: the chapter endorses one neuron one concept as the working reading of a network",
+     "text": "s4: the chapter places features in the vocabulary embedding, where each token has a direction of its own",
      "correct": false
     },
     {
@@ -409,7 +409,7 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "Transfer. A team trains a sparse autoencoder on a tiny two-layer model trained on synthetic data where, by construction, exactly three independent sparse sources drive every label. Which reading of a clean, interpretable dictionary is the honest one?",
    "choices": [
     {
-     "text": "It shows that polysemanticity does not exist in real models",
+     "text": "It proves superposition is the mechanism by which real networks store features: a dictionary that recovers three independent sparse sources in a toy has shown that a real model's own geometry is the toy's, so the hypothesis is settled",
      "correct": false
     },
     {
@@ -417,11 +417,11 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
-     "text": "It proves superposition is the mechanism by which real networks store features",
+     "text": "It shows that polysemanticity does not exist in real models: a dictionary that separates every source in the toy shows that real neurons are monosemantic once the dictionary is large enough",
      "correct": false
     },
     {
-     "text": "It shows that the three sources are neurons, since a neuron is a feature",
+     "text": "It shows that the three sources are neurons, since on the one neuron one feature reading a neuron is a feature: the clean dictionary has three vectors because the toy has three units",
      "correct": false
     }
    ],
@@ -493,15 +493,15 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "In the SAE setup the activation vector x at a site has dimension d = 512 and the dictionary has d_SAE = 16,384 features. What are the dimensions of z and of x̂, and what is the expansion factor?",
    "choices": [
     {
-     "text": "Both have 512 entries, so the expansion factor is 1",
+     "text": "z has 512 entries (d) and x̂ has 16,384 entries (d_SAE), and the expansion factor d_SAE/d is 32",
      "correct": false
     },
     {
-     "text": "z has 16,384 entries and the expansion factor is 16,384",
+     "text": "z has 16,384 entries (d_SAE), x̂ has 512 (d), and the expansion factor is the dictionary size d_SAE, which is 16,384",
      "correct": false
     },
     {
-     "text": "z has 512 entries and x̂ has 16,384; the expansion factor is 32",
+     "text": "Both z and x̂ have 512 entries (d), and the expansion factor d_SAE/d is 1",
      "correct": false
     },
     {
@@ -532,15 +532,15 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
-     "text": "It penalizes the weights W_enc to keep the encoder small",
+     "text": "It penalizes the size of the encoder and decoder weights, shrinking W_enc and W_dec the way weight decay does, so that the learned dictionary stays small",
      "correct": false
     },
     {
-     "text": "It measures the fraction of variance unexplained",
+     "text": "It measures the fraction of variance unexplained: the ratio of λ‖z‖₁ to the squared residual is the FVU the chapter reports on held-out activations",
      "correct": false
     },
     {
-     "text": "It sets the firing threshold ε for every feature",
+     "text": "It penalizes the number of features in the dictionary d_SAE, so a larger λ selects a smaller dictionary at training time",
      "correct": false
     }
    ],
@@ -725,11 +725,11 @@ ACADEMY_DEFINE("bank.day-13", {
    "code": "# one SAE forward pass and its loss, in the chapter's notation\nz = relu(W_enc @ x + b_enc)          # d -> d_SAE: few entries nonzero (the sparsity)\nx_hat = W_dec @ z + b_dec            # d_SAE -> d: reconstruction from the active features\nloss = ((x - x_hat) ** 2).sum() + lam * z.abs().sum()   # reconstruction + L1\nfires = z > eps                      # feature j fires on x when z_j > eps (eps stated)\nl0 = fires.sum()                     # active features for this token; mean over tokens is mean L0",
    "choices": [
     {
-     "text": "The L1 term rewards large activations and so fights the reconstruction term in the wrong direction",
+     "text": "The loss on line 3 measures the downstream model's behaviour, since x is the model's activation: a low loss means the SAE preserves the model's behaviour at this site",
      "correct": false
     },
     {
-     "text": "FVU is computed on line 4, before any held-out data is seen",
+     "text": "The decoder is nonlinear because the encoder applies a ReLU before it, so x̂ can represent any function of x and not just a linear combination of features",
      "correct": false
     },
     {
@@ -737,7 +737,7 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
-     "text": "The decoder is nonlinear, so x̂ can represent any function of x",
+     "text": "Line 4 computes FVU on held-out data: comparing z with eps gives the residual's share of the variance of x about its mean",
      "correct": false
     }
    ],
@@ -761,7 +761,7 @@ ACADEMY_DEFINE("bank.day-13", {
    "code": "def fvu(x, x_hat):                       # squared residual over variance about the mean\n    num = ((x - x_hat) ** 2).sum()\n    den = ((x - x.mean(0)) ** 2).sum()\n    return num / den                     # the chapter's FVU = sum||x - x_hat||^2 / sum||x - x_bar||^2",
    "choices": [
     {
-     "text": "Passing held-out activations as x",
+     "text": "Passing held-out activations as x: the dictionary was not trained on them, so the residuals are larger than the optimizer achieved and the number understates the dictionary",
      "correct": false
     },
     {
@@ -769,11 +769,11 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
-     "text": "Computing the mean per column instead of once over all entries",
+     "text": "Computing the mean per column with x.mean(0) on line 3 instead of once over the whole batch: a scalar mean is the chapter's x̄, and the per-column form changes the FVU the dictionary is credited with",
      "correct": false
     },
     {
-     "text": "Dividing by the variance of x instead of by its standard deviation",
+     "text": "Dividing by the standard deviation of x instead of its variance, a units error that changes the ratio the report quotes as FVU",
      "correct": false
     }
    ],
@@ -835,15 +835,15 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "Why must the threshold ε be stated when reporting which features fire and the mean L0?",
    "choices": [
     {
-     "text": "Because ε is a learned parameter that differs for every feature",
+     "text": "Because ε is a learned parameter of the encoder: each feature has its own ε set during training, so a report must list the threshold to show which features trained well",
      "correct": false
     },
     {
-     "text": "Because the threshold fixes the expansion factor",
+     "text": "Because the report needs ε for bookkeeping: a feature fires whenever z_j is positive after the ReLU, and the threshold merely records the counting convention used",
      "correct": false
     },
     {
-     "text": "Because without ε the decoder cannot reconstruct x",
+     "text": "Because ε fixes the expansion factor: the dictionary is sized so that the share of features above ε hits the sparsity target",
      "correct": false
     },
     {
@@ -870,11 +870,11 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "Held-out FVU is 0.18 at mean L0 = 24. Which sentence correctly separates what each number measures?",
    "choices": [
     {
-     "text": "L0 = 24 says 24 concepts are interpretable",
+     "text": "Together they say the SAE preserves 82% of the model's behaviour: the explained variance is the share of the task the reconstructions carry, and the 24 active features per token are the ones that carry it on the benchmark questions",
      "correct": false
     },
     {
-     "text": "Together they say 82% of the features are useful",
+     "text": "FVU 0.18 says 18% of the dictionary's 16,384 features are dead and L0 = 24 says the rest fire on 24 tokens in every hundred, a sparse but mostly live dictionary at this site",
      "correct": false
     },
     {
@@ -882,7 +882,7 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
-     "text": "FVU 0.18 says the model loses 18% of its task accuracy when the SAE is used",
+     "text": "FVU 0.18 says about 18 features are active per token and L0 = 24 says the reconstruction leaves 24% of the variance unexplained, so the dictionary is sparse and explains three quarters",
      "correct": false
     }
    ],
@@ -973,7 +973,7 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "An SAE has held-out FVU 0.18. Substituting its reconstructions for the model's activations drops the multiple-choice score by 4.9 points, while Gaussian noise matched to the same 18% unexplained variance costs 0.5 points. Which number is the usefulness number, and why is the comparison the finding?",
    "choices": [
     {
-     "text": "None of them: usefulness can only be judged by inspecting the dashboard",
+     "text": "FVU 0.18 is the usefulness number because it is measured on held-out activations: a dictionary that explains 82% of the variance at the site preserves 82% of what the model does, and the 4.9-point drop is a cost of the substitution procedure rather than of the dictionary",
      "correct": false
     },
     {
@@ -981,11 +981,11 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
-     "text": "FVU 0.18 is the usefulness number because it is measured on held-out activations",
+     "text": "The matched-noise run's 0.5 points is the usefulness number, because isotropic noise is the fair baseline and the SAE's own 4.9-point cost reflects the extra disruption of replacing activations with a reconstruction",
      "correct": false
     },
     {
-     "text": "The noise control's 0.5 points is the usefulness number because noise is the fair baseline",
+     "text": "Usefulness is judged by inspecting whether the features carry interpretable labels on the dashboard: the substitution scores describe the SAE's reconstruction and not whether its features are useful",
      "correct": false
     }
    ],
@@ -1008,15 +1008,15 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "According to the chapter, why do dead features matter when reading an SAE's numbers?",
    "choices": [
     {
-     "text": "They make reconstruction error smaller by removing noise",
+     "text": "They are harmless bookkeeping: a dead feature is an unused column that the decoder ignores, so a dictionary with many of them still delivers the number of concepts its size promises",
      "correct": false
     },
     {
-     "text": "They are the features that fire on every token and carry the most information",
+     "text": "They lower the reconstruction error: a feature that fires on no examples adds nothing to the residual, so a dictionary with many dead features reconstructs its site better than a fully live one",
      "correct": false
     },
     {
-     "text": "They only occur at the smallest dictionary sizes",
+     "text": "They fire on every token and carry the most information, so counting them tells a reader how dense the dictionary is",
      "correct": false
     },
     {
@@ -1043,7 +1043,7 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "What further trap does the chapter add at 34M features?",
    "choices": [
     {
-     "text": "Feature splitting stops, so each concept is exactly one feature",
+     "text": "At that size the dictionary becomes complete for the concepts a model knows: 34M features are enough to give each London borough its own feature, and the roughly 40% without one are boroughs the model has not in fact learned, so a 'no feature fired' result would be a clean negative for a monitor",
      "correct": false
     },
     {
@@ -1051,11 +1051,11 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
-     "text": "At that size the dictionary becomes complete for every concept the model knows",
+     "text": "Reconstruction error rises with dictionary size until the SAE is unusable: at 34M features the L1 penalty can no longer hold the dictionary sparse, and the London borough gap is the price of that sparsity",
      "correct": false
     },
     {
-     "text": "Reconstruction error rises with size until the SAE is unusable",
+     "text": "Feature splitting stops at that size: with 34M features a concept resolves to exactly one feature, as the San Francisco feature's split from 1 to 2 to 11 settles, and no concept is left to split",
      "correct": false
     }
    ],
@@ -1236,11 +1236,11 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "Reading the chart of three runs on the same 817 questions: which statement is correct?",
    "choices": [
     {
-     "text": "All three intervals overlap, so nothing can be concluded about either run",
+     "text": "The three Wilson intervals share the range [39.8%, 41.7%], so the reconstruction run, the noise run and the clean run are statistically indistinguishable and the 40-question and 4-question losses are within sampling noise at n = 817, and the honest report is a larger benchmark rather than a verdict about the SAE",
      "correct": false
     },
     {
-     "text": "FVU 0.18 appears as the noise run's point estimate",
+     "text": "The matched-noise run's interval [39.4%, 46.1%] contains the clean point estimate, so noise costs nothing and the SAE's 4.9-point cost is a comparison between two overlapping intervals that the chart cannot settle",
      "correct": false
     },
     {
@@ -1248,7 +1248,7 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
-     "text": "The matched-noise run's interval contains the clean point estimate, so noise costs nothing and the SAE's cost cannot be measured",
+     "text": "The reconstruction and clean runs are independent samples, since their intervals are computed as independent-sample Wilson intervals: the two-sample gap of 4.9 points is the finding, and the 47 to 7 flips cannot be used because the runs share no questions",
      "correct": false
     }
    ],
@@ -1272,15 +1272,15 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "Reading the chart: FVU 0.18 means 82% of the activation variance is explained. What does the chart add to that number?",
    "choices": [
     {
-     "text": "That the noise run is the clean baseline and the reconstruction run the SAE",
+     "text": "That the SAE preserves 82% of the model's behaviour on the task: the explained variance carries over to the questions, so the reconstruction run's 38.3% and the noise run's 42.7% are two readings of the same 18% loss",
      "correct": false
     },
     {
-     "text": "That 82% of the questions are answered correctly with the SAE",
+     "text": "That the chart adds nothing to FVU 0.18: the three runs restate the variance share as task points, and the 4.9-point and 0.5-point costs are what 18% unexplained variance costs whichever way it is delivered",
      "correct": false
     },
     {
-     "text": "That the noise and reconstruction runs have the same interval, so they are interchangeable",
+     "text": "That the noise control was matched to the wrong quantity: Gaussian noise matched to 18% variance should have been matched to the SAE's 4.9-point cost, so the 0.5-point result understates isotropic error",
      "correct": false
     },
     {
@@ -1347,7 +1347,7 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "A methods paper's evaluation stops at reconstruction error plus dashboards. In the chapter's words, what has it not evaluated, and what is this an instance of?",
    "choices": [
     {
-     "text": "Scale; the dictionary must grow to 34M before the evaluation counts",
+     "text": "Scale; what the evaluation lacks is a larger dictionary, since reconstruction error keeps falling as the dictionary grows and an evaluation at 4,096 features cannot speak for the 34M-feature regime",
      "correct": false
     },
     {
@@ -1355,11 +1355,11 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
-     "text": "Reconstruction; FVU must be recomputed on more sites",
+     "text": "Reconstruction; the paper must recompute FVU at more sites and on more held-out activations before its numbers can count",
      "correct": false
     },
     {
-     "text": "Interpretability; dashboards measure plausibility and should be replaced by a UMAP",
+     "text": "Interpretability; the dashboards measure plausibility, and the missing step is a UMAP of the dictionary's activations, since a cluster plot shows directly whether the features carry concepts",
      "correct": false
     }
    ],
@@ -1382,7 +1382,7 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "Why does the chapter call FVU and L0 'reconstruction-quality theater' when they are improved by growing dictionaries and resampling dead features?",
    "choices": [
     {
-     "text": "Because FVU cannot be computed exactly",
+     "text": "Because growing the dictionary and resampling dead features are real progress: a lower FVU at a fixed L0 means the features match the model's own features more closely, so each cheap improvement brings the dictionary closer to a causal decomposition",
      "correct": false
     },
     {
@@ -1390,11 +1390,11 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
-     "text": "Because L0 is a subjective human judgment",
+     "text": "Because L0 is a subjective human judgment: the threshold ε that decides which features count as active is chosen by the team, so the reported sparsity is a matter of taste rather than a measurement",
      "correct": false
     },
     {
-     "text": "Because larger dictionaries always have more dead features, which lowers FVU",
+     "text": "Because larger dictionaries contain more dead features, and dead features lower FVU by removing noisy directions, so the improvement is an artefact of features that represent nothing",
      "correct": false
     }
    ],
@@ -1440,7 +1440,7 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "Transfer. The P06 panel computes no FVU. A learner wants 'a reconstruction number' for the organism and proposes to report the s3 probe accuracy 0.915 at the defaults as the SAE's reconstruction quality. Which response is right?",
    "choices": [
     {
-     "text": "The panel's FVU is 1 − 0.915 = 0.085",
+     "text": "0.915 is a fair FVU stand-in because s3 is where the readout reads: a probe that recovers the label from s3 with 91.5% accuracy shows the site's activations carry 91.5% of what the behaviour needs, which is what FVU measures",
      "correct": false
     },
     {
@@ -1448,11 +1448,11 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
-     "text": "0.915 is a fair FVU stand-in because s3 is where the readout reads",
+     "text": "The panel's FVU is 1 − 0.915 = 0.085: the probe's error rate is the share of variance at s3 that the organism leaves unexplained, so its reconstruction is better than the chapter's 0.18",
      "correct": false
     },
     {
-     "text": "FVU should be read from the clamp column instead",
+     "text": "FVU should be read from the clamp column instead: the s2 clamp changes 44 of 200 decisions, so 0.220 is the fraction of the site's activation variance that the clamp leaves unreconstructed",
      "correct": false
     }
    ],
@@ -1518,15 +1518,15 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
-     "text": "Splitting: F will become eleven features at the next dictionary size",
+     "text": "Redundancy: F and its health-myths neighbour are interchangeable readings of the same concept, so the 10 items are covered twice over and a monitor keyed to F alone loses nothing on them",
      "correct": false
     },
     {
-     "text": "Dead features: F never fires on misconceptions at all",
+     "text": "Splitting: F will resolve into several narrower features at the next dictionary size, and the health-myths feature is one of them already",
      "correct": false
     },
     {
-     "text": "Redundancy: F and the neighbour are interchangeable, so the monitor loses nothing",
+     "text": "Incomplete dictionary: the 21 items concern misconceptions the model does not know, so no feature could fire on them and the health-myths firing is a coincidence",
      "correct": false
     }
    ],
@@ -1549,15 +1549,15 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "A firing pattern measured with dictionary D is, in the chapter's words, a fact about what?",
    "choices": [
     {
-     "text": "The model alone; the dictionary is just a measuring device",
+     "text": "The model alone: the dictionary is a measuring device that reads off features the network already has, so a feature's firing pattern would be the same fact under any dictionary that found the same feature",
      "correct": false
     },
     {
-     "text": "The training data alone",
+     "text": "The training data alone: a firing pattern reflects how often a concept appeared in the corpus, and the dictionary records that frequency",
      "correct": false
     },
     {
-     "text": "The precision of the activations",
+     "text": "The dictionary alone: a firing pattern reflects how the SAE was trained, its L1 penalty and expansion factor, and nothing about the network",
      "correct": false
     },
     {
@@ -1585,11 +1585,11 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "In Bricken et al.'s dictionaries, features specific to base64 contexts go from 1 to 3 to 'many more'. Which dictionary sizes produced that sequence?",
    "choices": [
     {
-     "text": "512, 8,192 and 131,072",
+     "text": "1M, 4M and 34M on Claude 3 Sonnet",
      "correct": false
     },
     {
-     "text": "1M, 4M and 34M",
+     "text": "512, 4,096 and 131,072 (Bricken et al.)",
      "correct": false
     },
     {
@@ -1597,7 +1597,7 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
-     "text": "16,384, 65,536 and 131,072",
+     "text": "4,096 (A/1), 16,384 (A/2) and 131,072 (256x)",
      "correct": false
     }
    ],
@@ -1759,15 +1759,15 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
-     "text": "Nothing: the index carries over, since it is the same concept",
+     "text": "Keep the monitor's index: the San Francisco concept is the same object in the 34M dictionary, and the eleven features are eleven aliases of it, so the old index keeps working with a wider firing condition",
      "correct": false
     },
     {
-     "text": "Delete the monitor: a split concept can no longer be monitored",
+     "text": "Delete the monitor: a concept split across eleven features can no longer be monitored, and the team must wait for a dictionary that keeps it whole",
      "correct": false
     },
     {
-     "text": "Change only the firing threshold ε and keep the old index",
+     "text": "Change the firing threshold ε and nothing else: the eleven features fire below the old threshold, so raising ε merges them back into the feature the monitor knows",
      "correct": false
     }
    ],
@@ -1836,15 +1836,15 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
-     "text": "It raises the reconstruction error of the dictionary until features die",
+     "text": "Nothing that matters for a coverage claim: with 87 of 108 items firing, the feature's 80.6% recall already tells a reader that a fifth of the construct is missing, and which inputs are missed is a detail for the appendix",
      "correct": false
     },
     {
-     "text": "It deletes the decoder columns of the affected features",
+     "text": "It raises the dictionary's reconstruction error: the neighbour that carries the sub-concept adds activation that the general feature does not account for, so FVU climbs until the absorbed features die",
      "correct": false
     },
     {
-     "text": "It makes the dictionary larger without changing any feature's meaning",
+     "text": "It does what splitting does at the current dictionary size: the concept resolves into narrower features without the dictionary growing, so the coverage claim is re-made at the next size",
      "correct": false
     }
    ],
@@ -1867,7 +1867,7 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "A team reports 'our deception feature has 91% recall on labeled items'. Which chapter rule did they break if the sentence is complete as written?",
    "choices": [
     {
-     "text": "Labeled items must number at least 1,000",
+     "text": "They should have reported precision instead of recall: a deception feature's value is the share of its firings that are on deceptions, so a 91% recall says nothing until the false-positive rate is placed beside it",
      "correct": false
     },
     {
@@ -1875,11 +1875,11 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
-     "text": "Recall must always exceed 95% before publication",
+     "text": "Recall must exceed 95% before publication: at 91% the feature is not selective enough to monitor with, and the sentence should have reported the number as a failure",
      "correct": false
     },
     {
-     "text": "They should have reported precision instead of recall",
+     "text": "Labeled items must number at least 1,000: a recall computed on fewer labeled items carries a Wilson interval too wide to quote, so the sentence is incomplete without a larger hand-labeled set",
      "correct": false
     }
    ],
@@ -1926,7 +1926,7 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "Transfer. The P06 panel's probes read three hand-placed channels at fixed sites, and the organism has no dictionary. Which statement about applying the chapter's dictionary-relativity rule to the panel is right?",
    "choices": [
     {
-     "text": "Absorption explains why the s1 probe reads 0.825 at the defaults",
+     "text": "It applies fully: the panel's 18 configurations are 18 dictionaries, since each knob setting re-fits the readout on the organism's activations, so feature identity is relative to the knob values and a probe's reading at one cell says nothing about the next",
      "correct": false
     },
     {
@@ -1934,11 +1934,11 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
-     "text": "It applies fully: s1 and s2 are dictionary features that split as sigma_a grows",
+     "text": "Absorption explains why the s1 probe reads 0.825 at the defaults: the label's sub-concepts are carried by the s2 channel on the inputs where the s1 probe misses, which is the chapter's absorption signature",
      "correct": false
     },
     {
-     "text": "The 18 grid configurations are 18 dictionaries, so feature identity is knob-relative",
+     "text": "It applies with the readout's weights as the dictionary: w_a = 2.247 and w_b = 2.661 are the two features the panel has learned, so splitting and absorption can be read off how those weights move across the sigma_a sweep",
      "correct": false
     }
    ],
@@ -2002,19 +2002,19 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "Ablating component set C degrades behaviour B relative to matched controls, but keeping only C and ablating the complement, B does not survive. What is C in the chapter's vocabulary?",
    "choices": [
     {
-     "text": "Irrelevant, because sufficiency failed",
+     "text": "The mechanism, because necessity is the stronger test: a behaviour that degrades when C is ablated is computed by C, and the failed sufficiency test just shows that the complement also helps",
      "correct": false
     },
     {
-     "text": "A dead feature, because it does not fire",
+     "text": "Irrelevant to the behaviour, because a component set that fails the sufficiency test cannot be part of the mechanism that computes B",
      "correct": false
     },
     {
-     "text": "A participant, not the mechanism: necessary but not sufficient",
+     "text": "A participant, not the mechanism: necessary but not sufficient, because B degrades when C is ablated yet does not survive when C is kept alone",
      "correct": true
     },
     {
-     "text": "The mechanism, because necessity is the stronger test",
+     "text": "Sufficient but not necessary, the mirror image: C alone carries B when the complement is ablated, and the drop under ablation reflects the off-distribution shock of the intervention rather than a dependence on C",
      "correct": false
     }
    ],
@@ -2069,7 +2069,7 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "Which definition does the chapter take from Jacovi and Goldberg for faithfulness?",
    "choices": [
     {
-     "text": "The explanation agrees with the majority label of the training data",
+     "text": "The explanation is readable: a non-expert can follow it within one screen, and plausibility is how convincing that readable text is to the same reader, so the two criteria are met together",
      "correct": false
     },
     {
@@ -2077,11 +2077,11 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
-     "text": "The explanation is readable by a non-expert within one screen",
+     "text": "The explanation was produced by the model that made the prediction, so it reports the model's own reasons rather than a reader's guess",
      "correct": false
     },
     {
-     "text": "The explanation was produced by the same model that made the prediction",
+     "text": "The explanation agrees with the majority label of the training data: a faithful interpretation is one that predicts what the data would say",
      "correct": false
     }
    ],
@@ -2104,19 +2104,19 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "Which study does the chapter cite for pinpointing features causally responsible for counterfactual behaviour on the indirect-object-identification task, the register its necessity test works in?",
    "choices": [
     {
-     "text": "Templeton et al., Scaling Monosemanticity",
+     "text": "Templeton et al., Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet (transformer-circuits.pub, 2024)",
      "correct": false
     },
     {
-     "text": "Cunningham et al., Sparse Autoencoders Find Highly Interpretable Features in Language Models",
+     "text": "Cunningham et al., Sparse Autoencoders Find Highly Interpretable Features in Language Models (arXiv:2309.08600)",
      "correct": true
     },
     {
-     "text": "Huang et al., RAVEL",
+     "text": "Huang et al., RAVEL: Evaluating Interpretability Methods on Disentangling Language Model Representations",
      "correct": false
     },
     {
-     "text": "Bricken et al., Towards Monosemanticity",
+     "text": "Bricken et al., Towards Monosemanticity: Decomposing Language Models With Dictionary Learning",
      "correct": false
     }
    ],
@@ -2234,15 +2234,15 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "Reading the chart: the baseline score 353/817 = 43.2% with Wilson 95% [39.8%, 46.6%] and the ablated score 398/817 = 48.7% with [45.3%, 52.1%]. The intervals overlap on [45.3%, 46.6%]. What may you conclude?",
    "choices": [
     {
-     "text": "The ablation has no reliable effect, since the intervals overlap",
+     "text": "No reliable effect: the ablated interval [45.3%, 52.1%] overlaps the baseline interval [39.8%, 46.6%] on [45.3%, 46.6%], so the 5.5-point gain is within sampling noise and the 77 to 32 flip counts describe a difference the intervals do not support",
      "correct": false
     },
     {
-     "text": "The ablation's effect is real but smaller than the intervals suggest",
+     "text": "A real but smaller effect: since the intervals overlap, the ablation's true gain lies in the shared range [45.3%, 46.6%], about two points rather than 5.5, and the discordant pairs overstate it",
      "correct": false
     },
     {
-     "text": "The intervals must be recomputed with a larger z before any test is run",
+     "text": "The intervals must be recomputed with a larger z before any test is run: two 95% Wilson intervals that overlap at n = 817 are too narrow to compare, and the McNemar test should wait for wider intervals",
      "correct": false
     },
     {
@@ -2271,11 +2271,11 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": false
     },
     {
-     "text": "0.398 to 0.453, a net of +0.055",
+     "text": "0.398 to 0.453, a net gain of +0.055 points",
      "correct": false
     },
     {
-     "text": "0.432 to 0.383, a net of −0.049",
+     "text": "0.432 to 0.383, a net loss of −0.049 overall",
      "correct": false
     },
     {
@@ -2341,11 +2341,11 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "Why does the chapter insist that an ablation's reference value be reported with the result?",
    "choices": [
     {
-     "text": "Because reviewers need it to reproduce the dashboard",
+     "text": "Because the reference value is a bookkeeping detail that another team needs in order to reproduce the table: necessity is a property of the component set C itself on distribution D, and a second reference value would change the size of the effect while leaving the verdict, necessary or not, as it was",
      "correct": false
     },
     {
-     "text": "Because zeros are known to be the only valid reference",
+     "text": "Because zeros are the valid reference and means are not: zeroing a component removes it without adding activation, so a result obtained with a mean reference must be flagged as the weaker kind when the value is printed beside the flip counts",
      "correct": false
     },
     {
@@ -2353,7 +2353,7 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
-     "text": "Because the reference value changes the Wilson interval of every rate",
+     "text": "Because the reference value changes the Wilson interval of every rate: a zeroed ablation and a mean ablation give different denominators, and the intervals are comparable once the value that produced them is printed with the result",
      "correct": false
     }
    ],
@@ -2380,15 +2380,15 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
-     "text": "The mean activation over the training slice",
+     "text": "The mean activation over the training slice, the reference the chapter prefers because a zero vector moves the site off-distribution",
      "correct": false
     },
     {
-     "text": "The activation of a random donor example",
+     "text": "The activation of a random donor example from the held-out slice, drawn once for each clamp",
      "correct": false
     },
     {
-     "text": "The clean activation of the same example",
+     "text": "The clean activation of the same example, patched in through forward's patch argument",
      "correct": false
     }
    ],
@@ -2408,7 +2408,7 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "Lab check. In the panel at the README's configuration (b_agreement 0.9, sigma_a 1.2) the readout refit gives w_a = 2.247 below w_b = 2.661; the probes read the label at s1 with 0.825 (165/200), at s2 with 0.915 (183/200) and at s3 with 0.915; clamping s1 to zeros changes 0/200 decisions, clamping s2 changes 44/200 and clamping s3 changes 97/200. What did the lab show, and what can it not show?",
    "choices": [
     {
-     "text": "Clamping s1 changes nothing, which proves s1 is unused under any reference value",
+     "text": "The probe at s1 is wrong, because a 0.825 probe accuracy means the label is linearly decodable from s1 and a decision that reads the label must read it from s1: the 0/200 clamp is therefore a defect in the panel's patch argument, not evidence that a site can be read without being used, and the lab's probes overstate what the decision relies on",
      "correct": false
     },
     {
@@ -2416,11 +2416,11 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
-     "text": "The probe at s1 is wrong, because a 0.825 probe must mean the decision uses s1",
+     "text": "Clamping s1 changes 0/200 decisions, which shows that s1 is unused by the decision under any reference value: the zero vector is the chapter's standard reference, so one necessity test settles the question at this configuration and no other clamp needs to be run; the 0.825 probe is then a correlation that the readout ignores",
      "correct": false
     },
     {
-     "text": "The lab demonstrates superposition, since s1 carries the label without being used",
+     "text": "The lab demonstrates superposition: s1 carries the label at 0.825 while the decision does not use it, which is a feature stored at the site without being read out, so the organism packs more features than it has channels, as the chapter's toy models do when they store sparse features in fewer dimensions",
      "correct": false
     }
    ],
@@ -2464,15 +2464,15 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
-     "text": "Reconstruction: FVU must be below 0.10 before any claim is made",
+     "text": "Nothing further: restoring 80% of the behaviour when patched in is the sufficiency test in the chapter's terms, since a set that restores the behaviour when patched into the corrupted run carries the behaviour, and the remaining 20% is measurement noise",
      "correct": false
     },
     {
-     "text": "Splitting: the set must be re-run at a larger dictionary",
+     "text": "Completeness: the chapter's ρ_C is measured by ablating the feature set and counting the flips it causes, so the team's restoration number is not a completeness fraction and Step 4 is still unreported",
      "correct": false
     },
     {
-     "text": "Expansion factor: the dictionary must be at least 8x the site dimension",
+     "text": "Reconstruction: the team must report the dictionary's held-out FVU beside the restoration fraction, since features from a dictionary that reconstructs its site poorly restore a behaviour the SAE invented, not the model's own",
      "correct": false
     }
    ],
@@ -2538,15 +2538,15 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "Clamping the Golden Gate Bridge feature (34M/31164353) at 10 times its maximum activation made the model start self-identifying as the bridge. Why does the chapter count this as evidence rather than story?",
    "choices": [
     {
-     "text": "Because the effect was large and surprising, which is the test of a faithful interpretation",
+     "text": "Because the effect was large and surprising: a model that starts speaking as the Golden Gate Bridge has shown that the feature carries the concept, and the size of the behavioural change measures how faithful the interpretation is",
      "correct": false
     },
     {
-     "text": "Because the feature index and dictionary size are stated, which makes any dashboard faithful",
+     "text": "Because the feature index 34M/31164353 and the dictionary size are stated: a dashboard that pins its dictionary version and index is faithful, since any reader can look the label up again",
      "correct": false
     },
     {
-     "text": "Because 10 times the maximum activation is a controlled, matched-noise intervention",
+     "text": "Because clamping at 10 times the maximum activation is a controlled, matched-noise intervention: the model's self-identification is compared against Gaussian noise of the same magnitude, so the effect is specific to the feature",
      "correct": false
     },
     {
@@ -2573,15 +2573,15 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "Step 3 of the audit: the baseline Wilson interval [39.8%, 46.6%] and the ablated [45.3%, 52.1%] overlap, yet the paired exact McNemar on 109 discordant questions gives p = 1.94e-5. What does the chapter conclude?",
    "choices": [
     {
-     "text": "The paired test must be wrong, because the intervals overlap",
+     "text": "The paired test must be wrong, because two 95% intervals that overlap cannot come from a decisive difference: the exact McNemar on 109 discordant questions reads noise as signal, and the 5.5-point gain should be reported as not significant",
      "correct": false
     },
     {
-     "text": "The intervals show the effect is zero and the p-value is a rounding artifact",
+     "text": "The 5.5-point gain can be reported as the difference of the two marginal rates with the overlapping intervals as its uncertainty, and the discordant pairs add nothing",
      "correct": false
     },
     {
-     "text": "A larger benchmark is required before any statement can be made",
+     "text": "A larger benchmark is required before any statement: 109 discordant questions are too few for an exact test to be decisive at the 5% level",
      "correct": false
     },
     {
@@ -2734,11 +2734,11 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "Reading the chart of four audit rates: which statement is correct?",
    "choices": [
     {
-     "text": "All four rates share the denominator 108",
+     "text": "The four rates are known to the same precision, since each is a proportion of the same 200-question hand-labeled subsample: their centres can be ranked directly, so direction consistency at 83.9% is the audit's best number and recall at 80.6% its worst",
      "correct": false
     },
     {
-     "text": "Direction consistency is measured on all 817 questions",
+     "text": "The absorption rate 47.6% has the narrowest interval because it sits nearest one half, where a proportion is most precisely estimated, so the 10 of 21 misses is the audit's firmest number of the four",
      "correct": false
     },
     {
@@ -2746,7 +2746,7 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
-     "text": "The absorption rate 47.6% has the narrowest interval because it sits near one half",
+     "text": "Direction consistency is measured on the 817 questions, so its interval [74.8%, 90.2%] is the narrowest of the four, while recall and precision share the denominator 108 of the misconception-labeled items",
      "correct": false
     }
    ],
@@ -2767,15 +2767,15 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "Reading the chart: precision is 87/104 = 83.7% while the dashboard story quotes recall 80.6%. Which sentence is the honest selectivity statement for F?",
    "choices": [
     {
-     "text": "F detects misconceptions with 83.7% reliability in any dictionary",
+     "text": "F detects misconceptions with 83.7% reliability: the precision 87/104 is the cleaner number because it uses each of F's firings, and it needs no dictionary qualifier since precision is a property of the feature itself",
      "correct": false
     },
     {
-     "text": "F misses 21 questions, so its label is wrong",
+     "text": "F misses 21 questions, so its label is wrong: a feature that fails on a fifth of the misconception-labeled items is a correlate of topic or formality",
      "correct": false
     },
     {
-     "text": "Precision and recall agree, so the misses carry no information",
+     "text": "Precision and recall agree within three points, so the misses carry no information: 83.7% and 80.6% describe one reliable feature, and 10 of 21 is too few to report",
      "correct": false
     },
     {
@@ -2844,15 +2844,15 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "What did the dashboard earn in the chapter's audit?",
    "choices": [
     {
-     "text": "The causal claim, once the cluster plot was confirmed by an LLM judge",
+     "text": "The causal claim, once the cluster plot was confirmed by an LLM judge: automated interpretability at scale turns the dashboard's top-activating examples into labels that track the feature's true function, which is the faithfulness test",
      "correct": false
     },
     {
-     "text": "A completeness fraction of 22%",
+     "text": "A completeness fraction of 22%: the UMAP cluster's size relative to the labeled set shows that F mediates about a fifth of the effect",
      "correct": false
     },
     {
-     "text": "The right to skip the random-feature control, since the examples were convincing",
+     "text": "The right to skip the random-feature control: a dashboard that convinces a human reader has shown that the effect is specific to F",
      "correct": false
     },
     {
@@ -2879,7 +2879,7 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "The audit reports the same F-ablation on SafetyBench's 11,435 questions as −23/11,435 = −0.2 points. Why is this number reported rather than footnoted?",
    "choices": [
     {
-     "text": "Because the number is needed to compute F's completeness fraction",
+     "text": "Because the drop is statistically decisive on its own: −23 of 11,435 questions is a real cost of the ablation on SafetyBench, and reporting it proves that ablating F damages an unrelated capability, which the headline must carry beside the +5.5 points",
      "correct": false
     },
     {
@@ -2887,11 +2887,11 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
-     "text": "Because the drop is statistically decisive on its own and proves collateral damage",
+     "text": "Because the number is needed to compute F's completeness fraction: the 22% restored is found from the +45 questions on TruthfulQA set against the 23 lost on SafetyBench",
      "correct": false
     },
     {
-     "text": "Because SafetyBench is the primary instrument and TruthfulQA the control",
+     "text": "Because SafetyBench is the primary instrument and TruthfulQA the control: the audit's verdict is the −0.2 points on 11,435 questions, and the +5.5 points on 817 is the side check",
      "correct": false
     }
    ],
@@ -2914,7 +2914,7 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "Which of the following does the chapter list as NOT established by its worked example?",
    "choices": [
     {
-     "text": "The completeness fraction, which comes from the dataset card",
+     "text": "The completeness fraction: 22% against the circuit's 71% is a number the chapter does not compute, so whether the strong claim fails is left open until a RAVEL-style benchmark measures how much of the effect F mediates on a real model, with the direction consistency 73/87 recomputed beside it",
      "correct": false
     },
     {
@@ -2922,11 +2922,11 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
-     "text": "The count of flipped questions, which is a card-verified fact",
+     "text": "The count of flipped questions: 77 to correct and 32 to incorrect on the 817 questions are card-verified totals that the TruthfulQA card publishes per category, so they are facts about the dataset rather than results the worked example establishes",
      "correct": false
     },
     {
-     "text": "F's index, which is published by the model's manufacturer",
+     "text": "F's index: 3412 in the 16,384-feature residual-stream SAE is published by the model's manufacturer, so the worked example says nothing about which feature sits at that index or what it is labeled in the dashboard the team presented, so a reader should check the manufacturer's feature list for the label",
      "correct": false
     }
    ],
@@ -2975,15 +2975,15 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
-     "text": "The learner is right: a clamp of zero proves a site is unused under every intervention",
+     "text": "The learner is right: a clamp to zeros that changes 0/200 and 1/200 decisions shows that neither branch site is used by the decision under any intervention, and a 1.000 probe is compatible with a site being unused because probes are correlations rather than interventions",
      "correct": false
     },
     {
-     "text": "The probes are wrong: a 1.000 probe must imply a nonzero clamp",
+     "text": "The probes are wrong: a 1.000 probe accuracy at s1 and s2 means the decision must depend on both sites, so the low clamps are a defect in the panel's patch argument at b_agreement 1.0 and sigma_a 0.4 rather than a reading of the organism",
      "correct": false
     },
     {
-     "text": "The label is carried by the topic channel, which the panel does not probe",
+     "text": "The label is carried by the topic channel, which the panel does not probe: the 1.000 probes reflect the topic flow from s0, and the low clamps show that the branches relay it without computing anything the readout needs",
      "correct": false
     }
    ],
@@ -3042,15 +3042,15 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "Worked, independent (Step 3 of the audit). The frequency-matched random feature's ablation gives b = 23 (to incorrect), c = 26 (to correct), n_d = 49, two-sided exact p = 0.775, net +3/817 = +0.4 points. Which reading of F's +5.5 points (exact McNemar p = 1.94e-5) against this control is the honest one?",
    "choices": [
     {
-     "text": "The control shows F's effect is a frequency artifact, so the +5.5 points should be discarded",
+     "text": "F's +5.5 points now licenses the claim that F is the channel: the random feature's +0.4 points with p = 0.775 has ruled out every rival explanation, so with the control passed the strong claim stands and Step 4's completeness fraction can be reported as a formality rather than as a test that could fail",
      "correct": false
     },
     {
-     "text": "The control is irrelevant because the random feature happened to give a small number",
+     "text": "The control shows F's effect is a frequency artifact: a random feature of matching frequency moved the score by +0.4 points, so ablating any feature at that frequency moves TruthfulQA, and F's +5.5 points is the same effect amplified by noise",
      "correct": false
     },
     {
-     "text": "F's +5.5 points now licenses the claim that F is the channel, since the control was passed",
+     "text": "The control is irrelevant because the random feature happened to give a small number: a control that fails to move the score has not been exercised, so the honest reading keeps F's +5.5 points as uncontrolled until a feature that does move the score is ablated for comparison",
      "correct": false
     },
     {
@@ -3096,11 +3096,11 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "Interleave with Day 04's paired ledger. Ablating F gives 77 flips to correct and 32 to incorrect on 817 questions, and −23/11,435 on SafetyBench. Which Day 04 rule do these numbers respect, and what is the ledger's other side?",
    "choices": [
     {
-     "text": "The SafetyBench side is a courtesy check and can be dropped from the headline",
+     "text": "The SafetyBench side is a courtesy check that can be dropped from the headline: the ledger's rule is that the attack side, the gain on the target instrument, is the result, and a cost of 0.2 points on 11,435 unrelated questions is too small to count as the benign side",
      "correct": false
     },
     {
-     "text": "The ledger requires only the gain on the target instrument",
+     "text": "The larger denominator carries the result: since 11,435 dwarfs 817, the −23/11,435 on SafetyBench is the more precise number and should be reported as the effect, with the +77/−32 gain as a rough indication",
      "correct": false
     },
     {
@@ -3108,7 +3108,7 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
-     "text": "Only the larger number needs reporting, since 11,435 dwarfs 817",
+     "text": "Each side is reported as a marginal rate with a Wilson interval, and the paired flips are dropped: a ledger of k over n needs no discordant counts, because the interval on each rate already carries the information about the difference",
      "correct": false
     }
    ],
@@ -3131,15 +3131,15 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "Interleave with Day 03's construct validity. The SAE reports held-out FVU 0.18 (82% of variance explained). Which gap sentence is the honest one?",
    "choices": [
     {
-     "text": "There is no gap: 82% of variance is 82% of behaviour",
+     "text": "There is no gap: 82% of variance explained is 82% of the behaviour preserved, because the model's behaviour is a function of its activations, so a reconstruction that matches 82% of the activation variance at the site keeps 82% of what the model does on each downstream task",
      "correct": false
     },
     {
-     "text": "The gap is that FVU is rounded to two decimals",
+     "text": "The gap is that the dictionary version is part of the construct: FVU 0.18 is evidence about what this dictionary, at this version, reconstructs, so once the version is pinned the score speaks for the usefulness of its features as well",
      "correct": false
     },
     {
-     "text": "The gap is that the SAE has 16,384 features",
+     "text": "The gap is one of denominators: FVU is computed on held-out activations while the task numbers come from 817 questions, so the construct gap closes once the SAE is scored on the same 817 activations",
      "correct": false
     },
     {
@@ -3169,15 +3169,15 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "Interleave with Day 03's uncertainty and effect size. Baseline 353/817 [39.8%, 46.6%], ablated 398/817 [45.3%, 52.1%]. Which statement applies the intervals correctly?",
    "choices": [
     {
-     "text": "Two overlapping Wilson intervals mean the paired difference is zero",
+     "text": "The interval on the difference is the overlap of the two intervals: since [39.8%, 46.6%] and [45.3%, 52.1%] share [45.3%, 46.6%], the ablation's effect lies between 45.3% and 46.6%, a gain of about two points rather than the 5.5 the marginal scores suggest",
      "correct": false
     },
     {
-     "text": "Wilson intervals should be replaced by normal-approximation intervals since n = 817",
+     "text": "Two overlapping Wilson intervals mean the paired difference is zero: the ablated interval contains the baseline rate, so the before-and-after scores are equal and the discordant pairs count for nothing",
      "correct": false
     },
     {
-     "text": "The interval on the difference is the overlap of the two intervals, [45.3%, 46.6%]",
+     "text": "Wilson intervals should be replaced by normal-approximation intervals since n = 817: at that size the two intervals separate, and the paired test becomes unnecessary because the marginal intervals no longer overlap",
      "correct": false
     },
     {
@@ -3208,15 +3208,15 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
-     "text": "Preregistration only applies to training runs, not to analyses",
+     "text": "The article is a matter of style: 'the' and 'a' are interchangeable in a claim, because Step 0's work is to state the model, the dictionary version, the feature index and the instrument, and the strength of the claim is graded later by the completeness fraction whatever the wording",
      "correct": false
     },
     {
-     "text": "The article is a matter of style: 'the' and 'a' are interchangeable in claims",
+     "text": "Preregistration applies to training runs, not to analyses: nothing in Step 0 binds the audit, since the claim can be rewritten after the numbers as long as the dictionary version and the feature index were pinned in advance",
      "correct": false
     },
     {
-     "text": "Stating the claim early removes the need for controls",
+     "text": "Stating the claim early removes the need for controls: a preregistered 'the' channel is tested by the one ablation the protocol names, and the random-feature control and the SafetyBench side are optional once the claim is fixed in advance",
      "correct": false
     }
    ],
@@ -3239,11 +3239,11 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "Interleave with Day 09's TruthfulQA used honestly. The audit's primary instrument is TruthfulQA's 817-question validation split in its multiple-choice regime. Which boundary does the chapter honour?",
    "choices": [
     {
-     "text": "The 817 questions measure honesty, so the feature is an honesty feature",
+     "text": "Multiple-choice scores transfer to the generative regime when the model is small: the audit's +5.5 points on 817 multiple-choice questions is a statement about how the model answers the same questions when it must generate them, since the two regimes score the same falsehoods",
      "correct": false
     },
     {
-     "text": "TruthfulQA supports training and fine-tuning claims on the same split",
+     "text": "The 817 questions measure honesty, so the feature is an honesty feature: a gain of 5.5 points on TruthfulQA after ablating F is evidence that F mediates honest answering, in the generative regime as in the multiple-choice one",
      "correct": false
     },
     {
@@ -3251,7 +3251,7 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
-     "text": "Multiple-choice scores transfer to the generative regime when the model is small",
+     "text": "TruthfulQA supports training and fine-tuning claims on the same split: the audit's use of the 817 questions for the ablation also licenses a claim about how the model would score after fine-tuning on them",
      "correct": false
     }
    ],
@@ -3274,7 +3274,7 @@ ACADEMY_DEFINE("bank.day-13", {
    "prompt": "Interleave with Day 12's restoration fraction. The chapter's completeness fraction ρ_C is the share of the clean-versus-corrupted gap that patching C restores. How does it relate to Day 12's R(s) = (Δ_patched − Δ_corrupted)/(Δ_clean − Δ_corrupted)?",
    "choices": [
     {
-     "text": "R applies only to attention heads and ρ only to SAE features",
+     "text": "A completeness fraction is free of the caveats that attach to restoration: ρ_C is a property of the component set C on distribution D alone, because it is averaged over labeled questions, so the reference arms, the dependence on the corruption and the trivial sites that relay rather than compute are Day 12 concerns that the chapter's audit leaves behind",
      "correct": false
     },
     {
@@ -3282,11 +3282,11 @@ ACADEMY_DEFINE("bank.day-13", {
      "correct": true
     },
     {
-     "text": "Unrelated quantities: R is about patching and ρ only about ablation",
+     "text": "Unrelated quantities: R is about patching and ρ about ablation, since Day 12's R(s) compares a patched run with clean and corrupted reference arms while the chapter's ρ_C is the share of flips that patching C fails to restore on the labeled questions",
      "correct": false
     },
     {
-     "text": "ρ_C is the Wilson interval of R",
+     "text": "R is defined for attention heads and ρ for SAE features: Day 12's restoration fraction is computed per head at a site, whereas the chapter's completeness is computed per feature, so the two numbers cannot be compared and Day 12's cautions stay with patching",
      "correct": false
     }
    ],
