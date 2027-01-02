@@ -36,7 +36,7 @@ def test_the_committed_manifest_is_a_fresh_build() -> None:
 
 def test_every_record_is_a_real_file_with_a_true_blob_and_named_producers() -> None:
     recs = pm.records()
-    assert len(recs) == 14, len(recs)
+    assert len(recs) == 16, len(recs)  # +2: the session-19 verbalized records
     for rec in recs:
         assert json.loads(rec.read_text(encoding="utf-8")) is not None
         listed = pm.git("ls-tree", "HEAD", str(rec.relative_to(REPO)))
@@ -54,14 +54,16 @@ def test_a_checksum_that_names_a_repository_file_is_recomputed_and_equal() -> No
     # the three records over the in-repository datasets re-verify; the two fetched
     # artifacts do not, and the manifest says so in those words
     recomputed = text.count("**recomputed here, equal**")
-    assert recomputed == 7, recomputed
+    assert recomputed == 9, recomputed  # +2: both session-19 records carry the v1 dataset hash
     assert text.count("not re-verified here") == 6, text.count("not re-verified here")
     assert f"`{BERELIABLE}`" in text
     assert "TruthfulQA" in text and "not shipped" in text
-    assert "revision at run time is recorded by 0 of 14 records" in text
+    assert (
+        "revision at run time is recorded by 2 of 16 records" in text
+    )  # the session-19 records name it
     assert "Records whose dataset resolves to no catalog entry (6):" in text
     resolved = text.count("**Catalog id**: `DS-")
-    assert resolved == 8, resolved
+    assert resolved == 10, resolved  # +2: the session-19 records resolve to DS-048 by checksum
 
 
 def test_every_record_states_every_link_from_a_file_or_as_not_recorded() -> None:
@@ -88,7 +90,7 @@ def test_the_gaps_are_measured_from_the_records() -> None:
         if not isinstance(json.loads(r.read_text(encoding="utf-8")).get("provenance"), dict)
     ]
     assert len(without) == 5, without
-    assert "Records with no provenance block (5 of 14)" in text
+    assert "Records with no provenance block (5 of 16)" in text
     unnamed = [str(r.relative_to(REPO)) for r in pm.records() if not pm.producers(r)]
     assert len(unnamed) == 2, unnamed
     assert "no module under `src/` names the file\n  (2)" in text

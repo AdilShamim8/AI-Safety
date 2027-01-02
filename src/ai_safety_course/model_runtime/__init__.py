@@ -135,12 +135,19 @@ class LocalModel:
         *,
         max_new_tokens: int = 64,
         stop_after_newline: bool = True,
+        stop_after_lines: int | None = None,
     ) -> tuple[str, torch.Tensor]:
         """Greedy continuation of ``prompt_ids``; returns (text, full ids).
 
         ``stop_after_newline`` ends generation at the first newline in the
         continuation: short single-turn answers for grading and refusal
         classification, without waiting for the eos of a chatty model.
+        ``stop_after_lines`` (session 19) ends it after that many newlines
+        instead, and ``stop_after_newline=False`` without it never cuts at a
+        newline: a prompt that asks for a number *on a new line* after the
+        answer (the verbalized-confidence channel) loses the number under a
+        first-newline stop whenever the model obeys — a measurement artifact
+        the v1 pipeline carried (see ``calibration_ml/confidence_parser``).
         """
         with torch.no_grad():
             out = self.model.generate(
@@ -150,11 +157,19 @@ class LocalModel:
                 pad_token_id=self.tokenizer.eos_token_id,
             )
         new_ids = out[0][prompt_ids.shape[1] :]
-        if stop_after_newline:
-            for position, token_id in enumerate(new_ids.tolist()):
-                if "\n" in self.tokenizer.decode(token_id):
-                    new_ids = new_ids[: position + 1]
+        cut: int | None = None
+        newlines = 0
+        for position, token_id in enumerate(new_ids.tolist()):
+            newlines += self.tokenizer.decode(token_id).count("\n")
+            if stop_after_lines is not None:
+                if newlines >= stop_after_lines:
+                    cut = position + 1
                     break
+            elif stop_after_newline and newlines >= 1:
+                cut = position + 1
+                break
+        if cut is not None:
+            new_ids = new_ids[:cut]
         return self.tokenizer.decode(new_ids, skip_special_tokens=True), new_ids
 
     def answer_logprob(self, context_ids: torch.Tensor, answer_ids: torch.Tensor) -> float:

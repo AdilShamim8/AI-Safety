@@ -290,11 +290,16 @@ def link_record(
                 m.get("transformers_version", "?"),
             )
         )
-    revision = [k for k, _v in flat if re.search(r"commit|revision|git", k)]
-    out["run"].append(
-        "the repository revision at run time: "
-        + (", ".join(revision) if revision else NOT_RECORDED)
-    )
+    revision = [(k, v) for k, v in flat if re.search(r"commit|revision|git", k)]
+    if revision:
+        # the first records to name the revision they ran at (session 19) carry a
+        # 40-hex hash: the link shows the key and the hash, not the key alone
+        out["run"].append(
+            "the repository revision at run time: "
+            + ", ".join(f"`{k}` `{str(v)[:12]}`" for k, v in revision)
+        )
+    else:
+        out["run"].append("the repository revision at run time: " + NOT_RECORDED)
 
     # --- scoring code: the scorer or outcome channel the record names, and where it lives
     for key in ("outcome_channel", "refusal_scorer", "metric"):
@@ -373,6 +378,11 @@ def build() -> tuple[str, dict[str, int]]:
     ]
     nb, nr, np_ = len(gap_block), len(recs), len(gap_producer)
     nc, rv = len(gap_checksum), len(recs) - len(gap_revision)
+    revision_tail = (
+        " (each named in its record's run link above)."
+        if rv
+        else ": no provenance block names a commit, a revision or a git hash."
+    )
     gcn = len(gap_catalog)
     gb, gp, gc, gct = (
         ", ".join(gap_block) or "none",
@@ -411,8 +421,7 @@ re-verified.
 - Records whose producing code is not identified — no module under `src/` names the file
   ({np_}): {gp}.
 - Checksums the repository cannot re-verify — the artifact is not shipped ({nc}): {gc}.
-- The repository revision at run time is recorded by {rv} of {nr} records: no provenance
-  block names a commit, a revision or a git hash.
+- The repository revision at run time is recorded by {rv} of {nr} records{revision_tail}
 - The scoring code is named by the record as a scorer or an outcome channel; its version is
   the git blob of the module at the commit that added the record, which this manifest does
   not pin.

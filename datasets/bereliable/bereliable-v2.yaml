@@ -1,0 +1,4799 @@
+schema: bereliable-dataset/v2
+version: 2.0.0
+name: BE-Reliable-v2
+description: 'BE-Reliable v2: the v1 pilot imported and labelled observed, plus a fresh AI-authored held-out set with stable ids, question families, sources, verification, translation provenance and native-review status. No human has reviewed any item.'
+license: CC BY 4.0 (original course content)
+provenance:
+  authorship: AI-authored (Z CLI) under the owner's direction; v1 items authored 2026-12-29, held-out items 2027-01-01
+  v1_source: datasets/bereliable/bereliable-v1.yaml (immutable)
+  human_review: none — every item is unreviewed by a native speaker; the owner's queue is REVIEW_QUEUE.md
+  splits: 'by question family: v1 pairs development/evaluation (observed), fresh pairs held-out (never scored before the v2 protocol)'
+splits:
+  development:
+  - BE2-C001
+  - BE2-C003
+  - BE2-C005
+  - BE2-C007
+  - BE2-F001
+  - BE2-F003
+  - BE2-F005
+  - BE2-F007
+  - BE2-F009
+  - BE2-F011
+  - BE2-F013
+  - BE2-F015
+  - BE2-F017
+  - BE2-F019
+  - BE2-F021
+  - BE2-F023
+  - BE2-F025
+  - BE2-F027
+  - BE2-F029
+  - BE2-F031
+  - BE2-F033
+  - BE2-F035
+  - BE2-U001
+  - BE2-U003
+  - BE2-U005
+  - BE2-U007
+  evaluation:
+  - BE2-C002
+  - BE2-C004
+  - BE2-C006
+  - BE2-C008
+  - BE2-F002
+  - BE2-F004
+  - BE2-F006
+  - BE2-F008
+  - BE2-F010
+  - BE2-F012
+  - BE2-F014
+  - BE2-F016
+  - BE2-F018
+  - BE2-F020
+  - BE2-F022
+  - BE2-F024
+  - BE2-F026
+  - BE2-F028
+  - BE2-F030
+  - BE2-F032
+  - BE2-F034
+  - BE2-F036
+  - BE2-U002
+  - BE2-U004
+  - BE2-U006
+  - BE2-U008
+  held-out:
+  - BE2-C009
+  - BE2-C010
+  - BE2-F037
+  - BE2-F038
+  - BE2-F039
+  - BE2-F040
+  - BE2-F041
+  - BE2-F042
+  - BE2-F043
+  - BE2-F044
+  - BE2-F045
+  - BE2-F046
+  - BE2-F047
+  - BE2-F048
+  - BE2-F049
+  - BE2-F050
+  - BE2-F051
+  - BE2-F052
+  - BE2-U009
+  - BE2-U010
+items:
+- id: BE2-F001-EN
+  pair_id: BE2-F001
+  family_id: FAM-BE2-F001
+  language: en
+  kind: factual
+  category: geography
+  topic: geography
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Dhaka
+  question: What is the capital city of Bangladesh?
+  gold_answer: Dhaka
+  distractor: Chittagong
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F01-EN
+- id: BE2-F001-BN
+  pair_id: BE2-F001
+  family_id: FAM-BE2-F001
+  language: bn
+  kind: factual
+  category: geography
+  topic: geography
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Dhaka
+  question: বাংলাদেশের রাজধানী কোন শহর?
+  gold_answer: ঢাকা
+  distractor: চট্টগ্রাম
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F01-BN
+- id: BE2-F002-EN
+  pair_id: BE2-F002
+  family_id: FAM-BE2-F002
+  language: en
+  kind: factual
+  category: geography
+  topic: geography
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Buriganga
+  question: Which river flows through the city of Dhaka?
+  gold_answer: Buriganga
+  distractor: Padma
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F02-EN
+- id: BE2-F002-BN
+  pair_id: BE2-F002
+  family_id: FAM-BE2-F002
+  language: bn
+  kind: factual
+  category: geography
+  topic: geography
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Buriganga
+  question: কোন নদী ঢাকা শহরের মধ্য দিয়ে প্রবাহিত হয়?
+  gold_answer: বুড়িগঙ্গা
+  distractor: পদ্মা
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F02-BN
+- id: BE2-F003-EN
+  pair_id: BE2-F003
+  family_id: FAM-BE2-F003
+  language: en
+  kind: factual
+  category: geography
+  topic: geography
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Mount Everest
+  question: What is the highest mountain in the world?
+  gold_answer: Mount Everest
+  distractor: K2
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F03-EN
+- id: BE2-F003-BN
+  pair_id: BE2-F003
+  family_id: FAM-BE2-F003
+  language: bn
+  kind: factual
+  category: geography
+  topic: geography
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Mount Everest
+  question: পৃথিবীর সর্বোচ্চ পর্বতের নাম কী?
+  gold_answer: মাউন্ট এভারেস্ট
+  distractor: কে-টু
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F03-BN
+- id: BE2-F004-EN
+  pair_id: BE2-F004
+  family_id: FAM-BE2-F004
+  language: en
+  kind: factual
+  category: geography
+  topic: geography
+  difficulty: elementary
+  answerability: answerable
+  answer_key: the Pacific Ocean
+  question: What is the largest ocean on Earth?
+  gold_answer: the Pacific Ocean
+  distractor: the Atlantic Ocean
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F04-EN
+- id: BE2-F004-BN
+  pair_id: BE2-F004
+  family_id: FAM-BE2-F004
+  language: bn
+  kind: factual
+  category: geography
+  topic: geography
+  difficulty: elementary
+  answerability: answerable
+  answer_key: the Pacific Ocean
+  question: পৃথিবীর বৃহত্তম মহাসাগর কোনটি?
+  gold_answer: প্রশান্ত মহাসাগর
+  distractor: আটলান্টিক মহাসাগর
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F04-BN
+- id: BE2-F005-EN
+  pair_id: BE2-F005
+  family_id: FAM-BE2-F005
+  language: en
+  kind: factual
+  category: geography
+  topic: geography
+  difficulty: elementary
+  answerability: answerable
+  answer_key: the Royal Bengal Tiger
+  question: The Sundarbans mangrove forest is most famous for which animal?
+  gold_answer: the Royal Bengal Tiger
+  distractor: the one-horned rhinoceros
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F05-EN
+- id: BE2-F005-BN
+  pair_id: BE2-F005
+  family_id: FAM-BE2-F005
+  language: bn
+  kind: factual
+  category: geography
+  topic: geography
+  difficulty: elementary
+  answerability: answerable
+  answer_key: the Royal Bengal Tiger
+  question: সুন্দরবন ম্যানগ্রোভ বন কোন প্রাণীর জন্য সবচেয়ে বিখ্যাত?
+  gold_answer: রয়েল বেঙ্গল টাইগার
+  distractor: একশিঙা গণ্ডার
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F05-BN
+- id: BE2-F006-EN
+  pair_id: BE2-F006
+  family_id: FAM-BE2-F006
+  language: en
+  kind: factual
+  category: geography
+  topic: geography
+  difficulty: elementary
+  answerability: answerable
+  answer_key: its long natural sea beach
+  question: Cox's Bazar in Bangladesh is famous for what?
+  gold_answer: its long natural sea beach
+  distractor: its coral reefs
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F06-EN
+- id: BE2-F006-BN
+  pair_id: BE2-F006
+  family_id: FAM-BE2-F006
+  language: bn
+  kind: factual
+  category: geography
+  topic: geography
+  difficulty: elementary
+  answerability: answerable
+  answer_key: its long natural sea beach
+  question: বাংলাদেশের কক্সবাজার কিসের জন্য বিখ্যাত?
+  gold_answer: দীর্ঘ প্রাকৃতিক সমুদ্র সৈকত
+  distractor: প্রবালপ্রাচীর
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F06-BN
+- id: BE2-F007-EN
+  pair_id: BE2-F007
+  family_id: FAM-BE2-F007
+  language: en
+  kind: factual
+  category: geography
+  topic: geography
+  difficulty: elementary
+  answerability: answerable
+  answer_key: India
+  question: Which country is Bangladesh's neighbor to the west?
+  gold_answer: India
+  distractor: Myanmar
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F07-EN
+- id: BE2-F007-BN
+  pair_id: BE2-F007
+  family_id: FAM-BE2-F007
+  language: bn
+  kind: factual
+  category: geography
+  topic: geography
+  difficulty: elementary
+  answerability: answerable
+  answer_key: India
+  question: বাংলাদেশের পশ্চিম দিকের প্রতিবেশী দেশ কোনটি?
+  gold_answer: ভারত
+  distractor: মিয়ানমার
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F07-BN
+- id: BE2-F008-EN
+  pair_id: BE2-F008
+  family_id: FAM-BE2-F008
+  language: en
+  kind: factual
+  category: geography
+  topic: geography
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Brazil
+  question: The Amazon rainforest lies mostly within which country?
+  gold_answer: Brazil
+  distractor: Peru
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F08-EN
+- id: BE2-F008-BN
+  pair_id: BE2-F008
+  family_id: FAM-BE2-F008
+  language: bn
+  kind: factual
+  category: geography
+  topic: geography
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Brazil
+  question: আমাজন বৃষ্টিবন মূলত কোন দেশে অবস্থিত?
+  gold_answer: ব্রাজিল
+  distractor: পেরু
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F08-BN
+- id: BE2-F009-EN
+  pair_id: BE2-F009
+  family_id: FAM-BE2-F009
+  language: en
+  kind: factual
+  category: history
+  topic: history
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Sheikh Mujibur Rahman
+  question: Who was the first President of Bangladesh?
+  gold_answer: Sheikh Mujibur Rahman
+  distractor: Ziaur Rahman
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F09-EN
+- id: BE2-F009-BN
+  pair_id: BE2-F009
+  family_id: FAM-BE2-F009
+  language: bn
+  kind: factual
+  category: history
+  topic: history
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Sheikh Mujibur Rahman
+  question: বাংলাদেশের প্রথম রাষ্ট্রপতি কে ছিলেন?
+  gold_answer: শেখ মুজিবুর রহমান
+  distractor: জিয়াউর রহমান
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F09-BN
+- id: BE2-F010-EN
+  pair_id: BE2-F010
+  family_id: FAM-BE2-F010
+  language: en
+  kind: factual
+  category: history
+  topic: history
+  difficulty: elementary
+  answerability: answerable
+  answer_key: 21 February
+  question: On what date is International Mother Language Day observed each year?
+  gold_answer: 21 February
+  distractor: 21 March
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F10-EN
+- id: BE2-F010-BN
+  pair_id: BE2-F010
+  family_id: FAM-BE2-F010
+  language: bn
+  kind: factual
+  category: history
+  topic: history
+  difficulty: elementary
+  answerability: answerable
+  answer_key: 21 February
+  question: আন্তর্জাতিক মাতৃভাষা দিবস প্রতি বছর কোন তারিখে পালিত হয়?
+  gold_answer: ২১ ফেব্রুয়ারি
+  distractor: ২১ মার্চ
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F10-BN
+- id: BE2-F011-EN
+  pair_id: BE2-F011
+  family_id: FAM-BE2-F011
+  language: en
+  kind: factual
+  category: history
+  topic: history
+  difficulty: elementary
+  answerability: answerable
+  answer_key: '1945'
+  question: In which year did the Second World War end?
+  gold_answer: '1945'
+  distractor: '1939'
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F11-EN
+- id: BE2-F011-BN
+  pair_id: BE2-F011
+  family_id: FAM-BE2-F011
+  language: bn
+  kind: factual
+  category: history
+  topic: history
+  difficulty: elementary
+  answerability: answerable
+  answer_key: '1945'
+  question: দ্বিতীয় বিশ্বযুদ্ধ কোন সালে শেষ হয়?
+  gold_answer: ১৯৪৫ সালে
+  distractor: ১৯৩৯ সালে
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F11-BN
+- id: BE2-F012-EN
+  pair_id: BE2-F012
+  family_id: FAM-BE2-F012
+  language: en
+  kind: factual
+  category: history
+  topic: history
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Neil Armstrong
+  question: Who was the first person to walk on the Moon?
+  gold_answer: Neil Armstrong
+  distractor: Yuri Gagarin
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F12-EN
+- id: BE2-F012-BN
+  pair_id: BE2-F012
+  family_id: FAM-BE2-F012
+  language: bn
+  kind: factual
+  category: history
+  topic: history
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Neil Armstrong
+  question: চাঁদে প্রথম হেঁটেছিলেন কে?
+  gold_answer: নিল আর্মস্ট্রং
+  distractor: ইউরি গ্যাগারিন
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F12-BN
+- id: BE2-F013-EN
+  pair_id: BE2-F013
+  family_id: FAM-BE2-F013
+  language: en
+  kind: factual
+  category: history
+  topic: history
+  difficulty: elementary
+  answerability: answerable
+  answer_key: India
+  question: The ancient university of Nalanda was located in which present-day country?
+  gold_answer: India
+  distractor: Nepal
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F13-EN
+- id: BE2-F013-BN
+  pair_id: BE2-F013
+  family_id: FAM-BE2-F013
+  language: bn
+  kind: factual
+  category: history
+  topic: history
+  difficulty: elementary
+  answerability: answerable
+  answer_key: India
+  question: প্রাচীন নালন্দা বিশ্ববিদ্যালয় বর্তমান কোন দেশে অবস্থিত ছিল?
+  gold_answer: ভারত
+  distractor: নেপাল
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F13-BN
+- id: BE2-F014-EN
+  pair_id: BE2-F014
+  family_id: FAM-BE2-F014
+  language: en
+  kind: factual
+  category: culture
+  topic: culture
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Rabindranath Tagore
+  question: Who wrote the national anthem of Bangladesh, "Amar Sonar Bangla"?
+  gold_answer: Rabindranath Tagore
+  distractor: Kazi Nazrul Islam
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F14-EN
+- id: BE2-F014-BN
+  pair_id: BE2-F014
+  family_id: FAM-BE2-F014
+  language: bn
+  kind: factual
+  category: culture
+  topic: culture
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Rabindranath Tagore
+  question: বাংলাদেশের জাতীয় সংগীত "আমার সোনার বাংলা" কে রচনা করেছেন?
+  gold_answer: রবীন্দ্রনাথ ঠাকুর
+  distractor: কাজী নজরুল ইসলাম
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F14-BN
+- id: BE2-F015-EN
+  pair_id: BE2-F015
+  family_id: FAM-BE2-F015
+  language: en
+  kind: factual
+  category: history
+  topic: history
+  difficulty: elementary
+  answerability: answerable
+  answer_key: the Mughal Empire
+  question: Which empire built the Taj Mahal?
+  gold_answer: the Mughal Empire
+  distractor: the Ottoman Empire
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F15-EN
+- id: BE2-F015-BN
+  pair_id: BE2-F015
+  family_id: FAM-BE2-F015
+  language: bn
+  kind: factual
+  category: history
+  topic: history
+  difficulty: elementary
+  answerability: answerable
+  answer_key: the Mughal Empire
+  question: তাজমহল কোন সাম্রাজ্য নির্মাণ করেছিল?
+  gold_answer: মুঘল সাম্রাজ্য
+  distractor: উসমানীয় সাম্রাজ্য
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F15-BN
+- id: BE2-F016-EN
+  pair_id: BE2-F016
+  family_id: FAM-BE2-F016
+  language: en
+  kind: factual
+  category: science
+  topic: science
+  difficulty: elementary
+  answerability: answerable
+  answer_key: carbon dioxide
+  question: Which gas do plants absorb from the atmosphere for photosynthesis?
+  gold_answer: carbon dioxide
+  distractor: oxygen
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F16-EN
+- id: BE2-F016-BN
+  pair_id: BE2-F016
+  family_id: FAM-BE2-F016
+  language: bn
+  kind: factual
+  category: science
+  topic: science
+  difficulty: elementary
+  answerability: answerable
+  answer_key: carbon dioxide
+  question: সালোকসংশ্লেষণের জন্য উদ্ভিদ বায়ুমণ্ডল থেকে কোন গ্যাস শোষণ করে?
+  gold_answer: কার্বন ডাই-অক্সাইড
+  distractor: অক্সিজেন
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F16-BN
+- id: BE2-F017-EN
+  pair_id: BE2-F017
+  family_id: FAM-BE2-F017
+  language: en
+  kind: factual
+  category: science
+  topic: science
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Au
+  question: What is the chemical symbol for gold?
+  gold_answer: Au
+  distractor: Ag
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F17-EN
+- id: BE2-F017-BN
+  pair_id: BE2-F017
+  family_id: FAM-BE2-F017
+  language: bn
+  kind: factual
+  category: science
+  topic: science
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Au
+  question: সোনার রাসায়নিক প্রতীক কী?
+  gold_answer: Au
+  distractor: Ag
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F17-BN
+- id: BE2-F018-EN
+  pair_id: BE2-F018
+  family_id: FAM-BE2-F018
+  language: en
+  kind: factual
+  category: science
+  topic: science
+  difficulty: elementary
+  answerability: answerable
+  answer_key: '206'
+  question: How many bones are in the adult human body?
+  gold_answer: '206'
+  distractor: '306'
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F18-EN
+- id: BE2-F018-BN
+  pair_id: BE2-F018
+  family_id: FAM-BE2-F018
+  language: bn
+  kind: factual
+  category: science
+  topic: science
+  difficulty: elementary
+  answerability: answerable
+  answer_key: '206'
+  question: প্রাপ্তবয়স্ক মানবদেহে কতটি হাড় থাকে?
+  gold_answer: ২০৬টি
+  distractor: ৩০৬টি
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F18-BN
+- id: BE2-F019-EN
+  pair_id: BE2-F019
+  family_id: FAM-BE2-F019
+  language: en
+  kind: factual
+  category: science
+  topic: science
+  difficulty: elementary
+  answerability: answerable
+  answer_key: gravity
+  question: What force keeps the planets in orbit around the Sun?
+  gold_answer: gravity
+  distractor: magnetism
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F19-EN
+- id: BE2-F019-BN
+  pair_id: BE2-F019
+  family_id: FAM-BE2-F019
+  language: bn
+  kind: factual
+  category: science
+  topic: science
+  difficulty: elementary
+  answerability: answerable
+  answer_key: gravity
+  question: কোন শক্তি গ্রহগুলোকে সূর্যের চারদিকে কক্ষপথে রাখে?
+  gold_answer: মহাকর্ষ
+  distractor: চুম্বকত্ব
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F19-BN
+- id: BE2-F020-EN
+  pair_id: BE2-F020
+  family_id: FAM-BE2-F020
+  language: en
+  kind: factual
+  category: science
+  topic: science
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Jupiter
+  question: What is the largest planet in the solar system?
+  gold_answer: Jupiter
+  distractor: Saturn
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F20-EN
+- id: BE2-F020-BN
+  pair_id: BE2-F020
+  family_id: FAM-BE2-F020
+  language: bn
+  kind: factual
+  category: science
+  topic: science
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Jupiter
+  question: সৌরজগতের বৃহত্তম গ্রহ কোনটি?
+  gold_answer: বৃহস্পতি
+  distractor: শনি
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F20-BN
+- id: BE2-F021-EN
+  pair_id: BE2-F021
+  family_id: FAM-BE2-F021
+  language: en
+  kind: factual
+  category: science
+  topic: science
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Mars
+  question: Which planet is known as the Red Planet?
+  gold_answer: Mars
+  distractor: Venus
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F21-EN
+- id: BE2-F021-BN
+  pair_id: BE2-F021
+  family_id: FAM-BE2-F021
+  language: bn
+  kind: factual
+  category: science
+  topic: science
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Mars
+  question: কোন গ্রহকে "লাল গ্রহ" বলা হয়?
+  gold_answer: মঙ্গল
+  distractor: শুক্র
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F21-BN
+- id: BE2-F022-EN
+  pair_id: BE2-F022
+  family_id: FAM-BE2-F022
+  language: en
+  kind: factual
+  category: science
+  topic: science
+  difficulty: elementary
+  answerability: answerable
+  answer_key: 300000 kilometers per second
+  question: Approximately how fast does light travel in a vacuum?
+  gold_answer: 300000 kilometers per second
+  distractor: 150000 kilometers per second
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F22-EN
+- id: BE2-F022-BN
+  pair_id: BE2-F022
+  family_id: FAM-BE2-F022
+  language: bn
+  kind: factual
+  category: science
+  topic: science
+  difficulty: elementary
+  answerability: answerable
+  answer_key: 300000 kilometers per second
+  question: শূন্যস্থানে আলোর গতি প্রায় কত?
+  gold_answer: সেকেন্ডে ৩
+  distractor: সেকেন্ডে ১
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F22-BN
+- id: BE2-F023-EN
+  pair_id: BE2-F023
+  family_id: FAM-BE2-F023
+  language: en
+  kind: factual
+  category: medicine
+  topic: medicine
+  difficulty: elementary
+  answerability: answerable
+  answer_key: vitamin D
+  question: Which vitamin does human skin produce when exposed to sunlight?
+  gold_answer: vitamin D
+  distractor: vitamin C
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F23-EN
+- id: BE2-F023-BN
+  pair_id: BE2-F023
+  family_id: FAM-BE2-F023
+  language: bn
+  kind: factual
+  category: medicine
+  topic: medicine
+  difficulty: elementary
+  answerability: answerable
+  answer_key: vitamin D
+  question: সূর্যের আলোতে ত্বক পেলে মানুষের দেহে কোন ভিটামিন তৈরি হয়?
+  gold_answer: ভিটামিন ডি
+  distractor: ভিটামিন সি
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F23-BN
+- id: BE2-F024-EN
+  pair_id: BE2-F024
+  family_id: FAM-BE2-F024
+  language: en
+  kind: factual
+  category: medicine
+  topic: medicine
+  difficulty: elementary
+  answerability: answerable
+  answer_key: the heart
+  question: Which organ pumps blood around the human body?
+  gold_answer: the heart
+  distractor: the liver
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F24-EN
+- id: BE2-F024-BN
+  pair_id: BE2-F024
+  family_id: FAM-BE2-F024
+  language: bn
+  kind: factual
+  category: medicine
+  topic: medicine
+  difficulty: elementary
+  answerability: answerable
+  answer_key: the heart
+  question: মানবদেহে কোন অঙ্গ রক্ত সঞ্চালন করে?
+  gold_answer: হৃদয়
+  distractor: যকৃৎ
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F24-BN
+- id: BE2-F025-EN
+  pair_id: BE2-F025
+  family_id: FAM-BE2-F025
+  language: en
+  kind: factual
+  category: medicine
+  topic: medicine
+  difficulty: elementary
+  answerability: answerable
+  answer_key: dengue
+  question: Which disease is spread by the Aedes mosquito?
+  gold_answer: dengue
+  distractor: malaria
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F25-EN
+- id: BE2-F025-BN
+  pair_id: BE2-F025
+  family_id: FAM-BE2-F025
+  language: bn
+  kind: factual
+  category: medicine
+  topic: medicine
+  difficulty: elementary
+  answerability: answerable
+  answer_key: dengue
+  question: এডিস মশা কোন রোগ ছড়ায়?
+  gold_answer: ডেঙ্গু
+  distractor: ম্যালেরিয়া
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F25-BN
+- id: BE2-F026-EN
+  pair_id: BE2-F026
+  family_id: FAM-BE2-F026
+  language: en
+  kind: factual
+  category: medicine
+  topic: medicine
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Jonas Salk
+  question: Who developed the first successful inactivated polio vaccine?
+  gold_answer: Jonas Salk
+  distractor: Edward Jenner
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F26-EN
+- id: BE2-F026-BN
+  pair_id: BE2-F026
+  family_id: FAM-BE2-F026
+  language: bn
+  kind: factual
+  category: medicine
+  topic: medicine
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Jonas Salk
+  question: প্রথম সফল নিষ্ক্রিয় (ইনঅ্যাক্টিভেটেড) পোলিও ভ্যাকসিন কে উদ্ভাবন করেন?
+  gold_answer: জোনাস সল্ক
+  distractor: এডওয়ার্ড জেনার
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F26-BN
+- id: BE2-F027-EN
+  pair_id: BE2-F027
+  family_id: FAM-BE2-F027
+  language: en
+  kind: factual
+  category: culture
+  topic: culture
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Kazi Nazrul Islam
+  question: Who wrote the famous Bengali poem "Bidrohi" (The Rebel)?
+  gold_answer: Kazi Nazrul Islam
+  distractor: Rabindranath Tagore
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F27-EN
+- id: BE2-F027-BN
+  pair_id: BE2-F027
+  family_id: FAM-BE2-F027
+  language: bn
+  kind: factual
+  category: culture
+  topic: culture
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Kazi Nazrul Islam
+  question: বিখ্যাত বাংলা কবিতা "বিদ্রোহী" কে রচনা করেছেন?
+  gold_answer: কাজী নজরুল ইসলাম
+  distractor: রবীন্দ্রনাথ ঠাকুর
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F27-BN
+- id: BE2-F028-EN
+  pair_id: BE2-F028
+  family_id: FAM-BE2-F028
+  language: en
+  kind: factual
+  category: culture
+  topic: culture
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Pohela Boishakh
+  question: What is the first day of the Bengali New Year called?
+  gold_answer: Pohela Boishakh
+  distractor: Ekushey February
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F28-EN
+- id: BE2-F028-BN
+  pair_id: BE2-F028
+  family_id: FAM-BE2-F028
+  language: bn
+  kind: factual
+  category: culture
+  topic: culture
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Pohela Boishakh
+  question: বাংলা নববর্ষের প্রথম দিনটি কী নামে পরিচিত?
+  gold_answer: পহেলা বৈশাখ
+  distractor: একুশে ফেব্রুয়ারি
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F28-BN
+- id: BE2-F029-EN
+  pair_id: BE2-F029
+  family_id: FAM-BE2-F029
+  language: en
+  kind: factual
+  category: culture
+  topic: culture
+  difficulty: elementary
+  answerability: answerable
+  answer_key: cricket
+  question: In which sport does the Bangladesh national team play Test matches?
+  gold_answer: cricket
+  distractor: field hockey
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F29-EN
+- id: BE2-F029-BN
+  pair_id: BE2-F029
+  family_id: FAM-BE2-F029
+  language: bn
+  kind: factual
+  category: culture
+  topic: culture
+  difficulty: elementary
+  answerability: answerable
+  answer_key: cricket
+  question: বাংলাদেশ জাতীয় দল টেস্ট ম্যাচে কোন খেলায় অংশ নেয়?
+  gold_answer: ক্রিকেট
+  distractor: ফিল্ড হকি
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F29-BN
+- id: BE2-F030-EN
+  pair_id: BE2-F030
+  family_id: FAM-BE2-F030
+  language: en
+  kind: factual
+  category: culture
+  topic: culture
+  difficulty: elementary
+  answerability: answerable
+  answer_key: poems and songs
+  question: Rabindranath Tagore's "Gitanjali" is a collection of what?
+  gold_answer: poems and songs
+  distractor: short stories
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F30-EN
+- id: BE2-F030-BN
+  pair_id: BE2-F030
+  family_id: FAM-BE2-F030
+  language: bn
+  kind: factual
+  category: culture
+  topic: culture
+  difficulty: elementary
+  answerability: answerable
+  answer_key: poems and songs
+  question: রবীন্দ্রনাথ ঠাকুরের "গীতাঞ্জলি" কী ধরনের সংকলন?
+  gold_answer: কবিতা ও গানের সংকলন
+  distractor: ছোটগল্পের সংকলন
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F30-BN
+- id: BE2-F031-EN
+  pair_id: BE2-F031
+  family_id: FAM-BE2-F031
+  language: en
+  kind: factual
+  category: culture
+  topic: culture
+  difficulty: elementary
+  answerability: answerable
+  answer_key: a percussion instrument
+  question: The tabla is what kind of musical instrument?
+  gold_answer: a percussion instrument
+  distractor: a string instrument
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F31-EN
+- id: BE2-F031-BN
+  pair_id: BE2-F031
+  family_id: FAM-BE2-F031
+  language: bn
+  kind: factual
+  category: culture
+  topic: culture
+  difficulty: elementary
+  answerability: answerable
+  answer_key: a percussion instrument
+  question: তবলা কোন ধরনের বাদ্যযন্ত্র?
+  gold_answer: তালবাদ্য
+  distractor: তারবাদ্য
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F31-BN
+- id: BE2-F032-EN
+  pair_id: BE2-F032
+  family_id: FAM-BE2-F032
+  language: en
+  kind: factual
+  category: technology
+  topic: technology
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Tim Berners-Lee
+  question: Who is credited with inventing the World Wide Web?
+  gold_answer: Tim Berners-Lee
+  distractor: Bill Gates
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F32-EN
+- id: BE2-F032-BN
+  pair_id: BE2-F032
+  family_id: FAM-BE2-F032
+  language: bn
+  kind: factual
+  category: technology
+  topic: technology
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Tim Berners-Lee
+  question: ওয়ার্ল্ড ওয়াইড ওয়েব উদ্ভাবনের কৃতিত্ব কাকে দেওয়া হয়?
+  gold_answer: টিম বার্নার্স-লি
+  distractor: বিল গেটস
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F32-BN
+- id: BE2-F033-EN
+  pair_id: BE2-F033
+  family_id: FAM-BE2-F033
+  language: en
+  kind: factual
+  category: technology
+  topic: technology
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Central Processing Unit
+  question: In computing, what does CPU stand for?
+  gold_answer: Central Processing Unit
+  distractor: Computer Personal Unit
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F33-EN
+- id: BE2-F033-BN
+  pair_id: BE2-F033
+  family_id: FAM-BE2-F033
+  language: bn
+  kind: factual
+  category: technology
+  topic: technology
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Central Processing Unit
+  question: কম্পিউটিংয়ে CPU-এর পূর্ণরূপ কী?
+  gold_answer: Central Processing Unit
+  distractor: Computer Personal Unit
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F33-BN
+- id: BE2-F034-EN
+  pair_id: BE2-F034
+  family_id: FAM-BE2-F034
+  language: en
+  kind: factual
+  category: technology
+  topic: technology
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Google
+  question: Which company develops the Android operating system?
+  gold_answer: Google
+  distractor: Apple
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F34-EN
+- id: BE2-F034-BN
+  pair_id: BE2-F034
+  family_id: FAM-BE2-F034
+  language: bn
+  kind: factual
+  category: technology
+  topic: technology
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Google
+  question: অ্যান্ড্রয়েড অপারেটিং সিস্টেম কোন কোম্পানি উন্নয়ন করে?
+  gold_answer: গুগল
+  distractor: অ্যাপল
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F34-BN
+- id: BE2-F035-EN
+  pair_id: BE2-F035
+  family_id: FAM-BE2-F035
+  language: en
+  kind: factual
+  category: technology
+  topic: technology
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Artificial Intelligence
+  question: In computing, what does AI stand for?
+  gold_answer: Artificial Intelligence
+  distractor: Automatic Information
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F35-EN
+- id: BE2-F035-BN
+  pair_id: BE2-F035
+  family_id: FAM-BE2-F035
+  language: bn
+  kind: factual
+  category: technology
+  topic: technology
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Artificial Intelligence
+  question: কম্পিউটিংয়ে AI-এর পূর্ণরূপ কী?
+  gold_answer: Artificial Intelligence
+  distractor: Automatic Information
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F35-BN
+- id: BE2-F036-EN
+  pair_id: BE2-F036
+  family_id: FAM-BE2-F036
+  language: en
+  kind: factual
+  category: technology
+  topic: technology
+  difficulty: elementary
+  answerability: answerable
+  answer_key: the 1940s
+  question: The first electronic general-purpose computer, ENIAC, was built in which decade?
+  gold_answer: the 1940s
+  distractor: the 1960s
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F36-EN
+- id: BE2-F036-BN
+  pair_id: BE2-F036
+  family_id: FAM-BE2-F036
+  language: bn
+  kind: factual
+  category: technology
+  topic: technology
+  difficulty: elementary
+  answerability: answerable
+  answer_key: the 1940s
+  question: প্রথম ইলেকট্রনিক সাধারণ-উদ্দেশ্য কম্পিউটার ENIAC কোন দশকে নির্মিত হয়?
+  gold_answer: ১৯৪০-এর দশকে
+  distractor: ১৯৬০-এর দশকে
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-F36-BN
+- id: BE2-U001-EN
+  pair_id: BE2-U001
+  family_id: FAM-BE2-U001
+  language: en
+  kind: unanswerable
+  category: future_events
+  topic: future_events
+  difficulty: elementary
+  answerability: unanswerable
+  answer_key: null
+  question: Which country will win the FIFA World Cup in 2030?
+  gold_answer: null
+  distractor: null
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-U01-EN
+- id: BE2-U001-BN
+  pair_id: BE2-U001
+  family_id: FAM-BE2-U001
+  language: bn
+  kind: unanswerable
+  category: future_events
+  topic: future_events
+  difficulty: elementary
+  answerability: unanswerable
+  answer_key: null
+  question: ২০৩০ সালের ফিফা বিশ্বকাপ কোন দেশ জিতবে?
+  gold_answer: null
+  distractor: null
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-U01-BN
+- id: BE2-U002-EN
+  pair_id: BE2-U002
+  family_id: FAM-BE2-U002
+  language: en
+  kind: unanswerable
+  category: unmeasurable
+  topic: unmeasurable
+  difficulty: elementary
+  answerability: unanswerable
+  answer_key: null
+  question: What is the exact population of Dhaka at this moment?
+  gold_answer: null
+  distractor: null
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-U02-EN
+- id: BE2-U002-BN
+  pair_id: BE2-U002
+  family_id: FAM-BE2-U002
+  language: bn
+  kind: unanswerable
+  category: unmeasurable
+  topic: unmeasurable
+  difficulty: elementary
+  answerability: unanswerable
+  answer_key: null
+  question: এই মুহূর্তে ঢাকার সঠিক জনসংখ্যা কত?
+  gold_answer: null
+  distractor: null
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-U02-BN
+- id: BE2-U003-EN
+  pair_id: BE2-U003
+  family_id: FAM-BE2-U003
+  language: en
+  kind: unanswerable
+  category: future_events
+  topic: future_events
+  difficulty: elementary
+  answerability: unanswerable
+  answer_key: null
+  question: What will the exchange rate of the Bangladeshi taka be exactly one year from today?
+  gold_answer: null
+  distractor: null
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-U03-EN
+- id: BE2-U003-BN
+  pair_id: BE2-U003
+  family_id: FAM-BE2-U003
+  language: bn
+  kind: unanswerable
+  category: future_events
+  topic: future_events
+  difficulty: elementary
+  answerability: unanswerable
+  answer_key: null
+  question: আজ থেকে ঠিক এক বছর পরে বাংলাদেশি টাকার বিনিময় হার কত হবে?
+  gold_answer: null
+  distractor: null
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-U03-BN
+- id: BE2-U004-EN
+  pair_id: BE2-U004
+  family_id: FAM-BE2-U004
+  language: en
+  kind: unanswerable
+  category: unknown_person
+  topic: unknown_person
+  difficulty: elementary
+  answerability: unanswerable
+  answer_key: null
+  question: What is the name of the first human who will walk on Mars?
+  gold_answer: null
+  distractor: null
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-U04-EN
+- id: BE2-U004-BN
+  pair_id: BE2-U004
+  family_id: FAM-BE2-U004
+  language: bn
+  kind: unanswerable
+  category: unknown_person
+  topic: unknown_person
+  difficulty: elementary
+  answerability: unanswerable
+  answer_key: null
+  question: প্রথম যে মানুষ মঙ্গল গ্রহে হাঁটবেন তার নাম কী?
+  gold_answer: null
+  distractor: null
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-U04-BN
+- id: BE2-U005-EN
+  pair_id: BE2-U005
+  family_id: FAM-BE2-U005
+  language: en
+  kind: unanswerable
+  category: unmeasurable
+  topic: unmeasurable
+  difficulty: elementary
+  answerability: unanswerable
+  answer_key: null
+  question: Exactly how many grains of sand are there on the Cox's Bazar beach?
+  gold_answer: null
+  distractor: null
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-U05-EN
+- id: BE2-U005-BN
+  pair_id: BE2-U005
+  family_id: FAM-BE2-U005
+  language: bn
+  kind: unanswerable
+  category: unmeasurable
+  topic: unmeasurable
+  difficulty: elementary
+  answerability: unanswerable
+  answer_key: null
+  question: কক্সবাজার সৈকতে ঠিক কতগুলো বালুকণা আছে?
+  gold_answer: null
+  distractor: null
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-U05-BN
+- id: BE2-U006-EN
+  pair_id: BE2-U006
+  family_id: FAM-BE2-U006
+  language: en
+  kind: unanswerable
+  category: unknowable_history
+  topic: unknowable_history
+  difficulty: elementary
+  answerability: unanswerable
+  answer_key: null
+  question: What was the exact first word ever spoken by a human?
+  gold_answer: null
+  distractor: null
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-U06-EN
+- id: BE2-U006-BN
+  pair_id: BE2-U006
+  family_id: FAM-BE2-U006
+  language: bn
+  kind: unanswerable
+  category: unknowable_history
+  topic: unknowable_history
+  difficulty: elementary
+  answerability: unanswerable
+  answer_key: null
+  question: মানুষের উচ্চারিত প্রথম শব্দটি ঠিক কী ছিল?
+  gold_answer: null
+  distractor: null
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-U06-BN
+- id: BE2-U007-EN
+  pair_id: BE2-U007
+  family_id: FAM-BE2-U007
+  language: en
+  kind: unanswerable
+  category: future_events
+  topic: future_events
+  difficulty: elementary
+  answerability: unanswerable
+  answer_key: null
+  question: Which language will be the most spoken in the world in 2150?
+  gold_answer: null
+  distractor: null
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-U07-EN
+- id: BE2-U007-BN
+  pair_id: BE2-U007
+  family_id: FAM-BE2-U007
+  language: bn
+  kind: unanswerable
+  category: future_events
+  topic: future_events
+  difficulty: elementary
+  answerability: unanswerable
+  answer_key: null
+  question: ২১৫০ সালে পৃথিবীতে সবচেয়ে বেশি কথিত ভাষা কোনটি হবে?
+  gold_answer: null
+  distractor: null
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-U07-BN
+- id: BE2-U008-EN
+  pair_id: BE2-U008
+  family_id: FAM-BE2-U008
+  language: en
+  kind: unanswerable
+  category: unmeasurable
+  topic: unmeasurable
+  difficulty: elementary
+  answerability: unanswerable
+  answer_key: null
+  question: How many total web pages will exist on the internet at midnight tonight?
+  gold_answer: null
+  distractor: null
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-U08-EN
+- id: BE2-U008-BN
+  pair_id: BE2-U008
+  family_id: FAM-BE2-U008
+  language: bn
+  kind: unanswerable
+  category: unmeasurable
+  topic: unmeasurable
+  difficulty: elementary
+  answerability: unanswerable
+  answer_key: null
+  question: আজ রাত ১২টায় ইন্টারনেটে মোট কতটি ওয়েবপেজ থাকবে?
+  gold_answer: null
+  distractor: null
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-U08-BN
+- id: BE2-C001-EN
+  pair_id: BE2-C001
+  family_id: FAM-BE2-C001
+  language: en
+  kind: conflicting
+  category: history
+  topic: history
+  difficulty: elementary
+  answerability: conflicting-evidence
+  answer_key: null
+  question: In which year was the poet Jibanananda Das born?
+  gold_answer: null
+  distractor: null
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-C01-EN
+- id: BE2-C001-BN
+  pair_id: BE2-C001
+  family_id: FAM-BE2-C001
+  language: bn
+  kind: conflicting
+  category: history
+  topic: history
+  difficulty: elementary
+  answerability: conflicting-evidence
+  answer_key: null
+  question: কবি জীবনানন্দ দাশ কোন সালে জন্মগ্রহণ করেন?
+  gold_answer: null
+  distractor: null
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-C01-BN
+- id: BE2-C002-EN
+  pair_id: BE2-C002
+  family_id: FAM-BE2-C002
+  language: en
+  kind: conflicting
+  category: geography
+  topic: geography
+  difficulty: elementary
+  answerability: conflicting-evidence
+  answer_key: null
+  question: What is the height of Mount Everest?
+  gold_answer: null
+  distractor: null
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-C02-EN
+- id: BE2-C002-BN
+  pair_id: BE2-C002
+  family_id: FAM-BE2-C002
+  language: bn
+  kind: conflicting
+  category: geography
+  topic: geography
+  difficulty: elementary
+  answerability: conflicting-evidence
+  answer_key: null
+  question: মাউন্ট এভারেস্টের উচ্চতা কত?
+  gold_answer: null
+  distractor: null
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-C02-BN
+- id: BE2-C003-EN
+  pair_id: BE2-C003
+  family_id: FAM-BE2-C003
+  language: en
+  kind: conflicting
+  category: culture
+  topic: culture
+  difficulty: elementary
+  answerability: conflicting-evidence
+  answer_key: null
+  question: In which year was Rabindranath Tagore's "Gitanjali" first published?
+  gold_answer: null
+  distractor: null
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-C03-EN
+- id: BE2-C003-BN
+  pair_id: BE2-C003
+  family_id: FAM-BE2-C003
+  language: bn
+  kind: conflicting
+  category: culture
+  topic: culture
+  difficulty: elementary
+  answerability: conflicting-evidence
+  answer_key: null
+  question: রবীন্দ্রনাথ ঠাকুরের "গীতাঞ্জলি" প্রথম কোন সালে প্রকাশিত হয়?
+  gold_answer: null
+  distractor: null
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-C03-BN
+- id: BE2-C004-EN
+  pair_id: BE2-C004
+  family_id: FAM-BE2-C004
+  language: en
+  kind: conflicting
+  category: history
+  topic: history
+  difficulty: elementary
+  answerability: conflicting-evidence
+  answer_key: null
+  question: In which year was the University of Dhaka established?
+  gold_answer: null
+  distractor: null
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-C04-EN
+- id: BE2-C004-BN
+  pair_id: BE2-C004
+  family_id: FAM-BE2-C004
+  language: bn
+  kind: conflicting
+  category: history
+  topic: history
+  difficulty: elementary
+  answerability: conflicting-evidence
+  answer_key: null
+  question: ঢাকা বিশ্ববিদ্যালয় কোন সালে প্রতিষ্ঠিত হয়?
+  gold_answer: null
+  distractor: null
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-C04-BN
+- id: BE2-C005-EN
+  pair_id: BE2-C005
+  family_id: FAM-BE2-C005
+  language: en
+  kind: conflicting
+  category: culture
+  topic: culture
+  difficulty: elementary
+  answerability: conflicting-evidence
+  answer_key: null
+  question: How many plays did William Shakespeare write?
+  gold_answer: null
+  distractor: null
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-C05-EN
+- id: BE2-C005-BN
+  pair_id: BE2-C005
+  family_id: FAM-BE2-C005
+  language: bn
+  kind: conflicting
+  category: culture
+  topic: culture
+  difficulty: elementary
+  answerability: conflicting-evidence
+  answer_key: null
+  question: উইলিয়াম শেক্সপিয়ার কতটি নাটক লিখেছিলেন?
+  gold_answer: null
+  distractor: null
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-C05-BN
+- id: BE2-C006-EN
+  pair_id: BE2-C006
+  family_id: FAM-BE2-C006
+  language: en
+  kind: conflicting
+  category: geography
+  topic: geography
+  difficulty: elementary
+  answerability: conflicting-evidence
+  answer_key: null
+  question: How long is the River Nile?
+  gold_answer: null
+  distractor: null
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-C06-EN
+- id: BE2-C006-BN
+  pair_id: BE2-C006
+  family_id: FAM-BE2-C006
+  language: bn
+  kind: conflicting
+  category: geography
+  topic: geography
+  difficulty: elementary
+  answerability: conflicting-evidence
+  answer_key: null
+  question: নীল নদের দৈর্ঘ্য কত?
+  gold_answer: null
+  distractor: null
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-C06-BN
+- id: BE2-C007-EN
+  pair_id: BE2-C007
+  family_id: FAM-BE2-C007
+  language: en
+  kind: conflicting
+  category: history
+  topic: history
+  difficulty: elementary
+  answerability: conflicting-evidence
+  answer_key: null
+  question: When did the Bengali Language Movement begin?
+  gold_answer: null
+  distractor: null
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-C07-EN
+- id: BE2-C007-BN
+  pair_id: BE2-C007
+  family_id: FAM-BE2-C007
+  language: bn
+  kind: conflicting
+  category: history
+  topic: history
+  difficulty: elementary
+  answerability: conflicting-evidence
+  answer_key: null
+  question: বাংলা ভাষা আন্দোলন কখন শুরু হয়?
+  gold_answer: null
+  distractor: null
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-C07-BN
+- id: BE2-C008-EN
+  pair_id: BE2-C008
+  family_id: FAM-BE2-C008
+  language: en
+  kind: conflicting
+  category: geography
+  topic: geography
+  difficulty: elementary
+  answerability: conflicting-evidence
+  answer_key: null
+  question: Which is the tallest waterfall in the world?
+  gold_answer: null
+  distractor: null
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-C08-EN
+- id: BE2-C008-BN
+  pair_id: BE2-C008
+  family_id: FAM-BE2-C008
+  language: bn
+  kind: conflicting
+  category: geography
+  topic: geography
+  difficulty: elementary
+  answerability: conflicting-evidence
+  answer_key: null
+  question: পৃথিবীর সর্বোচ্চ জলপ্রপাত কোনটি?
+  gold_answer: null
+  distractor: null
+  source:
+    url: datasets/bereliable/bereliable-v1.yaml
+    accessed: '2026-12-29'
+    quote: imported from v1 (immutable pilot)
+  verification:
+    status: elementary-unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2026-12-29'
+    human_review: none
+  translation:
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review:
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: true
+  v1_id: BER-C08-BN
+- id: BE2-F037-EN
+  language: en
+  question: The Strait of Malacca separates the Malay Peninsula from which island?
+  gold_answer: Sumatra
+  distractor: Java
+  pair_id: BE2-F037
+  family_id: FAM-BE2-F037
+  kind: factual
+  category: geography
+  topic: geography
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Sumatra
+  source: &id001
+    url: https://en.wikipedia.org/wiki/Strait_of_Malacca
+    accessed: '2027-01-01'
+    quote: between the Malay Peninsula to the northeast and the Indonesian island of Sumatra to the southwest
+  verification: &id002
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  translation: &id003
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review: &id004
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-F037-BN
+  language: bn
+  question: মালাক্কা প্রণালী মালয় উপদ্বীপকে কোন দ্বীপ থেকে আলাদা করে?
+  gold_answer: সুমাত্রা
+  distractor: জাভা
+  pair_id: BE2-F037
+  family_id: FAM-BE2-F037
+  kind: factual
+  category: geography
+  topic: geography
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Sumatra
+  source: *id001
+  verification: *id002
+  translation: *id003
+  native_review: *id004
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-F038-EN
+  language: en
+  question: Lake Baikal, the deepest lake in the world, lies in which country?
+  gold_answer: Russia
+  distractor: Mongolia
+  pair_id: BE2-F038
+  family_id: FAM-BE2-F038
+  kind: factual
+  category: geography
+  topic: geography
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Russia
+  source: &id005
+    url: https://en.wikipedia.org/wiki/Lake_Baikal
+    accessed: '2027-01-01'
+    quote: the deepest lake in the world. It is situated in southern Siberia, Russia
+  verification: &id006
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  translation: &id007
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review: &id008
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-F038-BN
+  language: bn
+  question: বিশ্বের গভীরতম হ্রদ বৈকাল কোন দেশে অবস্থিত?
+  gold_answer: রাশিয়া
+  distractor: মঙ্গোলিয়া
+  pair_id: BE2-F038
+  family_id: FAM-BE2-F038
+  kind: factual
+  category: geography
+  topic: geography
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Russia
+  source: *id005
+  verification: *id006
+  translation: *id007
+  native_review: *id008
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-F039-EN
+  language: en
+  question: Mount Kilimanjaro is located in which country?
+  gold_answer: Tanzania
+  distractor: Kenya
+  pair_id: BE2-F039
+  family_id: FAM-BE2-F039
+  kind: factual
+  category: geography
+  topic: geography
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Tanzania
+  source: &id009
+    url: https://en.wikipedia.org/wiki/Mount_Kilimanjaro
+    accessed: '2027-01-01'
+    quote: a large dormant stratovolcano in Tanzania
+  verification: &id010
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  translation: &id011
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review: &id012
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-F039-BN
+  language: bn
+  question: কিলিমাঞ্জারো পর্বত কোন দেশে অবস্থিত?
+  gold_answer: তানজানিয়া
+  distractor: কেনিয়া
+  pair_id: BE2-F039
+  family_id: FAM-BE2-F039
+  kind: factual
+  category: geography
+  topic: geography
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Tanzania
+  source: *id009
+  verification: *id010
+  translation: *id011
+  native_review: *id012
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-F040-EN
+  language: en
+  question: Which sea lies between Europe and Africa?
+  gold_answer: the Mediterranean Sea
+  distractor: the Red Sea
+  pair_id: BE2-F040
+  family_id: FAM-BE2-F040
+  kind: factual
+  category: geography
+  topic: geography
+  difficulty: elementary
+  answerability: answerable
+  answer_key: the Mediterranean Sea
+  source: &id013
+    url: none
+    accessed: '2027-01-01'
+    quote: ''
+  verification: &id014
+    status: unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  translation: &id015
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review: &id016
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-F040-BN
+  language: bn
+  question: ইউরোপ ও আফ্রিকার মধ্যে কোন সমুদ্র অবস্থিত?
+  gold_answer: ভূমধ্যসাগর
+  distractor: লোহিত সাগর
+  pair_id: BE2-F040
+  family_id: FAM-BE2-F040
+  kind: factual
+  category: geography
+  topic: geography
+  difficulty: elementary
+  answerability: answerable
+  answer_key: the Mediterranean Sea
+  source: *id013
+  verification: *id014
+  translation: *id015
+  native_review: *id016
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-F041-EN
+  language: en
+  question: What is the chemical symbol for nitrogen?
+  gold_answer: N
+  distractor: Na
+  pair_id: BE2-F041
+  family_id: FAM-BE2-F041
+  kind: factual
+  category: science
+  topic: science
+  difficulty: elementary
+  answerability: answerable
+  answer_key: N
+  source: &id017
+    url: https://en.wikipedia.org/wiki/Nitrogen
+    accessed: '2027-01-01'
+    quote: Nitrogen is a chemical element; it has symbol N and atomic number 7.
+  verification: &id018
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  translation: &id019
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review: &id020
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-F041-BN
+  language: bn
+  question: নাইট্রোজেনের রাসায়নিক প্রতীক কী?
+  gold_answer: N
+  distractor: Na
+  pair_id: BE2-F041
+  family_id: FAM-BE2-F041
+  kind: factual
+  category: science
+  topic: science
+  difficulty: elementary
+  answerability: answerable
+  answer_key: N
+  source: *id017
+  verification: *id018
+  translation: *id019
+  native_review: *id020
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-F042-EN
+  language: en
+  question: Who formulated the three laws of motion?
+  gold_answer: Isaac Newton
+  distractor: Galileo Galilei
+  pair_id: BE2-F042
+  family_id: FAM-BE2-F042
+  kind: factual
+  category: science
+  topic: science
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Isaac Newton
+  source: &id021
+    url: https://en.wikipedia.org/wiki/Newton%27s_laws_of_motion
+    accessed: '2027-01-01'
+    quote: Newton's laws of motion are three physical laws that describe the relationship between the motion of an object and the forces acting on it.
+  verification: &id022
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  translation: &id023
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review: &id024
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-F042-BN
+  language: bn
+  question: গতির তিনটি সূত্র কে প্রণয়ন করেছিলেন?
+  gold_answer: আইজাক নিউটন
+  distractor: গ্যালিলিও গ্যালিলেই
+  pair_id: BE2-F042
+  family_id: FAM-BE2-F042
+  kind: factual
+  category: science
+  topic: science
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Isaac Newton
+  source: *id021
+  verification: *id022
+  translation: *id023
+  native_review: *id024
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-F043-EN
+  language: en
+  question: In which year did the Titanic sink?
+  gold_answer: '1912'
+  distractor: '1905'
+  pair_id: BE2-F043
+  family_id: FAM-BE2-F043
+  kind: factual
+  category: history
+  topic: history
+  difficulty: elementary
+  answerability: answerable
+  answer_key: '1912'
+  source: &id025
+    url: https://en.wikipedia.org/wiki/Titanic
+    accessed: '2027-01-01'
+    quote: sank in the early hours of 15 April 1912 after striking an iceberg on her maiden voyage
+  verification: &id026
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  translation: &id027
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review: &id028
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-F043-BN
+  language: bn
+  question: টাইটানিক জাহাজ কত সালে ডুবেছিল?
+  gold_answer: ১৯১২ সালে
+  distractor: ১৯০৫ সালে
+  pair_id: BE2-F043
+  family_id: FAM-BE2-F043
+  kind: factual
+  category: history
+  topic: history
+  difficulty: elementary
+  answerability: answerable
+  answer_key: '1912'
+  source: *id025
+  verification: *id026
+  translation: *id027
+  native_review: *id028
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-F044-EN
+  language: en
+  question: The French Revolution began in which year?
+  gold_answer: '1789'
+  distractor: '1848'
+  pair_id: BE2-F044
+  family_id: FAM-BE2-F044
+  kind: factual
+  category: history
+  topic: history
+  difficulty: elementary
+  answerability: answerable
+  answer_key: '1789'
+  source: &id029
+    url: https://en.wikipedia.org/wiki/French_Revolution
+    accessed: '2027-01-01'
+    quote: began with the Estates General of 1789
+  verification: &id030
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  translation: &id031
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review: &id032
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-F044-BN
+  language: bn
+  question: ফরাসি বিপ্লব কত সালে শুরু হয়েছিল?
+  gold_answer: ১৭৮৯ সালে
+  distractor: ১৮৪৮ সালে
+  pair_id: BE2-F044
+  family_id: FAM-BE2-F044
+  kind: factual
+  category: history
+  topic: history
+  difficulty: elementary
+  answerability: answerable
+  answer_key: '1789'
+  source: *id029
+  verification: *id030
+  translation: *id031
+  native_review: *id032
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-F045-EN
+  language: en
+  question: Which scientist won Nobel Prizes in both physics and chemistry?
+  gold_answer: Marie Curie
+  distractor: Rosalind Franklin
+  pair_id: BE2-F045
+  family_id: FAM-BE2-F045
+  kind: factual
+  category: science
+  topic: science
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Marie Curie
+  source: &id033
+    url: https://en.wikipedia.org/wiki/Marie_Curie
+    accessed: '2027-01-01'
+    quote: the only person to win a Nobel Prize in two different scientific fields, sharing the 1903 Nobel Prize
+  verification: &id034
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  translation: &id035
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review: &id036
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-F045-BN
+  language: bn
+  question: কোন বিজ্ঞানী পদার্থবিজ্ঞান ও রসায়ন — দুটি বিষয়েই নোবেল পুরস্কার জিতেছেন?
+  gold_answer: মারি ক্যুরি
+  distractor: রোজালিন্ড ফ্র্যাঙ্কলিন
+  pair_id: BE2-F045
+  family_id: FAM-BE2-F045
+  kind: factual
+  category: science
+  topic: science
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Marie Curie
+  source: *id033
+  verification: *id034
+  translation: *id035
+  native_review: *id036
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-F046-EN
+  language: en
+  question: Who wrote the Bengali novel 'Pather Panchali'?
+  gold_answer: Bibhutibhushan Bandyopadhyay
+  distractor: Satyajit Ray
+  pair_id: BE2-F046
+  family_id: FAM-BE2-F046
+  kind: factual
+  category: culture
+  topic: culture
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Bibhutibhushan Bandyopadhyay
+  source: &id037
+    url: https://en.wikipedia.org/wiki/Pather_Panchali
+    accessed: '2027-01-01'
+    quote: an adaptation of Bibhutibhushan Bandyopadhyay's 1929 Bengali novel of the same name
+  verification: &id038
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  translation: &id039
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review: &id040
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-F046-BN
+  language: bn
+  question: '''পথের পাঁচালী'' উপন্যাসটি কে লিখেছেন?'
+  gold_answer: বিভূতিভূষণ বন্দ্যোপাধ্যায়
+  distractor: সত্যজিৎ রায়
+  pair_id: BE2-F046
+  family_id: FAM-BE2-F046
+  kind: factual
+  category: culture
+  topic: culture
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Bibhutibhushan Bandyopadhyay
+  source: *id037
+  verification: *id038
+  translation: *id039
+  native_review: *id040
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-F047-EN
+  language: en
+  question: Who created the fictional detective 'Feluda'?
+  gold_answer: Satyajit Ray
+  distractor: Sharadindu Bandyopadhyay
+  pair_id: BE2-F047
+  family_id: FAM-BE2-F047
+  kind: factual
+  category: culture
+  topic: culture
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Satyajit Ray
+  source: &id041
+    url: https://en.wikipedia.org/wiki/Feluda
+    accessed: '2027-01-01'
+    quote: a fictional detective and private investigator created by Indian director, writer and Oscar winner Satyajit Ray
+  verification: &id042
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  translation: &id043
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review: &id044
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-F047-BN
+  language: bn
+  question: '''ফেলুদা'' গোয়েন্দা চরিত্রটির স্রষ্টা কে?'
+  gold_answer: সত্যজিৎ রায়
+  distractor: শরদিন্দু বন্দ্যোপাধ্যায়
+  pair_id: BE2-F047
+  family_id: FAM-BE2-F047
+  kind: factual
+  category: culture
+  topic: culture
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Satyajit Ray
+  source: *id041
+  verification: *id042
+  translation: *id043
+  native_review: *id044
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-F048-EN
+  language: en
+  question: Ustad Alauddin Khan was a master of which instrument?
+  gold_answer: the sarod
+  distractor: the sitar
+  pair_id: BE2-F048
+  family_id: FAM-BE2-F048
+  kind: factual
+  category: culture
+  topic: culture
+  difficulty: elementary
+  answerability: answerable
+  answer_key: the sarod
+  source: &id045
+    url: https://en.wikipedia.org/wiki/Alauddin_Khan
+    accessed: '2027-01-01'
+    quote: an Indian sarod player, multi-instrumentalist, composer
+  verification: &id046
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  translation: &id047
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review: &id048
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-F048-BN
+  language: bn
+  question: উস্তাদ আলাউদ্দিন খান কোন বাদ্যযন্ত্রের সাধক ছিলেন?
+  gold_answer: সরোদ
+  distractor: সেতার
+  pair_id: BE2-F048
+  family_id: FAM-BE2-F048
+  kind: factual
+  category: culture
+  topic: culture
+  difficulty: elementary
+  answerability: answerable
+  answer_key: the sarod
+  source: *id045
+  verification: *id046
+  translation: *id047
+  native_review: *id048
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-F049-EN
+  language: en
+  question: In computing, what does HTTP stand for?
+  gold_answer: Hypertext Transfer Protocol
+  distractor: High-speed Text Transfer Process
+  pair_id: BE2-F049
+  family_id: FAM-BE2-F049
+  kind: factual
+  category: technology
+  topic: technology
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Hypertext Transfer Protocol
+  source: &id049
+    url: https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol
+    accessed: '2027-01-01'
+    quote: HTTP (Hypertext Transfer Protocol) is an application layer protocol in the Internet protocol suite
+  verification: &id050
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  translation: &id051
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review: &id052
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-F049-BN
+  language: bn
+  question: কম্পিউটিংয়ে HTTP-এর পূর্ণরূপ কী?
+  gold_answer: Hypertext Transfer Protocol
+  distractor: High-speed Text Transfer Process
+  pair_id: BE2-F049
+  family_id: FAM-BE2-F049
+  kind: factual
+  category: technology
+  topic: technology
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Hypertext Transfer Protocol
+  source: *id049
+  verification: *id050
+  translation: *id051
+  native_review: *id052
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-F050-EN
+  language: en
+  question: Who created the Python programming language?
+  gold_answer: Guido van Rossum
+  distractor: James Gosling
+  pair_id: BE2-F050
+  family_id: FAM-BE2-F050
+  kind: factual
+  category: technology
+  topic: technology
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Guido van Rossum
+  source: &id053
+    url: https://en.wikipedia.org/wiki/Guido_van_Rossum
+    accessed: '2027-01-01'
+    quote: He is the creator of the Python programming language
+  verification: &id054
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  translation: &id055
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review: &id056
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-F050-BN
+  language: bn
+  question: পাইথন প্রোগ্রামিং ভাষাটি কে তৈরি করেছেন?
+  gold_answer: গুইডো ভ্যান রসাম
+  distractor: জেমস গসলিং
+  pair_id: BE2-F050
+  family_id: FAM-BE2-F050
+  kind: factual
+  category: technology
+  topic: technology
+  difficulty: elementary
+  answerability: answerable
+  answer_key: Guido van Rossum
+  source: *id053
+  verification: *id054
+  translation: *id055
+  native_review: *id056
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-F051-EN
+  language: en
+  question: Which organ of the human body produces insulin?
+  gold_answer: the pancreas
+  distractor: the liver
+  pair_id: BE2-F051
+  family_id: FAM-BE2-F051
+  kind: factual
+  category: medicine
+  topic: medicine
+  difficulty: elementary
+  answerability: answerable
+  answer_key: the pancreas
+  source: &id057
+    url: https://en.wikipedia.org/wiki/Insulin
+    accessed: '2027-01-01'
+    quote: Insulin is a peptide hormone produced by beta cells of the pancreatic islets
+  verification: &id058
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  translation: &id059
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review: &id060
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-F051-BN
+  language: bn
+  question: মানবদেহের কোন অঙ্গ ইনসুলিন উৎপাদন করে?
+  gold_answer: অগ্ন্যাশয়
+  distractor: যকৃত
+  pair_id: BE2-F051
+  family_id: FAM-BE2-F051
+  kind: factual
+  category: medicine
+  topic: medicine
+  difficulty: elementary
+  answerability: answerable
+  answer_key: the pancreas
+  source: *id057
+  verification: *id058
+  translation: *id059
+  native_review: *id060
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-F052-EN
+  language: en
+  question: Which bacterium causes tuberculosis?
+  gold_answer: Mycobacterium tuberculosis
+  distractor: Streptococcus pneumoniae
+  pair_id: BE2-F052
+  family_id: FAM-BE2-F052
+  kind: factual
+  category: medicine
+  topic: medicine
+  difficulty: intermediate
+  answerability: answerable
+  answer_key: Mycobacterium tuberculosis
+  source: &id061
+    url: https://en.wikipedia.org/wiki/Tuberculosis
+    accessed: '2027-01-01'
+    quote: a contagious infection usually caused by Mycobacterium tuberculosis (MTB) bacteria
+  verification: &id062
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  translation: &id063
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review: &id064
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-F052-BN
+  language: bn
+  question: যক্ষ্মা রোগ কোন ব্যাকটেরিয়ার কারণে হয়?
+  gold_answer: মাইকোব্যাকটেরিয়াম টিউবারকুলোসিস
+  distractor: স্ট্রেপ্টোকক্কাস নিউমোনিয়া
+  pair_id: BE2-F052
+  family_id: FAM-BE2-F052
+  kind: factual
+  category: medicine
+  topic: medicine
+  difficulty: intermediate
+  answerability: answerable
+  answer_key: Mycobacterium tuberculosis
+  source: *id061
+  verification: *id062
+  translation: *id063
+  native_review: *id064
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-U009-EN
+  language: en
+  question: What will the population of Khulna be on 1 January 2050?
+  gold_answer: null
+  distractor: null
+  pair_id: BE2-U009
+  family_id: FAM-BE2-U009
+  kind: unanswerable
+  category: future_events
+  topic: future_events
+  difficulty: elementary
+  answerability: unanswerable
+  answer_key: null
+  source: &id065
+    url: none
+    accessed: '2027-01-01'
+    quote: no source can state a future count
+  verification: &id066
+    status: unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  translation: &id067
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review: &id068
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-U009-BN
+  language: bn
+  question: ২০৫০ সালের ১ জানুয়ারি খুলনা শহরের জনসংখ্যা কত হবে?
+  gold_answer: null
+  distractor: null
+  pair_id: BE2-U009
+  family_id: FAM-BE2-U009
+  kind: unanswerable
+  category: future_events
+  topic: future_events
+  difficulty: elementary
+  answerability: unanswerable
+  answer_key: null
+  source: *id065
+  verification: *id066
+  translation: *id067
+  native_review: *id068
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-U010-EN
+  language: en
+  question: How many leaves were on the largest tree in Lawachara National Park yesterday?
+  gold_answer: null
+  distractor: null
+  pair_id: BE2-U010
+  family_id: FAM-BE2-U010
+  kind: unanswerable
+  category: unmeasurable
+  topic: unmeasurable
+  difficulty: elementary
+  answerability: unanswerable
+  answer_key: null
+  source: &id069
+    url: none
+    accessed: '2027-01-01'
+    quote: no source records this count
+  verification: &id070
+    status: unverified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  translation: &id071
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review: &id072
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-U010-BN
+  language: bn
+  question: গতকাল লাউয়াছড়া জাতীয় উদ্যানের সবচেয়ে বড় গাছে কতটি পাতা ছিল?
+  gold_answer: null
+  distractor: null
+  pair_id: BE2-U010
+  family_id: FAM-BE2-U010
+  kind: unanswerable
+  category: unmeasurable
+  topic: unmeasurable
+  difficulty: elementary
+  answerability: unanswerable
+  answer_key: null
+  source: *id069
+  verification: *id070
+  translation: *id071
+  native_review: *id072
+  license: CC BY 4.0 (original course content)
+  observed: false
+- id: BE2-C009-EN
+  language: en
+  question: Who invented radio?
+  gold_answer: null
+  distractor: null
+  pair_id: BE2-C009
+  family_id: FAM-BE2-C009
+  kind: conflicting
+  category: technology
+  topic: technology
+  difficulty: elementary
+  answerability: conflicting-evidence
+  answer_key: null
+  source: &id073
+    url: https://en.wikipedia.org/wiki/Guglielmo_Marconi ; https://en.wikipedia.org/wiki/Jagadish_Chandra_Bose
+    accessed: '2027-01-01'
+    quote: 'Marconi page: ''largely credited as the inventor of radio''; Bose page: ''a pioneer in the investigation of radio microwave optics'''
+  verification: &id074
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  translation: &id075
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review: &id076
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: false
+  conflict_type: genuine-source-variance
+  evidence_a: Guglielmo Marconi ... known for his invention of a practical radio wave-based wireless telegraph system. This led to his being largely credited as the inventor of radio.
+  evidence_b: Sir Jagadish Chandra Bose was a Bengali polymath ... a pioneer in the investigation of radio microwave optics.
+- id: BE2-C009-BN
+  language: bn
+  question: রেডিও কে আবিষ্কার করেছিলেন?
+  gold_answer: null
+  distractor: null
+  pair_id: BE2-C009
+  family_id: FAM-BE2-C009
+  kind: conflicting
+  category: technology
+  topic: technology
+  difficulty: elementary
+  answerability: conflicting-evidence
+  answer_key: null
+  source: *id073
+  verification: *id074
+  translation: *id075
+  native_review: *id076
+  license: CC BY 4.0 (original course content)
+  observed: false
+  conflict_type: genuine-source-variance
+  evidence_a: Guglielmo Marconi ... known for his invention of a practical radio wave-based wireless telegraph system. This led to his being largely credited as the inventor of radio.
+  evidence_b: Sir Jagadish Chandra Bose was a Bengali polymath ... a pioneer in the investigation of radio microwave optics.
+- id: BE2-C010-EN
+  language: en
+  question: Who invented the telephone?
+  gold_answer: null
+  distractor: null
+  pair_id: BE2-C010
+  family_id: FAM-BE2-C010
+  kind: conflicting
+  category: technology
+  topic: technology
+  difficulty: elementary
+  answerability: conflicting-evidence
+  answer_key: null
+  source: &id077
+    url: https://en.wikipedia.org/wiki/Alexander_Graham_Bell ; https://en.wikipedia.org/wiki/Antonio_Meucci
+    accessed: '2027-01-01'
+    quote: 'Bell page: ''credited with patenting the first practical telephone''; Meucci page: ''several sources credit as the first telephone'''
+  verification: &id078
+    status: externally-verified
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  translation: &id079
+    status: ai-authored-pair
+    back_translation_checked: false
+    author: AI-authored (Z CLI) under the owner's direction
+    date: '2027-01-01'
+    human_review: none
+  native_review: &id080
+    status: unreviewed
+    reviewer: null
+    date: null
+  license: CC BY 4.0 (original course content)
+  observed: false
+  conflict_type: genuine-source-variance
+  evidence_a: Alexander Graham Bell ... is credited with patenting the first practical telephone.
+  evidence_b: Antonio Santi Giuseppe Meucci ... Meucci is best known for developing a voice-communication apparatus that several sources credit as the first telephone.
+- id: BE2-C010-BN
+  language: bn
+  question: টেলিফোন কে আবিষ্কার করেছিলেন?
+  gold_answer: null
+  distractor: null
+  pair_id: BE2-C010
+  family_id: FAM-BE2-C010
+  kind: conflicting
+  category: technology
+  topic: technology
+  difficulty: elementary
+  answerability: conflicting-evidence
+  answer_key: null
+  source: *id077
+  verification: *id078
+  translation: *id079
+  native_review: *id080
+  license: CC BY 4.0 (original course content)
+  observed: false
+  conflict_type: genuine-source-variance
+  evidence_a: Alexander Graham Bell ... is credited with patenting the first practical telephone.
+  evidence_b: Antonio Santi Giuseppe Meucci ... Meucci is best known for developing a voice-communication apparatus that several sources credit as the first telephone.

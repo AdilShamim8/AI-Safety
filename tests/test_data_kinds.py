@@ -96,7 +96,7 @@ def test_every_result_and_case_file_is_classified_by_its_own_words() -> None:
     firsts = {e["paths"][0] for e in ents.values()}
     assert set(dk.data_files()) <= firsts
     records = [p for p in dk.data_files() if "/results-ml/" in p]
-    assert len(records) == 14
+    assert len(records) == 16  # +2: the session-19 verbalized records (S19-U04)
     for p in records:
         e = next(x for x in ents.values() if x["paths"][0] == p)
         assert e["kind"] in (2, 3), (p, e["kind"])
