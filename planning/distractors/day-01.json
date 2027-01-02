@@ -125,5 +125,15 @@
    "They have mastered the concept, because fluent performance through a whole lesson is exactly what mastery looks like when it is observed directly and without any delay",
    "They can skip the review for this item, since an item answered fluently on the first pass will still be there when it is next needed"
   ]
- }
+ },
+ "d01-ssa-app1": [
+  "AI alignment: it makes the model's learned objective compatible with the owner's intent, since the authorization check changes what the assistant is rewarded for doing",
+  "AI assurance: it assembles the evidence a decision about the system relies on",
+  "None of the course's families: an authorization check is ordinary software engineering with no safety relevance"
+ ],
+ "d01-fh-an1": [
+  "Reversal and complaint rates on approved invoices are rising, since a rate that moves after the money has left is the earliest signal the business can watch",
+  "Wrong-payment losses last quarter exceeded the threshold the team set",
+  "The number of customers complaining has doubled since last quarter"
+ ]
 }

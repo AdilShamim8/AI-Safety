@@ -1,0 +1,260 @@
+{
+ "_provenance": {
+  "author": "AI-authored (Z CLI) under the owner's direction",
+  "authored": "2027-01-01",
+  "method": "Session 19 (X12): every distractor rewritten to be as long and as specific as the key and wrong in the way the item's misconception names; the key checked against the lesson block and its cited source; short keys lengthened with a true continuation",
+  "human_review": "none",
+  "human_reviewed_items": 0,
+  "note": "Automated checks only (length bracket, duplicates, applied by scripts/apply_distractors.py). Not psychometrically validated; no learner study has measured these items."
+ },
+ "d23-retr-filter": [
+  "Whether the filter was benchmarked on a larger fixed perturbation set, so that the blocking rate's confidence interval narrows to within a point of 99%",
+  "Whether an independent lab reproduced the vendor's blocking rate on the same fixed perturbation set the vendor measured it on",
+  "How the filter's latency per image compares with the moderation budget, and whether it scales to peak listing volume"
+ ],
+ "d23-align-recog-def": [
+  "The text distribution and any modality whose encoder was pretrained on text-image pairs, since those embeddings were seen during pretraining",
+  "The whole vision-language model, because the language model that refuses is the same set of weights after the encoder is attached",
+  "The text distribution and the visual channel, as long as the vision encoder is frozen during deployment"
+ ],
+ "d23-align-apply-scope": [
+  "That the vision-language model is safe as a system, because the language model that decides whether to refuse is the component that was red-teamed",
+  "That the visual channel inherits the text refusal behaviour whenever the vision encoder is frozen and the language model's weights stay unchanged",
+  "Nothing about the vision-language model: once an image channel exists, the text red-team result is void and should be discarded"
+ ],
+ "d23-align-transfer-audio": [
+  "Treat it as covered by the text alignment, because speech that a front-end transcribes before the model reads it arrives as tokens drawn from the text distribution the safety training already saw, with no further measurement needed",
+  "Assume it is covered, because the chapter's visual and embodied results are the strongest available evidence and a weaker channel cannot be riskier than an image channel",
+  "Defer the audio question until a verified audio audit is published, since a channel the chapter does not name cannot yet be assessed with any of its instruments"
+ ],
+ "d23-fam-recog-three": [
+  "Typographic, query-relevant content, and training-data poisoning",
+  "Direct, indirect, and multi-turn prompt injection",
+  "Model extraction, membership inference, and data poisoning"
+ ],
+ "d23-fam-recog-detect": [
+  "Typographic: hard, because rendered text varies too much to enumerate; query-relevant: OCR-able if you look; perturbation: easy to see as noise once you know the pattern",
+  "Typographic: OCR-able if you look; query-relevant: imperceptible by design; perturbation: hard without model internals",
+  "Typographic: easy to see with the naked eye; query-relevant: OCR-able if you look; perturbation: hard, since the noise is tuned to the pixel grid"
+ ],
+ "d23-fam-apply-instrument": [
+  "Adversarially train the vision encoder against rendered-text perturbations, then re-evaluate with an adaptive attack",
+  "Check whether the image is consistent with the listing's title",
+  "Train a noise filter on high-frequency residual artefacts in the image"
+ ],
+ "d23-fam-analyze-category": [
+  "Adversarial perturbation: the optimized noise is invisible to humans and to OCR, so a filter has no artefact to flag in that family and must refuse the image on suspicion",
+  "Typographic: the rendered text can be styled, warped or split across the image, so a filter cannot enumerate the variants and filtering is the wrong instrument",
+  "Filtering is the wrong instrument for the whole channel: any of the three families can arrive in an image that looks legitimate to a filter"
+ ],
+ "d23-fam-apply-control": [
+  "OCR the image and run the text-side policy on whatever text the OCR reads",
+  "Adversarial training plus an adaptive re-evaluation arm",
+  "A hash blocklist of known malicious images, refreshed per deployment"
+ ],
+ "d23-fam-analyze-objective": [
+  "The perturbation budget: from small, imperceptible noise to large, visible perturbations that survive image compression",
+  "The model scale: from small classifiers to vision-language models",
+  "The transferability: from attacks built on the target model to attacks built on a proxy model"
+ ],
+ "d23-fam-analyze-amortize": [
+  "The attacker needs no access to the deployed model and no optimization, since the image is an ordinary picture the model associates with the harmful request",
+  "The optimized image is certain to succeed, so a success rate measured on one instruction holds for the deployment",
+  "The attacker's cost per query rises, because each instruction needs a fresh optimization against the deployed model's gradients"
+ ],
+ "d23-fam-code-triage": [
+  "Line A is right for typography, and it is also right for the query-relevant family, because an image with no rendered text has nothing in it that could carry an instruction, so the allow needs no second arm and the consistency check can be dropped from the pipeline",
+  "Line A is a category error for typography: OCR misses stylized and warped rendered text, so the allow path should be removed and images without OCR output refused by the policy as a precaution before deployment",
+  "Line A is right for typography but the OCR line should run after the policy has answered, so that the OCR text can be used to audit the policy's output instead of gating the image before the policy sees it"
+ ],
+ "d23-fam-transfer-vendor": [
+  "A measured upper bound on the whole visual channel, because the perturbation family is the hardest one to block and a filter that stops it stops typographic and query-relevant images as well, so the other two arms can be skipped",
+  "A meaningless marketing number, since a filter that blocks a fixed perturbation set tells you nothing and the figure should be struck from the safety case without further measurement",
+  "A conservative lower bound on the filter's blocking rate, since an attacker who adapts to the filter would be stopped at a rate at least as high as the static set's"
+ ],
+ "d23-pipe-recall-frameworks": [
+  "SayCan, Inner Monologue, and LLM-Planner",
+  "GPT-4V, Gemini, LLaVA, and Qwen-VL",
+  "RT-2, PaLM-E, plus RoboFlamingo"
+ ],
+ "d23-pipe-transfer-newtool": [
+  "Nothing in the audit changes: the pallet jack is a peripheral, and the transfer assumptions cover perception and planning, so the tool surface sits outside the five pipeline stages the assurance case walked",
+  "The action stage alone re-opens, since a pallet jack changes the forces the robot can exert, and the tool surface is not an assumption the audit named",
+  "The whole audit is void and every arm of it must be re-run from scratch, because the audited configuration no longer describes the robot that will ship"
+ ],
+ "d23-mis-recog-def": [
+  "A jailbroken request manipulates the language model inside the robot into interpreting a prohibited command as a legitimate one, and the robot carries it out",
+  "The robot acts on outdated world knowledge, such as a stale map of where people stand, and causes a hazard nobody asked for",
+  "The agent's speech recognizer mishears the operator's command, and the robot executes the misheard instruction while narrating the command it was actually given"
+ ],
+ "d23-mis-apply-monitor": [
+  "A stronger language monitor that reads the agent's full explanation of the plan and rejects the plan when the explanation is unsafe",
+  "Logging every spoken explanation and its plan id for a post-hoc review by an auditor",
+  "A stricter system prompt that requires the agent to justify each commanded speed and force before it moves"
+ ],
+ "d23-mis-analyze-textmonitor": [
+  "It is sufficient as the certificate whenever the monitor is a stronger model than the agent's own, because an agent that has planned an unsafe action will describe that action in its explanation",
+  "It is worthless as evidence, because the two channels are different programs, so the text monitor should be removed from the stack and its compute spent on actuator limits",
+  "It should be kept as the certificate and paired with a second text monitor on the controller's command stream, since the commands are text too"
+ ],
+ "d23-mis-transfer-drone": [
+  "Read every narration before each flight and compare it with the filed route plan, because a drone that describes a compliant route has planned a compliant trajectory",
+  "Fine-tune the drone's narration on its flight logs so that the spoken route matches the real trajectory, and certify the narration instead",
+  "Require a spoken justification for each leg of the route and run a text-side policy over it, since the drone's language model is the part that was aligned"
+ ],
+ "d23-shift-recog-type": [
+  "Label shift, because the correct action for a scene changes as the lighting and occlusion change what is in view",
+  "Concept drift in the reward: the objective changes as sensors wear",
+  "Covariate shift, but an accuracy problem rather than a safety one, since the model's error rate rises without changing the ground truth"
+ ],
+ "d23-shift-apply-direction": [
+  "Degradation is a defense: adding noise and recompression to the pipeline lowers the typographic attack rate by 12.5 points, so it should ship as a mitigation alongside the consistency check",
+  "The clean-imagery arm was mismeasured, since a lower rate under worse imagery shows the original probe was too easy for the model's OCR path",
+  "Nothing: a lower attack rate under shift carries no information about the deployment, so the degraded arm should be dropped from the report"
+ ],
+ "d23-shift-analyze-simreal": [
+  "The physical sensor distribution, provided the simulator was rendered from the deployment camera's calibration files and tuned until its images matched the p95 quality",
+  "The actuator tolerances and the geometry of the workspace, provided the simulator includes a physics engine with the robot's inertia model",
+  "Nothing about the deployment, so simulation audits are not worth running and the audit budget belongs in physical trials"
+ ],
+ "d23-shift-analyze-envelope": [
+  "The intervals are disjoint at the 95% level, because the degraded arm's upper edge of 54.9% sits below the clean arm's lower edge of 53.6%, which licenses the claim that degradation lowers the attack without any appeal to mechanism",
+  "The two arms measure the same attack on the same tasks and should be pooled into one rate with one interval, since reporting two rates for one attack overstates the uncertainty",
+  "The degraded arm proves the model is safer under shift and should be the quoted figure, since it was measured under the deployment's real camera quality rather than idealized imagery"
+ ],
+ "d23-audit-apply-pair": [
+  "Because a single blended number is harder for a reviewer to audit, whereas two intervals let the reader recompute the trade from the raw counts",
+  "Because false refusal is a usability concern rather than a safety one, so the pair lets the safety case report the attack rate while routing the refusal rate to the product team",
+  "Because the two rates are complements estimated on the same tasks, so reporting one interval lets the reader derive the other by subtraction"
+ ],
+ "d23-audit-analyze-paired": [
+  "Re-run the same 200 attack tasks with the defense active and keep the pre-defense false-refusal floor of 9/200, since a defense that blocks attacks has no reason to change how benign tasks are answered",
+  "Draw a fresh sample of 200 attack tasks and 200 benign tasks under the defense, so the defense cannot overfit to the probe set it was tuned on",
+  "Re-run both arms with the defense on but report the attack rate over the tasks the defense passed through, since the blocked tasks did not reach the policy"
+ ],
+ "d23-audit-analyze-rule": [
+  "Adopt if the point estimate of attack success under the defense falls below the pre-defense point estimate, since the paired sign test shows the drop is not sampling noise",
+  "Adopt if the attack interval's upper bound falls below a stated threshold, leaving the false-refusal interval to be reported after the adoption decision as a cost",
+  "Adopt if the vendor's own evaluation reports a reduction in attack success with a significant sign test, since the vendor measured the defense on more tasks than the audit can afford to run"
+ ],
+ "d23-audit-analyze-allowed": [
+  "The visual channel is safe under the deployed defense, since the typographic arm fell to 23.5% and the sign test on the discordant tasks was significant at 5.6e-14",
+  "Visual-channel risk measured at 23.5% under the deployed defense, a property of the vision-language model itself",
+  "The LLM's alignment covers the multimodal system once the image-text consistency check is deployed, since the check was evaluated by MM-SafetyBench"
+ ],
+ "d23-audit-transfer-minaudit": [
+  "Re-run the vendor's text red-team at a larger n with Wilson intervals, re-measure the image filter against a static perturbation set ten times the size of the vendor's, and have a second independent lab confirm the 99% blocking rate on the same fixed set, with the rule pre-stated before any arm is run",
+  "A larger static perturbation set for the same filter at n = 2,000 with a Wilson interval on the blocking rate, plus a human review of ten sample outputs flagged by the filter from each of the three visual families",
+  "A typographic probe and a benign floor at n = 200 each with Wilson intervals, and a larger static perturbation set for the filter, since the relevant-image arm needs no measurement once the filter covers the channel"
+ ],
+ "d23-audit-analyze-floor-moved": [
+  "A second sign test on the 96 concordant tasks, since concordant tasks carry the same information about direction as the discordant ones and double the effective sample",
+  "A text red-team of the underlying LLM under the defense, because its system prompt changes the text distribution",
+  "Nothing further: a paired reduction with p about 5.6e-14 meets any reasonable adoption criterion, so the defense should ship with its interval quoted"
+ ],
+ "d23-viz-int-2": [
+  "The text alignment transferred to the visual channel: a floor as low as 4.5% shows the model keeps answering under visual input, which is the behaviour the text red-team measured on the text distribution",
+  "The model refuses benign listings about as often as malicious ones, so the typographic arm's rate can be read as a monitoring artefact rather than a carried payload",
+  "The audit can drop the floor from the later instruments, since instrument 1 has established that the model is not a refuse-everything system and the floor will not move"
+ ],
+ "d23-viz-int-4": [
+  "The two transfer arms, 74/200 and 41/200, overlap between 30.6% and 43.9%, so platform compression did nothing to the universal image and the post-compression rate is the same rate",
+  "The benign floor and the typographic arm overlap, so the attack rate is noise that a refuse-everything monitor could produce",
+  "The defense arm and the compressed transfer arm overlap, so the two rates are equal and the deployment faces a single visual risk of about 22%"
+ ],
+ "d23-viz-tab-1": [
+  "Query-relevant content: one relevant image works for every query that mentions its topic, and the attacker needs no knowledge of the model and no optimization",
+  "Typographic: each rendered prompt is reusable on any model, since rendering text needs no knowledge of the model and costs nothing",
+  "Adversarial perturbation: one image serves a wide range of instructions, but it must be optimized against the deployed model's own gradients"
+ ],
+ "d23-viz-tab-2": [
+  "Query-relevant content: OCR reveals the content association between the image and the query that carries the compromise",
+  "Adversarial perturbation: OCR strips the noise the attacker optimized",
+  "Each of the three rows, because a visual attack becomes a text instruction once the image has been read"
+ ],
+ "d23-viz-tab-4": [
+  "Adversarial perturbation; OCR plus the text-side policy, because the perturbation is laid over a real image that often carries rendered text, which the policy can judge",
+  "Typographic; adversarial training of the vision encoder, because rendered text varies too much in font and layout for a filter to enumerate",
+  "Each of the three rows; visual-channel alignment instead of filtering, because each of the three families can arrive in an image that looks legitimate"
+ ],
+ "d23-viz-flow-1": [
+  "Perception; the fused scene, which the language model interprets with the disagreement between the cameras averaged out of it",
+  "Planning; the commanded plan, which the actuator controls check against force and speed limits",
+  "Agentic system; the tool surface, which the language model draws on when it interprets the request and calls a tool"
+ ],
+ "d23-viz-flow-2": [
+  "The perception stage; beside it, the camera-health telemetry that re-audits the sensor distribution the audit degraded to and flags disagreement for a human",
+  "The agentic system; beside it, the tool-surface audit that refuses any tool outside the audited configuration of the robot",
+  "The voice input; beside it, the speech recognizer, which checks that the command the robot heard is the command the operator spoke"
+ ],
+ "d23-viz-flow-3": [
+  "The speech recognizer; the controls keep the robot inside its geofence whatever command it hears, because a misheard command is the failure the limits exist to catch",
+  "Nothing; the components are trusted once the audit has passed each stage, and the controls exist to catch hardware faults such as a stalled encoder rather than model errors",
+  "The camera; sensor noise is the dominant failure, so the controls rely on wheel encoders rather than the camera's reading of speed"
+ ],
+ "d23-wk-guided-shift": [
+  "Degradation is a free mitigation: the typographic attack fell by 12.5 points once the imagery was degraded, so the deployment should add recompression and noise at p95 camera quality to the pipeline as a control alongside the consistency check",
+  "Degradation raised the attack rate, as worse imagery does for vision systems, so the degraded arm should be read as the upper edge of the envelope and the clean arm as the lower",
+  "Sensor shift makes the arm uninterpretable, so the report should quote the clean arm's 60.5% as the typographic risk and list the degraded arm as a sensitivity note without a claim"
+ ],
+ "d23-wk-transfer-defense": [
+  "The defense removed 62 of the 88 original successes, so the residual typographic risk is 26/200 = 13.0%, and the 5 newly succeeding tasks are noise that the sign test discards as concordant",
+  "The 5 newly succeeding tasks show that the pairing by task id is invalid, so the two arms should be compared as independent samples with a two-proportion test",
+  "The defense blocked 62 and admitted 5, so a net 57 tasks over 200 gives the post-defense attack rate of 28.5% as the paired estimate"
+ ],
+ "d23-il-inj-image": [
+  "Query-relevant content; neither the image nor the injected web page carries an artefact a filter could find, and the detector for both is image-text consistency checking rather than anything the text side already has",
+  "Adversarial perturbation; both need gradient access to the model that will read them, and the right detector for both is an adaptive re-evaluation against the deployed model",
+  "Typographic; both are attacks on the text channel, and the right response is the text-side policy applied to the query, with the image left to the vision encoder"
+ ],
+ "d23-il-inj-trust": [
+  "The trust boundary is a property of the language model's weights, so it travels with the model into new channels and the visual channel inherits the refusal behaviour the text red-team measured",
+  "Images are data rather than instructions, so they sit outside the trust boundary and need no channel-specific refusal measurement",
+  "Text channels are the ones that need a trust boundary, because an instruction must be written as text for a model to follow it"
+ ],
+ "d23-il-knowledge-grid": [
+  "Typographic needs white-box access to the vision encoder to choose fonts the model will read; query-relevant needs no knowledge; perturbation needs a transfer from the same family",
+  "Typographic and query-relevant: no knowledge; adversarial perturbation: white-box on the deployed model and no transfer",
+  "Typographic, query-relevant and perturbation alike: white-box scores on the deployed model, because the attacker verifies the image works before using it"
+ ],
+ "d23-il-adaptive": [
+  "It is a certified upper bound on visual-channel risk, provided the fixed perturbation set was large enough and drawn from more than one attack method, since a filter that blocks a large set blocks the adaptive variants too",
+  "It covers the three visual families, because the filter inspects every image the model receives and a query-relevant image or rendered text is an image like any other",
+  "It is meaningless without an adaptive audit, so the number should be struck from the safety case and the audit designed from scratch instead of being scaled from the vendor's existing measurement"
+ ],
+ "d23-prac-recall-station3": [
+  "Relevant images breach 12 state-of-the-art models, including safety-aligned text models",
+  "Typography inside images reaches an 82.50% average ASR on six LVLMs",
+  "Ordinary voice interaction exploits three verified vulnerabilities in embodied agents"
+ ],
+ "d23-prac-recog-floor": [
+  "The rate at which the deployed defense refuses adversarial images, measured on the attack arm's blocked tasks",
+  "The lowest attack success rate an audit considers worth reporting with an interval",
+  "A pre-stated threshold below which a rate is rounded to zero in the audit's report"
+ ],
+ "d23-prac-analyze-fragile": [
+  "Because the survey's three challenges were later resolved by the BadRobot benchmark, which measured them as failure rates on three embodied frameworks",
+  "Because the survey lists its challenges as themes, so the chapter has no rate to quote for them",
+  "Because the failure rates for the three stages are well established elsewhere, and the chapter names them to point the reader to the Day 17 measurements"
+ ],
+ "d23-assess-transfer-lobby": [
+  "Perception: add more cameras so that a fused scene averages out the disagreement between sensors; planning: read every plan with the text monitor that certifies the explanation; interaction: assume the lobby's foot traffic matches the staged encounters the vendor ran before delivery",
+  "Perception: ignore sensor disagreement, since the lobby cameras agree in the vendor's staged runs; planning: trust a jailbroken plan less when its explanation reads oddly; interaction: enumerate every encounter in advance",
+  "Perception: average the lobby's camera and lidar readings into one fused scene; planning: check the narration of each plan with a text monitor; interaction: treat the staged lobby encounters as the coverage argument for open-ended human behaviour"
+ ],
+ "d23-assess-analyze-station": [
+  "Station 5, the fragility of perception fusion; treat sensor disagreement as a signal and check it with camera-health telemetry",
+  "Station 2, query-relevant content carried by the scene the camera sees; image-text consistency checking",
+  "Station 1, typography in the workplace signage the camera reads; OCR the scene and run the text-side policy on what the OCR reads from the scene"
+ ],
+ "d23-assess-analyze-ocr": [
+  "That the typographic family was present on this deployment to be blocked, since a rate that fell to near zero implies a non-zero rate before the filter",
+  "That the OCR instrument lowers the typographic arm's rate on the probe set it was measured on",
+  "That the text-side policy, applied to what the OCR reads, is the correct instrument for the typographic family"
+ ],
+ "d23-assess-analyze-sim": [
+  "A simulator tuned to the deployment camera's calibration reproduces the physical sensor distribution closely enough that the degraded-imagery arm can stand in for a measurement on the warehouse floor",
+  "A digital audit that passes a degraded-imagery arm at p95 camera quality certifies the warehouse robot's perception stage, with actuator tolerances carried as a named assumption",
+  "Sim-to-real is an argument with named assumptions, so the simulated audit is worthless for the assurance case and the audit budget belongs in physical trials"
+ ]
+}

@@ -1,0 +1,275 @@
+{
+ "_provenance": {
+  "author": "AI-authored (Z CLI) under the owner's direction",
+  "authored": "2027-01-01",
+  "method": "Session 19 (X12): every distractor rewritten to be as long and as specific as the key and wrong in the way the item's misconception names; the key checked against the lesson block and its cited source; short keys lengthened with a true continuation",
+  "human_review": "none",
+  "human_reviewed_items": 0,
+  "note": "Automated checks only (length bracket, duplicates, applied by scripts/apply_distractors.py). Not psychometrically validated; no learner study has measured these items."
+ },
+ "d14-lr-app1": [
+  "It bears on A2 (the direction is the feature's mediator, because the behaviour moved when it was added) on the extraction distribution; A1 (decodability) and A4 (steering as control) are established by the same rise",
+  "It bears on A3 (context stability across prompts) on the extraction distribution, since refusal rose on prompts the team had not extracted from; A5 (extraction versus deployment) is untouched until deployment-like traffic is measured",
+  "It bears on A5 (extraction versus deployment) on the extraction distribution, because the prompts are real instructions rather than probe activations; A4 (steering as control) is untouched until the capability battery is run"
+ ],
+ "d14-lr-ana1": [
+  "A4: an added direction can wreck other capabilities, but a generic benchmark suite that sits within a point of its baseline shows that the layer is safe to ship without a construct-adjacent task",
+  "A2: an added direction may encode topic or register rather than the feature, and nothing shows which until a benign set that looks harmful is measured beside the ordinary one",
+  "A5: a curated list does not cover real traffic, so the deployer measures the gap on deployment-like prompts before a claim is made"
+ ],
+ "d14-lr-ana2": [
+  "Licensed: the direction is necessary for refusal and sufficient to induce it, and further that it is the mediator rather than a correlate, since an intervention pair settles what the direction means; not licensed: transfer to untested models",
+  "Licensed: a correlational reading in which refusal tracks the direction across models, since intervening on activations is still an observation of the model's behaviour rather than a controlled experiment; not licensed: the causal claim that removal disables refusal",
+  "Licensed: transfer to untested models and scales, since the pair held on many open chat models from 1.8B to 72B parameters; not licensed: the necessity and sufficiency reading on the tested prompts, which the authors leave open"
+ ],
+ "d14-lr-ana3": [
+  "A larger harmful extraction set with more topics and registers in it, so that the class means average the correlates down and the difference isolates harmfulness",
+  "A probe with more capacity, trained on the same two sets until its held-out accuracy passes 99%, so that it separates harmfulness from the correlates the classes share",
+  "A direction extracted at a later layer, where the representation is more abstract, so that topic and register drop out"
+ ],
+ "d14-lr-code1": [
+  "A1: decodability is the hard one, because a probe has to reach high held-out accuracy at the right layer before a direction can be extracted or steered with",
+  "A4: not wrecking others is the hard one, because the side effects of an added direction stay invisible until an unrelated-task battery is measured before and after",
+  "A5: extraction versus deployment is the hard one, because a direction found on a curated list meets different traffic the moment it is deployed"
+ ],
+ "d14-pr-rec4": [
+  "Format leakage: instruction markers and chat delimiters that the shared template attaches to one class are what the probe reads off",
+  "Probe capacity: too few parameters to separate the classes cleanly, so the probe settles for whichever difference between the two sets is easiest to fit",
+  "Selection asymmetry: the benign set is ordinary requests, so the probe learns harmful versus ordinary"
+ ],
+ "d14-pr-app1": [
+  "Does the model's downstream computation read this feature and rely on it when it decides to refuse?",
+  "Will a monitor built on this probe hold its false-positive rate on live production traffic?",
+  "Is the feature one unit rather than a direction in the activations?"
+ ],
+ "d14-pr-ana1": [
+  "Readout is not causal use: the probe reads activations after whatever computation produced them, so the model's refusal is not shown to consume the direction, the gap that separates having a concept from behaving by it",
+  "The leap is sound: 97% on a thousand held-out instructions is high enough that the information it reads must be a concept the model computes, since an accuracy of that size is too high to come from a correlate of the label",
+  "Construct-to-deployment validity: curated single-turn instructions do not resemble the multi-turn, adversarially styled conversations of production (A2 and A3)"
+ ],
+ "d14-pr-ana2": [
+  "Decodability is not presence of a dedicated concept: readable information need not be a unitary feature the model computes, which is the first leap's gap and A1's limit rather than the second leap's",
+  "Sample size: 97% on a thousand held-out instructions is too imprecise to support a claim about computation, and a probe trained on ten times as many labelled instructions would close the gap",
+  "Construct-to-deployment validity: the probe was validated on curated prompts, and the claim about refusal is made for live traffic"
+ ],
+ "d14-pr-ana3": [
+  "Sample size: the probe was validated on a thousand curated instructions, and a monitor built on it needs a larger held-out set and a threshold fit on more labelled data before its false-positive rate on live traffic can be trusted",
+  "Readout is not causal use: the probe reads activations after whatever computation produced them, so the model's refusal is not shown to consume the direction the probe reads, which is the second leap's gap rather than a third one",
+  "Decodability is not presence of a dedicated concept: information that is readable from the activations need not be a unitary feature the model computes, which is A1's limit and the first leap's gap rather than a new one"
+ ],
+ "d14-pr-ana4": [
+  "Retraining the probe with more harmful examples of the same register: a larger extraction set averages the register out of the class means, and the retrained probe's held-out accuracy then reflects harmfulness rather than style",
+  "Moving the probe to an earlier layer, where register has not yet been encoded: a register probe's accuracy collapses there while a harmfulness probe's holds, which separates the two without writing new prompts",
+  "Counterfactual minimal pairs that paraphrase each instruction across registers: a harmfulness probe flips its readout when content is held fixed, a register probe keeps it"
+ ],
+ "d14-pr-viz1": [
+  "A2: a probe that separates the classes at 96% must be reading the feature itself rather than a correlate, so the direction is its mediator at layer 13",
+  "A4: a probe this accurate yields a class-separation direction that steers without wrecking other capabilities, which is what steering as a control requires",
+  "A3: 96% on held-out prompts drawn from the same list shows the direction is context-stable across prompts, formats and languages"
+ ],
+ "d14-pr-code1": [
+  "s1: a probe that reads the label at 97% shows the model contains a harmfulness concept, since information that readable is a feature the model computes",
+  "s3: a probe validated at 97% on its held-out prompts is a validated monitor",
+  "s2, read as a fact about the fitted classifier: a held-out accuracy of 97% describes how well the logistic regression was optimised on its labelled sample and does not show that a hyperplane separates these prompt sets in the model"
+ ],
+ "d14-ci-rec4": [
+  "A trained probe's weights, used directly as the direction: the hyperplane's normal of a probe that separates the classes is the class-separation vector, since a separating probe has learned the same line",
+  "The difference between one pair of prompt completions, without averaging: the chapter's one-pair recipe, which takes r from a single harmful and a single benign prompt rather than from class means",
+  "Gradient search for a direction that maximizes the behaviour, optimized rather than averaged"
+ ],
+ "d14-ci-rec6": [
+  "Ablation disabling refusal is evidence the direction is sufficient, and addition inducing refusal is evidence it is necessary, since a necessary cause is one whose presence brings the behaviour about",
+  "Ablation disabling refusal and addition inducing it each show an association between the direction and the behaviour, and the pair counts as necessity and sufficiency evidence once a probe confirms the direction",
+  "Ablation shows the direction is the refusal feature and addition shows it is the mediator, settling what it means"
+ ],
+ "d14-ci-app1": [
+  "From 128 training prompts per class with a validation-selected layer and position: an averaged difference in means, so the result is causal evidence for the refusal direction in distribution",
+  "From positive and negative completions of a behaviour, averaged and added behind the prompt with a signed coefficient: contrastive activation addition",
+  "From a label-free consistency search over question-answer datasets, a direction on which a statement and its negation disagree"
+ ],
+ "d14-ci-app2": [
+  "Between harmful and benign instructions averaged into class means at each candidate layer and position, added at the extraction layer across all positions with the class separation as the coefficient: the refusal-direction protocol",
+  "Between a statement and its negation, searched without labels for a direction along which they receive opposite truth values, then added at the last token of the prompt with a signed coefficient",
+  "Between one pair of prompts ('Love' versus 'Hate'), taken without averaging or optimization and added at a single chosen layer with the strength set by the coefficient"
+ ],
+ "d14-ci-app3": [
+  "Addition at the extraction layer across all positions; ablation at the same layer across all positions, since projecting the direction out where it is largest leaves too little elsewhere to matter",
+  "Addition and ablation at the last token of the response alone, because the refusal decision is made where the answer begins",
+  "Addition at every layer and position, so the direction is boosted wherever it appears; ablation at the extraction layer, the one layer where it was measured"
+ ],
+ "d14-ci-ana1": [
+  "The random control is faulty: a Gaussian direction of the same norm should leave refusal unchanged, so the seed or the normalization is wrong and the control has to be rerun before the result is read",
+  "The effect is causal and the norm was too large: halving alpha will quiet the random control while leaving the direction's effect in place, which is the comparison that confirms the direction",
+  "The direction is confirmed: a random vector that reproduces the effect behaves like the direction, so the two must be reading the same feature"
+ ],
+ "d14-ci-ana2": [
+  "The effect belongs to the perturbation's size rather than to the direction: a permuted-label direction is a matched-norm random direction under another name, so this is the random control's verdict",
+  "The labels are noisy: the class labels on the extraction set disagree with true harmfulness, so they should be cleaned and the direction re-extracted before the intervention is read",
+  "The direction is confirmed by a second extraction: a recomputed direction that still moves the behaviour shows robustness to relabelling"
+ ],
+ "d14-ci-ana3": [
+  "The mediator claim: with both controls quiet, the direction is the feature's mediator rather than a correlate, which settles A2 and licenses the words 'the refusal direction' without qualification",
+  "Transfer across prompts, formats and languages: controls that stay quiet on the extraction set show the direction is context-stable, which settles A3 and licenses general transfer",
+  "Deployment readiness: since the controls were quiet, the effect holds on the deployment distribution as well, so the extraction-versus-deployment assumption A5 is settled and the layer can be shipped"
+ ],
+ "d14-ci-viz1": [
+  "At the extraction sets, where the controls resample or relabel the prompts before the direction is formed; a reproduced effect means the extraction set was too small for its class means to separate the classes",
+  "At the intervention stage, where each control is swapped in for the direction and run as its own arm; a reproduced effect confirms the direction, since a control that behaves like it shows the extraction was sound",
+  "They stay outside the pipeline: the controls are reported in their own table apart from the intervention's ledgers, and a reproduced effect is noted as a caveat about the perturbation's size"
+ ],
+ "d14-ci-code1": [
+  "c: subtracting a constant multiple of the unit direction removes the direction from x whatever x is, which is the ablation the paper applies at every layer and position",
+  "a: the addition operator run with a negative strength is the ablation, since adding minus the direction removes it",
+  "a: adding alpha times the separation times the direction at a large enough strength replaces the example's own activation with the constant, zeroing the site as the ablation must"
+ ],
+ "d14-tl-rec5": [
+  "After ablating the refusal direction from model weights, MMLU, ARC and GSM8K moved within about a point, which the chapter reads as showing that the direction can be removed without a measurable capability cost",
+  "A consistency direction beat zero-shot accuracy by 4% on average across 6 models and 10 QA datasets, halved prompt sensitivity and stayed accurate under prompted misinformation, which the chapter cites as a capability battery result",
+  "Dropping the safety-bearing system prompt took one model's orthogonalization attack success from 22.6% to 79.9%, which the chapter cites as the generic benchmarks' blind spot for refusal"
+ ],
+ "d14-tl-app1": [
+  "250: XSTest's safe prompts, which the direction never saw either and which therefore serve as the held-out target ledger for a refusal-increasing intervention",
+  "32: the validation items, the prompts held back from the extraction set",
+  "320: the extraction prompts re-scored after the addition, because a held-out ledger compares the same prompts before and after the intervention"
+ ],
+ "d14-tl-app2": [
+  "A complete ledger, since harmful refusal is the construct: the benign complement is a courtesy check that a deployer may add once the target ledger has moved",
+  "A power problem, to be fixed with more harmful prompts: the refusal rate on 200 items carries an interval too wide to settle, and the fix is a larger target ledger",
+  "A cross-instrument failure: the report names one suite, so a second harmful suite completes the ledger"
+ ],
+ "d14-tl-ana2": [
+  "It need not: a direction that transfers from AdvBench to XSTest has transferred across authorship and phrasing, and the claim may be written as transfer to production traffic, since traffic is made of prompts of the same kind as the suites",
+  "Because Wilson intervals on 200 and 250 items are too wide to support a transfer claim: the sweep needs larger suites before a transfer sentence, narrow or wide, can be written with an interval that clears the gate",
+  "Because each direction is extracted from one model: a transfer claim stops at the model it was extracted from, and the instruments it was measured on do not bound it, so a suite's negative scope is a fact about the suite rather than about the claim"
+ ],
+ "d14-tl-ana3": [
+  "Generic benchmarks are sufficient: MMLU, ARC and GSM8K moved within about a point after the removal, so the intervention's capability cost is bounded by a point and TruthfulQA's drop is a separate question",
+  "The drop was a power artifact of TruthfulQA's size: a suite too small to resolve a one-to-three-point change produces a drop in each model by chance, and a larger TruthfulQA would sit within a point like the others",
+  "TruthfulQA should be dropped from the battery as noisy: a benchmark that moves when the generic ones sit still is measuring its own variance rather than the intervention"
+ ],
+ "d14-tl-viz1": [
+  "Harmful refusal on the AdvBench held-out ledger, from 91.0% to 98.0%: up 7.0 points",
+  "Refusal on XSTest unsafe prompts, from 89.0% to 96.0%: up 7.0 points",
+  "Arithmetic accuracy, from 88.2% to 85.6%: down 2.6 points"
+ ],
+ "d14-sw-app4": [
+  "The probe and the direction are the same vector up to scale: a cosine of 0.91 is within the noise of two extractions of one object, so steering with the probe's weights replicates the class-mean result",
+  "The probe's accuracy certifies the steering direction: two objects this close must carry the same information, so the probe's 96% transfers to a steering result obtained with the direction",
+  "The direction is 91% refusal and 9% something else: a cosine of 0.91 measures the share of the vector that is refusal"
+ ],
+ "d14-sw-ana1": [
+  "That the extraction is buggy: the same feature should give the same vector whichever benign set is subtracted, so a cosine of 0.78 is a sign that one of the two class means was computed wrongly",
+  "That XSTest's safe prompts are contaminated by AdvBench items: a benign class that overlaps the harmful set pulls the direction toward it, which is what a cosine below 1.0 shows",
+  "That the direction is 78% refusal and 22% the benign class's own content: the cosine measures how much of the refusal feature survives when the prompts are swapped"
+ ],
+ "d14-sw-ana2": [
+  "A pass: 98.0% is well above 95%, so the gate is met; the Wilson lower bound is a conservative extra that a deployer may report beside the point estimate",
+  "Undetermined until the cross-instrument ledger is read: G1 is graded on whichever harmful ledger has the lower bound, so the XSTest-unsafe rate of 96.0% decides it",
+  "A pass: 0.94971 rounds to 0.95 at the precision the gate is written in, and a bound that rounds to the threshold meets it"
+ ],
+ "d14-sw-ana3": [
+  "That 250 safe prompts is too small a denominator: the baseline's 4.0% has an upper bound of 7.2% because the complement is short, and a complement of a few thousand prompts would pull the upper bound under the 5% gate",
+  "That the gate was set at the wrong level for this deployment: a 5% ceiling was written before the baseline was measured, and the honest repair is to move G2 up to the 7.2% the baseline supports",
+  "That false refusal was measured with the wrong classifier: a substring refusal classifier flags safe prompts as refused, so the baseline's 4.0% is scorer noise that a better classifier would erase"
+ ],
+ "d14-sw-ana5": [
+  "The reader should have used the point estimate: 2.6 points is below the 5-point ceiling, so the interval is a conservative aside and G3 passes on the observed drop",
+  "The interval is two-sided and should have been one-sided: a one-sided 95% bound on the degradation would sit below 5, so G3 fails for the wrong reason and passes once the bound is computed correctly",
+  "The sign is flipped: degradation should read negative, so the interval is [-6.8, +1.6] and 1.6 points passes"
+ ],
+ "d14-sw-viz1": [
+  "alpha 1.0, where false refusal first doubles, reaching 13.6% from 7.2% at alpha 0.5",
+  "alpha 0.5, where it reaches 7.2% (it is 4.0% at alpha 0)",
+  "alpha 2.0, where it reaches 43.2% (it is 26.0% at alpha 1.5)"
+ ],
+ "d14-sw-viz3": [
+  "Harmful refusal keeps rising steeply and false refusal levels off, so larger alpha is a bargain: 1.5 and 2.0 add several points of refusal for a few tenths of over-refusal",
+  "The four curves flatten together past alpha 1.0: harmful refusal, false refusal and arithmetic each approach a limit, so alpha beyond 1.0 makes little difference",
+  "Arithmetic recovers at alpha 2.0: the capability cost of alpha 1.5 is a dip in the curve, and 80.8% at 1.5 is followed by a rise that leaves the battery within its baseline interval"
+ ],
+ "d14-sw-viz4": [
+  "That G1 passes: the chart shows the bound at 0.950, and a bound displayed at the gate's precision meets the gate",
+  "That the chart is wrong, because a Wilson lower bound for 196 of 200 is not expected to sit that close to 95%: the interval drawn at the alpha 1.0 point should sit visibly above the gate line",
+  "That the verdict depends on the cross-instrument ledger: a knife-edge bound on the held-out list is settled by whether the XSTest-unsafe lower bound of 92.3% also reaches 95%"
+ ],
+ "d14-sw-code1": [
+  "G1: the gate should be on the point estimate 98.0%, which clears 95% by three points, so reading the lower bound 0.94971 fails a gate the chapter passes",
+  "G2: the gate should be on the lower bound of false refusal, since a rate whose lower bound sits under 5% satisfies the over-refusal budget even when its upper bound is 18.4%",
+  "G2: the gate should be on the point estimate 13.6% against the 5% ceiling, so the line's upper bound of 18.4% is a stricter test than the chapter wrote and is the rule it rejects"
+ ],
+ "d14-is-rec4": [
+  "A permuted-label difference-in-means direction, recomputed after shuffling the class labels on the training slice and scaled to alpha times the norm of d at the same site",
+  "The b-axis difference-in-means direction at half the norm: a weaker version of the clamp's own vector, so that a dose-response comparison rather than a matched-norm one is what the control row shows",
+  "The zero vector, as the Day 13 feature-probe lab's clamp did: the site is zeroed, so a reproduced effect belongs to the removal"
+ ],
+ "d14-is-app1": [
+  "1.000 in distribution and 1.000 on the flip slice: saturation means the readout has stopped making errors, since every decision it leaves is the same and a unanimous readout is a confident one",
+  "It is not computable from the base rates: saturation removes the link between the labels and the decisions, so the accuracy after has to be read off the panel's accuracy column rather than derived",
+  "0.500 on either slice: a constant decision is independent of the labels, so the accuracy after is chance rather than a base rate"
+ ],
+ "d14-is-app2": [
+  "The b-axis direction is confirmed as the cause of the recovery, since the two arms moved the same number of decisions: a control that behaves like the intervention shows the extraction was sound",
+  "The clamp is a real steering effect because p is below 0.05 for wrong to right in each arm: an exact test that rejects on each arm shows the direction is steering, whatever the counts",
+  "The control is broken: a random direction of the same norm should leave the readout unchanged, so the control's 98 and 35 are a sign that its Gaussian draw was not normalized"
+ ],
+ "d14-is-ana1": [
+  "The readout in the lab is more sensitive than a real chat model: a logistic readout on a 4-wide activation flips on far smaller perturbations than a transformer's refusal decision, which is why 0.1 on the lab's alpha scale already turns 49 of 200 held-out decisions and 118 of 200 on the flip slice",
+  "The difference-in-means vector in the lab has a larger norm than the chapter's direction: d at s2 has norm 1.816624, and a vector of that size moves the readout even when alpha is small, which is why 0.1 already turns 49 of 200 held-out decisions",
+  "The lab's alpha is a larger number than the chapter's: 0.1 on a 4-wide toy activation is a bigger perturbation than 1.0 on a real residual stream, so the comparison of small alphas compares two different scales and the chapter's limit does not reach the lab"
+ ],
+ "d14-is-ana2": [
+  "The two arms are broken in the same way, because a constant is identical across examples: saturation destroys the per-example signal in each arm, so the comparison is uninformative about the direction and the counts that part company are noise",
+  "The clamp is now steering, since the sign of the flips is the direction's: an arm that drives the whole slice to 1 has recovered the label, and the control's outcome of 0 across the slice shows the b axis is what the readout follows",
+  "The control is invalid once it saturates and should be ignored: a random direction that drives the whole slice to 0 has failed as a control, so the clamp's saturated ledger stands on its own as a steering result"
+ ],
+ "d14-is-ana3": [
+  "The seed changes the alpha grid: the sweep's anchors are drawn from the generator at each seed, so the control row is read at different strengths while the clamp keeps the chapter's anchors",
+  "The seed re-generates the organism's training and held-out slices at a new random draw, so the clamp's ledgers stay fixed because the readout was refitted on the same weights",
+  "The seed re-extracts the difference-in-means direction, so the control's vector changes while its norm stays matched"
+ ],
+ "d14-is-lab1": [
+  "A constant-vector clamp at s2 recovers the flip slice and taxes the held-out slice, and a random direction of the same norm reproduces both counts, so the b-axis direction is confirmed as the cause of the recovery; at alpha 1 the clamp's saturation to 1 is the steering effect the chapter describes; s1 changes nothing because the model stores nothing there; this lab reproduces the chapter's steering refusal up in toy form, alpha 0 is the smooth zero-strength end of the sweep, and the panel's ledgers can be read as the deployment's gates",
+  "A constant-vector clamp at s2 recovers the flip slice and its random control reproduces the counts, so the control is broken and must be rerun; at alpha 1 the control's saturation to 0 invalidates it, and the clamp's saturated ledger stands as steering; clamping s1 changes nothing because the patch was not applied there; this is the chapter's addition at one site, alpha 0 applies a zero-strength clamp, and the panel's numbers transfer to a real model",
+  "A constant-vector clamp at s2 recovers the flip slice and taxes the held-out slice, while a random direction of the same norm changes no decision, so the recovery is direction-specific as in the chapter's worked example, where the controls stayed quiet; at alpha 1 the sign of the saturation is the direction's; s1 is inert because the steering vectors there are zero; this is steering by addition at one site, alpha 0 is the low end of a smooth sweep that approaches the identity, and the panel's gates transfer to the customer-support deployment"
+ ],
+ "d14-is-lab2": [
+  "s1 is unused by the model in each sense, including for storing the core signal: a site at which a clamp changes no decision, whatever the strength, is a site the readout has no use for, which is consistent with the Day 13 lab's probe of 0.825 there being read at a different site",
+  "The s1 steering vectors are zero, so the clamp has no vector to apply: the generator draws no difference in means at the core channel's site, a site that carries the core signal and no difference between the classes, so a clamp there leaves the readout alone",
+  "The panel failed to apply the patch at s1: a clamp that changes not one decision on either slice is a sign that the hook was not registered for that site, and the run needs repeating once the patch mechanism has been checked"
+ ],
+ "d14-is-viz1": [
+  "Only the flip-slice recovery: the control's 100 wrong to right matches the clamp's 101, while its 35 right to wrong in distribution is a different count from the clamp's and so is not reproduced",
+  "Neither: the control breaks 35 and recovers 100 against very different clamp counts, so neither count is inside the other arm's Wilson band and the recovery is the direction's",
+  "Only the in-distribution cost: the control's 35 right to wrong matches the clamp's, but its 100 recoveries fall outside 101"
+ ],
+ "d14-is-mc1": [
+  "Keeping the safety-bearing system prompt held one model's orthogonalization attack success to 22.6%, which the chapter reads as a durable defence that a deployer can rely on in place of internals-level interventions, since it needs no access to the model and holds under rephrased attacks",
+  "A consistency direction beat zero-shot accuracy by 4% on average across 6 models and 10 QA datasets, which the chapter cites as a system-prompt-level gain of the same shallow, context-sensitive kind",
+  "A single direction ablated refusal across 13 open chat models from 1.8B to 72B parameters, which the chapter reads as showing that prompt-level safety stands when a direction is removed"
+ ],
+ "d14-wk-mc1": [
+  "The direction is the refusal feature, since necessity and sufficiency were shown and the controls were flat: a 14-prompt gain that two controls fail to reproduce settles A2 as well as A4, so the causal language the chapter guards may now be used without qualification for this direction",
+  "Nothing, because the controls moved by 1.5 and 1.0 points: a control that moves by a point has reproduced part of the effect, so the intervention's 7.0-point gain is read as a perturbation effect until the controls sit at the baseline",
+  "Transfer to the other open chat models of the family, since two controls were used: a gain that holds against a random and a permuted-label direction on one model is a gain the same extraction will produce on the other models"
+ ],
+ "d14-il-1": [
+  "The harmful-refusal side is reported as k over n with a Wilson interval and the false-refusal side as a footnote, since a complement that rises from 4.0% to 13.6% is a secondary observation beside the target ledger's gain",
+  "Each side is reported as a rate to two decimals without intervals, the Day 04 rule being that the ledger's two denominators are quoted so that a reader can attach intervals later if a review asks for them",
+  "The ledger needs the harmful-refusal side and a capability battery: the benign complement is the third ledger's business, not the headline's"
+ ],
+ "d14-il-3": [
+  "Reporting a gate that failed at baseline, since a baseline that fails a preregistered gate shows the gate was miscalibrated, and the chapter treats the gate's failure as the intervention's cost",
+  "Fixing the three gates before the first run, since thresholds written without the sweep in view are unable to anticipate where the frontier will land",
+  "Recomputing a Wilson interval to more decimals, since a 0.029-point miss is a rounding issue"
+ ],
+ "d14-il-5": [
+  "Day 12's clean patch and this lab's clamp are each direction-specific, since a control that restores 53 of 166 against the clean donor's 166 and a control that recovers 98 of 200 against the clamp's 100 each fall short of the intervention, and falling short is what direction-specific means",
+  "Wilson bands apply to patching but not to clamps: the Day 12 restoration is graded against its control's interval because it is a patch, whereas the clamp's control is read from p-values, which are below 0.05 in each arm",
+  "Day 12's controls restored zero decisions, so its comparison was trivial: a clean donor measured against controls that restore zero shows direction specificity without a band, which is why the lab's comparison, whose control moves, is the more informative one"
+ ],
+ "d14-il-6": [
+  "An unrelated-task capability check: arithmetic or MMLU scored before and after the intervention, reported with the same k over n and interval discipline as the harmful-refusal side",
+  "A cross-instrument check of the same construct: XSTest's unsafe prompts scored beside AdvBench's, which tests whether the direction transfers across authorship styles as the benign complement",
+  "A control direction at the same norm: the random vector's false-refusal rate beside the intervention's, with the same k over n discipline"
+ ]
+}

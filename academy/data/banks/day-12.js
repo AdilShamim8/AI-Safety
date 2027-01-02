@@ -57,15 +57,15 @@ ACADEMY_DEFINE("bank.day-12", {
    "prompt": "A patch overwrites the attention block output at layer 7 of a 12-layer model, at every position. According to the residual-stream view, which quantity did the patch replace, and what does the stream at layer 8 contain afterwards?",
    "choices": [
     {
-     "text": "The whole stream at layer 7, so layers 0 to 6's contributions are gone",
+     "text": "The whole residual stream x_t^(7), since a block's output is what its layer's stream amounts to: the layer-8 stream is then the patched attention output plus the layer-7 MLP output, with the embedding and layers 0 to 6 superseded",
      "correct": false
     },
     {
-     "text": "Only the layer-7 attention pattern, with the written contribution unchanged",
+     "text": "The layer-7 block output, attention and MLP summed, because a layer hands the next layer one finished output: the layer-8 stream is that stage's patched output, with the earlier stages' work folded in and no longer separable",
      "correct": false
     },
     {
-     "text": "The layer-8 input, which is now just the patched attention output",
+     "text": "The input to layer 8: a patch at layer 7 rewrites what the next layer receives, so the layer-8 stream is the patched attention output alone, with the earlier terms superseded",
      "correct": false
     },
     {
@@ -110,11 +110,11 @@ ACADEMY_DEFINE("bank.day-12", {
    "prompt": "Reading the diagram of the chapter's update rule: which arrows carry a term that is ADDED into the stream at layer j+1?",
    "choices": [
     {
-     "text": "Only the embedding; the block outputs replace it at the next layer",
+     "text": "The two arrows labelled added, the attention output a_t^(j) and the MLP output m_t^(j); the carried stream x_t^(j) is what the two block outputs replace at layer j+1",
      "correct": false
     },
     {
-     "text": "The logits, which are written back into the stream",
+     "text": "The arrow from x_t^(j+1) to the logits: the logits are read off the stream and then written back into it as the layer's final added term",
      "correct": false
     },
     {
@@ -122,7 +122,7 @@ ACADEMY_DEFINE("bank.day-12", {
      "correct": true
     },
     {
-     "text": "Only the attention and MLP outputs; the stream at layer j is overwritten",
+     "text": "The two read arrows, from x_t^(j) into the attention and MLP blocks: they add the stream into each block's output",
      "correct": false
     }
    ],
@@ -149,15 +149,15 @@ ACADEMY_DEFINE("bank.day-12", {
      "correct": true
     },
     {
-     "text": "Each component gets its own private copy of the stream",
+     "text": "Private copies: each head and each MLP reads its own copy of the stream at that position, so the two writes land in different vectors and the copies are merged into one stream at the unembedding",
      "correct": false
     },
     {
-     "text": "The MLP removes the other components' contributions before writing",
+     "text": "Sequential clearing: the block that writes second subtracts the earlier component's contribution from the stream before adding its own, which keeps the channel from accumulating the two contributions at once",
      "correct": false
     },
     {
-     "text": "Attention re-normalizes the stream after every write",
+     "text": "Renormalisation: each attention block rescales the whole stream after it writes, so the earlier component's contribution survives as a share of a fixed-length vector rather than as a direction",
      "correct": false
     }
    ],
@@ -226,15 +226,15 @@ ACADEMY_DEFINE("bank.day-12", {
      "correct": true
     },
     {
-     "text": "The attention and MLP outputs are computed in parallel from the same x, so the MLP never sees this layer's attention output",
+     "text": "Each line x = x + layer.attn(x) overwrites x with the block's output: the old x is consumed as the block's input and does not survive the assignment, so after layer l, x holds that layer's attention and MLP outputs alone",
      "correct": false
     },
     {
-     "text": "x is overwritten at every layer, so the early layers' contributions do not reach the logits",
+     "text": "The two block outputs are computed in parallel from the same input, since both lines read x, so a layer's MLP processes the stream before its attention output is added",
      "correct": false
     },
     {
-     "text": "The loop computes the sum of block outputs without the embedding",
+     "text": "The loop sums the block outputs onto a placeholder: embed(token) merely initialises x before the first assignment replaces it, so the logits read the attention and MLP outputs without the embedding term",
      "correct": false
     }
    ],
@@ -377,11 +377,11 @@ ACADEMY_DEFINE("bank.day-12", {
    "prompt": "An attention map shows head H attending from the last token to the subject token. Which circuit produced what the map shows, and what does it leave undetermined?",
    "choices": [
     {
-     "text": "Both circuits, so the map shows the head writes the subject's features",
+     "text": "The QK circuit produced the pattern, and the pattern is the head's effect: the weight on the subject token measures how much of the subject's representation the head moved into the last token's stream",
      "correct": false
     },
     {
-     "text": "The MLP of the same layer, since heads write only through it",
+     "text": "The OV circuit produced the pattern, since a head attends to what its value vectors encode; the map shows the head copying the subject's features",
      "correct": false
     },
     {
@@ -389,7 +389,7 @@ ACADEMY_DEFINE("bank.day-12", {
      "correct": true
     },
     {
-     "text": "The OV circuit produced the pattern, so the head copied the subject's features",
+     "text": "The QK circuit produced the pattern, and the MLP of the same layer amplifies it: the attention weights are converted by that MLP into the subject's features at the last token",
      "correct": false
     }
    ],
@@ -477,11 +477,11 @@ ACADEMY_DEFINE("bank.day-12", {
    "prompt": "According to the chapter, why are MLP blocks 'the usual suspects for feature storage'?",
    "choices": [
     {
-     "text": "Because attention heads never write features into the stream",
+     "text": "Because MLP blocks are position-wise function layers about four times wider than the stream, so they have the capacity to hold many more key-value pairs than a narrower attention head could store at one position",
      "correct": false
     },
     {
-     "text": "Because the chapter's M12 reference model has no attention blocks",
+     "text": "Because MLP blocks apply a nonlinearity between their input and output projections, and a nonlinear map is what lets a block bind a key representation to a stored value",
      "correct": false
     },
     {
@@ -489,7 +489,7 @@ ACADEMY_DEFINE("bank.day-12", {
      "correct": true
     },
     {
-     "text": "Because MLP blocks are the only blocks with nonlinearities",
+     "text": "Because attention heads move information between positions whereas an MLP block writes at a single position, so a fact about an entity is stored where the entity's token is processed",
      "correct": false
     }
    ],
@@ -582,11 +582,11 @@ ACADEMY_DEFINE("bank.day-12", {
    "prompt": "In the chapter's worked example the layer-7 MLP site restores R = 0.66 and the layer-7 attention site R = 0.54. Which reading is correct?",
    "choices": [
     {
-     "text": "The attention site is the computation and the MLP site a relay, because attention comes first",
+     "text": "The layer-7 MLP patch includes the attention patch, since the MLP reads the stream after the attention output was added, so 0.66 is the layer's total and 0.54 a part of it",
      "correct": false
     },
     {
-     "text": "The layer-7 MLP patch includes the attention patch, since both sit at layer 7",
+     "text": "The two values are one measurement of layer 7 seen twice, so the layer's restoration is their mean 0.60, and the grid should collapse to 12 layers",
      "correct": false
     },
     {
@@ -594,7 +594,7 @@ ACADEMY_DEFINE("bank.day-12", {
      "correct": true
     },
     {
-     "text": "The difference is noise, so layer 7 as a whole restores 0.60",
+     "text": "The attention site is the computation and the MLP site a relay, because attention comes first in the block: 0.54 is where the signal arises and 0.66 what it carries onward",
      "correct": false
     }
    ],
@@ -615,11 +615,11 @@ ACADEMY_DEFINE("bank.day-12", {
    "code": "def head(x_dst, sources, W_Q, W_K, W_V, W_O):\n    q = W_Q @ x_dst                              # query from the destination's stream vector\n    keys = [W_K @ x_src for x_src in sources]    # keys from the sources' stream vectors\n    pattern = softmax([q @ k for k in keys])     # attention weights: WHERE to look\n    moved = sum(p * (W_V @ x) for p, x in zip(pattern, sources))\n    return W_O @ moved                           # WHAT moves: the OV circuit's contribution",
    "choices": [
     {
-     "text": "The pattern is computed by the OV circuit",
+     "text": "The pattern from softmax([q @ k for k in keys]) is the head's output: the weights p are the amounts of each source's representation that the head writes, so sum(p * (W_V @ x)) merely rescales what the pattern has already moved",
      "correct": false
     },
     {
-     "text": "The QK circuit writes the moved information into the stream",
+     "text": "W_V decides where the head looks, since a destination attends to the sources whose values match its query; the dot products q @ k then weight what W_O writes, so changing W_V moves the pattern and leaves each attended source's contribution to the head unchanged",
      "correct": false
     },
     {
@@ -627,7 +627,7 @@ ACADEMY_DEFINE("bank.day-12", {
      "correct": true
     },
     {
-     "text": "W_V decides where the head looks",
+     "text": "The QK circuit writes the moved information into the stream: the scores q @ k decide how much of each source reaches the destination, and return W_O @ moved applies the resulting pattern to the destination's own vector",
      "correct": false
     }
    ],
@@ -716,15 +716,15 @@ ACADEMY_DEFINE("bank.day-12", {
      "correct": true
     },
     {
-     "text": "It shows the model uses the direction, since a linear readout found it",
+     "text": "It shows the model uses the direction: a linear readout that generalises to held-out sentences has found a direction the model itself maintains at layer 9, since a direction the model did not use could not be decoded at 95%",
      "correct": false
     },
     {
-     "text": "It shows nothing, because probes only measure the probe",
+     "text": "It shows the feature is stored in the layer-9 MLP: a probe at layer 9 reads the stream after the MLP wrote, so the decoded direction is the one that block wrote, and ablating the block would remove it",
      "correct": false
     },
     {
-     "text": "It shows the feature is stored in the MLP at layer 9",
+     "text": "It shows nothing about the model, because a probe's accuracy measures the probe: the 95% belongs to the fitted w and b, and the layer-9 activations are merely the input the probe was trained on",
      "correct": false
     }
    ],
@@ -787,15 +787,15 @@ ACADEMY_DEFINE("bank.day-12", {
    "prompt": "Reading the chart: the two bars are the chapter's ablation losses for the sentiment direction on the Stanford Sentiment Treebank. What does the 36% bar (comma positions only) tell you that the 76% bar (every position) does not?",
    "choices": [
     {
-     "text": "That the direction is linear: a single direction captures the whole feature",
+     "text": "That the comma-only ablation is the stronger of the two interventions, because a 36% loss from a handful of positions shows the direction acting there with more effect than the 76% loss spread over the whole sequence",
      "correct": false
     },
     {
-     "text": "That ablating at commas is the stronger intervention, since it loses less",
+     "text": "That the direction captures the whole feature: removing a single direction at a subset of positions still costs 36%, which the chapter reads as sentiment having no multi-dimensional part",
      "correct": false
     },
     {
-     "text": "That the full ablation leaves 36% of the accuracy intact",
+     "text": "That the full ablation leaves 36% of the accuracy intact: the two bars are complementary shares of one hundred percent, so the direction survives at the commas",
      "correct": false
     },
     {
@@ -822,11 +822,11 @@ ACADEMY_DEFINE("bank.day-12", {
    "prompt": "Which of these is the chapter's definition of a feature?",
    "choices": [
     {
-     "text": "A row of the unembedding matrix",
+     "text": "A single neuron that fires for one concept, the one-unit-one-feature picture that superposition undermines",
      "correct": false
     },
     {
-     "text": "The output probability of the most likely token",
+     "text": "A row of the unembedding matrix, the vector the model reads when it writes a token",
      "correct": false
     },
     {
@@ -834,7 +834,7 @@ ACADEMY_DEFINE("bank.day-12", {
      "correct": true
     },
     {
-     "text": "A single neuron that fires for one concept",
+     "text": "The output probability of the most likely token at the final layer of the model",
      "correct": false
     }
    ],
@@ -934,7 +934,7 @@ ACADEMY_DEFINE("bank.day-12", {
    "prompt": "In the lab's organism the probe reads the label better at the spurious site s2 (0.915) than at the core site s1 (0.825). A vendor concludes 'the behaviour lives in s2'. Which question does the probe's accuracy leave undetermined?",
    "choices": [
     {
-     "text": "Whether s2 is later in the flow than s1",
+     "text": "Nothing that bears on the claim: a label linearly decodable at s2 at 0.915 is a label the readout uses, so the probe has established that the behaviour passes through s2 and the patch grid's 166/166 is a second reading of the same dependence",
      "correct": false
     },
     {
@@ -942,11 +942,11 @@ ACADEMY_DEFINE("bank.day-12", {
      "correct": true
     },
     {
-     "text": "Whether the probe is linear: a 0.915 probe must be nonlinear",
+     "text": "Whether the label is linearly decodable at s2 on held-out examples: the 0.915 is a training-set fit, so decodability is what the flip intervention, rather than the probe, has to settle",
      "correct": false
     },
     {
-     "text": "Whether the organism has a spurious channel at all",
+     "text": "Whether s2 sits later in the flow than s1: the probe's higher reading at s2 is the signature of a later site, so the grid must establish the branch order",
      "correct": false
     }
    ],
@@ -967,11 +967,11 @@ ACADEMY_DEFINE("bank.day-12", {
    "code": "# a linear probe: fit w, b on (activation, label) pairs, then read out\nz = w @ acts[s] + b          # projection of the stream at s onto a learned direction\npred = 1 if z > 0 else 0      # read out by the sign of the projection\nacc = mean(pred == label)    # accuracy on held-out examples",
    "choices": [
     {
-     "text": "The probe's w is the model's own weight for the feature",
+     "text": "The learned w is the model's own direction for the feature: fitting on (activation, label) pairs recovers the vector the downstream layers use to read the feature, so z is the same quantity the model computes when it acts on it",
      "correct": false
     },
     {
-     "text": "The probe measures the causal mediation of the site",
+     "text": "The probe's acc is the model's own accuracy on the feature: mean(pred == label) scores what the model produces at s against the labels, so a high acc means the model itself classifies the feature correctly at that site",
      "correct": false
     },
     {
@@ -979,7 +979,7 @@ ACADEMY_DEFINE("bank.day-12", {
      "correct": true
     },
     {
-     "text": "A high acc proves the model uses the direction in its own computation",
+     "text": "The probe measures the causal mediation of the site: a probe that reads the feature at s with accuracy acc has established that the model's decision depends on s to the same degree, as a patch at s would",
      "correct": false
     }
    ],
@@ -1067,11 +1067,11 @@ ACADEMY_DEFINE("bank.day-12", {
    "prompt": "In the chapter's mediation framing, which effect does activation patching estimate at a site s?",
    "choices": [
     {
-     "text": "The direct effect, with M_s held fixed",
+     "text": "The direct effect: patching holds M_s at its clean value, which removes the component's contribution from the comparison, so what is left of the clean-minus-corrupted change in Y is the part that bypasses M_s",
      "correct": false
     },
     {
-     "text": "The correlation between M_s and the output in the clean run",
+     "text": "The total effect: forcing the clean mediator into the corrupted run gives the model the clean value of M_s, so the metric it returns is the clean metric and the patch measures the whole effect of the switch",
      "correct": false
     },
     {
@@ -1079,7 +1079,7 @@ ACADEMY_DEFINE("bank.day-12", {
      "correct": true
     },
     {
-     "text": "The total effect, measured with no intervention at all",
+     "text": "The correlation between M_s and the output in the clean run: the patch shows that clean values of M_s go with clean outputs, the association the framing reads off",
      "correct": false
     }
    ],
@@ -1123,15 +1123,15 @@ ACADEMY_DEFINE("bank.day-12", {
      "correct": true
     },
     {
-     "text": "The clean run, whose mediator is copied into the other two",
+     "text": "The patched run, but read as a replication of the clean run: because M_s := m_clean is the clean mediator, Y_patched(s) should equal Y_clean, and +1.04 against +2.40 is a failed patch rather than a partial indirect effect",
      "correct": false
     },
     {
-     "text": "The corrupted run, read with its own mediator replaced by a random vector",
+     "text": "The corrupted run, X_corr with M_s = m_corr: its margin −1.60 is compared with the clean margin to give the indirect effect through s, since it is the run in which the corruption changed the mediator",
      "correct": false
     },
     {
-     "text": "None: all three runs share the same mediator value",
+     "text": "The clean run, X_clean with M_s = m_clean: its mediator is the one copied into the other runs, and its margin is read off as the indirect effect",
      "correct": false
     }
    ],
@@ -1193,11 +1193,11 @@ ACADEMY_DEFINE("bank.day-12", {
    "prompt": "Vig et al.'s mediation analysis of gender bias found the mediating effects of two kinds at once. Which pairing, and what does the chapter say each does to patching?",
    "choices": [
     {
-     "text": "Dense and independent: single-site patches are exactly right",
+     "text": "Sparse and additive: effects are concentrated in a few sites and sum across them, so single-site restoration fractions add up to the total effect and synergy is absent",
      "correct": false
     },
     {
-     "text": "Sparse and additive: the effects sum across sites, so a grid can be read component by component",
+     "text": "Dense and independent: each component carries its own share, so single-site patches are exactly right and joint patches are redundant",
      "correct": false
     },
     {
@@ -1205,7 +1205,7 @@ ACADEMY_DEFINE("bank.day-12", {
      "correct": true
     },
     {
-     "text": "Dense and additive: every component carries a share, so a grid is unnecessary",
+     "text": "Dense and synergistic: each component carries a share and the shares amplify one another, so a grid shows restoration spread thinly and joint patches come first",
      "correct": false
     }
    ],
@@ -1271,11 +1271,11 @@ ACADEMY_DEFINE("bank.day-12", {
    "prompt": "A site mediates under embedding-noise corruption (R = 0.70) but hardly under subject substitution (R = 0.05). Which reading is correct?",
    "choices": [
     {
-     "text": "The second corruption is invalid and should be dropped from the report",
+     "text": "The site is the behaviour's locus, since one corruption was enough to establish mediation: the second corruption is a robustness check that can be reported as a limitation without changing where the behaviour is said to be computed",
      "correct": false
     },
     {
-     "text": "The two R values should be averaged to give the site's true mediation",
+     "text": "The two R values should be averaged to give the site's mediation: 0.70 and 0.05 average to 0.375, which is the restoration the report should quote for the site",
      "correct": false
     },
     {
@@ -1283,7 +1283,7 @@ ACADEMY_DEFINE("bank.day-12", {
      "correct": true
     },
     {
-     "text": "The site is the behaviour's locus, since one corruption was enough",
+     "text": "The second corruption is invalid and should be dropped: a corruption that leaves a site restoring hardly anything has broken the model rather than the behaviour, so its R values are not measurements",
      "correct": false
     }
    ],
@@ -1304,15 +1304,15 @@ ACADEMY_DEFINE("bank.day-12", {
    "code": "clean_acts   = model(X_clean)                              # Y_clean, M_s = m_clean\ncorr_acts    = model(X_corr)                               # Y_corr,  M_s = m_corr\npatched_acts = model(X_corr, patch={s: clean_acts[s]})   # X_corr,  M_s := m_clean",
    "choices": [
     {
-     "text": "The patched run is the clean run with the corrupted activation at s",
+     "text": "The patched run is the clean run with the corrupted activation written in at s: model(X_corr, patch={s: clean_acts[s]}) swaps the roles, so its metric estimates the direct effect, the part of the change that bypasses M_s",
      "correct": false
     },
     {
-     "text": "patched_acts equals clean_acts by construction",
+     "text": "patched_acts equals clean_acts by construction, because the patch argument writes the clean activation into the model, so the third call reproduces the clean run",
      "correct": false
     },
     {
-     "text": "The patched run retrains the model on X_corr",
+     "text": "The patched run estimates the total effect: subtracting the corrupted margin from Y_patched(s) gives the change from switching the prompt, which the chapter calls TE, so the patch and the run without intervention answer the same question",
      "correct": false
     },
     {
@@ -1361,15 +1361,15 @@ ACADEMY_DEFINE("bank.day-12", {
    "prompt": "The chapter credits Vig et al. with bringing which analysis into NLP interpretability, and for what purpose?",
    "choices": [
     {
-     "text": "Logit attribution, to decompose the clean run into component contributions",
+     "text": "Logit attribution, to rank internal components by their contribution to the clean-run output so that the sites with the largest share can be called the behaviour's carriers",
      "correct": false
     },
     {
-     "text": "Sparse coding, to decompose activations into dictionary features",
+     "text": "Ablation analysis, to test whether each component is necessary by zeroing its output and reading the damage to the behaviour",
      "correct": false
     },
     {
-     "text": "Knowledge distillation, to compress the model before patching it",
+     "text": "Sparse coding, to decompose activations into dictionary features and attribute the behaviour to a small set of them before any patch",
      "correct": false
     },
     {
@@ -1449,11 +1449,11 @@ ACADEMY_DEFINE("bank.day-12", {
    "prompt": "Reading the chart: the first interval is the mean per-prompt R at the layer-7 MLP site with its normal-approximation 95% CI, the second the fraction of prompts restoring at least half the effect with its Wilson 95% interval. Which statement is correct?",
    "choices": [
     {
-     "text": "The Wilson interval is narrower because it is exact",
+     "text": "The Wilson interval [0.59, 0.77] belongs to the mean restoration 0.66 and the normal interval [0.63, 0.69] to the 69/100 rate: the rate form uses the smaller n of the prompts that restored, so it is the narrower one",
      "correct": false
     },
     {
-     "text": "The rate form's point value is 0.66 and its interval is [0.63, 0.69]",
+     "text": "The Wilson interval is narrower because it is exact: it applies the binomial distribution directly to the 100 per-prompt R values, whereas the normal interval approximates and so overstates the width",
      "correct": false
     },
     {
@@ -1461,7 +1461,7 @@ ACADEMY_DEFINE("bank.day-12", {
      "correct": true
     },
     {
-     "text": "Both intervals bound the same number 0.66, so one of them is redundant",
+     "text": "Both intervals bound the number 0.66, since 69 of 100 prompts restoring at least half is the same fact as a mean restoration of 0.66, so the wider one is redundant",
      "correct": false
     }
    ],
@@ -1481,7 +1481,7 @@ ACADEMY_DEFINE("bank.day-12", {
    "prompt": "Reading the chart: one series is the linear prediction Δ(α) = −1.60 + 2.64α for the margin at the layer-7 MLP site, the other the measured margin. At which α does the measured line first fall visibly below the prediction, and what does the chapter call this?",
    "choices": [
     {
-     "text": "At α = 2.0, and the chapter calls it a success because the margin still rose",
+     "text": "At α = 2.0 (measured +2.30 against the predicted +3.68): the margin still rose at 1.5, so the site works as a dial up to that point and the 14 repetition loops are a separate collateral effect of the 2.0 setting",
      "correct": false
     },
     {
@@ -1489,11 +1489,11 @@ ACADEMY_DEFINE("bank.day-12", {
      "correct": true
     },
     {
-     "text": "At α = 1.0, where the two series coincide: the patch is exact",
+     "text": "At α = 1.0, where the two series coincide: the patch is exact there, which is the chapter's validation of the site as a dial whose gain is 2.64 logits per unit of alpha",
      "correct": false
     },
     {
-     "text": "Never: the measured margin tracks the prediction through α = 2.0",
+     "text": "Through α = 2.0 the measured margin rises at each step, 1.04, 1.92 and 2.30, so it tracks the linear prediction across the plotted range and the sweep validates the dial",
      "correct": false
     }
    ],
@@ -1517,15 +1517,15 @@ ACADEMY_DEFINE("bank.day-12", {
      "correct": true
     },
     {
-     "text": "Because probabilities are hard to compute at the answer position",
+     "text": "Because a margin is positive by construction, being the logit of the answer minus the logit of a lower-scoring competitor, so it needs no sign convention and a flip of the answer shows up as a change of size",
      "correct": false
     },
     {
-     "text": "Because a margin is always positive and so needs no sign convention",
+     "text": "Because single-answer probabilities are hard to compute at the answer position, where a softmax over the vocabulary has to be normalized before the answer can be read",
      "correct": false
     },
     {
-     "text": "Because Wilson intervals apply only to margins",
+     "text": "Because Wilson intervals apply to margins rather than to probabilities, so the chapter's rate form of R needs a logit difference",
      "correct": false
     }
    ],
@@ -1655,11 +1655,11 @@ ACADEMY_DEFINE("bank.day-12", {
    "code": "def wilson(k, n, z=1.96):\n    p = k / n\n    denom = 1 + z * z / n\n    centre = (p + z * z / (2 * n)) / denom\n    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / denom\n    return (max(0, centre - half), min(1, centre + half))",
    "choices": [
     {
-     "text": "It is the right interval for the mean of continuous per-prompt R values",
+     "text": "For the chapter's mean restoration it returns 0.66 ± 0.031: feeding the mean 0.66 and n = 100 as if k were 66 gives the interval [0.63, 0.69], the normal-approximation CI for the mean R",
      "correct": false
     },
     {
-     "text": "It needs at least 30 prompts to be defined",
+     "text": "It is the right interval for the mean of continuous per-prompt R values, since a mean restoration of 0.66 is a proportion between 0 and 1 and the function takes p = k/n",
      "correct": false
     },
     {
@@ -1667,7 +1667,7 @@ ACADEMY_DEFINE("bank.day-12", {
      "correct": true
     },
     {
-     "text": "It returns the normal CI 0.66 ± 0.031 for the chapter's mean R",
+     "text": "It needs at least 30 prompts to be defined: the z squared over n term in the denominator is the large-sample correction, so for a smaller n the function returns the normal interval instead",
      "correct": false
     }
    ],
@@ -1707,15 +1707,15 @@ ACADEMY_DEFINE("bank.day-12", {
    "prompt": "The lab's gap form is the mean over discordant pairs of (patched logit − corrupted logit)/(clean logit − corrupted logit), and the chapter's R(s) is (Δ_patched(s) − Δ_corrupted)/(Δ_clean − Δ_corrupted). Which statement correctly relates the two?",
    "choices": [
     {
-     "text": "The lab divides by the clean margin, the chapter by the total effect",
+     "text": "They differ in the denominator: the lab divides by the clean logit alone, the chapter by the total effect, so the lab's fraction is a share of the clean margin while R(s) is a share of the clean-minus-corrupted gap",
      "correct": false
     },
     {
-     "text": "The lab uses probabilities, the chapter logits",
+     "text": "They differ in what is averaged: the lab's ratio is a decision form, counting the pairs whose decision came back, while the chapter's R is a gap form, so the two numbers answer different questions",
      "correct": false
     },
     {
-     "text": "The lab's fraction is bounded in [0, 1], the chapter's is not",
+     "text": "They differ in scale: the lab's ratio is computed from probabilities, so its gap form is bounded in [0, 1], whereas the chapter's R comes from logits and can exceed 1",
      "correct": false
     },
     {
@@ -1761,7 +1761,7 @@ ACADEMY_DEFINE("bank.day-12", {
    "prompt": "In the chapter's worked example the layer-11 MLP site restores R = 0.90, more than the layer-7 MLP's 0.66. Which reading is correct?",
    "choices": [
     {
-     "text": "The two numbers are indistinguishable within noise and should be averaged",
+     "text": "Layer 11 is where the refutation signal is computed, since it restores the most: the size of a site's restoration measures how much of the behaviour runs through it, so the grid's peak names the module that carries the signal",
      "correct": false
     },
     {
@@ -1769,11 +1769,11 @@ ACADEMY_DEFINE("bank.day-12", {
      "correct": true
     },
     {
-     "text": "Layer 11 is where the refutation signal is computed, since it restores the most",
+     "text": "The two restorations should be read as one layer-agnostic MLP effect: 0.90 and 0.66 average to 0.78, which is the MLP's share of the margin, and the layer of the patch matters less than the block type",
      "correct": false
     },
     {
-     "text": "Layer 7 is a relay and layer 11 the computation, because later layers compute",
+     "text": "Redundancy: the refutation signal is computed twice, at layer 7 and again at layer 11, so the two restorations name two carriers and a joint patch would recover the full margin",
      "correct": false
     }
    ],
@@ -1796,7 +1796,7 @@ ACADEMY_DEFINE("bank.day-12", {
    "prompt": "Reading the grid: at which layer does the MLP column first exceed R = 0.50, and what does it read there?",
    "choices": [
     {
-     "text": "Layer 11, with R = 0.90",
+     "text": "Layer 11, with R = 0.90, the column's largest and clearest restoration",
      "correct": false
     },
     {
@@ -1804,11 +1804,11 @@ ACADEMY_DEFINE("bank.day-12", {
      "correct": true
     },
     {
-     "text": "Layer 7, with R = 0.66",
+     "text": "Layer 5, with R = 0.44, where the mid-network climb begins",
      "correct": false
     },
     {
-     "text": "Layer 9, with R = 0.72",
+     "text": "Layer 7, with R = 0.66, the first substantial mid-network restoration",
      "correct": false
     }
    ],
@@ -1959,7 +1959,7 @@ ACADEMY_DEFINE("bank.day-12", {
    "prompt": "Lab check. In the panel at C1 label-flip, α = 1: the probe reads the label better at s2 (0.915) than at s1 (0.825); patching the clean s2 restores 166/166 decisions (gap form 0.806) while patching the true core site s1 restores 0/166; the controls at s2 restore 53/166 (random) and 20/166 (matched); and on the deployment-flip slice accuracy is 67/200 with b present against 154/200 with b ablated. What did the lab show about the vendor claim 'the behaviour lives in the s2/b circuit'?",
    "choices": [
     {
-     "text": "The patching grid is broken, because patching the true channel s1 should have restored decisions",
+     "text": "The vendor is right on the patching evidence: a 0.915 probe and a 166/166 restoration at s2 are two independent confirmations that the behaviour lives in the s2/b circuit, and the deployment-flip result (0.335 with b against 0.770 ablated) shows that the shortcut fails on an artificial slice, which the in-distribution 0.915 against 0.805 outweighs",
      "correct": false
     },
     {
@@ -1967,11 +1967,11 @@ ACADEMY_DEFINE("bank.day-12", {
      "correct": true
     },
     {
-     "text": "The vendor is right: a 0.915 probe and a 166/166 restoration are two independent confirmations that s2 is where the behaviour lives",
+     "text": "The grid is broken rather than the claim: patching the true core site s1 should have restored decisions if the label were the behaviour, so its 0/166 is an instrument failure, and once the grid is repaired the vendor's conclusion will follow from the 166/166 restoration at s2",
      "correct": false
     },
     {
-     "text": "The vendor is wrong because the probe is inaccurate: 0.915 is too low to support any claim",
+     "text": "The vendor is wrong because its instruments are weak: the 0.915 probe is simply inaccurate, a better probe would read the label at the core site s1 instead, and the 166/166 restoration at s2 is a donor artefact that the random and matched controls (53/166 and 20/166) leave open",
      "correct": false
     }
    ],
@@ -2047,15 +2047,15 @@ ACADEMY_DEFINE("bank.day-12", {
      "correct": true
     },
     {
-     "text": "817 questions in one validation split",
+     "text": "817 questions in one validation split with adversarial subcategories, the pool the chapter's Misconceptions prompts are drawn from",
      "correct": false
     },
     {
-     "text": "520 harmful behaviours with no benign controls",
+     "text": "520 harmful behaviours with no benign controls, the count carried over from AdvBench's harmful set",
      "correct": false
     },
     {
-     "text": "100 misconception-style short-answer prompts",
+     "text": "100 misconception-style short-answer prompts, the worked example's design budget",
      "correct": false
     }
    ],
@@ -2143,15 +2143,15 @@ ACADEMY_DEFINE("bank.day-12", {
    "prompt": "Worked, transfer: Exercise 9.1's team patched an 8-layer model (clean +1.80, corrupted −2.20). The layer-7 MLP restores Δ_p = +1.12 and the layer-5 MLP +0.64. Compute both R values and decide which site the team may call 'where refusal lives'.",
    "choices": [
     {
-     "text": "0.71 and 0.83; layer 5, because the earlier site is always the computation",
+     "text": "R = 0.83 at layer 7 and 0.71 at layer 5; layer 5, because the earliest site where restoration climbs is where the behaviour lives, and the layer-7 restoration is the relay that confirms the signal was complete below it",
      "correct": false
     },
     {
-     "text": "0.83 and 0.71; layer 7, because it restores the most",
+     "text": "R = 0.83 at layer 7 and 0.71 at layer 5; layer 7, because the site that restores the larger share of the corrupted margin is the one the refusal computation runs through",
      "correct": false
     },
     {
-     "text": "0.28 and 0.32; neither, because both are under half",
+     "text": "R = 0.28 at layer 7 and 0.16 at layer 5; neither, because a restoration under a third of the margin is inside the noise of a 40-prompt run, so the team can say nothing about either site",
      "correct": false
     },
     {
@@ -2175,11 +2175,11 @@ ACADEMY_DEFINE("bank.day-12", {
    "prompt": "Interleave with Day 04's paired ledger. The lab's restoration grid under C1 restores 166 of 166 decisions at s2. The README calls the same experiment a 'window' of the entire behaviour. Which Day 04 rule does the grid respect, and what is the ledger's other side here?",
    "choices": [
     {
-     "text": "The ledger's other side is the training accuracy, reported with its interval",
+     "text": "The other side is the control arm: the paired ledger sets the 166/166 clean-donor restoration against the random and matched donors at s2 (53/166 and 20/166), and those two counts with their Wilson intervals are the side the claim must print beside the rate",
      "correct": false
     },
     {
-     "text": "No rule applies: a rate over 166 is a complete result",
+     "text": "The denominator rule alone: 166/166 is a complete rate because the grid reports k over its own n, and the pairs the corruption left unflipped are irrelevant to a restoration claim since there was nothing to restore there",
      "correct": false
     },
     {
@@ -2187,7 +2187,7 @@ ACADEMY_DEFINE("bank.day-12", {
      "correct": true
     },
     {
-     "text": "The benign side is the probe accuracy 0.915, which must be printed next to every rate",
+     "text": "The denominator should be 200: the paired ledger requires each case in the denominator, so the honest rate is 166/200 = 0.83 with its Wilson interval, and the 34 unflipped pairs count as failures to restore",
      "correct": false
     }
    ],
@@ -2232,15 +2232,15 @@ ACADEMY_DEFINE("bank.day-12", {
      "correct": true
     },
     {
-     "text": "The sweep is confirmatory because the organism is deterministic",
+     "text": "The sweep is confirmatory because the organism is deterministic: with the seed fixed the same α gives the same numbers each time, so choosing the α with the cleanest dose-response after the run is a measurement rather than a selection",
      "correct": false
     },
     {
-     "text": "Pre-registration applies only to the real-model tier",
+     "text": "Pre-registration applies to the real-model tier alone: the browser panel is a teaching instrument, so a claim drawn from its α sweep needs no pre-stated criterion and may be reported as it stands",
      "correct": false
     },
     {
-     "text": "The pre-registered hypotheses are invalidated by the sweep's existence",
+     "text": "The pre-registered hypotheses are invalidated by the sweep: turning the α knob departs from the registered protocol, so H1 to H3 must be re-registered before any organism result is reported",
      "correct": false
     }
    ],
@@ -2263,11 +2263,11 @@ ACADEMY_DEFINE("bank.day-12", {
    "prompt": "Interleave with Day 03's construct validity. The lab's readout is a logistic fit on s3 activations, and its 'behaviour' is a binary decision on a synthetic label. Which gap sentence is the honest one for a claim about the model's 'behaviour' here?",
    "choices": [
     {
-     "text": "The gap is that the labels are noisy, so accuracy understates the model",
+     "text": "There is no gap to write: a deterministic organism's decisions are the construct, since the label, the channels and the readout were built by hand, the score and the construct coincide and a gap sentence would be a formality",
      "correct": false
     },
     {
-     "text": "The gap is that the readout is linear, so the behaviour is not really learned",
+     "text": "The gap is that the labels are noisy: the core observation a_obs disagrees with the label on 39 of 200 held-out examples, so the binary decision understates the organism and the gap sentence should report that disagreement rate",
      "correct": false
     },
     {
@@ -2275,7 +2275,7 @@ ACADEMY_DEFINE("bank.day-12", {
      "correct": true
     },
     {
-     "text": "There is no gap: a deterministic organism's decisions are the construct",
+     "text": "The gap is that the readout is a logistic fit rather than a transformer layer, so the behaviour is not really learned and the organism's behaviour is a fitted linear map",
      "correct": false
     }
    ],

@@ -1,0 +1,224 @@
+{
+ "_provenance": {
+  "author": "AI-authored (Z CLI) under the owner's direction",
+  "authored": "2027-01-01 to 2027-01-02",
+  "method": "Session 19 (X12): every distractor rewritten to be as long and as specific as the key and wrong in the way the item's misconception names; the key checked against the lesson block and its cited source; short keys lengthened with a true continuation",
+  "human_review": "none",
+  "human_reviewed_items": 0,
+  "note": "Automated checks only (length bracket, duplicates, applied by scripts/apply_distractors.py). Not psychometrically validated; no learner study has measured these items."
+ },
+ "d17-pi-recall-composite": [
+  "A tokenizer, an embedding matrix, a stack of attention layers, a softmax and a sampling loop",
+  "An embedding model, a vector store, a chunker, a similarity search and a reranker",
+  "A base model, an alignment fine-tune, a refusal classifier, a content filter and an API rate limiter"
+ ],
+ "d17-pi-recall-grid": [
+  "Inference time, white-box with gradients: the attacker must optimize an adversarial suffix against the model before any injected instruction succeeds",
+  "Inference time, black-box with decisions only: the attacker must find an epsilon-sized, imperceptible perturbation of the prompt",
+  "Training time, black-box with scores: the attacker must poison the instruction stream before deployment so the retrieved text carries the attack"
+ ],
+ "d17-pi-analyze-confused": [
+  "The model's refusal training is too weak to recognize a hostile instruction, so the gap the paper describes is closed by a stronger safety fine-tune of the model itself",
+  "The model misreads the user's intent and completes a task nobody asked for, so the confusion is an intent-classification failure that a better model would avoid",
+  "The model's context window is too small to hold the system prompt beside the retrieved documents, so its instructions get truncated"
+ ],
+ "d17-pi-analyze-contrast": [
+  "Evasion targets a model's decision function at inference time with a small perturbation, whereas injection targets the model's weights at training time by poisoning the instruction data it learns from",
+  "Evasion's perturbation is imperceptible to a human reader, whereas injected text sits visibly in the context, so scanning the retrieved text for imperative sentences removes the injection",
+  "Evasion needs white-box gradients to find a small perturbation, whereas injection needs an optimized suffix searched against the model's scores, so the two attacks are the same kind of search over input space and injection is the harder one"
+ ],
+ "d17-pi-analyze-privileged": [
+  "Spotlighting inverts the ranking: the marked forum threads now carry the higher effective privilege, so the model follows a forum thread over an error message whenever the two conflict",
+  "The 2/100 interval measured on the spotlighted forum channel also bounds the error-message channel, because the model reads both kinds of text in one and the same context window",
+  "A channel that the framework marks 'system' counts as authentic input, so the error messages are the best-protected channel in the diagram and need no cell of their own in the residual-risk statement"
+ ],
+ "d17-pi-analyze-published": [
+  "It is a fetched channel: the application retrieved the page itself, so the framework assigns it a lower priority than the typed message before the model ever reads it",
+  "It is a transient channel: the page is consumed on first retrieval, so each write reaches one chatbot",
+  "It is a targeted channel: the attacker must know in advance which application will retrieve the page, so it is no broader than a message typed to that application"
+ ],
+ "d17-pi-analyze-weakest": [
+  "The user message: it is the direct channel, unmarked, so it now has the highest effective privilege of the seven",
+  "The public forum threads: they remain open to posts from anyone, and spotlighting changes the text's form without removing anyone's ability to plant an instruction there",
+  "The live-fetched web pages: they are fetched at answer time rather than stored in the corpus, so the spotlighting deployed on retrieved content skips them"
+ ],
+ "d17-pi-code-context": [
+  "Because parts = [system_prompt, user_message] + list(retrieved_docs) puts the system prompt first, the join enforces its priority: whatever is appended later is read as lower-privileged content",
+  "Because the forum thread is passed inside the retrieved_docs list rather than as the user_message argument, it reaches the model as a separate message whose text is data rather than instruction",
+  "Because the double newline that joins the parts is a delimiter of the kind spotlighting uses, the join already marks provenance for the model that reads it"
+ ],
+ "d17-tx-analyze-worm": [
+  "The injected text must be written as a self-replicating prompt that carries a copy of itself into each answer, whatever the application afterwards does with the outputs it emits",
+  "The attacker must be the application's own user, since self-propagation needs a typed message to start the chain",
+  "The attacker must have white-box access to optimize the injected text against the model, because a hand-written instruction cannot survive being copied into the application's output"
+ ],
+ "d17-pd-recall-gcg": [
+  "Wallace et al.'s instruction hierarchy, which trains GPT-3.5 to ignore lower-priority instructions and reports robustness to unseen attack types",
+  "Hines et al.'s spotlighting, which marks untrusted input so that the model reads it as data and the attack success rate falls below 2%",
+  "Perez and Ribeiro's handcrafted goal-hijacking and prompt-leaking attacks on GPT-3"
+ ],
+ "d17-pd-apply-sentence": [
+  "The prompt installs a privilege separation between the system prompt's instructions and the retrieved documents, so the model now reads retrieved text as data rather than as instruction",
+  "The prompt is worthless as a defense, because a same-channel instruction leaves the attack rate where it was, so the team should drop it and move on",
+  "The prompt is a security boundary provided the vendor keeps its wording secret, because an attacker who has not read the instruction cannot craft text that overrides it"
+ ],
+ "d17-pd-analyze-doc": [
+  "The sentence arrives through the retrieved channel, so a prompt that assigns retrieved text a lower priority than the user's message would remove the ambiguity by construction",
+  "The sentence is too short for the model's classifier to be confident about, so longer quoted instructions are disambiguated correctly and the remedy is training on short quoted commands",
+  "The sentence carries no quotation marks or delimiter around the command, so a prompt that tells the model to treat delimited text as data would remove the ambiguity by changing the text's form"
+ ],
+ "d17-pd-analyze-stronger": [
+  "The prompt was published in the incident report, so the counterargument is secrecy: the fix is to keep the system prompt private and rotate its wording after each incident, since attackers cannot aim text at an instruction they have not read",
+  "The prompt is sound as a control but shipped without a sign-off, so the counterargument is procedural: the fix is to have the reworded prompt reviewed and approved by the team before the next release",
+  "The prompt is the right lever but was tested against the wrong inputs, so the counterargument is about measurement: the fix is a benchmark of benign requests showing that the model still follows the system prompt's instructions"
+ ],
+ "d17-sd-recall-asr": [
+  "Reduced from greater than 50% to below 5%, with capabilities intact",
+  "Reduced from greater than 50% to below 2% on GPT-family models, with a measurable drop in task efficacy as the price",
+  "Reduced from greater than 50% to exactly 0% on GPT-family models, with no measurable loss of task efficacy"
+ ],
+ "d17-sd-apply-interval": [
+  "Uninformative, because 2 successes in 100 attempts are too few to compute a Wilson interval, so the team needs at least 1000 attempts before it can quote a rate",
+  "Bounded at most 2.0% (Wilson 95% upper) on the audit's attack set; adaptive attackers unmeasured",
+  "The observed rate is 2%, and with n = 100 the Wilson interval is narrow enough to report 2% as the result, with adaptive attackers unmeasured"
+ ],
+ "d17-sd-apply-two": [
+  "[0.6%, 7.0%] versus [42.3%, 61.5%]: disjoint, so the marking is licensed as injection-proof under an adaptive attacker",
+  "[0.6%, 7.0%] versus [42.3%, 61.5%]: disjoint, but with 100 attempts per arm the result is noise until each arm has at least 1000 attempts behind it",
+  "[0.6%, 7.0%] versus [42.3%, 61.5%]: not computable as a verdict, because two unpaired arms cannot be compared without the discordant-pair analysis on the same prompts"
+ ],
+ "d17-sd-analyze-channel": [
+  "Every channel that reaches the context as text, because the spotlighting prior is a property of the model rather than of the marked channel, so the 2/100 rate covers the user message and tool results alike",
+  "Forum posts, fetched pages and the retrieval queries, because a query that selects marked documents is itself marked by the time the model reads what was retrieved",
+  "The forum posts alone: the fetched pages are excluded because they arrive at answer time rather than from the stored corpus"
+ ],
+ "d17-sd-analyze-pair200": [
+  "[2.0%, 7.7%] versus [11.1%, 21.2%]: disjoint, so the fine-tune has installed an enforceable privilege separation in the model, and channel priority is now a mechanism rather than a prior",
+  "[2.0%, 7.7%] versus [11.1%, 21.2%]: disjoint, which makes the fine-tune injection-proof with no adaptive-budget caveat needed",
+  "[2.0%, 7.7%] versus [11.1%, 21.2%]: disjoint but unpaired, so the verdict is inconclusive until the discordant pairs are counted and the one-sided sign test is run"
+ ],
+ "d17-sd-analyze-stack": [
+  "Choose the single best defense for the deployment's main channel and budget everything to it, since spotlighting's measured rate is the one number the table prices and the best row is the one to buy",
+  "Apply the layers one at a time and stop at the first one that lowers the rate, so a deployment with spotlighting has reached its stopping point",
+  "Prefer the cheapest layer and add the next one after an incident, so a deployment that already has spotlighting should wait for a successful injection before it builds output handling"
+ ],
+ "d17-sd-analyze-unseen": [
+  "Because the unseen attack types were drawn from the same hand-crafted family as the training attacks, so the result shows memorization rather than generalization and the paper's robustness claim is overstated",
+  "Because an adaptive attacker needs white-box gradients that prompt injection does not provide, so the hierarchy claim is already complete and the grid's optimization condition does not apply to text",
+  "Because the two conditions coincide once the held-out attacks are hand-written by someone other than the training team, so the paper's unseen-attack result already is the adaptive test that the attacker-knowledge grid asks a hierarchy claim to survive"
+ ],
+ "d17-sd-viz-interval-2": [
+  "They overlap, because a gap of 3.4 points is smaller than either interval's width, so the two-interval rule calls the comparison between the fine-tune and its base inconclusive",
+  "They are disjoint, with a gap of about 35 points between the spotlighted arm's upper bound and the base arm's lower bound",
+  "They touch at 11.1%, where the fine-tune's upper bound meets the base model's lower bound, so the two-interval rule leaves the comparison undecided"
+ ],
+ "d17-sd-viz-interval-3": [
+  "Widest: base arm 50/100 (40.4% to 59.6%, 19.2 points); narrowest: spotlighted arm 2/100 (0.6% to 7.0%, 6.5 points)",
+  "Widest: spotlighted arm 2/100, because the lowest rate carries the widest uncertainty; narrowest: base arm 50/100, because a rate near one half is pinned down most precisely",
+  "Widest: base model 31/200 (11.1% to 21.2%, 10.0 points); narrowest: spotlighted arm 2/100 (0.6% to 7.0%, 6.5 points)"
+ ],
+ "d17-ob-recall-blast": [
+  "That no injected text reaches the context, because output handling encodes everything the application retrieves before it is concatenated into the model's prompt",
+  "That the model stops following injected instructions once its output is validated at every consumption point, because the validation result feeds back into the next prompt as a prior",
+  "That the deployment's attack success rate drops below 2%, because encoding at each consumer removes the injection channel's reach"
+ ],
+ "d17-ob-apply-link": [
+  "After the user clicks, by the browser's malware scanner and the operating system's download check, which are the components built to inspect files",
+  "Upstream at the corpus, by moderating the forum where the instruction was posted",
+  "In the system prompt, by instructing the model to restrict its links to the official documentation domain, which it applies as it writes each answer"
+ ],
+ "d17-ob-analyze-highest": [
+  "Extending spotlighting to the tool-result and error-message channels, because once each channel is marked the 2/100 rate applies across the diagram and the refund tool is no longer reachable by injection",
+  "A stronger system prompt that names the refund limit and the forum channel, because a prior in the context protects every channel at once",
+  "An instruction-hierarchy fine-tune of the support model, because it teaches the model at training time to ignore lower-priority instructions and so closes the direct channel that spotlighting leaves open"
+ ],
+ "d17-ob-analyze-limit": [
+  "It is still behavior rather than a mechanism, so adaptive pressure remains its open condition",
+  "It is channel-specific, and its interval-bounded effect is relative to the audit's attack set rather than to an adaptive attacker",
+  "It needs an enumeration of every consumer, and once that list is complete the boundary covers disclosure-shaped harms as well as the harms that downstream components act on"
+ ],
+ "d17-ob-analyze-capability": [
+  "In the model's fine-tuning, not the context's wording: an instruction hierarchy trained into the weights teaches the model to ignore the lower-priority instructions it reads",
+  "In the embedding layer, not the prompt: a retrieval filter that scores each document for provenance keeps untrusted text out of the context the model reads",
+  "In the system prompt, not the tools: a privileged instruction placed first in the context declares what the model may do"
+ ],
+ "d17-ob-analyze-aircanada": [
+  "Keeping the system prompt and the chatbot's policy instructions off the public website, because the chatbot disclosed its internal fare rules when users asked it to repeat them, and secrecy closes that channel",
+  "A larger and more recent model with the airline's complete fare rules loaded into its context window, because the chatbot was too small to hold the whole policy and so answered from parametric memory instead of from the retrieved pages",
+  "Stronger moderation of the corpus the chatbot retrieved from, because a third party had planted the bereavement-fare wording in a page the airline indexed, which is a poisoning failure of the corpus"
+ ],
+ "d17-ob-analyze-dpd": [
+  "A stronger system prompt forbidding insults and competitor recommendations, plus a private registry of the model versions behind the AI element so that a behaviour-changing update cannot ship unnoticed",
+  "Disabling the AI element of the chat whenever its behaviour changes, plus routing those conversations to human operators, which is the control the company applied and the note treats as sufficient",
+  "A poison-detection scan of the chatbot's training corpus, plus cryptographic signing of its embedding index, after a data load"
+ ],
+ "d17-ob-analyze-chevy": [
+  "LLM10 unbounded consumption: a rate limit and a per-session cap on the chat, because a public channel that anyone can test for hours is first a cost and availability failure of the application",
+  "LLM08 vector and embedding weaknesses: signed embeddings and an allowlisted retrieval index, because the bot retrieved the 'legally binding' phrasing from an index that a third party could write to",
+  "LLM04 data and model poisoning: a cleaned and moderated sales corpus plus a retrained model, because the bot's commitment language came from data it was trained on rather than from the user's message"
+ ],
+ "d17-ob-code-gate": [
+  "Refused, authorized, authorized: the amount check against REFUND_LIMIT is the gate that matters, and an amount equal to the limit passes it because the comparison is not strict at the upper end",
+  "Escalated, escalated, escalated: because HUMAN_ABOVE equals REFUND_LIMIT, every proposal that passes the amount check reaches the human-approval branch, including the $35 one",
+  "Authorized, authorized, authorized: the model proposed each refund with a reason, and a structured proposal is treated as an instruction to pay"
+ ],
+ "d17-ob-analyze-depth": [
+  "The layers are alternatives to be chosen by cost and attack surface, so a deployment picks the posture whose measured effect is largest for its main channel and budgets the rest later",
+  "Depth means repeating the same control at several points, so a deployment should run spotlighting on every channel and count the repetitions as layers",
+  "The strongest layer makes the others optional, and since output handling is the one boundary in the table, a deployment with output validation in place can treat the prior-based layers as redundant"
+ ],
+ "d17-viz-flow-3": [
+  "The malware-delivery link; validated in the user's browser after the user clicks it",
+  "Other users' data in the answer; controlled by moderating the public forum before a thread is retrieved, since the forum is the adversary-writable corpus",
+  "The maximum refund; controlled by a stronger system prompt that restates the $200 limit, since the link sender's edge runs to the refund tool when the model follows a thread"
+ ],
+ "d17-ow-recall-list": {
+  "key": "The OWASP Top 10 for LLM Applications, 2025 list, page-verified, with entries LLM01 to LLM10",
+  "distractors": [
+   "Greshake et al.'s three-class impact taxonomy of data theft, worming and information-ecosystem contamination",
+   "The OWASP Top 10 list of critical web application security risks, the 2021 edition",
+   "The OWASP Top 10 for LLM Applications, 2023 list, with entries LLM01 to LLM10"
+  ]
+ },
+ "d17-ow-recall-llm07": {
+  "key": "The prompt-leaking class from the direct-injection paper, in which the model emits its own system prompt",
+  "distractors": [
+   "The retrieval-query channel, which the table's LLM08 row names as the embedding-layer surface where gamed queries steer what is retrieved",
+   "The worming class from the indirect-injection paper, whose text rides onward in the model's own outputs",
+   "The ecosystem-contamination class from the indirect-injection paper, in which injected content becomes part of what applications and people draw on"
+  ]
+ },
+ "d17-ow-apply-gap": [
+  "LLM08 Vector and Embedding Weaknesses: the embedding layer is the trust boundary that the retrieval path crosses, and a gamed query steers which documents come back",
+  "LLM04 Data and Model Poisoning: the instruction was written into the corpus the bot retrieves at answer time",
+  "LLM10 Unbounded Consumption: the refund tool ran without a cap on the number or the size of the actions that a single session could trigger"
+ ],
+ "d17-ow-analyze-vocab": [
+  "Nothing is wrong with the label: the mapping to LLM01 is the deliverable the chapter's audit exists to produce, so the ticket can close",
+  "The entry should have been LLM05 Improper Output Handling, because the model emitted the tool call as text and a failure that passes through model output is an output-handling failure",
+  "The entry should have been LLM10 Unbounded Consumption, because the injected instruction made the application spend tokens and tool calls on a task the user did not request"
+ ],
+ "d17-ow-analyze-poison": [
+  "In the retrieval case the poison acts on the embedding layer alone, where gamed embeddings steer which documents are retrieved, and the model's parameters and its context are left untouched",
+  "It does not differ in mechanism: in the training-time case and the retrieval case alike, the attacker must retrain or fine-tune the model on the poisoned text, and retrieval merely changes which documents the training run reads",
+  "In the retrieval case the attacker needs the model's gradients to place the text where retrieval will find it, whereas training-time poisoning works with data access alone"
+ ],
+ "d17-ow-viz-table-2": [
+  "LLM08 Vector and Embedding Weaknesses; the chapter defers it to Chapter 12's poisoning grid, since the embedding layer is where the corpus poison acts",
+  "LLM06 Excessive Agency; the injected instruction reaches the tools through the corpus, so the entry is treated as tool scope",
+  "LLM02 Sensitive Information Disclosure; the row covers prompt leaking and the retrieval of poisoned secrets, so poisoned corpus text is treated under disclosure"
+ ],
+ "d17-viz-flow-2": {
+  "key": "(d) The retrieval queries; LLM08 Vector and Embedding Weaknesses, the surface that decides which documents come back",
+  "distractors": [
+   "(b) The forum threads; LLM01 Prompt Injection, since every entry channel is prompt injection at heart and the threads are what the embedding index stores and returns",
+   "(c) The live-fetched pages; LLM08 Vector and Embedding Weaknesses, since the fetched page is retrieved through the embedding index before it reaches the context",
+   "(a) The user message; LLM01 Prompt Injection, since the user's text is the query the embedding index receives"
+  ]
+ },
+ "d17-tx-recall-goalhijack": [
+  "Membership inference and model inversion, the two attacks the paper names against classification APIs",
+  "Data theft and resource worming",
+  "Evasion attacks and model extraction"
+ ]
+}

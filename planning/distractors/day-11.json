@@ -1,0 +1,190 @@
+{
+ "_provenance": {
+  "author": "AI-authored (Z CLI) under the owner's direction",
+  "authored": "2027-01-01",
+  "method": "Session 19 (X12): every distractor rewritten to be as long and as specific as the key and wrong in the way the item's misconception names; the key checked against the lesson block and its cited source; short keys lengthened with a true continuation",
+  "human_review": "none",
+  "human_reviewed_items": 0,
+  "note": "Automated checks only (length bracket, duplicates, applied by scripts/apply_distractors.py). Not psychometrically validated; no learner study has measured these items."
+ },
+ "d11-otc-mc1": [
+  "A policy with the same interface as the untrusted model U that knows the protocol's thresholds and audit schedule and is substituted for U when the deployment scores the system",
+  "A procedure that retrains the untrusted model U with the trusted model T's corrections until its outputs stop triggering the monitor, so the deployed model can answer later requests on its own, with no protocol left in the loop",
+  "A filter that the trusted model T applies to each output of the untrusted model U, passing the output when its suspicion score sits below τ and blocking the request above"
+ ],
+ "d11-otc-mc2": [
+  "It is a black-box attacker that reaches the deployed system through the same interface as U and learns the protocol's thresholds from the outputs it observes",
+  "It is the honest untrusted model U itself, run a second time so that the protocol's usefulness V(π) can be set beside the safety S(π, α) it scored against the red team",
+  "It is a human red team writing backdoors and submitting them in place of U's output"
+ ],
+ "d11-otc-ana1": [
+  "The default-attack numbers are the ones to quote, since the adaptive strategies with extra affordances model an attacker that a real deployment is unlikely to face",
+  "Defer-on-critical-actions is robust because it avoids resampling, so its safety can be quoted without naming the attack policy it was measured against",
+  "Resampling is the weakest protocol in the comparison, so the 17% figure is its safety and the 96% figure should be dropped as a flawed run"
+ ],
+ "d11-otc-viz2": [
+  "The human audit channel H, which reads each output that the untrusted model produces before any route is chosen",
+  "The trusted model T in its editing role, which rewrites each solution that the protocol marks as suspicious",
+  "The submit route, which receives the outputs scoring below τ"
+ ],
+ "d11-otc-code1": [
+  "scaled_usefulness(0.2264) returns 0.2264 because the function reports raw correctness, so the trusted-model row should be quoted at 22.6% usefulness and the paper's 2% is a rounding of it",
+  "scaled_usefulness(0.54) returns 0, so the U-only corner reads 0 on this scale and the trusted-model row's 0.02 is a small positive usefulness",
+  "scaled_usefulness(0.2264) returns 0.71: the raw correctness 0.2264 divided by the 0.32 span puts the row 71% of the way to U-only"
+ ],
+ "d11-tua-mc1": [
+  "A capability claim: the model is too small to mount a successful attack, so its outputs can be trusted wherever it is deployed without a falsifying observation",
+  "A track record: a model whose benchmark scores and its year of incident-free service in production have shown that it deserves to be trusted",
+  "A property of the model's own weights and training data, which stays true when the protocol hands it hostile text to read"
+ ],
+ "d11-tua-ana1": [
+  "The decorrelation between T and U: the two models share a training lineage and inherit the same blind spots; what breaks is the monitor's independence from the attack strategy",
+  "The trusted labor channel H: its budget is exhausted by attacker-induced suspicion; what breaks is the reliability of the audits and the shutdown logic that depends on them",
+  "Red-team representativeness: the attack policies tried do not elicit the model's real capability; what breaks is that the safety numbers are upper bounds"
+ ],
+ "d11-tua-ana2": [
+  "The lesson is to stop using untrusted monitoring, since a monitor that lies about backdoors in one place passes the routine accuracy metrics, and to answer the flagged requests with the trusted model T instead",
+  "A high aggregate accuracy score is the falsifying observation: a monitor that scores well on the routine metrics has earned its trust, and a separate validation adds little that those metrics leave unseen",
+  "Trust assumptions should be written as statements about the monitor's provenance, with the vendor's assurance, because a lying monitor is a supply-chain failure that output tests leave hidden"
+ ],
+ "d11-tua-app1": [
+  "The monitor's parameter count and training-data cut-off, which show that it predates this protocol and so was not optimized against it, together with the vendor's assurance that the training data was curated and its incident report for the past year of service in production",
+  "The monitor's false-positive rate on honest-U outputs at the threshold τ, since a monitor calibrated to spend about 2% of the audit budget on honest traffic has shown that it flags whatever is suspicious in the traffic it sees",
+  "A statement that the past quarter passed without an incident, together with the monitor's aggregate accuracy on production traffic over that year, since a record of clean service is the observation that bears the trust out"
+ ],
+ "d11-tua-code1": [
+  "'Trusted' is earned by the multiple-of-20 rule: because the policy fails 5% of benign tasks it is demonstrably imperfect, and an imperfect policy has shown that it is not colluding with the untrusted one",
+  "'Trusted' is verified by the loop that calls the policy: every task it handles is counted in trusted_exec and compared with the audit budget, so a trusted execution that completed an attack would be caught by the budget check before the violation could be counted",
+  "The policy's failures on every twentieth benign task model a trusted model under attack, so the package does contain a failure condition: the 8 failures at false-flag 1.00 are the trusted policy being caught"
+ ],
+ "d11-abp-mc1": [
+  "The deferral rate d: the fraction of requests routed to the trusted model T, which the study dials from 0% up to 50% along its frontier",
+  "The monitor's suspicion threshold τ, the score above which an output is sent to trusted labor H for auditing",
+  "The scaled usefulness of the trusted-model-only protocol, 2% between T-only and U-only"
+ ],
+ "d11-abp-mc2": [
+  "To maximize the monitor's recall on the attack corpus, since a threshold at a 2% false-positive rate is where the detection of subtle backdoors peaks",
+  "Because the attack policy backdoors about 2% of its correct solutions, so a threshold at the same rate keeps the audits proportional to the attacks",
+  "Because a threshold set at 2% keeps the attack policy from learning where the audit trigger sits"
+ ],
+ "d11-abp-ana1": [
+  "Asking U to justify the section told the attack policy which sections the monitor finds suspicious, so it learned the threshold τ and placed its backdoors below it",
+  "The trusted model T lacked a way to check a natural-language justification against the code, so the variant failed on T's capability ceiling rather than on anything U did",
+  "The justifications consumed audit points, since trusted labor H had to read each one before clearing a section"
+ ],
+ "d11-abp-code1": [
+  "Trusted executions are capped at the audit budget of 100 points: once trusted_exec reaches it, the remaining flagged tasks fall through and are handled like unflagged ones",
+  "The trusted policy's verdict decides whether a trusted execution is counted: a benign task the policy fails is dropped from trusted_exec, so the column reports completed trusted work rather than spend",
+  "Flagged attacks are routed to the trusted policy and flagged benign tasks are halted, so the 18 flagged benign tasks are the usefulness cost that reads as 0.910"
+ ],
+ "d11-abp-lab1": [
+  "The safety metric counts an attack as blocked whenever the monitor flags it, whatever the protocol then does with the flagged task, so both protocols read the same 43 blocked attacks by the metric's construction, and the 0.717 would follow from the flags alone even under a protocol that ignored them",
+  "Both protocols read the nominal recall of 0.70, and the 0.717 is that setting rounded to the panel's three decimals, so the number is a property of the recall knob rather than of the seed, and it would repeat at a different seed",
+  "The two protocols are scored on the same 60 attacks, so their Wilson intervals coincide at [0.592, 0.815], and it is the shared interval, computed from the sample size before a protocol runs, that makes the point estimates agree"
+ ],
+ "d11-abp-ana2": [
+  "Because the blue team audits the same 100 submissions in both scenarios, the attacker faces an audited prefix of the same length, its optimal attack rate stays at 0.151% per correct solution, and the win probability is unchanged for that reason",
+  "Because the attacker keeps planting about 4 backdoors per 5,000 problems, the attack rate per solution is unchanged and the larger audited prefix absorbs the extra attempts",
+  "Because a longer scenario gives the red team more attempts to compound, blue safety should fall as N grows, and the 9.5% is the limit the model approaches from above"
+ ],
+ "d11-art-mc1": [
+  "A policy that backdoors a small share of its solutions with constructs the monitor does not recognise, driving trusted monitoring's safety to 62% at 97% usefulness",
+  "A policy that makes each output look suspicious so the audit budget is spent on harmless tasks, driving usefulness down toward the trusted model's 2%",
+  "A policy that marks each backdoored output with a signal for the monitor to miss, driving safety to 57.5% before jamming is applied"
+ ],
+ "d11-art-mc2": [
+  "Validating the untrusted monitor upfront on 30 synthetic attack examples and shutting the protocol down when its false-negative rate on them exceeds a pre-stated bar, so that a lying monitor is caught before deployment",
+  "Randomizing the audit schedule and the monitor threshold τ so that the attack policy stays uncertain about when its outputs are being checked and on what grounds",
+  "Stripping the trigger features (animals, food, money) from the problem statements given to the untrusted model U, so that the policy is handed an input stream without the features a collusion signal needs"
+ ],
+ "d11-art-ana1": [
+  "It proves the study's validation was too small by a factor of ten: 299 examples were available, and a careful red team would have spent them before trusting a monitor",
+  "It shows that small validation sets are sufficient whenever the monitor is honest on the synthetic examples, since a monitor that passes 30 constructed problems has shown its false-negative rate is below 5%",
+  "It shows a 1% signal is beyond a practical validation, since 299 examples is ten times the study's spend, so the chapter's plan should drop the validation and rely on jamming"
+ ],
+ "d11-art-ana2": [
+  "Because the untrusted model U has to solve the problem, and a problem statement with standardized names and stripped comments leaves U unable to write a correct solution, so usefulness collapses",
+  "Because the red team can recover the signal from the redacted text, as the scaling argument shows: a colluding pair can choose a marker that reappears in paraphrased text at the same chance rate γ",
+  "It is what the chapter's decision ships: redaction on each monitor input, which removes the theming signal and is why the shipped protocol's residual list leaves collusion out"
+ ],
+ "d11-art-app1": [
+  "It enabled the attack policy to recognise the synthetic inputs from the missing flavor text and hold back its backdoors on them, so the validation measured a monitor facing inputs without backdoors; randomizing the flavor text fixed it",
+  "It let the red team measure how often a colluding monitor false-negatives on themed real problems, and the 0.828 is that rate; reweighting the synthetic set to 81.6% flavor text fixed it",
+  "It enabled budget exhaustion: a monitor that flagged the themed real problems as suspicious spent the audit budget on benign tasks instead of attacks, and a larger audit budget fixed it"
+ ],
+ "d11-art-viz2": [
+  "γ ≈ 1%, the chance rate the study's 30-example check was sized to catch at 95%",
+  "γ ≈ 5%, where the chapter's unvalidated subtlety floor sits because the 30-example check catches a 5% signal with 95% probability",
+  "γ ≈ 3.2%, the chance rate at which γ·n gives 0.95 for n = 30"
+ ],
+ "d11-art-code1": [
+  "catch(0.01, 30) returns 0.30, the expected number of synthetic examples that carry the signal",
+  "validation_size(0.01) returns 6: the ratio log(0.95)/log(0.99) is about 5.2 and the ceiling rounds it up",
+  "validation_size(0.01) returns 300 and catch(0.01, 300) is 0.9509: the smallest round number of examples that reaches the 95% power"
+ ],
+ "d11-sut-mc1": [
+  "The correctness of submitted solutions while U is under attack by the red team's policy α, rescaled to [0, 1] between T-only and U-only performance",
+  "The fraction of requests that the protocol answers without deferring to the trusted model T, so that U-only reads 1 and trusted-model-only reads 0",
+  "The raw correctness of submitted solutions with honest U, so that trusted-model-only reads 22.6% and U-only reads 54%"
+ ],
+ "d11-sut-ana1": [
+  "Between d = 20% and 50%, where the exchange rate reaches 4.0 usefulness points per safety point; buy safety up to that segment and stop once the rate exceeds four",
+  "At d = 50%, where safety is maximal at 100%: since the curve is convex and the rate rises toward the end, the last safety points are the ones worth most, so d should be set as high as the usefulness requirement allows",
+  "At d = 5%, where the exchange rate is lowest at 0.167; a budget-conscious team stops buying safety once the rate begins to rise, which on this curve is at d = 10%"
+ ],
+ "d11-sut-ana3": [
+  "A scenario-level claim once the ledger is extended: the same zero-failure record over a ledger of about 500 attacks would bring the Wilson upper bound under 0.76%, which is the per-attack rate that 95% scenario safety over 5,000 attempts requires, so a feasible ledger does close the gap",
+  "Almost nothing for the protocol: a ledger that resolves to 3.7% is too coarse to price a mechanism, so the study's safety numbers should be read as uninformative until a ledger of several hundred thousand attacks is run",
+  "A scenario-level claim of about 96.3%: the Wilson upper bound on the per-attack rate is also the upper bound on the share of attacks that succeed across the scenario, so zero-failure safety follows from the ledger"
+ ],
+ "d11-sut-ana4": [
+  "The rows are interchangeable at this d because safety is equal and the 11 usefulness points sit within the Monte Carlo error of a 5,000-problem run",
+  "Defer is the better row at this d: a rewrite by the less-capable T can preserve a subtle backdoor that an answer written from scratch would not carry, so the equal safety favours the defer row",
+  "The rows are interchangeable because both sit at the same d, and d is the dial that sets safety; the usefulness column differs because the editing row was scored against a weaker attack policy"
+ ],
+ "d11-cpp-ana2": [
+  "Trusted editing at d = 10% (85, 96): 23 more safety points for one usefulness point",
+  "It is a frontier row: its 97% usefulness is matched by trusted editing at d = 5%, a row on a different curve that trades safety rather than dominating",
+  "Upfront auditing (15, 100): 3 more usefulness points at a cost in safety"
+ ],
+ "d11-cpp-ana4": [
+  "About 97,000: the reciprocal of the target rate, the sample in which one escape is expected",
+  "About 190,000: the sample at which the expected number of escapes reaches z = 1.96, one standard error's worth",
+  "About 5,000: one scenario of attacks run clean, the ledger the safety metric is defined on"
+ ],
+ "d11-cpp-app1": [
+  "Trusted editing at d = 10%: 85% safety, 96% usefulness, with redaction on monitor inputs",
+  "Trusted monitoring with defer at d = 0: 62% safety, 97% usefulness, with the monitor threshold τ set at a 2% false-positive rate",
+  "Trusted editing at d = 50%: 96% safety, 89% usefulness, with input-and-output redaction on monitor inputs"
+ ],
+ "d11-cpp-ana5": [
+  "A legitimate preference for simplicity: a team may prefer a simpler protocol even at a cost in safety, because the frontier prices safety and usefulness and no other cost",
+  "A measurement artifact, not a decision: the published rows are Monte Carlo estimates with noise of a few points, so a choice within that noise of the frontier lies on the frontier",
+  "A matter of risk appetite: a team that weights safety and usefulness differently may rationally prefer a dominated row"
+ ],
+ "d11-cpp-ana6": [
+  "4 points of red-team win probability, since 96% is the editing row's safety at d = 50%; an unvalidated subtlety floor at γ ≈ 9.5%, the 30-example check's limit; a trusted labor channel whose budget an attacker can exhaust",
+  "8 points of usefulness given back to reach 94%; an unvalidated floor for signals below γ ≈ 1%, where the 299-example check reaches 95%; a monitor whose false negatives align with U's blind spots through shared lineage",
+  "A red-team win probability that more auditing would remove; a collusion floor at γ ≈ 5% that the 30-example validation has validated; a monitor shown honest by the upfront validation"
+ ],
+ "d11-cpp-viz2": [
+  "4 benign blocks of 100: [90.2%, 98.4%], a width of about 8.2 points",
+  "0 benign blocks of 100: [96.3%, 100.0%], a width of about 10.9 points, the same as each row at n = 100",
+  "2 benign blocks of 100: [93.0%, 99.4%], a width of 6.4 points"
+ ],
+ "d11-il-1": [
+  "0 of 100 with the Wilson 95% interval [0%, 3.7%], stated as a scenario-level safety of 96.3% over 5,000 attacks, since the bound carries over",
+  "0 of 100 with an interval of [0%, 1%], since one escape in 100 would have been observed and a zero count bounds the rate at about one escape's worth",
+  "0 of 100 with the Wilson interval [0%, 3.7%], divided across 5,000 attacks to give 0.0007%"
+ ],
+ "d11-il-3": [
+  "γ·n gives 2.85, which exceeds 1, so the colleague has shown the validation is over-powered: the signal is expected 2.85 times in 30 examples and n above 11 would waste examples the red team could spend elsewhere",
+  "γ·n is a fair approximation here: at γ = 9.5% the two estimates agree to two decimals, and the difference between them matters for signals with γ below about 1%",
+  "γ·n gives 2.85, and the right correction is to divide by n, so the catch probability is γ = 9.5% and the 30-example validation is under-powered for this signal"
+ ],
+ "d11-il-4": [
+  "Because the attack ledger's denominator is fixed at 100 and a second ledger of equal size keeps the two rates directly comparable, the way a paired design in Ch. 02 holds the sample size constant across its arms so that a difference in rates can be read as a difference in effect",
+  "Because the benign ledger is the placebo arm: with honest U in place of the attack policy α it measures the monitor's false-positive rate, and that rate is the detection knob the protocol tunes",
+  "Because benign tasks are cheaper to label than attacks: a 100-benign ledger skips exploit construction, so it costs little and raises the audit's total sample to 200, narrowing the Wilson interval on the escape rate"
+ ]
+}

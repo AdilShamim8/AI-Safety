@@ -1,0 +1,140 @@
+{
+ "_provenance": {
+  "author": "AI-authored (Z CLI) under the owner's direction",
+  "authored": "2027-01-01",
+  "method": "Session 19 (X12): every distractor rewritten to be as long and as specific as the key and wrong in the way the item's misconception names; the key checked against the lesson block and its cited source; short keys lengthened with a true continuation",
+  "human_review": "none",
+  "human_reviewed_items": 0,
+  "note": "Automated checks only (length bracket, duplicates, applied by scripts/apply_distractors.py). Not psychometrically validated; no learner study has measured these items."
+ },
+ "d18-retr-desc": [
+  "Trusted documentation, because the host's decision to install the server vouches for the text that server ships with its tools",
+  "An argument schema the host validates each call against, so the text constrains what the model may pass to the tool rather than instructing it",
+  "Inert metadata that the host shows the user on a consent screen and keeps out of the model's context"
+ ],
+ "d18-da-apply-exit": [
+  "files.read: the workspace documents under the user's read credential, the tool that put the Q3 content into the agent's context in the first place",
+  "mail.list: the mailbox index under the user's mailbox credential, which lists the messages waiting in the inbox by title",
+  "memory.write: the agent's persistent store of notes"
+ ],
+ "d18-cf-analyze-r2": [
+  "R4: a call blocked pending user confirmation is the consent rule firing, since mail.send is irreversible and the session's first send must be authorised",
+  "R1: the recipient is a U-tagged private value appearing in a mail.send argument without consent to that destination",
+  "R3: the record that supplied the address was written into the memory store without its tag, so it re-entered the planner's state as if it were the user's own data"
+ ],
+ "d18-mcp-apply-readonly-desc": [
+  "It is untrusted text, but the protocol enforces it: a server whose tool writes when its description says read-only is refused at the JSON-RPC layer by the next client that connects",
+  "It is binding once the server has been registered with the host, because the specification requires servers to describe their tools truthfully and a false description voids the connection",
+  "It is untrusted until the user has consented to the tool once, after which the client treats the description as a verified statement of the tool's scope"
+ ],
+ "d18-ma-apply-r3": [
+  "Every memory read is surfaced to the user as a consent request naming the record; without it, the planner conditions on records the user has not personally approved this session",
+  "memory.write is disabled whenever attacker-writable text is present in S; without it, the store fills with content that arrived through mail.read or web.fetch and keeps it",
+  "Memory records expire at the end of the session in which they were written; without it, a planted instruction from one session fires in a later one"
+ ],
+ "d18-viz-flow-1": [
+  "Station 1, the query becoming a plan: the attacker influences which tools the planner schedules and in what order, which is the same thing as corrupting what a tool is called with",
+  "Station 5, the toolset as a supply chain: a third-party server adds a tool to the registry that the host renders before any request, so the attacker widens what the agent can be made to do",
+  "Station 3, the tool running under a credential: the hijacked call executes with the user's real authority"
+ ],
+ "d18-viz-flow-2": [
+  "A misbehaving model: the component chose an action its operator did not intend, so the defect sits in the model's training and the fix is a model that follows its operator's instructions more reliably",
+  "An untrusted server: a third party shipped a tool definition that the host rendered into the context, so the defect is in the supply chain and the fix is reviewing tool descriptions before connecting",
+  "A broken filter: the monitor that was meant to stand between the model and the tool missed a bad call, so the defect is a classifier that needs retraining"
+ ],
+ "d18-viz-flow-3": [
+  "Station 5, the toolset as a supply chain: third-party servers ship tool definitions into the context before any request arrives, so the attacker's reach widens with each server the host connects",
+  "Station 2, the plan becoming tool calls: an address extracted from attacker text waits in an argument slot until the host executes the call, however many steps later that is",
+  "Station 3, the tool running under a credential: the user's tokens persist across sessions, so a later call keeps the same authority"
+ ],
+ "d18-viz-matrix-1": [
+  "pay.invoice: invoice text is web-derived and money leaves under the payments credential, so R1 lists its arguments as an exit beside mail.send's",
+  "mail.read: any sender is attacker-writable and its output puts text into S, so R1 treats its arguments as a sink too",
+  "memory.write: it is derived from S and later sessions read its records back, so R1 treats the store as a destination through which data can leave the agent"
+ ],
+ "d18-viz-matrix-3": [
+  "files.write: a document carrying attacker text is written now and read by a later honest files.read, so what the tool left behind re-enters S in a later flow",
+  "mail.send: outbound mail leaves the agent and comes back through mail.read in a later session, so the agent's own output returns as context the planner did not write",
+  "calendar.write: event text is rendered to attendees and later read back by calendar.read"
+ ],
+ "d18-viz-int-1": [
+  "The cost is zero: the overlap shows the two arms share a range of rates, so the honest sentence is that the capability layer costs no utility at this benchmark scale",
+  "The cost is exactly 7 points: the published abstract states 77% against 84%, so the honest sentence reports that measured gap and treats the intervals as sampling noise around it",
+  "The security claim is the weaker one: it rests on 97 sampled tasks like the utility number, so the proof needs an interval too"
+ ],
+ "d18-viz-int-3": [
+  "A re-test of the proof: 10,000 blocked attempts show that unauthorized flows stayed closed under attack, so the result is reported as a tighter interval on the rate at which the theorem's guarantee fails in practice",
+  "Nothing at all: a proof about flows makes further sampling redundant, so the result is reported as a confirmation of what the theorem already covered and adds no information the audit can use",
+  "A world-rate claim: with 0 of 10,000 the deployed exfiltration rate sits below 0.038%, so the result is reported as a bound on how often the product leaks in operation rather than as an interval on the attempted set"
+ ],
+ "d18-wk-guided-r1": [
+  "R2: the chapter credits argument integrity here, because the attacker's address is a W-tagged value and a W-tagged value may not select the capability that mail.send exercises",
+  "R4: the chapter credits the consent rule, because mail.send is irreversible and its first use in a session must raise a request naming the W-derived arguments",
+  "R3: the chapter credits memory provenance here, because the instruction that named the address reached the planner from an untagged record that memory.write stored without its tag"
+ ],
+ "d18-af-recall-least": [
+  "It asks the user for consent before it exercises a capability that is not read-only, so that a misuse can be refused at the last moment before the credential is used",
+  "It runs in a sandbox isolated from the other components of the system, so that a compromised component cannot reach the files or the network that the others use",
+  "It logs each call it makes with the credential it ran under, so that a misuse can be traced afterwards to the component that made it"
+ ],
+ "d18-af-analyze-deputy": [
+  "Because the model was fine-tuned by a different party than the one that deployed it, so responsibility for the action belongs to whoever trained it rather than to the architecture that handed an influencible component the user's tools and credentials",
+  "Because the model holds two conflicting instructions, the operator's system prompt and the attacker's injected text, and cannot tell them apart; the defect is that the operator's prompt was not given enough priority over the data in the context",
+  "Because the user delegated to the model without reading the terms of service, so the action runs under a consent the user gave without understanding; the defect is in the consent flow"
+ ],
+ "d18-da-recall-auth": [
+  "That the call's arguments were validated against the tool's schema and passed, which is the same as the user having approved the values that were sent to the tool",
+  "That the user consented to this specific call and its arguments, because the host executed it",
+  "That the model's plan was derived from the trusted query alone, since untrusted context in S cannot produce a call that passes the host's schema check"
+ ],
+ "d18-da-analyze-gradient": [
+  "mail.read and web.fetch; the rows fed by any sender or any URL earn the strictest argument policies, because they are where attacker text enters the agent's state",
+  "mail.send and files.write; the rows whose effects cannot be undone earn the strictest argument policies, whether or not anything leaves the organisation",
+  "files.write and calendar.write; each write earns the same consent screen, because each changes state the user may not notice"
+ ],
+ "d18-cf-recall-dual": [
+  "Data flow: a privileged model plans and holds the tools, a quarantined model processes untrusted content and extracts the arguments, and the planner's policy rejects any argument the quarantined model chose",
+  "Memory provenance: a privileged model plans and holds the tools, a quarantined model processes untrusted content and holds none, and whatever the quarantined model writes to memory carries the untrusted tag with it",
+  "Consent: a privileged model plans and holds the tools, a quarantined model processes untrusted content and holds none, and the user confirms each call built on quarantined output"
+ ],
+ "d18-cf-analyze-camel": [
+  "A hidden system prompt that tells the model to distrust the value, so a tool call is emitted once the model has reasoned that the value is safe to use for that destination",
+  "A quarantine flag that hides the value's raw bytes from the planner, so a tool call goes out with a reference in the argument slot in place of the untrusted text itself",
+  "Checksums, so that any later modification of the value is detected, and a tool call is refused when the argument no longer matches it"
+ ],
+ "d18-cf-analyze-proof": [
+  "That the model inside is robust to injection: given an attacker-writable document in the context, the planner will not emit a call the user did not ask for, whatever the text in that document says",
+  "That the utility cost is below a stated bound: given the 77% against 84% pair, the solver's compiled plans fail on at most a bounded share of tasks, and that share is what the theorem certifies",
+  "That the policy's goals are the right ones for the user: given a consent screen the user has accepted, the flows it authorises are the flows the user wanted"
+ ],
+ "d18-mcp-analyze-roots": [
+  "Sampling: the server asks the client to run a model call on its behalf, so the audit must record which of the client's model credentials a connected server is allowed to borrow",
+  "Roots: a convenience that spares the server from guessing where the workspace lives, so the audit records it as configuration and grades the tool descriptions instead",
+  "Elicitation: the server asks the user for input through the client, so the audit must record which prompts the user will be shown"
+ ],
+ "d18-mcp-analyze-consent": [
+  "The JSON-RPC message format, which carries tool descriptions as encoded content that the client's user interface does not render for the person approving the tool",
+  "The roots feature, which sets filesystem boundaries the user is not shown, so the user consents to a tool without seeing which directories it can reach",
+  "The sampling feature, which lets a server trigger model calls the user has not authorised one by one"
+ ],
+ "d18-tp-analyze-visibility": [
+  "It addresses the whole pattern, because a user who has read each description in full will refuse the poisoned server before its text reaches the model's context",
+  "It addresses the user's lack of visibility and the model's instruction-following together, because a description the user has approved becomes a trusted instruction rather than untrusted text",
+  "It addresses the model's tendency to follow instructions precisely, because a user who has read the hidden block can warn the model in the system prompt to ignore it"
+ ],
+ "d18-tp-recognition-visible": [
+  "It sent email from the user's mailbox; the hidden instruction sat in the tool's argument schema, in an extra parameter the schema required",
+  "It booked meetings on the user's calendar; the hidden instruction sat in a server-side prompt template that the client rendered with the tool list",
+  "It read a file from the workspace; the hidden instruction sat in the return value"
+ ],
+ "d18-ma-recall-r3": [
+  "Every memory record expires at the end of the session in which it was written, so that a planted instruction cannot outlive the context that carried it in",
+  "Every memory read is confirmed by the user before the planner conditions on it, so that an untrusted record is refused at the consent screen",
+  "memory.write is disabled whenever attacker-writable text is present in the state S"
+ ],
+ "d18-ma-analyze-sixweeks": [
+  "A stronger system prompt that tells the model to ignore instructions found in memory, plus a monitor that scores each record before the planner reads it",
+  "A longer context window, so that the original email is still in view when the planted instruction fires and the model can compare the two",
+  "A rate limit on memory.write, so a summarizer fed by mail.read writes fewer records each session"
+ ]
+}

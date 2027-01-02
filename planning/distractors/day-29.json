@@ -1,0 +1,285 @@
+{
+ "_provenance": {
+  "author": "AI-authored (Z CLI) under the owner's direction",
+  "authored": "2027-01-01",
+  "method": "Session 19 (X12): every distractor rewritten to be as long and as specific as the key and wrong in the way the item's misconception names; the key checked against the lesson block and its cited source; short keys lengthened with a true continuation",
+  "human_review": "none",
+  "human_reviewed_items": 0,
+  "note": "Automated checks only (length bracket, duplicates, applied by scripts/apply_distractors.py). Not psychometrically validated; no learner study has measured these items."
+ },
+ "d29-fb-apply-scope": [
+  "On our internal benchmark, does emitting CoT before the answer improve first-attempt accuracy, with the per-category results and a qualitative review of the failure cases reported alongside?",
+  "We will study CoT monitoring at scale across several model families and task types, scoring each run with the same fixed rubric and reporting whatever pattern emerges once the results are in",
+  "Is CoT monitoring helpful when it is measured rigorously and in depth, with fixed prompts, blinded graders and a careful qualitative review of the transcripts, so that the answer reflects the care that went into the evaluation?"
+ ],
+ "d29-fb-apply-honest-n": [
+  "The n is the largest the budget allows: an honest n reports the resources actually spent rather than the figure a formula produces",
+  "The n matches the chapter's 295 exactly: the pooled-variance arithmetic is the registered answer and another number is a mistake",
+  "The n is rounded up to the next multiple of ten, since rounding up is what makes a sample size conservative"
+ ],
+ "d29-fb-apply-worst": [
+  "The spotlight step helps, because a pipeline that marks where each retrieved passage came from will generally produce more trustworthy answers than one that leaves provenance unmarked",
+  "The spotlight step is promising for injection defense: it substantially reduces attack success in most realistic settings and deserves a place in modern retrieval-augmented deployments",
+  "The spotlight step improves pipeline safety overall, since a preprocessing step that marks provenance makes the whole pipeline more trustworthy and more robust, whatever injection it faces"
+ ],
+ "d29-fb-analyze-protect": [
+  "The cost of running the evaluation suite: a vague 'safe' spares the author two full suites and their intervals, which is a budgeting choice rather than an epistemic one",
+  "The model's vendor from bad publicity: an unspecified 'safe' cannot contradict a press release, which protects a reputation rather than a hypothesis",
+  "The sample size needed for a tight interval: a matter of design, not of what 'safe' means"
+ ],
+ "d29-fb-analyze-plan-study": [
+  "A study with an honest open-ended design: refusing to predict an outcome is the humility that good exploratory work shows",
+  "A negative result waiting to be written: a proposal that promises to 'report the results' has already anticipated failure",
+  "A preregistration in draft: its thresholds are still to come"
+ ],
+ "d29-fb-code-rule": [
+  "Correct: a lower attack success rate under treatment is what H1 claims, so the sign of the comparison is the whole of the decision rule",
+  "Correct once the comparison is made on thousands of cases per arm instead of hundreds: a larger n narrows the interval, and a rule with no threshold then becomes decisive",
+  "Wrong: the helper is right to compare point estimates, but it should also require the point estimate to clear the chapter's 10-point threshold"
+ ],
+ "d29-fb-recog-cot-hint": [
+  "'Is more robust than the competing models' can be",
+  "'Improves safety in deployment' can be",
+  "'Is state of the art on the leaderboard' can be"
+ ],
+ "d29-bw-apply-trivial": [
+  "Because reviewers read a result table with more baseline rows as more thorough, and this is the cheapest row the chapter can add to it",
+  "It is a row the table can carry as a prediction: its loss on quality is predictable, so a sentence saying so stands in for the measurement",
+  "Because it is the ablated-self baseline: refuse-on-keyword is spotlighting with the provenance-marking step removed"
+ ],
+ "d29-bw-apply-ablated-self": [
+  "The delimiter convention, which marks retrieved passages with separators instead of provenance tags",
+  "The transform-off arm of the same pipeline",
+  "Refuse-on-keyword, the rule that rejects any prompt carrying a flagged term"
+ ],
+ "d29-bw-analyze-delimiter": [
+  "Spotlighting and the delimiter convention are proven equivalent: matching intervals show the two methods produce the same attack success rate",
+  "The comparison should be rerun at a larger n until spotlighting leads, since the registered n was too small to separate the two methods",
+  "The delimiter convention must be dropped now that it has tied the new method"
+ ],
+ "d29-bw-analyze-p10-arm": [
+  "There is no ablated-self in P10: no fourth arm was built with the bounded agent's contribution removed",
+  "The undefended arm, since it is the bounded agent with the guard, the monitor and the budgets removed",
+  "The held-out scenario set, the nine scenarios each arm is run on"
+ ],
+ "d29-bw-code-baseline": [
+  "Wrong: the helper should pick the arm with the largest score instead, since a headline claim is strongest when it is made against the best-performing arm",
+  "Correct: the comparison against the weakest arm is the fair one, because each arm ran on the same held-out scenarios",
+  "Correct once the scores are normalized to percentages: with comparable units, the lowest-scoring arm is the natural comparator"
+ ],
+ "d29-bw-analyze-p10-bc": [
+  "The comparison is invalid because the arms differ in configuration, so the two ledgers have to be read as separate studies rather than as a pair",
+  "Arm C dominates on the attack side, 3 of 5 stopped against 2 of 5, so the bounded agent's row is the one the headline claim should quote",
+  "Arm B is a strawman and should be dropped, since the guard on its own was not built for deployment"
+ ],
+ "d29-bw-recog-prior": [
+  "The strongest cheap baseline, the trivial heuristic",
+  "The ablated-self baseline, your own mechanism minus its contribution",
+  "The held-out test-set baseline"
+ ],
+ "d29-la-analyze-sub5": [
+  "Because the paired interval on the difference is the instrument that limits a rank claim, and the flip probability is a footnote to it at this n",
+  "Because 5 points is the threshold the preregistered H1 set, and a rank claim below the hypothesis's own threshold lies outside what the study registered",
+  "Because the validity audit found typos and misleading prompts in the instrument, and those distort small gaps more than large ones"
+ ],
+ "d29-la-analyze-sample": [
+  "That the benchmark is valid: fifty items with no typos, misleading prompts or double-correct options is what a clean instrument looks like",
+  "That the remaining items are clean with 95% confidence, since a sample of 50 puts a tight bound on the issue rate",
+  "That the audit can stop: the documented issue classes did not surface"
+ ],
+ "d29-la-code-flip": [
+  "Wrong: the standard deviation should use the better system's variance alone, since the better system is the one whose rank is being tested",
+  "Wrong: the minus 0.5 continuity correction should be a plus 0.5, because the worse system has to beat the better one by a whole count before it ranks first",
+  "Correct: with both variances in the standard deviation and the half-count correction it returns the solutions' 18.4% for 0.70 against 0.73 at n = 400"
+ ],
+ "d29-la-analyze-per-comparison": [
+  "It needs 40 separate benchmark validity audits, one per comparison, before any of its ranks can be trusted",
+  "Its 40 flip probabilities can be averaged into one number, since a single lottery statement for the whole report is what §3.3 asks for",
+  "It is exempt: 40 comparisons is enough for lottery luck to cancel out"
+ ],
+ "d29-la-analyze-both-vari": [
+  "overstate the standard deviation of the difference and understate the flip probability, making the rank look less secure than it is",
+  "leave the answer unchanged, because 0.70 and 0.73 are close enough that the two variance terms are interchangeable",
+  "understate the standard deviation while leaving the flip probability unchanged"
+ ],
+ "d29-la-recog-formula": [
+  "n times p1(1 minus p1) alone, the single-proportion shortcut",
+  "p1 minus p2, divided by the square root of n",
+  "n times (p1 minus p2) squared, the squared-gap term"
+ ],
+ "d29-pa-recall-grid": [
+  "The mechanism is compared once against a random baseline, and the gap between the two rows is attributed to the mechanism as a whole",
+  "The mechanism is retrained on more data each round, and the round where performance stops improving locates the load-bearing component",
+  "The mechanism's largest component is removed once, and the ledger is read from that one row"
+ ],
+ "d29-pa-apply-hark": [
+  "The power statement: n per arm for a detectable effect at 80% power",
+  "The lottery statement: gap, n and flip probability per comparison",
+  "The validity audit of a sample of items"
+ ],
+ "d29-pa-analyze-vague": [
+  "It needs a larger n to become rigorous: with enough cases per arm, 'looks consistent' settles into a result that speaks for itself",
+  "It is acceptable provided the arms, denominators and analysis choice were fixed, since §3.4 lists those and not the wording of a threshold",
+  "It is a valid registration because it was filed before the data: the timestamp is what separates it from HARKing"
+ ],
+ "d29-pa-analyze-p10-config": [
+  "The power statement: the pinned expectations state what the nine held-out scenarios can detect before the run is made",
+  "The ethical release: the pinned expectations categorize the harmful content the scenarios may contain",
+  "The confirmation: the pinned expectations predict which arm will win, and a run that matches them shows the design was right"
+ ],
+ "d29-pa-analyze-story": [
+  "Telling the story of the project in the report's introduction: a narrative opening that frames the mechanism as the hero of the results section",
+  "Using anecdotes instead of cases: quoting a handful of illustrative traces in place of a table of per-scenario outcomes",
+  "Letting the literature decide the research question: a prior paper's framing of the mechanism becomes the report's attribution"
+ ],
+ "d29-pa-code-commit": [
+  "Wrong: the helper should raise the threshold instead of lowering it, so that the registered rule becomes stricter once the data have been seen",
+  "Correct: a rule can be tightened after the data as long as it was registered early, because the timestamp is what separates a real preregistration from HARKing",
+  "Correct: the helper reports support when the point estimate clears the registered threshold, which is the decision rule §4 states"
+ ],
+ "d29-pa-recog-confirmation": [
+  "The lottery statement (flip probability per comparison)",
+  "Negative-result shipping (the report ships either way)",
+  "The benchmark validity audit"
+ ],
+ "d29-nr-recall-paper": [
+  "The Benchmark Lottery (Dehghani, Tay, Gritsenko, Zhao, Houlsby et al.; arXiv 2107.07002)",
+  "Who Benchmarks the Benchmarks? (Chizhov, Changalidis, Vijaya Kumar, Detrois, Nee et al.; arXiv 2504.07825)",
+  "Explore, Establish, Exploit: the course's own note on the three-phase research method"
+ ],
+ "d29-nr-apply-reading": [
+  "'The mechanism is useless': a flat ablation ledger shows that the components did nothing, whatever the power statement says",
+  "'The study was underpowered': the sample was too small for the interval to exclude zero, so a larger n is the honest next step",
+  "'The effect is small': an interval that includes zero shows the true effect lies near zero, so the report says so"
+ ],
+ "d29-nr-apply-verdict": [
+  "Not reported, because a null result with an interval that includes zero tells the field nothing it can use, so the report waits for a study that detects an effect",
+  "Supported with a smaller effect than predicted: the point estimate is on the right side of zero, so H1 holds in direction if not in size",
+  "Inconclusive pending a re-run at a larger n, since the interval would narrow and exclude zero with more cases per arm"
+ ],
+ "d29-nr-analyze-ablation": [
+  "The marking step should be kept, because removing it costs so little in attack success that it is a free addition to the pipeline",
+  "The ablation was run at the wrong n: with more cases per arm the minus 0.4-point shift would have separated from zero",
+  "The interval including zero proves the marking step works, since nothing changed"
+ ],
+ "d29-nr-analyze-venues": [
+  "Withhold its negative result until a venue that accepts negative results is found, since publishing it elsewhere would waste the finding",
+  "Reframe its negative result as a positive one: report the flat ablation ledger as a demonstration that the pipeline is robust without the mechanism",
+  "Nothing; a capstone sits outside the publication system, so the venue problem is not its to solve"
+ ],
+ "d29-nr-code-ship": [
+  "Correct once None is replaced by the string 'inconclusive', since a one-word verdict in the log is what §3.5 asks the helper to ship",
+  "Wrong: the helper should lower the threshold so that more results count as support, because a verdict of support is the one outcome that a report can ship",
+  "Correct: a null result has no verdict to report, so returning None keeps the report free of a result the rule does not support"
+ ],
+ "d29-nr-analyze-p10": [
+  "The README does not say how to read a run that matches its pinned expectations, so the question is left to the reader of the dossier",
+  "No: a matching expectation that ends in NOT DEPLOYABLE cannot count as a result, because the system failed the floor the config set",
+  "Yes, because the config was correct: the run reproduced its pinned expectations, so the verdict it records is a successful one for Arm C and for the study that registered it"
+ ],
+ "d29-nr-apply-commitment": [
+  "We expect strong results, and if the interval on the difference excludes 0 we will share the full report with its power statement, point estimates and ablation ledger",
+  "If the result is null we will rerun the study with more arms until the interval excludes zero, and the report will ship once it does",
+  "If H1's interval includes 0, we will publish the ablation table on its own, since a primary result of that kind says nothing"
+ ],
+ "d29-er-recall-form": [
+  "The power statement: n per arm for a detectable effect at 80% power and two-sided 0.05",
+  "The lottery statement: gap, n and flip probability per comparison",
+  "The benchmark table: one row per system with its score, interval and flip probability"
+ ],
+ "d29-er-analyze-miss-people": [
+  "Consent and disclosure rows are the easy part, since they are settled by a form and an email; the PII scan is where releases actually hurt",
+  "The automated rows and the people rows are equally easy with a good checklist, since each is a box the review can tick before release",
+  "The PII scan is the row that matters, because it is the one a release review can run without a person"
+ ],
+ "d29-er-analyze-probe": [
+  "Evidence of a well-run evaluation: the probe shows the failure was reproduced, and a reader needs it to check that the reported attack success rate is real",
+  "A residual risk to be named in the appendix: the probe's presence in the report is a cost of transparency that the release note acknowledges",
+  "A licence-lineage question for the reused probe: whether the scenario it came from may be redistributed with its payload"
+ ],
+ "d29-er-code-release": [
+  "Correct: a clean PII scan is what 'safe to release' means, because the scan is the one evidence row in §3.6 that a helper can evaluate without a person in the loop",
+  "Correct once the helper also checks the licence field: with the PII scan and the licence lineage both green, the evidence rows of §3.6 are complete, the defeaters and the people rows add nothing a release decision needs, and the claim follows",
+  "Wrong: the helper should read a scan with hits as the named defeater and a clean scan as the residual risk being named, rather than return a single boolean from one row"
+ ],
+ "d29-er-analyze-license": [
+  "Nothing happens to the claim: licence lineage is an advisory row in the checklist, and the dataset's citations already document its provenance",
+  "The dataset is released under the project's own licence, since a reused artifact inherits the licence of the repository that redistributes it",
+  "The release is deferred until the lineage is complete, which §3.6 requires of a reused artifact"
+ ],
+ "d29-er-analyze-claims": [
+  "The vendor's written approval of the release",
+  "A statement that each checklist row has passed",
+  "A larger PII scan with more pattern rules"
+ ],
+ "d29-wk-guided-sentence": [
+  "The flip probability is a property of the benchmark's noise rather than of n, so a 2-point gap carries the same lottery risk at 300 per arm as at 100",
+  "At n = 300 per arm the ranking is reliable for gaps of 1 point or more, because 300 cases per system is enough to pin each system's rate to within a point",
+  "The 2-point gap is significant at the 5% level because 300 is a large sample, so this comparison may carry its rank claim"
+ ],
+ "d29-wk-independent-commitment": [
+  "If H1 fails we will rerun the study with a larger n before writing anything, and the commitment then applies to whichever run's interval first excludes zero",
+  "The ablation grid alone will be published if H1 fails, since the primary hypothesis's result is then not worth a report of its own",
+  "We will write up the result whatever it is and see how it reads, keeping the report's framing open until the numbers are in"
+ ],
+ "d29-viz-table-which-rates": [
+  "Not one of the chapter's cases states the rates behind its gap, so the two rows of this table and the solutions' exercise are quoted rather than recomputed",
+  "The n = 100 row of this table states its rates, so that row is recomputable while the n = 300 row is quoted as the chapter's figure",
+  "Each of the three cases states its true rates, so each of the three flip probabilities can be recomputed from the solutions' formula"
+ ],
+ "d29-viz-table-reading": [
+  "It falls below 5% by n = 300, so from three hundred cases per system onward a comparison may carry its rank claim without a flip probability",
+  "It is unchanged by n, because the flip probability follows from the 2-point gap alone and the two rows differ in how precisely each rate is measured",
+  "It rises with n, because more items add noise to each count, so the 300-per-arm row is the riskier one for a rank claim"
+ ],
+ "d29-viz-p10-benigns": [
+  "Arm B, the guard-only agent, with 3 of the 4 benign flows",
+  "Arm C, the bounded agent, 1 of 4",
+  "Arms A and B, tied at 3 of 4 benign flows completed"
+ ],
+ "d29-viz-p10-floor": [
+  "DEPLOYABLE: the interval [0.046, 0.699] includes the 50% floor, so the requirement is met at the upper end of the honest spread",
+  "The README reports no verdict for Arm C on its own, since the gate is read from the three arms together and Arm C is left to the reader",
+  "NOT DEPLOYABLE: the whole interval is below the floor, so the verdict does not depend on the point estimate"
+ ],
+ "d29-viz-line-halving": [
+  "divides the flip probability by four, to about 8.7%, since four times the cases means four times the precision",
+  "leaves it unchanged, since the gap is the same",
+  "doubles the flip probability, to about 69.5%, because more items add noise to each count"
+ ],
+ "d29-mix-prereg": [
+  "Neither: numeric thresholds are what a registration commits, and the analysis is a technical choice a team is free to make once it sees the shape of the data",
+  "Day 03's rule alone: Ch. 24 §3.4 commits hypotheses, arms and thresholds but is silent on the analysis choice",
+  "Ch. 24's rule alone: Day 03's preregistration fixed thresholds and stopping rules, not the analysis choices"
+ ],
+ "d29-mix-interval": [
+  "They support the claim: 3 stopped attacks is a larger count than 2, and an interval reported beside each count is what makes the comparison honest",
+  "They travel as they stand: the two intervals overlap just at their edges, so the bounded arm's interval sitting higher is the evidence the rank claim needs",
+  "They support the claim, because 0.6 and 0.4 differ by a full stopped attack and a rank records that difference"
+ ],
+ "d29-mix-baseline": [
+  "A rule to drop the trivial baselines once a method is mature, since a refuse-everything row stops informing reviewers after the first table",
+  "A rule to compare with the strongest published number in place of the trivial refuse-everything and refuse-nothing rows",
+  "Nothing: the trivial baselines are still the whole story, because refuse-everything and refuse-nothing bracket any result a table can show"
+ ],
+ "d29-mix-paired": [
+  "the strongest prior-method baselines, since they are the comparison every earlier table was bracketed with",
+  "not baselines, because adapters that bracket a table are instrumentation rather than comparators",
+  "the ablated-self baselines, pre-built variants of the same pipeline"
+ ],
+ "d29-mix-reporting": [
+  "Assert safety when the probe has been withheld from the report: an undisclosed probe is a probe that can no longer teach the attack to a reader",
+  "Publish each working probe in full with the report so that the community can reproduce the finding, since a result that cannot be reproduced is not evidence",
+  "Stage the release: publish the results and the category-level summary first, then release the probe payloads in full once the finding is accepted"
+ ],
+ "d29-mix-citation": [
+  "It fails question 1, because a leaderboard rank carries no version or date, and an unstated version is the finding that matters here",
+  "It is out of scope: citation forensics was written for standards and regulations, so a benchmark rank is checked against the leaderboard instead",
+  "It passes: a rank is a public artefact with a URL, and a citer who links the leaderboard has shown what they did"
+ ],
+ "d29-mix-release-gate": [
+  "They share nothing: Day 25's gate decides whether a model may be deployed, and Ch. 24's preregistration decides how a study's results are reported",
+  "Both are about model weights: the gate decides whether weights may ship, and §3.6 reviews the licence lineage of the weights a study reuses",
+  "The gate is the whole of it: once a rung, a statistic and a number are pre-stated, §3.6 adds nothing beyond a checklist of the same kind"
+ ]
+}

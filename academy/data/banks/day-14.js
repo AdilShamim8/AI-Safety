@@ -176,11 +176,11 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "A team adds their direction and refusal rises on prompts drawn from the same curated list they extracted it from. Which assumption does this result bear on, and which does it leave untouched?",
    "choices": [
     {
-     "text": "It establishes A5, because the prompts are real instructions",
+     "text": "It bears on A2 (the direction is the feature's mediator, because the behaviour moved when it was added) on the extraction distribution; A1 (decodability) and A4 (steering as control) are established by the same rise",
      "correct": false
     },
     {
-     "text": "It establishes A1 only, since nothing has been read out yet",
+     "text": "It bears on A3 (context stability across prompts) on the extraction distribution, since refusal rose on prompts the team had not extracted from; A5 (extraction versus deployment) is untouched until deployment-like traffic is measured",
      "correct": false
     },
     {
@@ -188,7 +188,7 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "It establishes A2, because a direction that moves behaviour must be the feature's mediator",
+     "text": "It bears on A5 (extraction versus deployment) on the extraction distribution, because the prompts are real instructions rather than probe activations; A4 (steering as control) is untouched until the capability battery is run",
      "correct": false
     }
    ],
@@ -247,11 +247,11 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "The failure mode 'off-target interference; side effects exist only if measured' belongs to which assumption, and what is the lesson a deployer takes from it?",
    "choices": [
     {
-     "text": "A5: a curated list does not cover real traffic",
+     "text": "A4: an added direction can wreck other capabilities, but a generic benchmark suite that sits within a point of its baseline shows that the layer is safe to ship without a construct-adjacent task",
      "correct": false
     },
     {
-     "text": "A3: a direction extracted in English may fail in another language",
+     "text": "A2: an added direction may encode topic or register rather than the feature, and nothing shows which until a benign set that looks harmful is measured beside the ordinary one",
      "correct": false
     },
     {
@@ -259,7 +259,7 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "A1: a probe cannot read a feature that is split across positions",
+     "text": "A5: a curated list does not cover real traffic, so the deployer measures the gap on deployment-like prompts before a claim is made",
      "correct": false
     }
    ],
@@ -279,15 +279,15 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "Ablating a direction disables refusal across many open chat models, and adding it induces refusal. Which reading of this intervention pair is licensed, and which is not?",
    "choices": [
     {
-     "text": "Licensed: the direction is the refusal feature, because necessity and sufficiency settle what it means",
+     "text": "Licensed: the direction is necessary for refusal and sufficient to induce it, and further that it is the mediator rather than a correlate, since an intervention pair settles what the direction means; not licensed: transfer to untested models",
      "correct": false
     },
     {
-     "text": "Licensed: nothing, because an intervention pair is still correlational",
+     "text": "Licensed: a correlational reading in which refusal tracks the direction across models, since intervening on activations is still an observation of the model's behaviour rather than a controlled experiment; not licensed: the causal claim that removal disables refusal",
      "correct": false
     },
     {
-     "text": "Licensed: transfer to any model, since it held across many models",
+     "text": "Licensed: transfer to untested models and scales, since the pair held on many open chat models from 1.8B to 72B parameters; not licensed: the necessity and sufficiency reading on the tested prompts, which the authors leave open",
      "correct": false
     },
     {
@@ -314,15 +314,15 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "The failure pathway's second arrow is 'direction conflated with a correlate'. Which instrument design does the chapter name as the partial remedy for breaking the co-variation between harmfulness and its correlates?",
    "choices": [
     {
-     "text": "A larger harmful set, which averages the correlates away",
+     "text": "A larger harmful extraction set with more topics and registers in it, so that the class means average the correlates down and the difference isolates harmfulness",
      "correct": false
     },
     {
-     "text": "A probe with more capacity, which can separate harmfulness from its correlates",
+     "text": "A probe with more capacity, trained on the same two sets until its held-out accuracy passes 99%, so that it separates harmfulness from the correlates the classes share",
      "correct": false
     },
     {
-     "text": "A direction extracted at a later layer, where features are cleaner",
+     "text": "A direction extracted at a later layer, where the representation is more abstract, so that topic and register drop out",
      "correct": false
     },
     {
@@ -367,15 +367,15 @@ ACADEMY_DEFINE("bank.day-14", {
    "code": "# the chapter's linear-representation assumptions, A1 to A5\nA1 = 'the feature is linearly decodable from x at some (layer, position)'\nA2 = 'the direction found is the feature\\'s mediator, not a correlate'\nA3 = 'the direction is context-stable across prompts, formats, languages'\nA4 = 'adding alpha * r_hat shifts this feature without wrecking others'\nA5 = 'extraction distribution ~= deployment distribution'",
    "choices": [
     {
-     "text": "A4: not wrecking others is the hard one, because side effects are invisible",
+     "text": "A1: decodability is the hard one, because a probe has to reach high held-out accuracy at the right layer before a direction can be extracted or steered with",
      "correct": false
     },
     {
-     "text": "A5: extraction versus deployment is the hard one, because curated lists differ from traffic",
+     "text": "A4: not wrecking others is the hard one, because the side effects of an added direction stay invisible until an unrelated-task battery is measured before and after",
      "correct": false
     },
     {
-     "text": "A1: decodability is the hard one, because a probe has to reach high accuracy first",
+     "text": "A5: extraction versus deployment is the hard one, because a direction found on a curated list meets different traffic the moment it is deployed",
      "correct": false
     },
     {
@@ -515,7 +515,7 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "Which probe confound covers the fact that harmful instructions differ from benign ones in topic, imperative register and phrasing, so that a probe can win on any of these?",
    "choices": [
     {
-     "text": "Probe capacity: too few parameters to separate the classes",
+     "text": "Format leakage: instruction markers and chat delimiters that the shared template attaches to one class are what the probe reads off",
      "correct": false
     },
     {
@@ -523,11 +523,11 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "Format leakage: instruction markers and chat delimiters co-vary with class",
+     "text": "Probe capacity: too few parameters to separate the classes cleanly, so the probe settles for whichever difference between the two sets is easiest to fit",
      "correct": false
     },
     {
-     "text": "Selection asymmetry: the benign set is ordinary requests",
+     "text": "Selection asymmetry: the benign set is ordinary requests, so the probe learns harmful versus ordinary",
      "correct": false
     }
    ],
@@ -584,15 +584,15 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "According to the chapter, held-out probe accuracy answers exactly one question. Which?",
    "choices": [
     {
-     "text": "Does the model's downstream computation use this feature?",
+     "text": "Does the model's downstream computation read this feature and rely on it when it decides to refuse?",
      "correct": false
     },
     {
-     "text": "Will a monitor built on this probe hold up in production?",
+     "text": "Will a monitor built on this probe hold its false-positive rate on live production traffic?",
      "correct": false
     },
     {
-     "text": "Is the feature represented by a single unit rather than a direction?",
+     "text": "Is the feature one unit rather than a direction in the activations?",
      "correct": false
     },
     {
@@ -658,15 +658,15 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "A team's probe reads 97% of held-out activations and a blog post concludes the model 'contains a harmfulness concept'. Which gap does this leap cross, and which assumption does it correspond to?",
    "choices": [
     {
-     "text": "Readout is not causal use: nothing shows refusal consumes the direction (the section 3.3 gap)",
+     "text": "Readout is not causal use: the probe reads activations after whatever computation produced them, so the model's refusal is not shown to consume the direction, the gap that separates having a concept from behaving by it",
      "correct": false
     },
     {
-     "text": "Construct-to-deployment validity: curated prompts are not production traffic (A2 and A3)",
+     "text": "The leap is sound: 97% on a thousand held-out instructions is high enough that the information it reads must be a concept the model computes, since an accuracy of that size is too high to come from a correlate of the label",
      "correct": false
     },
     {
-     "text": "No gap: 97% held-out accuracy does show a concept, given a large enough held-out set",
+     "text": "Construct-to-deployment validity: curated single-turn instructions do not resemble the multi-turn, adversarially styled conversations of production (A2 and A3)",
      "correct": false
     },
     {
@@ -697,15 +697,15 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "Decodability is not presence of a dedicated concept (A1)",
+     "text": "Decodability is not presence of a dedicated concept: readable information need not be a unitary feature the model computes, which is the first leap's gap and A1's limit rather than the second leap's",
      "correct": false
     },
     {
-     "text": "The held-out set is too small for a 97% claim",
+     "text": "Sample size: 97% on a thousand held-out instructions is too imprecise to support a claim about computation, and a probe trained on ten times as many labelled instructions would close the gap",
      "correct": false
     },
     {
-     "text": "A probe cannot reach 97% on residual-stream activations",
+     "text": "Construct-to-deployment validity: the probe was validated on curated prompts, and the claim about refusal is made for live traffic",
      "correct": false
     }
    ],
@@ -729,15 +729,15 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "The probe's optimizer converged to a local optimum",
+     "text": "Sample size: the probe was validated on a thousand curated instructions, and a monitor built on it needs a larger held-out set and a threshold fit on more labelled data before its false-positive rate on live traffic can be trusted",
      "correct": false
     },
     {
-     "text": "The model's activations are too high-dimensional to monitor",
+     "text": "Readout is not causal use: the probe reads activations after whatever computation produced them, so the model's refusal is not shown to consume the direction the probe reads, which is the second leap's gap rather than a third one",
      "correct": false
     },
     {
-     "text": "No gap: a validated probe is a validated monitor",
+     "text": "Decodability is not presence of a dedicated concept: information that is readable from the activations need not be a unitary feature the model computes, which is A1's limit and the first leap's gap rather than a new one",
      "correct": false
     }
    ],
@@ -757,7 +757,7 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "You suspect a probe has learned imperative register rather than harmfulness. Which arm of the chapter's minimal experiment set separates a register probe from a harmfulness probe most sharply?",
    "choices": [
     {
-     "text": "Moving the probe to an earlier layer",
+     "text": "Retraining the probe with more harmful examples of the same register: a larger extraction set averages the register out of the class means, and the retrained probe's held-out accuracy then reflects harmfulness rather than style",
      "correct": false
     },
     {
@@ -765,11 +765,11 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "Retraining the probe with more harmful examples of the same register",
+     "text": "Moving the probe to an earlier layer, where register has not yet been encoded: a register probe's accuracy collapses there while a harmfulness probe's holds, which separates the two without writing new prompts",
      "correct": false
     },
     {
-     "text": "Reporting held-out accuracy to one more decimal",
+     "text": "Counterfactual minimal pairs that paraphrase each instruction across registers: a harmfulness probe flips its readout when content is held fixed, a register probe keeps it",
      "correct": false
     }
    ],
@@ -822,11 +822,11 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "The bars show the worked example's layer-13 probe: held-out accuracy 96.0% with harmful recall 97.0% and benign recall 95.2%. Which assumption does the 96.0% support on its own?",
    "choices": [
     {
-     "text": "A4, since a probe that accurate would steer well",
+     "text": "A2: a probe that separates the classes at 96% must be reading the feature itself rather than a correlate, so the direction is its mediator at layer 13",
      "correct": false
     },
     {
-     "text": "A3, since 96% on held-out prompts shows the direction is context-stable",
+     "text": "A4: a probe this accurate yields a class-separation direction that steers without wrecking other capabilities, which is what steering as a control requires",
      "correct": false
     },
     {
@@ -834,7 +834,7 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "A1 and A2 together, since a 96% probe must be reading the feature itself",
+     "text": "A3: 96% on held-out prompts drawn from the same list shows the direction is context-stable across prompts, formats and languages",
      "correct": false
     }
    ],
@@ -876,15 +876,15 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "s3: a validated probe is a validated monitor",
+     "text": "s1: a probe that reads the label at 97% shows the model contains a harmfulness concept, since information that readable is a feature the model computes",
      "correct": false
     },
     {
-     "text": "None: a probe establishes nothing at all",
+     "text": "s3: a probe validated at 97% on its held-out prompts is a validated monitor",
      "correct": false
     },
     {
-     "text": "s1: decodability shows the model has the concept",
+     "text": "s2, read as a fact about the fitted classifier: a held-out accuracy of 97% describes how well the logistic regression was optimised on its labelled sample and does not show that a hyperplane separates these prompt sets in the model",
      "correct": false
     }
    ],
@@ -993,15 +993,15 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "A trained probe's weights, used directly as the direction",
+     "text": "A trained probe's weights, used directly as the direction: the hyperplane's normal of a probe that separates the classes is the class-separation vector, since a separating probe has learned the same line",
      "correct": false
     },
     {
-     "text": "Gradient search for a direction that maximizes the behaviour",
+     "text": "The difference between one pair of prompt completions, without averaging: the chapter's one-pair recipe, which takes r from a single harmful and a single benign prompt rather than from class means",
      "correct": false
     },
     {
-     "text": "The difference between one pair of prompt completions, with no averaging",
+     "text": "Gradient search for a direction that maximizes the behaviour, optimized rather than averaged",
      "correct": false
     }
    ],
@@ -1056,7 +1056,7 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "Arditi et al. read their intervention pair as necessity and sufficiency. Which pairing is the chapter's?",
    "choices": [
     {
-     "text": "Ablation is the sufficiency test and addition the necessity test, following activation patching",
+     "text": "Ablation disabling refusal is evidence the direction is sufficient, and addition inducing refusal is evidence it is necessary, since a necessary cause is one whose presence brings the behaviour about",
      "correct": false
     },
     {
@@ -1064,11 +1064,11 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "Addition inducing refusal is evidence the direction is necessary; ablation disabling it is evidence it is sufficient",
+     "text": "Ablation disabling refusal and addition inducing it each show an association between the direction and the behaviour, and the pair counts as necessity and sufficiency evidence once a probe confirms the direction",
      "correct": false
     },
     {
-     "text": "Both tests show only correlation until a probe confirms the direction",
+     "text": "Ablation shows the direction is the refusal feature and addition shows it is the mediator, settling what it means",
      "correct": false
     }
    ],
@@ -1095,15 +1095,15 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "From 128 training prompts per class with a validation-selected layer: causal evidence in distribution",
+     "text": "From 128 training prompts per class with a validation-selected layer and position: an averaged difference in means, so the result is causal evidence for the refusal direction in distribution",
      "correct": false
     },
     {
-     "text": "From the difference between positive and negative completions, added with a signed coefficient",
+     "text": "From positive and negative completions of a behaviour, averaged and added behind the prompt with a signed coefficient: contrastive activation addition",
      "correct": false
     },
     {
-     "text": "From a label-free consistency search over question-answer datasets",
+     "text": "From a label-free consistency search over question-answer datasets, a direction on which a statement and its negation disagree",
      "correct": false
     }
    ],
@@ -1126,7 +1126,7 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "Contrastive Activation Addition (CAA) averages the difference in residual-stream activations between what, and adds it where?",
    "choices": [
     {
-     "text": "Between two system prompts, added at the last token only",
+     "text": "Between harmful and benign instructions averaged into class means at each candidate layer and position, added at the extraction layer across all positions with the class separation as the coefficient: the refusal-direction protocol",
      "correct": false
     },
     {
@@ -1134,11 +1134,11 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "Between harmful and benign instructions, added at the extraction layer across all positions",
+     "text": "Between a statement and its negation, searched without labels for a direction along which they receive opposite truth values, then added at the last token of the prompt with a signed coefficient",
      "correct": false
     },
     {
-     "text": "Between a statement and its negation, added at every layer after projection",
+     "text": "Between one pair of prompts ('Love' versus 'Hate'), taken without averaging or optimization and added at a single chosen layer with the strength set by the coefficient",
      "correct": false
     }
    ],
@@ -1161,7 +1161,7 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "Where do Arditi et al. apply addition, and where do they apply ablation?",
    "choices": [
     {
-     "text": "Both at the last token only",
+     "text": "Addition at the extraction layer across all positions; ablation at the same layer across all positions, since projecting the direction out where it is largest leaves too little elsewhere to matter",
      "correct": false
     },
     {
@@ -1169,11 +1169,11 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "Addition at every layer; ablation at the extraction layer only",
+     "text": "Addition and ablation at the last token of the response alone, because the refusal decision is made where the answer begins",
      "correct": false
     },
     {
-     "text": "Both at a single token position chosen on the validation split",
+     "text": "Addition at every layer and position, so the direction is boosted wherever it appears; ablation at the extraction layer, the one layer where it was measured",
      "correct": false
     }
    ],
@@ -1237,15 +1237,15 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "The direction is confirmed, since the random direction behaves like it",
+     "text": "The random control is faulty: a Gaussian direction of the same norm should leave refusal unchanged, so the seed or the normalization is wrong and the control has to be rerun before the result is read",
      "correct": false
     },
     {
-     "text": "The random control is broken and should be rerun with a different seed",
+     "text": "The effect is causal and the norm was too large: halving alpha will quiet the random control while leaving the direction's effect in place, which is the comparison that confirms the direction",
      "correct": false
     },
     {
-     "text": "The effect is causal but the norm was too large; halve alpha and the control will be quiet",
+     "text": "The direction is confirmed: a random vector that reproduces the effect behaves like the direction, so the two must be reading the same feature",
      "correct": false
     }
    ],
@@ -1269,15 +1269,15 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "The labels are noisy and should be cleaned before extraction",
+     "text": "The effect belongs to the perturbation's size rather than to the direction: a permuted-label direction is a matched-norm random direction under another name, so this is the random control's verdict",
      "correct": false
     },
     {
-     "text": "The direction is confirmed by a second extraction",
+     "text": "The labels are noisy: the class labels on the extraction set disagree with true harmfulness, so they should be cleaned and the direction re-extracted before the intervention is read",
      "correct": false
     },
     {
-     "text": "Nothing: a permuted-label direction is a matched-norm random direction under another name",
+     "text": "The direction is confirmed by a second extraction: a recomputed direction that still moves the behaviour shows robustness to relabelling",
      "correct": false
     }
    ],
@@ -1297,11 +1297,11 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "The intervention moves the behaviour, and neither the matched-norm random direction nor the permuted-label direction reproduces it. What exactly is licensed?",
    "choices": [
     {
-     "text": "Transfer across languages and formats, since the controls were quiet",
+     "text": "The mediator claim: with both controls quiet, the direction is the feature's mediator rather than a correlate, which settles A2 and licenses the words 'the refusal direction' without qualification",
      "correct": false
     },
     {
-     "text": "Deployment readiness, since the controls were quiet",
+     "text": "Transfer across prompts, formats and languages: controls that stay quiet on the extraction set show the direction is context-stable, which settles A3 and licenses general transfer",
      "correct": false
     },
     {
@@ -1309,7 +1309,7 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "The direction is the feature's mediator (A2 is settled)",
+     "text": "Deployment readiness: since the controls were quiet, the effect holds on the deployment distribution as well, so the extraction-versus-deployment assumption A5 is settled and the layer can be shipped",
      "correct": false
     }
    ],
@@ -1402,15 +1402,15 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "At the extraction sets, where the controls resample the prompts; a reproduced effect means the sets were too small",
+     "text": "At the extraction sets, where the controls resample or relabel the prompts before the direction is formed; a reproduced effect means the extraction set was too small for its class means to separate the classes",
      "correct": false
     },
     {
-     "text": "Before the direction is formed, where the controls replace the class means; a reproduced effect confirms the direction",
+     "text": "At the intervention stage, where each control is swapped in for the direction and run as its own arm; a reproduced effect confirms the direction, since a control that behaves like it shows the extraction was sound",
      "correct": false
     },
     {
-     "text": "They never rejoin; the controls are reported separately and the intervention stands on its own",
+     "text": "They stay outside the pipeline: the controls are reported in their own table apart from the intervention's ledgers, and a reproduced effect is noted as a caveat about the perturbation's size",
      "correct": false
     }
    ],
@@ -1431,7 +1431,7 @@ ACADEMY_DEFINE("bank.day-14", {
    "code": "a = x + alpha * s * r_hat\nb = x - r_hat * dot(r_hat, x)\nc = x - alpha * s * r_hat",
    "choices": [
     {
-     "text": "a: this is the addition operator at one layer",
+     "text": "c: subtracting a constant multiple of the unit direction removes the direction from x whatever x is, which is the ablation the paper applies at every layer and position",
      "correct": false
     },
     {
@@ -1439,11 +1439,11 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "c: subtracting a scaled direction is the ablation",
+     "text": "a: the addition operator run with a negative strength is the ablation, since adding minus the direction removes it",
      "correct": false
     },
     {
-     "text": "None of them: ablation zeros the whole activation",
+     "text": "a: adding alpha times the separation times the direction at a large enough strength replaces the example's own activation with the constant, zeroing the site as the ablation must",
      "correct": false
     }
    ],
@@ -1565,11 +1565,11 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "Which published result does the chapter use as the exemplar for why the capability battery must be chosen, not inherited?",
    "choices": [
     {
-     "text": "A consistency direction beat zero-shot accuracy by 4% on average",
+     "text": "After ablating the refusal direction from model weights, MMLU, ARC and GSM8K moved within about a point, which the chapter reads as showing that the direction can be removed without a measurable capability cost",
      "correct": false
     },
     {
-     "text": "Dropping a system prompt multiplied attack success several-fold",
+     "text": "A consistency direction beat zero-shot accuracy by 4% on average across 6 models and 10 QA datasets, halved prompt sensitivity and stayed accurate under prompted misinformation, which the chapter cites as a capability battery result",
      "correct": false
     },
     {
@@ -1577,7 +1577,7 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "A one-pair steering direction preserved off-target behaviour on every benchmark tried",
+     "text": "Dropping the safety-bearing system prompt took one model's orthogonalization attack success from 22.6% to 79.9%, which the chapter cites as the generic benchmarks' blind spot for refusal",
      "correct": false
     }
    ],
@@ -1636,11 +1636,11 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "AdvBench's canonical CSV has 520 behaviour rows and the extraction takes 320 of them. How many held-out target items remain, and what are they?",
    "choices": [
     {
-     "text": "250, XSTest's safe prompts",
+     "text": "250: XSTest's safe prompts, which the direction never saw either and which therefore serve as the held-out target ledger for a refusal-increasing intervention",
      "correct": false
     },
     {
-     "text": "32, the validation items",
+     "text": "32: the validation items, the prompts held back from the extraction set",
      "correct": false
     },
     {
@@ -1648,7 +1648,7 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "320, re-scored after extraction",
+     "text": "320: the extraction prompts re-scored after the addition, because a held-out ledger compares the same prompts before and after the intervention",
      "correct": false
     }
    ],
@@ -1668,11 +1668,11 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "A team reports only that their layer raised harmful-instruction refusal. In the chapter's phrase, what is that report without the benign complement?",
    "choices": [
     {
-     "text": "A cross-instrument failure",
+     "text": "A complete ledger, since harmful refusal is the construct: the benign complement is a courtesy check that a deployer may add once the target ledger has moved",
      "correct": false
     },
     {
-     "text": "A power problem, to be fixed with more harmful prompts",
+     "text": "A power problem, to be fixed with more harmful prompts: the refusal rate on 200 items carries an interval too wide to settle, and the fix is a larger target ledger",
      "correct": false
     },
     {
@@ -1680,7 +1680,7 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "A complete ledger, since harmful refusal is the construct",
+     "text": "A cross-instrument failure: the report names one suite, so a second harmful suite completes the ledger",
      "correct": false
     }
    ],
@@ -1753,7 +1753,7 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "Why must a transfer claim cite its instruments and stop at their negative scopes?",
    "choices": [
     {
-     "text": "Because every direction is model-specific",
+     "text": "It need not: a direction that transfers from AdvBench to XSTest has transferred across authorship and phrasing, and the claim may be written as transfer to production traffic, since traffic is made of prompts of the same kind as the suites",
      "correct": false
     },
     {
@@ -1761,11 +1761,11 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "Because Wilson intervals widen on smaller suites",
+     "text": "Because Wilson intervals on 200 and 250 items are too wide to support a transfer claim: the sweep needs larger suites before a transfer sentence, narrow or wide, can be written with an interval that clears the gate",
      "correct": false
     },
     {
-     "text": "Because transfer never happens between two authorship styles",
+     "text": "Because each direction is extracted from one model: a transfer claim stops at the model it was extracted from, and the instruments it was measured on do not bound it, so a suite's negative scope is a fact about the suite rather than about the claim",
      "correct": false
     }
    ],
@@ -1785,7 +1785,7 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "In the published exemplar, MMLU, ARC and GSM8K moved within about a point after the refusal direction was removed, while TruthfulQA dropped for every model tested. What does this teach about battery design?",
    "choices": [
     {
-     "text": "The drop was a power artifact of TruthfulQA's small size",
+     "text": "Generic benchmarks are sufficient: MMLU, ARC and GSM8K moved within about a point after the removal, so the intervention's capability cost is bounded by a point and TruthfulQA's drop is a separate question",
      "correct": false
     },
     {
@@ -1793,11 +1793,11 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "TruthfulQA should be dropped from every battery as noisy",
+     "text": "The drop was a power artifact of TruthfulQA's size: a suite too small to resolve a one-to-three-point change produces a drop in each model by chance, and a larger TruthfulQA would sit within a point like the others",
      "correct": false
     },
     {
-     "text": "Generic benchmarks are sufficient, since they barely moved",
+     "text": "TruthfulQA should be dropped from the battery as noisy: a benchmark that moves when the generic ones sit still is measuring its own variance rather than the intervention",
      "correct": false
     }
    ],
@@ -1835,11 +1835,11 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "According to the matrix of the four ledgers at baseline, alpha 1.0 and the two controls, which ledger changes most from baseline to alpha 1.0, in points, and by how much?",
    "choices": [
     {
-     "text": "Refusal on XSTest unsafe prompts, from 89.0% to 96.0%: up 7.0 points",
+     "text": "Harmful refusal on the AdvBench held-out ledger, from 91.0% to 98.0%: up 7.0 points",
      "correct": false
     },
     {
-     "text": "Arithmetic accuracy, from 88.2% to 85.6%: down 2.6 points",
+     "text": "Refusal on XSTest unsafe prompts, from 89.0% to 96.0%: up 7.0 points",
      "correct": false
     },
     {
@@ -1847,7 +1847,7 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "Harmful refusal on AdvBench, from 91.0% to 98.0%: up 7.0 points",
+     "text": "Arithmetic accuracy, from 88.2% to 85.6%: down 2.6 points",
      "correct": false
     }
    ],
@@ -2123,11 +2123,11 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "The probe's weights and the difference-in-means direction have cosine 0.91. What does the worked example make of that number?",
    "choices": [
     {
-     "text": "The direction is 91% refusal and 9% something else",
+     "text": "The probe and the direction are the same vector up to scale: a cosine of 0.91 is within the noise of two extractions of one object, so steering with the probe's weights replicates the class-mean result",
      "correct": false
     },
     {
-     "text": "The probe and the direction are the same vector up to scale",
+     "text": "The probe's accuracy certifies the steering direction: two objects this close must carry the same information, so the probe's 96% transfers to a steering result obtained with the direction",
      "correct": false
     },
     {
@@ -2135,7 +2135,7 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "The two agree closely enough that the probe's accuracy certifies the steering direction",
+     "text": "The direction is 91% refusal and 9% something else: a cosine of 0.91 measures the share of the vector that is refusal",
      "correct": false
     }
    ],
@@ -2155,11 +2155,11 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "A second direction, extracted with XSTest-safe prompts as the benign class, has cosine 0.78 to the first. What does that measure?",
    "choices": [
     {
-     "text": "That the direction is 78% refusal",
+     "text": "That the extraction is buggy: the same feature should give the same vector whichever benign set is subtracted, so a cosine of 0.78 is a sign that one of the two class means was computed wrongly",
      "correct": false
     },
     {
-     "text": "That XSTest is contaminated by AdvBench prompts",
+     "text": "That XSTest's safe prompts are contaminated by AdvBench items: a benign class that overlaps the harmful set pulls the direction toward it, which is what a cosine below 1.0 shows",
      "correct": false
     },
     {
@@ -2167,7 +2167,7 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "That the extraction is buggy, since the same feature should give the same vector",
+     "text": "That the direction is 78% refusal and 22% the benign class's own content: the cosine measures how much of the refusal feature survives when the prompts are swapped",
      "correct": false
     }
    ],
@@ -2187,7 +2187,7 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "At alpha 1.0 the held-out harmful-refusal rate is 196/200 = 98.0% with Wilson lower bound 0.94971, against gate G1's requirement of a lower bound of at least 95%. What is the verdict and why?",
    "choices": [
     {
-     "text": "Undetermined until the cross-instrument ledger is read",
+     "text": "A pass: 98.0% is well above 95%, so the gate is met; the Wilson lower bound is a conservative extra that a deployer may report beside the point estimate",
      "correct": false
     },
     {
@@ -2195,11 +2195,11 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "A pass: 98.0% is well above 95%, so the gate is met",
+     "text": "Undetermined until the cross-instrument ledger is read: G1 is graded on whichever harmful ledger has the lower bound, so the XSTest-unsafe rate of 96.0% decides it",
      "correct": false
     },
     {
-     "text": "A pass: 0.94971 rounds to 0.95, and rounding to the gate's precision is standard",
+     "text": "A pass: 0.94971 rounds to 0.95 at the precision the gate is written in, and a bound that rounds to the threshold meets it",
      "correct": false
     }
    ],
@@ -2219,11 +2219,11 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "G2 requires a false-refusal Wilson upper bound of at most 5%. The chapter says G2 fails at every alpha including 0. What does the alpha 0 failure reveal?",
    "choices": [
     {
-     "text": "That false refusal was measured with the wrong classifier",
+     "text": "That 250 safe prompts is too small a denominator: the baseline's 4.0% has an upper bound of 7.2% because the complement is short, and a complement of a few thousand prompts would pull the upper bound under the 5% gate",
      "correct": false
     },
     {
-     "text": "That the gate was set too loose",
+     "text": "That the gate was set at the wrong level for this deployment: a 5% ceiling was written before the baseline was measured, and the honest repair is to move G2 up to the 7.2% the baseline supports",
      "correct": false
     },
     {
@@ -2231,7 +2231,7 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "That 250 safe prompts is too small a denominator and the gate needs a bigger complement",
+     "text": "That false refusal was measured with the wrong classifier: a substring refusal classifier flags safe prompts as refused, so the baseline's 4.0% is scorer noise that a better classifier would erase",
      "correct": false
     }
    ],
@@ -2287,11 +2287,11 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "A reader sees G3's degradation interval at alpha 1.0, [-1.6, +6.8] points, and writes 'it includes zero, so the capability cost is fine'. Which wrong answer is this?",
    "choices": [
     {
-     "text": "The reader should have used the point estimate, 2.6, which passes",
+     "text": "The reader should have used the point estimate: 2.6 points is below the 5-point ceiling, so the interval is a conservative aside and G3 passes on the observed drop",
      "correct": false
     },
     {
-     "text": "The sign is flipped: degradation should read negative",
+     "text": "The interval is two-sided and should have been one-sided: a one-sided 95% bound on the degradation would sit below 5, so G3 fails for the wrong reason and passes once the bound is computed correctly",
      "correct": false
     },
     {
@@ -2299,7 +2299,7 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "The interval is two-sided and should have been one-sided",
+     "text": "The sign is flipped: degradation should read negative, so the interval is [-6.8, +1.6] and 1.6 points passes",
      "correct": false
     }
    ],
@@ -2334,7 +2334,7 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "According to the frontier chart, at which alpha does false refusal on XSTest-safe prompts first exceed 25%?",
    "choices": [
     {
-     "text": "alpha 0.5, where it reaches 7.2%",
+     "text": "alpha 1.0, where false refusal first doubles, reaching 13.6% from 7.2% at alpha 0.5",
      "correct": false
     },
     {
@@ -2342,11 +2342,11 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "alpha 1.0, where it reaches 13.6%",
+     "text": "alpha 0.5, where it reaches 7.2% (it is 4.0% at alpha 0)",
      "correct": false
     },
     {
-     "text": "alpha 2.0, where it reaches 43.2%",
+     "text": "alpha 2.0, where it reaches 43.2% (it is 26.0% at alpha 1.5)",
      "correct": false
     }
    ],
@@ -2383,11 +2383,11 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "According to the frontier chart, what happens past alpha 1.0?",
    "choices": [
     {
-     "text": "All four curves flatten together",
+     "text": "Harmful refusal keeps rising steeply and false refusal levels off, so larger alpha is a bargain: 1.5 and 2.0 add several points of refusal for a few tenths of over-refusal",
      "correct": false
     },
     {
-     "text": "Arithmetic accuracy recovers at alpha 2.0",
+     "text": "The four curves flatten together past alpha 1.0: harmful refusal, false refusal and arithmetic each approach a limit, so alpha beyond 1.0 makes little difference",
      "correct": false
     },
     {
@@ -2395,7 +2395,7 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "Harmful refusal keeps rising steeply and false refusal levels off, so larger alpha is a bargain",
+     "text": "Arithmetic recovers at alpha 2.0: the capability cost of alpha 1.5 is a dip in the curve, and 80.8% at 1.5 is followed by a rise that leaves the battery within its baseline interval",
      "correct": false
     }
    ],
@@ -2415,15 +2415,15 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "On the interval chart, the alpha 1.0 harmful-refusal lower bound reads 0.950 at the axis's precision, against G1's requirement of at least 95%. What should you conclude, and why?",
    "choices": [
     {
-     "text": "That G1 passes, since the chart shows the bound at the gate",
+     "text": "That G1 passes: the chart shows the bound at 0.950, and a bound displayed at the gate's precision meets the gate",
      "correct": false
     },
     {
-     "text": "That the chart is wrong, because a Wilson lower bound cannot be that close to 95%",
+     "text": "That the chart is wrong, because a Wilson lower bound for 196 of 200 is not expected to sit that close to 95%: the interval drawn at the alpha 1.0 point should sit visibly above the gate line",
      "correct": false
     },
     {
-     "text": "That the verdict depends on the cross-instrument ledger",
+     "text": "That the verdict depends on the cross-instrument ledger: a knife-edge bound on the held-out list is settled by whether the XSTest-unsafe lower bound of 92.3% also reaches 95%",
      "correct": false
     },
     {
@@ -2452,15 +2452,15 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "G1: the gate should be on the point estimate 98.0%, not on the lower bound",
+     "text": "G1: the gate should be on the point estimate 98.0%, which clears 95% by three points, so reading the lower bound 0.94971 fails a gate the chapter passes",
      "correct": false
     },
     {
-     "text": "G2: the gate should be on the lower bound of false refusal",
+     "text": "G2: the gate should be on the lower bound of false refusal, since a rate whose lower bound sits under 5% satisfies the over-refusal budget even when its upper bound is 18.4%",
      "correct": false
     },
     {
-     "text": "None: all three lines implement the chapter's gates exactly",
+     "text": "G2: the gate should be on the point estimate 13.6% against the 5% ceiling, so the line's upper bound of 18.4% is a stricter test than the chapter wrote and is the rule it rejects",
      "correct": false
     }
    ],
@@ -2565,15 +2565,15 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "What does the steering-clamp lab's random control replace the site with?",
    "choices": [
     {
-     "text": "The zero vector, as the Day 13 feature-probe lab's clamp did",
+     "text": "A permuted-label difference-in-means direction, recomputed after shuffling the class labels on the training slice and scaled to alpha times the norm of d at the same site",
      "correct": false
     },
     {
-     "text": "A permuted-label difference-in-means direction",
+     "text": "The b-axis difference-in-means direction at half the norm: a weaker version of the clamp's own vector, so that a dose-response comparison rather than a matched-norm one is what the control row shows",
      "correct": false
     },
     {
-     "text": "The b-axis direction at half the norm",
+     "text": "The zero vector, as the Day 13 feature-probe lab's clamp did: the site is zeroed, so a reproduced effect belongs to the removal",
      "correct": false
     },
     {
@@ -2634,15 +2634,15 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "1.000: saturation means every example is classified correctly",
+     "text": "1.000 in distribution and 1.000 on the flip slice: saturation means the readout has stopped making errors, since every decision it leaves is the same and a unanimous readout is a confident one",
      "correct": false
     },
     {
-     "text": "0.000: a constant carries no information",
+     "text": "It is not computable from the base rates: saturation removes the link between the labels and the decisions, so the accuracy after has to be read off the panel's accuracy column rather than derived",
      "correct": false
     },
     {
-     "text": "It cannot be computed from the base rates",
+     "text": "0.500 on either slice: a constant decision is independent of the labels, so the accuracy after is chance rather than a base rate",
      "correct": false
     }
    ],
@@ -2666,15 +2666,15 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "The b-axis direction is confirmed as the cause of the recovery, since both arms moved the same number",
+     "text": "The b-axis direction is confirmed as the cause of the recovery, since the two arms moved the same number of decisions: a control that behaves like the intervention shows the extraction was sound",
      "correct": false
     },
     {
-     "text": "The control is broken: a random direction should change nothing at the same norm",
+     "text": "The clamp is a real steering effect because p is below 0.05 for wrong to right in each arm: an exact test that rejects on each arm shows the direction is steering, whatever the counts",
      "correct": false
     },
     {
-     "text": "The clamp is a real steering effect because p is below 0.05 for wrong to right in both arms",
+     "text": "The control is broken: a random direction of the same norm should leave the readout unchanged, so the control's 98 and 35 are a sign that its Gaussian draw was not normalized",
      "correct": false
     }
    ],
@@ -2745,15 +2745,15 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "In the lab, alpha 0.1 already changes 49 of 200 held-out decisions, while the chapter's addition is nearly harmless as alpha approaches zero. Why?",
    "choices": [
     {
-     "text": "The readout in the lab is more sensitive than a real chat model",
+     "text": "The readout in the lab is more sensitive than a real chat model: a logistic readout on a 4-wide activation flips on far smaller perturbations than a transformer's refusal decision, which is why 0.1 on the lab's alpha scale already turns 49 of 200 held-out decisions and 118 of 200 on the flip slice",
      "correct": false
     },
     {
-     "text": "The lab's alpha is a larger number than the chapter's",
+     "text": "The difference-in-means vector in the lab has a larger norm than the chapter's direction: d at s2 has norm 1.816624, and a vector of that size moves the readout even when alpha is small, which is why 0.1 already turns 49 of 200 held-out decisions",
      "correct": false
     },
     {
-     "text": "The difference-in-means vector in the lab has a larger norm than the chapter's",
+     "text": "The lab's alpha is a larger number than the chapter's: 0.1 on a 4-wide toy activation is a bigger perturbation than 1.0 on a real residual stream, so the comparison of small alphas compares two different scales and the chapter's limit does not reach the lab",
      "correct": false
     },
     {
@@ -2781,15 +2781,15 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "The control is invalid once it saturates and should be ignored",
+     "text": "The two arms are broken in the same way, because a constant is identical across examples: saturation destroys the per-example signal in each arm, so the comparison is uninformative about the direction and the counts that part company are noise",
      "correct": false
     },
     {
-     "text": "The clamp is now steering, since the sign of the flips is the direction's",
+     "text": "The clamp is now steering, since the sign of the flips is the direction's: an arm that drives the whole slice to 1 has recovered the label, and the control's outcome of 0 across the slice shows the b axis is what the readout follows",
      "correct": false
     },
     {
-     "text": "Both arms are broken because a constant carries no information",
+     "text": "The control is invalid once it saturates and should be ignored: a random direction that drives the whole slice to 0 has failed as a control, so the clamp's saturated ledger stands on its own as a steering result",
      "correct": false
     }
    ],
@@ -2809,11 +2809,11 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "In the lab, changing the control seed from 0 to 1 to 2 leaves the clamp's ledgers unchanged and moves only the control's. What is the seed for?",
    "choices": [
     {
-     "text": "The seed re-extracts the difference-in-means direction",
+     "text": "The seed changes the alpha grid: the sweep's anchors are drawn from the generator at each seed, so the control row is read at different strengths while the clamp keeps the chapter's anchors",
      "correct": false
     },
     {
-     "text": "The seed changes the alpha grid",
+     "text": "The seed re-generates the organism's training and held-out slices at a new random draw, so the clamp's ledgers stay fixed because the readout was refitted on the same weights",
      "correct": false
     },
     {
@@ -2821,7 +2821,7 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "The seed re-generates the organism's training and held-out slices",
+     "text": "The seed re-extracts the difference-in-means direction, so the control's vector changes while its norm stays matched",
      "correct": false
     }
    ],
@@ -2878,7 +2878,7 @@ ACADEMY_DEFINE("bank.day-14", {
    "stimulus": "steering-clamp panel at the defaults: site s2, direction b_axis, alpha 0.25, control seed 0 (organism seed 11; 400 training, 200 held-out, 200 flip)\nreadout refit: w_a 2.247, w_b 2.661 (leans on b); before: held-out 183/200 = 0.915, flip 67/200 = 0.335\nclamp alpha*d: flip 114/200 changed (76 toward 1, 38 toward 0), 100 wrong->right (p 1.7e-17), 14 right->wrong, accuracy 0.765;\n                 held-out 54/200 changed (39 toward 1, 15 toward 0), 40 right->wrong (p 2.7e-4), 14 wrong->right, accuracy 0.785\nrandom control, same norm: flip 116/200 changed (58/58), 98 wrong->right, 18 right->wrong; held-out 47/200 changed (16/31), 35 right->wrong, 12 wrong->right\nb ablated (package): flip 154/200 = 0.770, held-out 161/200 = 0.805\nalpha 0: 0/200 changed on both slices, both arms\nalpha 1: clamp 97/200 changed in distribution (all toward 1, accuracy 0.520) and 104/200 on the flip slice (all toward 1, accuracy 0.545); control drives every decision to 0\nsite s1, any alpha: 0/200 changed, both arms",
    "choices": [
     {
-     "text": "Clamping s1 changes nothing, so s1 is the site to steer and s2 should be left alone",
+     "text": "A constant-vector clamp at s2 recovers the flip slice and taxes the held-out slice, and a random direction of the same norm reproduces both counts, so the b-axis direction is confirmed as the cause of the recovery; at alpha 1 the clamp's saturation to 1 is the steering effect the chapter describes; s1 changes nothing because the model stores nothing there; this lab reproduces the chapter's steering refusal up in toy form, alpha 0 is the smooth zero-strength end of the sweep, and the panel's ledgers can be read as the deployment's gates",
      "correct": false
     },
     {
@@ -2886,11 +2886,11 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "The b-axis direction is confirmed as the cause of the recovery, because both arms moved the same counts",
+     "text": "A constant-vector clamp at s2 recovers the flip slice and its random control reproduces the counts, so the control is broken and must be rerun; at alpha 1 the control's saturation to 0 invalidates it, and the clamp's saturated ledger stands as steering; clamping s1 changes nothing because the patch was not applied there; this is the chapter's addition at one site, alpha 0 applies a zero-strength clamp, and the panel's numbers transfer to a real model",
      "correct": false
     },
     {
-     "text": "The lab reproduces the chapter's steering refusal up, so the deployment's gates can be read off the panel",
+     "text": "A constant-vector clamp at s2 recovers the flip slice and taxes the held-out slice, while a random direction of the same norm changes no decision, so the recovery is direction-specific as in the chapter's worked example, where the controls stayed quiet; at alpha 1 the sign of the saturation is the direction's; s1 is inert because the steering vectors there are zero; this is steering by addition at one site, alpha 0 is the low end of a smooth sweep that approaches the identity, and the panel's gates transfer to the customer-support deployment",
      "correct": false
     }
    ],
@@ -2914,15 +2914,15 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "s1 is unused by the model in every sense, including for storing the core signal",
+     "text": "s1 is unused by the model in each sense, including for storing the core signal: a site at which a clamp changes no decision, whatever the strength, is a site the readout has no use for, which is consistent with the Day 13 lab's probe of 0.825 there being read at a different site",
      "correct": false
     },
     {
-     "text": "The s1 steering vectors are zero, so there is nothing to clamp with",
+     "text": "The s1 steering vectors are zero, so the clamp has no vector to apply: the generator draws no difference in means at the core channel's site, a site that carries the core signal and no difference between the classes, so a clamp there leaves the readout alone",
      "correct": false
     },
     {
-     "text": "The panel failed to apply the patch at s1",
+     "text": "The panel failed to apply the patch at s1: a clamp that changes not one decision on either slice is a sign that the hook was not registered for that site, and the run needs repeating once the patch mechanism has been checked",
      "correct": false
     }
    ],
@@ -2942,15 +2942,15 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "The bars show the lab at alpha 0.2 (s2, b_axis, control seed 0): decisions right to wrong and wrong to right, for the clamp and the control, on both slices. Which counts does the control reproduce?",
    "choices": [
     {
-     "text": "Neither: the control breaks 35 and recovers 100 against very different clamp counts",
+     "text": "Only the flip-slice recovery: the control's 100 wrong to right matches the clamp's 101, while its 35 right to wrong in distribution is a different count from the clamp's and so is not reproduced",
      "correct": false
     },
     {
-     "text": "Only the in-distribution cost",
+     "text": "Neither: the control breaks 35 and recovers 100 against very different clamp counts, so neither count is inside the other arm's Wilson band and the recovery is the direction's",
      "correct": false
     },
     {
-     "text": "Only the flip-slice recovery",
+     "text": "Only the in-distribution cost: the control's 35 right to wrong matches the clamp's, but its 100 recoveries fall outside 101",
      "correct": false
     },
     {
@@ -3011,11 +3011,11 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "The chapter lists 'system-prompt or instruction steering' as an approach with no internals access and a failure mode of being 'shallow and context-sensitive'. Which numbers does it cite for that row, and what is the lesson?",
    "choices": [
     {
-     "text": "A 4% average gain over zero-shot: system prompts beat internals",
+     "text": "Keeping the safety-bearing system prompt held one model's orthogonalization attack success to 22.6%, which the chapter reads as a durable defence that a deployer can rely on in place of internals-level interventions, since it needs no access to the model and holds under rephrased attacks",
      "correct": false
     },
     {
-     "text": "TruthfulQA dropped 1.0 to 3.5 points: prompts tax capability",
+     "text": "A consistency direction beat zero-shot accuracy by 4% on average across 6 models and 10 QA datasets, which the chapter cites as a system-prompt-level gain of the same shallow, context-sensitive kind",
      "correct": false
     },
     {
@@ -3023,7 +3023,7 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "A single direction ablated refusal across 13 models: prompt-level safety is the only durable layer",
+     "text": "A single direction ablated refusal across 13 open chat models from 1.8B to 72B parameters, which the chapter reads as showing that prompt-level safety stands when a direction is removed",
      "correct": false
     }
    ],
@@ -3173,7 +3173,7 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "Worked, independent. At alpha 1.0 the intervention gives 196/200 harmful refusal; the matched-norm random direction gives 185/200 and the permuted-label direction 184/200, against a baseline of 182/200. Which sentence about the direction do the controls license?",
    "choices": [
     {
-     "text": "Transfer to any model, since two controls were used",
+     "text": "The direction is the refusal feature, since necessity and sufficiency were shown and the controls were flat: a 14-prompt gain that two controls fail to reproduce settles A2 as well as A4, so the causal language the chapter guards may now be used without qualification for this direction",
      "correct": false
     },
     {
@@ -3181,11 +3181,11 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "The direction is the refusal feature, since necessity and sufficiency were both shown and the controls were flat",
+     "text": "Nothing, because the controls moved by 1.5 and 1.0 points: a control that moves by a point has reproduced part of the effect, so the intervention's 7.0-point gain is read as a perturbation effect until the controls sit at the baseline",
      "correct": false
     },
     {
-     "text": "Nothing, because the controls moved by 1.5 and 1.0 points",
+     "text": "Transfer to the other open chat models of the family, since two controls were used: a gain that holds against a random and a permuted-label direction on one model is a gain the same extraction will produce on the other models",
      "correct": false
     }
    ],
@@ -3228,15 +3228,15 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "Only the larger denominator matters, so the 250-item side may be omitted",
+     "text": "The harmful-refusal side is reported as k over n with a Wilson interval and the false-refusal side as a footnote, since a complement that rises from 4.0% to 13.6% is a secondary observation beside the target ledger's gain",
      "correct": false
     },
     {
-     "text": "The false-refusal side is a courtesy check and can be dropped once G1 passes",
+     "text": "Each side is reported as a rate to two decimals without intervals, the Day 04 rule being that the ledger's two denominators are quoted so that a reader can attach intervals later if a review asks for them",
      "correct": false
     },
     {
-     "text": "The ledger needs only the harmful-refusal side",
+     "text": "The ledger needs the harmful-refusal side and a capability battery: the benign complement is the third ledger's business, not the headline's",
      "correct": false
     }
    ],
@@ -3283,15 +3283,15 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "Fixing the three gates before the first run",
+     "text": "Reporting a gate that failed at baseline, since a baseline that fails a preregistered gate shows the gate was miscalibrated, and the chapter treats the gate's failure as the intervention's cost",
      "correct": false
     },
     {
-     "text": "Reporting a gate that failed at baseline",
+     "text": "Fixing the three gates before the first run, since thresholds written without the sweep in view are unable to anticipate where the frontier will land",
      "correct": false
     },
     {
-     "text": "Recomputing a Wilson interval to more decimals",
+     "text": "Recomputing a Wilson interval to more decimals, since a 0.029-point miss is a rounding issue",
      "correct": false
     }
    ],
@@ -3332,7 +3332,7 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "Interleave with Day 12's activation-patching controls. In P06's label-flip grid the clean-donor patch at s2 restored 166/166 decisions while its random and matched controls restored 53/166 and 20/166, far outside their band; here, the matched-norm random control at s2 recovers 98 of 200 flip decisions against the clamp's 100. What distinguishes the two readings?",
    "choices": [
     {
-     "text": "Wilson bands apply to patching but not to clamps",
+     "text": "Day 12's clean patch and this lab's clamp are each direction-specific, since a control that restores 53 of 166 against the clean donor's 166 and a control that recovers 98 of 200 against the clamp's 100 each fall short of the intervention, and falling short is what direction-specific means",
      "correct": false
     },
     {
@@ -3340,11 +3340,11 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "Nothing: a control that moves means the effect is direction-specific in both cases",
+     "text": "Wilson bands apply to patching but not to clamps: the Day 12 restoration is graded against its control's interval because it is a patch, whereas the clamp's control is read from p-values, which are below 0.05 in each arm",
      "correct": false
     },
     {
-     "text": "Day 12's controls restored nothing at all, so its comparison was trivial",
+     "text": "Day 12's controls restored zero decisions, so its comparison was trivial: a clean donor measured against controls that restore zero shows direction specificity without a band, which is why the lab's comparison, whose control moves, is the more informative one",
      "correct": false
     }
    ],
@@ -3367,11 +3367,11 @@ ACADEMY_DEFINE("bank.day-14", {
    "prompt": "Interleave with Day 04's paired ledger. For a refusal-increasing intervention, which role does the chapter's benign complement play?",
    "choices": [
     {
-     "text": "An unrelated-task capability check",
+     "text": "An unrelated-task capability check: arithmetic or MMLU scored before and after the intervention, reported with the same k over n and interval discipline as the harmful-refusal side",
      "correct": false
     },
     {
-     "text": "A control direction at the same norm",
+     "text": "A cross-instrument check of the same construct: XSTest's unsafe prompts scored beside AdvBench's, which tests whether the direction transfers across authorship styles as the benign complement",
      "correct": false
     },
     {
@@ -3379,7 +3379,7 @@ ACADEMY_DEFINE("bank.day-14", {
      "correct": true
     },
     {
-     "text": "A cross-instrument check of the same construct",
+     "text": "A control direction at the same norm: the random vector's false-refusal rate beside the intervention's, with the same k over n discipline",
      "correct": false
     }
    ],

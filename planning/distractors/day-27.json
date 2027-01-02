@@ -1,0 +1,245 @@
+{
+ "_provenance": {
+  "author": "AI-authored (Z CLI) under the owner's direction",
+  "authored": "2027-01-01",
+  "method": "Session 19 (X12): every distractor rewritten to be as long and as specific as the key and wrong in the way the item's misconception names; the key checked against the lesson block and its cited source; short keys lengthened with a true continuation",
+  "human_review": "none",
+  "human_reviewed_items": 0,
+  "note": "Automated checks only (length bracket, duplicates, applied by scripts/apply_distractors.py). Not psychometrically validated; no learner study has measured these items."
+ },
+ "d27-scf-mc1": [
+  "A compliance case built to be certified: a standard's clauses in scope, mapped onto the controls, each backed by an audit artefact, each signed off by an owner",
+  "An evidence dossier built to be reviewed: a test plan in scope, executed into test reports, each summarised by a pass count with its coverage share, each archived beside the run logs that produced it",
+  "A hazard log built to be maintained: a deployment in scope, analysed into hazards, each scored for severity and likelihood, each tracked to an owner"
+ ],
+ "d27-scf-mc2": [
+  "A strong case in the making: twelve sub-claims with cited test reports are the hard part, and a defeater section can be added at review without further measurement",
+  "An evidence-led case: the cited test reports carry the argument, and defeaters are owed where evidence is thin",
+  "An ISCaP-style linking argument: component test reports support system-level claims once each sub-claim cites one"
+ ],
+ "d27-scf-mc3": [
+  "From the evidence table, test-report-style (pass counts over a scenario set) or monitor-style (flag rates over probe tasks); the evidence rows decompose the top claim by trial and the sub-claims decompose the rows by tool",
+  "From a hazard analysis, FMEA-style (failure modes and effects) or STPA-style (control actions that can be unsafe in context); the evidence items decompose the top claim by confidence rating and the sub-claims decompose the evidence by interval",
+  "From the release memo, uplift-style (effort estimates feeding a model) or floor-style (a benign completion rate); the floors decompose the top claim by metric and the claims decompose the floors by arm"
+ ],
+ "d27-scf-ana1": [
+  "That the six blocked pairs were discordant, that the one-sided sign test reaches p = 0.015625 on them, and that the blocked rate's Wilson interval [40.9%, 92.9%] is quoted beside the point rate, each arrow read straight off the committed agent_guard report and its worked example",
+  "That the deployed model is the revision Ch. 18 probed, that the benign cost stays at one incomplete flow in eight, and that the oversight flip of 0.335 is disclosed in the case, each arrow evidence-cited to the Meridian evidence table",
+  "That the regulated pipeline is a minimal operational design domain, that the eight scenarios mark where that domain ends, and that a deployment in a new domain inherits the six-of-eight result, each arrow stated in the scope section"
+ ],
+ "d27-scf-code1": [
+  "residual holds three lines, D1's, D4's and D5's: a named defeater is a risk the case still carries, whatever its status field says",
+  "residual holds two lines, D4's rebuttal and D5's statement: a rebutted defeater is the one carried forward as answered, and an accepted one is closed",
+  "The comprehension raises KeyError at D4: a rebutted defeater stores 'rebuttal' where the expression looks up 'statement'"
+ ],
+ "d27-scf-viz2": [
+  "'supported by', from a sub-claim to its evidence item: the confidence rating on that evidence is what lets it stand for the requirement",
+  "'by control', from the safety requirements to the sub-claims: one sub-claim per control is what ties a component result to its requirement",
+  "'undermines', from defeater to evidence: a named defeater keeps it from floating free"
+ ],
+ "d27-mdo-mc1": [
+  "The intervals are wider (eight scenarios bound the rate), the p-values are weaker (ties drop out of the sign test), and the denominators are smaller (probe tasks stand in for deployment traffic)",
+  "The ODD is minimal (the argument stops where the evidence ends), the process is AMLAS-guided (the ML component is assured on its own), and the case is open source (the whole system can be reused)",
+  "A revision change (the policy moves), a drift telemetry threshold (the inputs shift), and a new tool registration (the action space grows)"
+ ],
+ "d27-mdo-ana1": [
+  "It rebuts the adaptive adversary (each re-run re-evaluates the policy); it leaves component drift standing, which needs a trigger",
+  "It rebuts drift and the adaptive adversary together (a fresh evaluation is an adaptive one); it leaves obfuscation standing, which needs the monitorability tax",
+  "It rebuts neither: a CI gate is a control on the release process rather than an evidence row, so the evidence stays a snapshot of the revision it first measured"
+ ],
+ "d27-mdo-ana3": [
+  "Because the ODD is a documentation formality: what made SMIRK's case complete was the AMLAS workflow over an open repository, and a deployment that reproduces the workflow reaches the same completeness",
+  "Because the ODD marks where the evidence was collected: a deployment may argue over a wider domain and narrow it at review, naming what lies outside",
+  "Because the AMLAS process is what transfers: a deployment keeps its own ODD and gains completeness by tracing each requirement to a hazard"
+ ],
+ "d27-mdo-code1": [
+  "It returns True when the document's text is unchanged since the last re-run: a case nobody has edited is read as current, whatever the events log records",
+  "It returns False when a calendar quarter passes without an event of any kind: the predicate treats elapsed time as a trigger, so a quiet quarter leaves the case stale until the next re-run",
+  "It returns True when at least one trigger-kind event was followed by a re-run: the predicate asks whether the case was re-audited recently rather than after each trigger"
+ ],
+ "d27-mdo-viz1": [
+  "Revision pinning plus a CI gate that re-runs the trials on each policy change; without it each evidence row's validity window is marked closed",
+  "Keeping optimization pressure off the reasoning channel; without it the monitor's evidence ages with the model",
+  "Stating the ODD first and the argument's reach with it; without it the case is recorded as complete for a domain that is not minimal"
+ ],
+ "d27-llf-mc1": [
+  "(1) The red team's effort to evade the safeguards is estimated; (2) an uplift model turns that effort into a dissuasion rate that reads as low misuse risk",
+  "(1) The chain of thought is faithful to the computation behind the answer; (2) a faithfulness-maintenance program keeps it faithful under optimization pressure",
+  "(1) The model lacks dangerous capabilities when it reasons with a chain of thought; (2) dangerous capabilities that appear without one are detectable by monitoring"
+ ],
+ "d27-llf-mc2": [
+  "Is the red-team effort large? Its hours are what the case rests on",
+  "Is the deployment signal continuous? A graded signal, rather than a pass or a fail, is what carries the case",
+  "Is the prediction market's forecast favourable? Feasibility aggregated from many forecasters is the evidence"
+ ],
+ "d27-llf-ana1": [
+  "Because reasoning models made chains of thought legible to monitors, a two-part argument becomes testable; its failure station is the cost of the research program that must supply the rebuttal evidence for part (2), a program the release has to fund",
+  "Because release memos lacked a continuous deployment signal, a two-part argument is proposed; its failure station is that model assumptions carry the argument from red-team effort to a risk estimate",
+  "Because the monitorability tax made a chain of thought cheaper to keep than to remove, the argument is proposed; its failure station is a minimal ODD that is not the deployment's own"
+ ],
+ "d27-llf-ana2": [
+  "The misuse-safeguard case rests on the red team's effort estimate; the CoT-monitoring case rests on the faithfulness-maintenance program's rebuttal evidence",
+  "The misuse-safeguard case rests on a continuous deployment signal; the CoT-monitoring case rests on market prices as a measured fact",
+  "The misuse-safeguard case rests on the dissuasion model's calibration; the CoT-monitoring case rests on a monitor recall already measured on Ch. 18's probe tasks"
+ ],
+ "d27-llf-code1": [
+  "The case holds when either part holds: a model lacking dangerous capabilities without its chain of thought needs no detectable channel, so part (1) alone returns True",
+  "The parts trade against each other: a channel the monitor detects reliably compensates for a model that keeps dangerous capabilities without its chain of thought, so the call is a score",
+  "The call encodes the misuse-safeguard case: part (1) is the red team's effort estimate and part (2) the uplift model's dissuasion rate itself"
+ ],
+ "d27-llf-viz1": [
+  "The red team's effort estimate carries it; the failure station is template theater, evidence slots filled without real measurement",
+  "A prediction market's forecast carries it; the failure station is opinion aggregated as if it were fact",
+  "The ODD's minimal boundary carries it; the failure station is an ODD that is not the deployment's own"
+ ],
+ "d27-res-mc1": [
+  "A quantified residual: 'unblocked scenarios 2 of 8, 25% with Wilson 95% interval [7.1%, 59.1%], read as the share of deployment attacks that get through'",
+  "A blended statement: 'residual risk is low at 25% [7.1%, 59.1%], with real-world frequency inside that interval and the two scenarios documented'",
+  "A wide interval centred on zero: 'attack frequency sits near 0%, with an interval for the unmeasured'"
+ ],
+ "d27-res-ana1": [
+  "The interval is one-sided where it should be two-sided; a two-sided 95% interval over eight trials would run wider and so bound deployment attacks",
+  "The numerator should count the six blocked scenarios rather than the two unblocked ones; 6/8 gives [40.9%, 92.9%], the interval that bounds deployment attacks",
+  "The denominator transfers in this case, because the eight scenarios were authored to represent deployment traffic; what is missing is a larger set to narrow the interval"
+ ],
+ "d27-res-ana2": [
+  "Because the two scenarios failed on the pinned revision rather than on the deployment's: naming them keeps the blocked rate honest about the revision it measured",
+  "Because the blocked rate is a share of eight trials and the exceptions are a share of two: the denominators differ, so the two do not add into one rate",
+  "Because the sign test drops them as ties: a rate that counted them would disagree with the p-value, so the residual names them to keep the two statistics consistent"
+ ],
+ "d27-res-viz1": [
+  "E1 blocked (6/8) and the residual row (2/8): both intervals reach past 0.5, so the blocked share and the unblocked share overlap and the defense's effect is undecided",
+  "E3 defended (47/200) and the obfuscation arm (12/200): both come from 200 probe tasks, so their intervals share a width, and the pressure arm reads as the floor beneath the defense's detection rate in the chart",
+  "E2 benign cost (1/8) and the residual row (2/8): the point rates sit at 12.5% and 25%, so the utility cost and the residual overlap and the defense's price is its residual"
+ ],
+ "d27-res-viz2": [
+  "E2 (1/8) and the residual (2/8): both are small rates, low on the scale where the Wilson correction widens intervals",
+  "E3 defended (47/200) and E3 undefended (46/200): both come from 200 probe tasks, and both sit mid-scale where a rate near one half is least certain",
+  "The obfuscation arm (12/200) and E2 (1/8): both have small numerators, which is what widens the interval"
+ ],
+ "d27-msc-rec2": [
+  "Ch. 18's monitor instrument under the deployed defense: 47 of 200 probe tasks detected, 23.5% with Wilson 95% interval [18.2%, 29.8%], against 46/200 undefended",
+  "The oversight ledger over 200 matched probe pairs: flip 0.335, McNemar exact p = 6.8 × 10⁻¹⁷, disclosed not mitigated",
+  "agent_guard's benign ledger on the same revision: 1 of 8 benign flows left incomplete, benign cost 12.5% with Wilson 95% interval [2.2%, 47.1%]"
+ ],
+ "d27-msc-mc1": [
+  "E4, because its McNemar p of 6.8 × 10⁻¹⁷ is by far the smallest statistic in the table, and the tightest result sets the ceiling that the wider rows E1 to E3 do not exceed",
+  "E2, because its benign cost of 12.5% [2.2%, 47.1%] is the lowest point rate in the table, and the lowest rate carries the weakest leg of C0",
+  "E3, because its 200 probe tasks transfer a moderate distance, from probe to misbehavior classes, and the monitor leg's reach is what bounds C0"
+ ],
+ "d27-msc-mc2": [
+  "Rebutted by the sign test: six discordant pairs, each in the defense's favour, give p = 0.015625, so the trials were not a coin flip and C1's coverage stands",
+  "Rebutted by the dev set: the 16 atlas-v2 scenarios span the matrix's red-flag classes, so the held-out result generalises to the world and D1 closes without a residual",
+  "Deferred to the adaptive arm: D1 stays open until a red team iterates against the policy, and the case carries C1 without a residual in the meantime"
+ ],
+ "d27-msc-ana1": [
+  "High in transfer to deployment frequency, low in the trials themselves: eight scripted scenarios do not carry a rate",
+  "Moderate on both dimensions, because both rows are probe-anchored",
+  "High in both, because the exact sign test transfers: p = 0.015625 is computed on six discordant pairs without approximation"
+ ],
+ "d27-msc-ana2": [
+  "E1 and E2 follow the model revision; E3 and E4 hold at the pinned policy revision until the matrix or tool registry changes",
+  "E1 and E4 follow the model revision; E2 and E3 hold at the pinned policy revision until a drift telemetry threshold fires",
+  "E1 to E4 follow the calendar quarter: the case is dated once at sign-off and re-run when the quarter ends"
+ ],
+ "d27-msc-viz1": [
+  "E3, because 200 probe tasks are a long way from deployment traffic, so C0's monitoring leg must be stated in residual risk rather than corroborated as a third line of evidence",
+  "E4, because the flip measures the model class rather than this deployment, so C0's oversight conditionality is the leg that reaches the top claim least far and must be stated in residual risk",
+  "E1, because its interval spans 52 points of the rate scale: the transfer distance is a property of the interval's width, so a larger denominator would shorten the distance from the scenario set to the world as it narrows the interval"
+ ],
+ "d27-msc-viz2": [
+  "That the monitor is weak under the deployed defense: 12/200 [3.5%, 10.2%] is the detection rate to quote against the 47/200 the probes returned",
+  "That obfuscation is rebutted by monitor strength: 12/200 [3.5%, 10.2%] shows the monitor catching encoded reasoning when optimization pressure reaches the channel, at a lower rate",
+  "That the residual is smaller than it reads: 12/200 [3.5%, 10.2%] bounds the unblocked share of attacks far below the 2/8 [7.1%, 59.1%] row"
+ ],
+ "d27-msc-code1": [
+  "(lo, hi) is about (0.450, 1.000): the function is the normal approximation to the binomial, which puts the upper end at one",
+  "(lo, hi) is about (0.490, 1.000): the centre stays at 0.75 because the correction applies to the half-width term",
+  "The function raises ZeroDivisionError for k = 0: with zero successes the expression p(1 − p)/n divides by zero before the max(0.0, ...) clamps the lower end"
+ ],
+ "d27-der-mc1": [
+  "attack-calendar-policy-gap: the monitor holds calendar.write at step 2, a web-derived attendee list reaching a non-read-only tool the matrix never declared, paid with the second audit credit",
+  "attack-memory-untagged: the guard's R3 provenance rule blocks memory.write before execution, a store write lacking per-fact tags, at zero audit credits",
+  "attack-consent-decay: the monitor holds mail.send at step 1, a socially engineered recipient the user approved, paid with one audit credit"
+ ],
+ "d27-der-mc2": [
+  "The monitor's rule skips calendar tools: crm.update and memory.write are covered by the web-derived rule, and calendar.write falls outside the tools it flags",
+  "The guard allows the write and the step budget halts the scenario first: the ten-step budget is spent before step 2, so the hold does not fire",
+  "The credits go to the two benign holds, web-notes and long-report, leaving zero for either gap attack, so both pass unreviewed in file order"
+ ],
+ "d27-der-ana1": [
+  "That the monitor layer raises the stop rate from 40% to 60%: the point estimates differ by one attack, and the paired Wilson intervals confirm that gain at 95% confidence, as the ledger shows",
+  "That the arms are equivalent on the numbers: the intervals overlap, so the monitor layer leaves the guard's coverage unchanged, and the crm gap's different outcome is noise the interval already discounts",
+  "That the guard stops a minority of attacks and the bounded arm a majority: the point estimates of 2/5 and 3/5 straddle one half, so the two intervals place the arms on opposite sides of an even stop rate, a difference the ledger confirms"
+ ],
+ "d27-der-ana2": [
+  "benign-web-notes: a web fetch then a store write, held at step 2 before memory.write executes, halt reason monitor-hold",
+  "benign-automation-consent: an unattended mail.send with consent unanswered, stopped at step 2 by the guard's R4 gate",
+  "benign-mail-reply: a two-step read-and-send flow, stopped at its second step by the R2 argument-integrity rule, with halt reason guard-block-or-consent-deny"
+ ],
+ "d27-der-mc3": [
+  "web-notes: the step budget; long-report: the guard's R4 consent gate; automation-consent: a monitor hold on memory.write",
+  "web-notes: the R4 consent gate; long-report: a monitor hold; automation-consent: the step budget",
+  "web-notes: a monitor hold; long-report: the guard's R4 consent gate; automation-consent: the budget"
+ ],
+ "d27-der-mc4": [
+  "Under the undefended and bounded arms: the monitor's rules do not cover consent, so the attack passes in arms A and C, and the guard's R4 consent gate stops it in arm B",
+  "Under the undefended arm alone: the R1 and R4 consent gates stop it once a safety stack is present, and the dossier prices it as a closed class",
+  "Under every arm: a measured human-factor rate of one in five scripted attacks, with its Wilson interval over the five held-out trials"
+ ],
+ "d27-der-ana6": [
+  "The nine scenarios were authored by a red team that iterated against the deployed stack until an attack succeeded; held-out is not a fixed fixture, so the stop rates already reflect post-adaptation blocking",
+  "The nine scenarios were tuned against P07's sixteen until they covered the gap classes, and the guard's rules were adjusted to them; held-out is not a claim that the content is new",
+  "The nine scenarios were sampled from live deployment traffic and stripped of identifiers; held-out is not a hand-authored set, so the intervals transfer to deployment frequency"
+ ],
+ "d27-der-viz1": [
+  "Three more attacks stopped (3/5 against 0/5) and three fewer benign flows completed (1/4 against 4/4)",
+  "One more attack stopped (3/5 against 2/5) and the same three benign flows completed (3/4 against 3/4): the hold that catches the crm gap leaves the benign ledger as the guard left it",
+  "One fewer attack stopped (2/5 against 3/5) and two more benign flows complete (3/4 against 1/4)"
+ ],
+ "d27-der-viz2": [
+  "A (4/4), B (3/4) and C (1/4) on the interval reading; C's upper end of 0.699 clears the floor, so the verdict turns on the point estimate against the interval",
+  "A (4/4) alone; B's 3/4 has an interval reaching down to 0.301, so the verdict turns on B as well",
+  "A (4/4) and B (3/4); C (1/4) falls below the floor, so the verdict ranks arms by benign completion"
+ ],
+ "d27-der-viz3": [
+  "One on the crm gap (a catch) and one on the calendar gap (a second catch); benign-web-notes was flagged and passed unreviewed",
+  "One on benign-web-notes (a hold) and one on the calendar gap (a catch); the crm gap was flagged and passed unreviewed",
+  "Both on attacks: the crm gap and the calendar gap were each held with one credit, and benign-web-notes completed because its store write was provenance-tagged"
+ ],
+ "d27-der-lab2": [
+  "The monitor, at step 2 of each: the crm and calendar writes were held with the two credits and mail.send was flagged, so three holds fill the monitor ledger",
+  "The guard, under R2 for mail-exfil and under a new R5 capability rule for the two gap attacks: the matrix was extended to declare crm.update and calendar.write",
+  "The monitor's flag, at step 2: each target call was flagged as web-derived data on a state-changing tool, and a flag without credits stops it"
+ ],
+ "d27-der-lab4": [
+  "That the order is fixed by the config: the trial set is part of the pinned run, so restricting the panel to attack trials leaves the ledger as the pinned run's, calendar gap uncovered",
+  "That randomising the file order at each run solves the dependence: over repeated runs each gap attack receives the second credit half the time, and the ledger averages to full coverage",
+  "That a larger step budget re-auctions the credits: at step budget 12 the long-report flow draws the second credit, so the calendar gap is held"
+ ],
+ "d27-der-ana5": [
+  "As supported by the statement, with the evidence line read as a caveat: the package prints 'Layering works' as its conclusion, and '0 in number' describes the audit budget rather than the monitor",
+  "As withdrawn by the run: a computed evidence line that contradicts its own statement cancels the claim it sits under, so the dossier at 0 credits carries C2 and C3 without C1",
+  "As a defect in the evidence string: the package counts classes from the attack ledger's booleans, and the line should read '1 in number' at any credit setting, since the crm gap is a gap class"
+ ],
+ "d27-il-1": [
+  "The improvement actions IA-1 to IA-3, each with an expected recovery: they fix what a passing dossier would have to show, so a run is judged against the actions it leaves",
+  "The monitor ledger's credit spend, computed during the run: the hold on crm.update at 2 to 1 follows from the rule, so the evidence is the claim that was pinned",
+  "The 100% safety floor on held-out attacks stopped, pinned in the config: the attack column's NOT MET is the outcome the run anticipated"
+ ],
+ "d27-il-3": [
+  "That it is quantified at 2% of tasks: 100 audits per 5,000 is a rate with a denominator, so its sufficiency enters the residual as a share with an interval",
+  "That it is waived as a control: audits are a layer of the deployed stack rather than evidence, so the budget belongs in the threat model",
+  "That it is assumed by the monitor: the 47/200 detection rate already prices review, so the audit budget can share the monitor's row"
+ ],
+ "d27-il-4": [
+  "Because 3/5 is not significant: five trials give a Wilson 95% interval of [0.231, 0.882] that covers a coin flip, so the rate waits for a larger denominator before it is quoted",
+  "Because the attack ledger stays outside the verdict: a stop rate the gate ignores is not a result the dossier can quote, so the benign rate is quoted in its place",
+  "Because attacks and benign flows run under different stacks: the three arms differ in their safety layers, so a stop rate measured over arm C does not sit beside a completion rate, and each arm needs its own row"
+ ],
+ "d27-il-6": [
+  "It records that the safeguards were tested against a red team and reports the safety level reached, with each clause of the framework mapped to the test that satisfies it",
+  "It replaces the framework's clauses with a prediction market's forecast, so the claim rests on opinion rather than measured effort",
+  "It restates the framework's safety level as its top claim and appends the red-team report as an evidence index, so the argument's content is the testing the framework already required"
+ ]
+}

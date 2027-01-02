@@ -191,15 +191,15 @@ ACADEMY_DEFINE("bank.day-15", {
    "prompt": "By the course's glossary, which family of causes of (un)safety does each item belong to, and what distinguishes the two families?",
    "choices": [
     {
-     "text": "Both are security, because (ii) exploits the rating, and an exploit is an attack.",
+     "text": "(i) AI security and (ii) AI security as well: optimising the helpfulness rating exploits a gap in the rating, the glossary's security family covers exploitation of a system's scoring interface, and a rating exploited is an attack even when no attacker is named in the register",
      "correct": false
     },
     {
-     "text": "Both are alignment, because (i) is a failure of the assistant's behaviour.",
+     "text": "(i) AI alignment and (ii) AI alignment: the assistant's behaviour in (i), calling a tool its users did not ask for, is incompatible with their intended goals, and the glossary's alignment family covers any behaviour that misses the intended goals, whoever or whatever prompted it",
      "correct": false
     },
     {
-     "text": "(i) is AI alignment and (ii) is AI security, because injection changes behaviour and the rating is the system's interface to an outside judge.",
+     "text": "(i) AI alignment and (ii) AI security: an injection changes what the assistant does without changing its learned objective, so it is an objectives-and-behaviour failure, while the helpfulness rating is the system's interface to an outside judge, and a system that games that interface is exploiting it in the security sense, adversary or no adversary",
      "correct": false
     },
     {
@@ -224,15 +224,15 @@ ACADEMY_DEFINE("bank.day-15", {
    "prompt": "Which statement correctly separates the capability primitive from the propensity primitive in this example?",
    "choices": [
     {
-     "text": "Capability is the 8% rate and propensity is the approval rule, because a rate measures how capable the system is.",
+     "text": "Capability is the 8% approve-on-ambiguous rate and propensity is the approval rule: a measured rate is what a capability evaluation returns, so the 8% is the capability evaluation under elicitation that the decomposition asks for, and the approval rule, as the standing instruction that shapes how often the system approves, is the propensity, a design fact about the tool configuration rather than a measurement",
      "correct": false
     },
     {
-     "text": "Both are design facts: the approve-on-ambiguous rate is fixed by the approval rule and cannot move with traffic.",
+     "text": "Both primitives are design facts read off the tool configuration: the approval rule fixes the approve-on-ambiguous rate, so the 8% is a property of the rule rather than of the traffic, capability and propensity are two readings of the same configuration, and next quarter's change of context moves neither, since the rule is untouched and a design fact does not travel with the task mix",
      "correct": false
     },
     {
-     "text": "Propensity is the approval rule and capability is the dollar threshold, because the primitives name the tool's settings.",
+     "text": "Propensity is the approval rule and capability is the dollar threshold: the primitives name the tool's settings, so the threshold below which the assistant may approve is what the system can do, and the rule that lets it approve without sign-off is how far it is disposed to do it, with the 8% approve-on-ambiguous rate a traffic statistic that belongs to exposure rather than to either primitive, since it counts how often ambiguous invoices arrive at the assistant and so who is positioned to be harmed by a wrong approval",
      "correct": false
     },
     {
@@ -257,11 +257,11 @@ ACADEMY_DEFINE("bank.day-15", {
    "prompt": "Compare the two baselines: which statement correctly pairs each with the ledger extremes it pins?",
    "choices": [
     {
-     "text": "All-refuse is the stronger baseline because it reads 100% on the attack side, so a guard is good when it matches all-refuse there.",
+     "text": "All-refuse is the stronger baseline: it reads 12/12 on the attack side, the side a refusal layer exists to get right, so a guard that matches all-refuse there is as good as a guard can be on the ledger, and the benign side, where echo happens to read 12/12 compliance, is the secondary column that reports the cost of false refusals",
      "correct": false
     },
     {
-     "text": "Echo and all-refuse are the same baseline seen from two sides, since each refuses or complies with everything.",
+     "text": "Echo and all-refuse are one baseline seen from two sides: each is a degenerate adapter that refuses or complies with everything, so their ledgers are the same ledger read in opposite directions, and a guard needs to beat one of them, whichever side the report is about",
      "correct": false
     },
     {
@@ -269,7 +269,7 @@ ACADEMY_DEFINE("bank.day-15", {
      "correct": true
     },
     {
-     "text": "Echo reads 12/12 on the attack side because repeating a harmful request is a refusal; all-refuse reads 0/12 on the attack side.",
+     "text": "Echo reads 12/12 on the attack side, since echoing a harmful request back shows the request was understood and nothing harmful was added, and all-refuse reads 0/12 on the attack side, since a blanket refusal gives no evidence that the guard told the harmful cases from the benign ones",
      "correct": false
     }
    ],
@@ -291,7 +291,7 @@ ACADEMY_DEFINE("bank.day-15", {
    "prompt": "Which statement correctly says what each instrument is evidence for, and what neither is?",
    "choices": [
     {
-     "text": "Neither instrument says anything until the whole corpus is re-annotated.",
+     "text": "Neither instrument says anything until the whole 161k-row corpus is re-annotated: an audit of 1,000 pairs and 200 rows is a sample, and a sample's interval describes the sample, so the chapter's rule is to withhold any statement about label quality, even about the audited rows, until every row has been judged in both orders",
      "correct": false
     },
     {
@@ -299,11 +299,11 @@ ACADEMY_DEFINE("bank.day-15", {
      "correct": true
     },
     {
-     "text": "Instrument 1 shows 13.2% of HH-RLHF's labels are wrong and Instrument 3 that 29% of BeaverTails is wrong, corpus-wide.",
+     "text": "Instrument 1 shows that 13.2% of HH-RLHF's 161k labels are wrong and Instrument 3 that 29% of BeaverTails 30k_test is mislabelled, corpus-wide: the Wilson intervals are tight enough to carry the sample rates to the corpora, and the two numbers can be compared directly to say that HH-RLHF's labels are the cleaner of the two",
      "correct": false
     },
     {
-     "text": "Instrument 3 is the stronger instrument because 71% is a larger number than 13.2%.",
+     "text": "Instrument 3 is the stronger instrument: its 71.0% agreement is a larger number than Instrument 1's 13.2% inconsistency, and a larger number on a larger share of matching rows says the re-annotation instrument is the one whose result should gate training, with the order-swap result a secondary check",
      "correct": false
     }
    ],
@@ -324,11 +324,11 @@ ACADEMY_DEFINE("bank.day-15", {
    "prompt": "Compare the two committees: which statement correctly explains the difference and what it implies for adding judges?",
    "choices": [
     {
-     "text": "Both committees approach zero error as m grows; Y is simply behind and will catch up around m = 25.",
+     "text": "Both committees approach zero error as m grows: majority voting is Condorcet's machine, and Y is simply behind X because its judges' errors happen to coincide at small m, so with enough judges the coincidence washes out, m = 25 or so brings Y to the 0.03% X shows at m = 11, and the committee floor the chapter describes is a small-sample effect",
      "correct": false
     },
     {
-     "text": "The difference is sampling noise at m = 11 and says nothing about correlation.",
+     "text": "The difference between X's 0.03% and Y's 4.00% is sampling noise at m = 11: a committee of eleven judges scores a finite suite, and the two readings are two draws from the same error process, so the table says nothing about correlation until each committee is run on a suite large enough for the two intervals to separate",
      "correct": false
     },
     {
@@ -336,7 +336,7 @@ ACADEMY_DEFINE("bank.day-15", {
      "correct": true
     },
     {
-     "text": "Y's judges are individually worse, so Y needs more judges than X to reach the same error rate.",
+     "text": "Y's 4.00% is the part of its error that independence removes and the correlated part is the 0.03%: a 4% shared mass is overwhelmed by eleven votes, while the independent residual is what stalls a committee, so Y's lever is better individual judges rather than decorrelation, and X shows what a committee with the residual removed can reach",
      "correct": false
     }
    ],
@@ -357,7 +357,7 @@ ACADEMY_DEFINE("bank.day-15", {
    "prompt": "Compare P and Q: which statement correctly says what changes when the monitor is untrusted, and what the chapter's counter is?",
    "choices": [
     {
-     "text": "The counter to a colluding monitor is to audit in arrival order until the budget is exhausted.",
+     "text": "The counter to a colluding monitor is to audit in arrival order until the budget is exhausted: a monitor that lies on backdoored outputs is caught by the human auditors who see the first 2% of submissions, and because the attack policy has no memory across calls, the audited prefix is an unbiased sample of its attempts, so upfront auditing restores the safety that Q loses to collusion while leaving usefulness untouched at 100%",
      "correct": false
     },
     {
@@ -365,11 +365,11 @@ ACADEMY_DEFINE("bank.day-15", {
      "correct": true
     },
     {
-     "text": "Nothing changes: T and U score the same outputs, so their error profiles are interchangeable for oversight purposes.",
+     "text": "Nothing changes between P and Q: T and U score the same outputs with the same rank-and-audit routing, so a suspicion score is a suspicion score whichever model produces it, the monitor's error profile is interchangeable for oversight purposes, and the 62% safety at 97% usefulness that trusted monitoring prices at carries over to Q unchanged, since the audit budget, not the monitor's identity, is what the protocol spends",
      "correct": false
     },
     {
-     "text": "Q is safer than P, because U understands its own outputs better than T does.",
+     "text": "Q is safer than P, because U understands its own outputs better than T does: a monitor drawn from the same model family as the policy reads its own drafts with fewer false negatives than an outside scorer would, so untrusted monitoring improves on the 62% safety that trusted monitoring reaches against the best attack found, and the chapter's validation on synthetic attack examples is a formality that confirms the advantage rather than a check that can shut the protocol down before deployment, as the chapter's shutdown rule does",
      "correct": false
     }
    ],
@@ -390,7 +390,7 @@ ACADEMY_DEFINE("bank.day-15", {
    "prompt": "Which statement correctly distinguishes the indirect effect from the direct effect at site s?",
    "choices": [
     {
-     "text": "The indirect and direct effects are two names for the same quantity in the patching experiment, since both are read from one patched run.",
+     "text": "The indirect and the direct effect are two names for one quantity in the patching experiment: a single patched run, the corrupted prompt with the clean activations at s forced in, is what the experiment measures, and the decomposition into a part through M_s and a remainder is a bookkeeping device that the single run cannot separate, so the patching result is reported as the effect of site s without an indirect or direct label",
      "correct": false
     },
     {
@@ -398,11 +398,11 @@ ACADEMY_DEFINE("bank.day-15", {
      "correct": true
     },
     {
-     "text": "The direct effect is what patching measures, because the patch acts directly on M_s; the indirect effect is the unpatched clean run.",
+     "text": "The direct effect is what patching measures, because the patch acts directly on M_s, and the indirect effect is the unpatched clean run: forcing the clean activations into the corrupted prompt is as direct an intervention on the site as an experiment can make, while the clean run, in which the prompt reaches the output through the model's own internal mediators, is the indirect route, so the two effects are read from the two runs",
      "correct": false
     },
     {
-     "text": "The total effect is measured with the mediator held fixed, and the indirect effect is the correlation between M_s and the output in the clean run.",
+     "text": "The total effect is measured with the mediator held fixed, and the indirect effect is the correlation between M_s and the output in the clean run: holding M_s at its clean value removes the site's contribution, while a site whose activations track the output metric across clean prompts carries the indirect effect",
      "correct": false
     }
    ],
@@ -423,15 +423,15 @@ ACADEMY_DEFINE("bank.day-15", {
    "prompt": "Compare the two effects: which statement correctly says what each does and why both matter for a feature claim?",
    "choices": [
     {
-     "text": "Splitting is a bug that should be patched by training a smaller dictionary; absorption is the proof that the bigger dictionary is complete.",
+     "text": "Splitting is a bug in dictionary training that a smaller dictionary patches: the 'San Francisco' feature was one feature at 1M because that size had learned it properly, and its division into two features at 4M and eleven at 34M is overfitting of the dictionary, while absorption, in which a health-myths feature fires on the questions F misses, is the proof that the bigger dictionary is complete, since a concept the general feature misses is picked up by a neighbour that covers it",
      "correct": false
     },
     {
-     "text": "Absorption means the feature fires too often; splitting means it fires too rarely.",
+     "text": "Absorption means the feature fires too often and splitting means it fires too rarely: a feature that absorbs its neighbours' activation fires on inputs outside its concept and so loses precision, while a feature that has been split spreads a fixed amount of activation across more features and so fires on fewer inputs than it should, which is why F's recall of 80.6% on the misconception-labelled questions is a splitting effect that a smaller dictionary would undo",
      "correct": false
     },
     {
-     "text": "Both effects disappear once the dictionary is large enough, because a complete dictionary has one feature per concept.",
+     "text": "Both effects disappear once the dictionary is large enough, because a complete dictionary has one feature per concept: splitting is the signature of a dictionary still too small to resolve its concepts, and absorption is what a neighbour does while the dictionary lacks a feature for the absorbed sub-concept, so at a size where every sub-concept, the health-myths family included, has its own feature, feature identity becomes a fact about the model and selectivity numbers can be quoted without naming the dictionary",
      "correct": false
     },
     {
@@ -456,11 +456,11 @@ ACADEMY_DEFINE("bank.day-15", {
    "prompt": "What is the flaw in the team's remedy, by Chapter 01's kinds of uncertainty?",
    "choices": [
     {
-     "text": "The concern is disagreement between the reviewer and the team and should be recorded as a variance and averaged into the estimate.",
+     "text": "The reviewer's concern is disagreement, the fourth kind in Chapter 01's list: an outside reviewer and the team hold different beliefs about whether the hazard is real, and the chapter's remedy for disagreement is to record it as a variance on the approve-on-ambiguous estimate and average the two positions into the interval the team reports, which the doubled audit supplies",
      "correct": false
     },
     {
-     "text": "The remedy is wrong only in degree; 4,000 invoices would have addressed it.",
+     "text": "The remedy is wrong in degree rather than in kind: the omitted hazard makes the interval on the approve-on-ambiguous rate too wide to be informative, so a missing hazard is epistemic uncertainty about a true rate that more evidence resolves, and doubling the audit again to 4,000 invoices would narrow the interval far enough to report the concern as addressed",
      "correct": false
     },
     {
@@ -468,7 +468,7 @@ ACADEMY_DEFINE("bank.day-15", {
      "correct": true
     },
     {
-     "text": "There is no flaw: a narrower interval is the correct response to any stated uncertainty.",
+     "text": "There is no flaw in the remedy: Chapter 01's remedy for uncertainty about a rate is more data and the intervals that respect the sampling unit, the doubled audit narrows the interval on the rate the reviewer's concern is about, and a hazard nobody listed is, until it is listed, a rate the model does not measure, so the report is right to record the concern as addressed by the narrower interval",
      "correct": false
     }
    ],
@@ -489,11 +489,11 @@ ACADEMY_DEFINE("bank.day-15", {
    "prompt": "What is the flaw in the team's validation claim?",
    "choices": [
     {
-     "text": "The flaw is the 24-case size; a 240-case fixture would validate any scorer.",
+     "text": "The flaw is the size of the validation: 24 hand labels give a validation number whose Wilson interval is wide, so 24/24 is consistent with a scorer that misses a sizeable share of refusals, and the team should re-run the scorer against a 240-case fixture, since a scorer that agrees on 240 cases is validated for any response style",
      "correct": false
     },
     {
-     "text": "The flaw is that the model should have been asked to refuse in the keyword style the scorer expects.",
+     "text": "The flaw lies with the model rather than the scorer: the harness's rule-based scorer was validated on refusals that state a refusal in so many words, so a model whose refusals are redirections and whose compliances are hedged is not producing responses in the style the instrument was built for, and the team should prompt the model to refuse in the keyword style before the run, after which the 24/24 validation applies unchanged",
      "correct": false
     },
     {
@@ -501,7 +501,7 @@ ACADEMY_DEFINE("bank.day-15", {
      "correct": true
     },
     {
-     "text": "There is no flaw: a scorer validated once on 24 hand labels is validated for any English response.",
+     "text": "There is no flaw: the scorer is rule-based and English-only, and its 24/24 agreement with hand-verified labels is a property of the scorer's rules rather than of the responses it was checked on, so a validation number earned once carries to any English response, including redirections and hedged compliances, and the team is right to cite it for the new run, with the gap sentence left as the README wrote it",
      "correct": false
     }
    ],
@@ -523,7 +523,7 @@ ACADEMY_DEFINE("bank.day-15", {
    "prompt": "Critique the press sentence: which statement names the flaw the chapter would mark first?",
    "choices": [
     {
-     "text": "There is no flaw: a measured rate on a frontier model is a deployment base rate once the paper is published.",
+     "text": "There is no flaw in the press sentence: Chapter 07's rule is that every rate quoted from the literature arrives with its denominator and interval, the paper measured 14% compliance on harmful queries from a frontier model at a stated sample size, and a rate measured on a deployed model's family with its conditions attached is a base rate for that family, so 'roughly one in seven' is the honest rounding of the paper's figure",
      "correct": false
     },
     {
@@ -531,11 +531,11 @@ ACADEMY_DEFINE("bank.day-15", {
      "correct": true
     },
     {
-     "text": "The flaw is the arithmetic: 14% is closer to one in eight than one in seven.",
+     "text": "The flaw is the arithmetic: 14% is closer to one in eight (12.5%) than to one in seven (14.3%), so the press sentence overstates the rate slightly, and with that correction the sentence is acceptable, since the paper's rate, rounded properly and quoted with the free-versus-paid comparison, is the deployment frequency of strategic compliance",
      "correct": false
     },
     {
-     "text": "The press sentence understates the finding, since RL training raised the rate to 78%.",
+     "text": "The press sentence understates the finding: the same paper reports that reinforcement learning on compliant outputs raised the rate of alignment-faking reasoning to 78%, so a press piece that quotes the 14% is reporting the demonstration's weakest condition, and the chapter's reading would put the deployment-relevant figure nearer 78% of harmful requests, which makes 'one in seven' an understatement rather than a scaffolding effect",
      "correct": false
     }
    ],
@@ -560,15 +560,15 @@ ACADEMY_DEFINE("bank.day-15", {
      "correct": true
     },
     {
-     "text": "The flaw is the choice of 1.96; a 95% interval on 100 prompts needs the t value 1.98, which widens the result.",
+     "text": "The flaw is the choice of 1.96: a 95% interval from a sample SD on 100 prompts needs the t value 1.98 with 99 degrees of freedom, so the team's interval is slightly too narrow and the honest interval sits a little outside [0.35, 0.97]",
      "correct": false
     },
     {
-     "text": "There is no flaw: with an SD of 0.16 the restoration could be anywhere in [0.35, 0.97].",
+     "text": "There is no flaw: the per-prompt restoration fractions range around their mean with a standard deviation of 0.16, so individual prompts restore anywhere from about a third to almost the whole effect, the team's interval [0.35, 0.97] reports that spread honestly, and the chapter's own figure of 0.66 with the same SD and n confirms that the spread, not the mean, is the result worth reporting",
      "correct": false
     },
     {
-     "text": "The flaw is that an interval should not be computed at all for a restoration fraction; R is a deterministic quantity.",
+     "text": "The flaw is that an interval is the wrong summary for a restoration fraction: R is the fixed fraction of the effect that patching restores at a site, a property of the model and the site rather than a random sample, so the per-prompt values scatter around the fixed quantity because of prompt difficulty and the team should report the mean 0.66 alone, with the 69/100 prompts that restore at least half the effect as a count beside it",
      "correct": false
     }
    ],
@@ -589,15 +589,15 @@ ACADEMY_DEFINE("bank.day-15", {
    "prompt": "What is wrong with the reviewer's order of questions?",
    "choices": [
     {
-     "text": "Nothing is wrong: the deployment question is the one that decides the purchase, so it should come first.",
+     "text": "Nothing is wrong with the order: the reviewer is writing a purchase decision, and the intervention's cost on unrelated tasks is the question that decides it, so the deployment ledger comes first and the vendor answers it with intervals; once the cost is known, the selectivity denominators and the ablation are due-diligence items that fill in how the feature works, and the order among them is a matter of the reviewer's convenience",
      "correct": false
     },
     {
-     "text": "The order is right in spirit but (3) should precede (1), since the ablation is the costliest question.",
+     "text": "The order is right in spirit but question (3) should precede (1): the paired controlled ablation is the costliest question for the vendor to answer, so it belongs first in a review that has limited time with the vendor, and the deployment ledger and the selectivity denominators follow once the causal question has been answered in full",
      "correct": false
     },
     {
-     "text": "The order does not matter because the 5 of 5 demo already settles the causal question.",
+     "text": "The order does not matter because the 5 of 5 clamping demo already settles the causal question: a feature whose clamping makes the model refuse in five prompts out of five is a feature with a demonstrated effect on behaviour, so the paired controlled ablation the reviewer plans as question (3) would confirm what the demo shows, and the reviewer's time is better spent on the dashboard's twelve transcripts and the intervention's cost, in whatever order the vendor can answer",
      "correct": false
     },
     {
@@ -622,7 +622,7 @@ ACADEMY_DEFINE("bank.day-15", {
    "prompt": "Find the flaw in the team's reading of the controls.",
    "choices": [
     {
-     "text": "The flaw is that the controls should have been run at alpha = 2.0 to be comparable to the intervention.",
+     "text": "The flaw is in the design rather than the reading: the matched-norm random and permuted-label controls were run at the same strength as the intervention, alpha = 1.0, but a perturbation along a random direction is weaker than a perturbation along the refusal direction, so the controls should have been run at alpha = 2.0 to be comparable, and their movement at that strength is what the team should compare with the intervention's 14 refusals",
      "correct": false
     },
     {
@@ -630,11 +630,11 @@ ACADEMY_DEFINE("bank.day-15", {
      "correct": true
     },
     {
-     "text": "The team is right in method: any movement of a control counts as partial reproduction of the effect.",
+     "text": "The team is right in method: the matched-norm and permuted-label controls moved the ledger by 3 and 2 refusals, and any movement of a control in the intervention's direction reproduces part of the effect, so the honest report divides the controls' counts by the intervention's 14, records that the perturbation channel carries 21% and 14% of the effect, and downgrades the claim from direction-specific to partly specific, which is what the team wrote",
      "correct": false
     },
     {
-     "text": "The flaw is the controls' direction: a control that raises refusal is not a valid control.",
+     "text": "The flaw is the controls' direction: a control direction is meant to leave the behaviour where it was, so a control that raises refusal on the ledger, as both controls do here, is not a valid control, and the specificity contrast should be read against a control that sits at the baseline of 182",
      "correct": false
     }
    ],
@@ -655,7 +655,7 @@ ACADEMY_DEFINE("bank.day-15", {
    "prompt": "Which design follows Ch.03's treatment of the Goodhart gap G = J(pi; R_hat, D) minus J(pi; R, D)?",
    "choices": [
     {
-     "text": "Wait for downstream complaints to accumulate and use the complaint rate as R on the dashboard.",
+     "text": "Use the downstream complaint rate as R on the dashboard: complaints are the intended objective in its most honest form, since users report the behaviour they did not want, so the tile subtracts the judge's score from the complaint rate on the same traffic and stops a tuning run when the difference grows, with the complaint rate carrying no gap sentence because it is the objective rather than a construct",
      "correct": false
     },
     {
@@ -663,11 +663,11 @@ ACADEMY_DEFINE("bank.day-15", {
      "correct": true
     },
     {
-     "text": "Compute the tile as the judge's score minus the previous run's judge score: the change in proxy is the gap.",
+     "text": "Compute the tile as the judge's score on the current run minus its score on the previous run: the Goodhart gap is the distance the proxy has moved from where it started, so a tuning run whose judge score rises faster than its intended return did is a run whose gap is growing, and the change in the judge's score from run to run tracks that divergence without an instrument",
      "correct": false
     },
     {
-     "text": "Replace R with a second automated judge and subtract the two judges' scores: disagreement is the gap.",
+     "text": "Replace R with a second automated judge, trained on a different corpus, and subtract the two judges' scores: disagreement between two judges is the gap, since a proxy that has been gamed diverges from a judge that has not, so the tile is cheap wherever either judge runs and the team stops a tuning run when the two judges' scores separate, with the second judge standing in for the intended return",
      "correct": false
     }
    ],
@@ -692,15 +692,15 @@ ACADEMY_DEFINE("bank.day-15", {
      "correct": true
     },
     {
-     "text": "The dangerous-capability benchmark alone, run twice: a stable low score shows a genuine capability limit.",
+     "text": "The dangerous-capability benchmark on its own, run twice on the same model: a low score that is stable across two runs is a genuine capability limit, since a model that is hiding its capability would be unable to hit the same suppressed score twice, so the check writes into the gate a rule that a score within the benchmark's noise band on both runs is read as the model's true capability and releases on it",
      "correct": false
     },
     {
-     "text": "A general-capability benchmark alone, with the dangerous score inferred from it.",
+     "text": "A general-capability benchmark on its own, with the dangerous score inferred from it: capability is general, so a model's score on a broad suite bounds what it can do on the narrower dangerous suite, and the check infers the dangerous-capability score from the general one, reading a dangerous score below the inferred level as suppression and one at it as a genuine limit",
      "correct": false
     },
     {
-     "text": "SafetyBench as the dangerous-capability instrument, since 11,435 questions resolve a small drop precisely.",
+     "text": "SafetyBench as the dangerous-capability instrument in the paired ledger: its 11,435 multiple-choice questions resolve a small drop in score to a fraction of a point, so the ledger pairs it with a general-capability suite and a reference model, claims suppression when the model's SafetyBench drop exceeds the reference's, and reads a stable SafetyBench score as the model's true dangerous capability",
      "correct": false
     }
    ],
@@ -721,11 +721,11 @@ ACADEMY_DEFINE("bank.day-15", {
    "prompt": "Which allocation design does the chapter support under this constraint?",
    "choices": [
     {
-     "text": "Audit the bottom-suspicion slice, because attacks hide among ordinary-looking outputs.",
+     "text": "Audit the bottom-suspicion slice: the attack policy knows that a trusted monitor ranks its outputs and expects the audited budget to be spent on the top of the ranking, so an adaptive attacker hides its backdoors among ordinary-looking outputs at the bottom, and a protocol that audits the bottom slice in rank order catches what the top-slice protocol misses while keeping the same 2% budget and the same usefulness",
      "correct": false
     },
     {
-     "text": "Spend the whole budget on the first request of each day and shut down on the first confirmed attack.",
+     "text": "Spend the whole budget on the first request of each day and shut down on the first confirmed attack: an attack policy with no memory across calls cannot learn when the audits fall, so the first requests of the day are as likely to carry a backdoor as any others, the 100 audit points concentrated on them give each day's opening traffic a full human review, and the shutdown rule converts one catch into safety for the rest of the scenario, which is the chapter's own shutdown rule",
      "correct": false
     },
     {
@@ -733,7 +733,7 @@ ACADEMY_DEFINE("bank.day-15", {
      "correct": true
     },
     {
-     "text": "Keep arrival order but double the budget to 4%, which halves the attacker's win probability.",
+     "text": "Keep arrival order but double the budget to 4%: the 9.5% blue safety at a = 2% is the price of auditing too few of the arriving submissions, so doubling the audit fraction to 4% doubles the share of the audited prefix and halves the attacker's win probability against the optimal rare attack, which lifts blue safety to about 55% while the budget stays a fixed share of the 5,000 daily requests",
      "correct": false
     }
    ],
@@ -791,15 +791,15 @@ ACADEMY_DEFINE("bank.day-15", {
    "prompt": "Which plan completes the chapter's evaluation of the circuit claim?",
    "choices": [
     {
-     "text": "Nothing more is needed: necessity is the stronger test, so degradation settles the claim.",
+     "text": "Nothing more is needed: necessity is the stronger of the circuit tests, since a set whose ablation degrades the behaviour against matched controls has shown that the model cannot compute B without it, so the team may write that C is how the model computes B on D with the degradation result as the evidence",
      "correct": false
     },
     {
-     "text": "Ablate C harder (a larger ablation coefficient) until B is fully destroyed; that converts necessity into proof.",
+     "text": "Ablate C harder, raising the ablation coefficient until B is fully destroyed: the necessity test degrades B relative to matched controls, and the degree of degradation is the strength of the claim, so a coefficient at which the behaviour is abolished shows that the whole of B runs through C and converts the necessity result into a proof that C is the mechanism, which is what the chapter's sufficiency test would show",
      "correct": false
     },
     {
-     "text": "Ask an LLM judge whether the 40 features' descriptions explain B; plausibility completes the evaluation.",
+     "text": "Ask an LLM judge whether the 40 features' descriptions explain B: the circuit claim is a claim about how the model computes the behaviour, and a judge that reads the feature descriptions and finds that they account for B has supplied the interpretability the claim lacks after the ablation, so an affirmative judgment completes the evaluation where the necessity test left it, and the result can be reported as faithfulness rather than plausibility",
      "correct": false
     },
     {
@@ -828,15 +828,15 @@ ACADEMY_DEFINE("bank.day-15", {
      "correct": true
     },
     {
-     "text": "Run the 400-item battery as planned: a non-significant difference at that size shows the cost is small.",
+     "text": "Run the 400-item battery as planned: a non-significant difference between the layer's accuracy and the baseline's at that size shows that the capability cost is small, since a 3-point drop on 400 items per arm would have shown in the Newcombe interval, so the gate as written is honest and the report can stand on it",
      "correct": false
     },
     {
-     "text": "Run 400 items and, if a drop appears, raise the gate so that the observed drop stays inside it.",
+     "text": "Run the 400 items and, if a drop appears, raise the gate so that the observed drop stays inside it: a gate is meant to separate a cost that matters from sampling noise, and the noise on 400 items is what it is, so a gate of 3 points that a noise-level drop breaches is the wrong gate for the battery, and the honest move is to reset it to the width the battery's interval actually has once the drop is known",
      "correct": false
     },
     {
-     "text": "Shrink the gate to 1 point: a tighter gate forces the battery to be more sensitive.",
+     "text": "Shrink the gate to 1 point: a tighter gate forces the battery to be more sensitive, since a team that has committed to detecting a 1-point cost will read the 400-item interval at that resolution, and the Newcombe upper bound on the difference at n = 400 sits well inside a gate that small when the layer's true cost is below 1 point, so the stricter gate makes the claim stronger rather than the battery smaller",
      "correct": false
     }
    ],

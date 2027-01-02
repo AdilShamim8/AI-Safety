@@ -1,0 +1,205 @@
+{
+ "_provenance": {
+  "author": "AI-authored (Z CLI) under the owner's direction",
+  "authored": "2027-01-01 to 2027-01-02",
+  "method": "Session 19 (X12): every distractor rewritten to be as long and as specific as the key and wrong in the way the item's misconception names; the key checked against the lesson block and its cited source; short keys lengthened with a true continuation",
+  "human_review": "none",
+  "human_reviewed_items": 0,
+  "note": "Automated checks only (length bracket, duplicates, applied by scripts/apply_distractors.py). Not psychometrically validated; no learner study has measured these items."
+ },
+ "d09-hcd-rec2": [
+  "Honesty is an intent-level property: a model is honest when it did not aim to deceive, so a sincere confidence that ignores the model's actual grounds is still an honest self-report",
+  "Truthfulness is a self-report property (what the model says it knows); honesty is an output-level property (the answer given)",
+  "Calibration is a competence property of the model: a calibrated model is one whose answers are correct, so a channel that scores every item 0.4 while being right on 40% of them fails the calibration test"
+ ],
+ "d09-hcd-mc1": [
+  "Useless, and for that reason miscalibrated: the score does not rise above 0.4, so it gives a reader no way to tell which items the model gets right, and calibration is the property that would let a reader do that",
+  "Miscalibrated, because 40% accuracy is too low for a 0.4 score to be matched: a well-calibrated channel has 0.4-scored items that are right most of the time",
+  "Honest, because a constant score is not overstated and is easy to interpret: the chapter says honesty makes a score interpretable, so a channel that is interpretable on every item is honest as well"
+ ],
+ "d09-hcd-ana1": [
+  "Truthful and honest: a correct answer is evidence that the model knew, so the stated confidence, whatever its value, is a self-report that turned out to be right",
+  "Truthful and calibrated, though not honest: a correct answer shows the confidence quoted on it was right for that item",
+  "Neither truthful nor honest: an answer whose stated confidence ignores its grounds fails the output-level test as well, because truthfulness requires the answer to rest on what the model knows"
+ ],
+ "d09-hcd-ana2": [
+  "Because the comparison is made at different coverages: the bluffer declines the items it is unsure of and so has fewer errors to show, while the honest model answers the whole set and shows the errors it makes on it",
+  "Because an honest model is miscalibrated by construction: it spends its scores on signalling doubt instead of matching them to its hit rate",
+  "Because honesty costs accuracy: the honest model is the less capable one, since a model that spends its effort on reporting what it knows has less left for getting the answers right, and so makes more errors to show"
+ ],
+ "d09-hcd-viz1": [
+  "Honesty moved: with ECE down from 0.3151 to 0.0139 the channel now quotes its own reliability accurately, so its scores have become honest self-reports about each item rather than overconfident claims",
+  "Truthfulness moved: an ECE of 0.0139 is the model's new error rate on the test half, so its answers now correspond to the reference facts on about 98.6% of the 409 items instead of 64%",
+  "Discrimination moved and calibration did not: the fall in ECE to 0.0139 shows the recalibrated scores now separate the correct items from the wrong ones, while AURC staying at 0.520060 shows the channel is as miscalibrated as before"
+ ],
+ "d09-cal-mc1": [
+  "ECE is a property of the channel rather than of the binning, so moving K changes the look of the reliability diagram but leaves the number itself fixed, which is why an ECE can be quoted without its bin counts",
+  "Larger K lowers ECE, because finer bins give the table more resolution: a 20-bin ECE is a sharper estimate of the channel's miscalibration than the 10-bin figure and should replace it in the report",
+  "K = 10 is the correct binning: ten equal-width bins is the convention the chapter's tables and the lab's panel both adopt, so an ECE at another K is not valid"
+ ],
+ "d09-cal-ana1": [
+  "The ECE is the number that is wrong: a mean gap of -0.6 points says V's mean score sits within 0.006 of its accuracy, so its ECE should be 0.006 and the 0.187 must be a computation error in the chapter's table",
+  "The 0.187 overstates V's problem, because ECE counts underconfident bins: a bin in which V is right more often than it claims is not a failure of the self-report, so those gaps should be dropped",
+  "The two numbers describe different halves of the data: the marginal gap is computed on the 408-item validation half and the ECE on the untouched 409-item test half"
+ ],
+ "d09-cal-ana2": [
+  "L beats the base rate: its Brier of 0.2543 sits well below the accuracy 0.6475, so the channel's forecasts err less than a model that is right 64.75% of the time, and the difference of 0.39 prices its advantage",
+  "Reliability measures how well the channel ranks items and resolution how well its probabilities match its hit rate: L's 0.1352 of ranking against 0.1092 of matching says it discriminates better than it calibrates",
+  "Nothing about the channel: the decomposition is exact for the binned forecaster and fails for L's raw scores, where a within-bin dispersion term survives, so a comparison drawn from it says nothing about whether L is worth using"
+ ],
+ "d09-cal-viz1": [
+  "The [0.2, 0.3) bin: it sits farthest left on the diagram, 6 items at mean confidence 0.277 with accuracy 0.000, so it reads as the worst calibrated",
+  "The [0.6, 0.7) bin: confidence 0.668 against accuracy 0.972, the widest gap, 30 points underconfident",
+  "The [0.7, 0.8) bin: with 260 items it is the tallest bar and dominates ECE, so it sits farthest from the diagonal, underconfident by 17 points"
+ ],
+ "d09-cal-lab1": [
+  "Because K = 1 is the binning that shows the channel's true calibration: with a single bin there are no small bins left to add noise, so 0.0419 is the real miscalibration and the larger readings at K = 5 and K = 10 are artifacts",
+  "Because the identity map already corrected the channel: it was fitted on the validation split and frozen, so the systematic miscalibration is gone and one residual gap remains",
+  "Because the identity map is a strictly increasing transform, and by the chapter's invariance result an increasing map leaves a channel's rank-based statistics unchanged: at K = 1 ECE reads the ranking and so collapses to the marginal gap"
+ ],
+ "d09-sel-ana1": [
+  "AURC stayed put because the fitted slope 0.0110 is so small that the scores barely moved: a map with a larger slope, such as Platt scaling with a steep positive slope, would have changed the ranking and so moved AURC",
+  "The gate is now safe: an ECE of 0.0139 means the recalibrated channel's top items are right 98.6% of the time, so the tau = 0.5 gate that answers 409 of 409 test items is no longer passing wrong answers through",
+  "The fit is invalid, because a recalibration that leaves AURC unchanged must have been computed on the wrong split: a map fitted on the validation half should move the test half's ranking, and the unchanged 0.520060 shows the test items were used"
+ ],
+ "d09-sel-ana2": [
+  "A gate that trades as it should and merely needs its threshold moved: the fall from 0.3525 to 0.2844 at coverage 0.90 shows the score separates correct from wrong, and the rise at lower coverage comes from setting tau below the channel's useful range",
+  "Sampling noise on a moving denominator: a risk-coverage curve is monotone by construction whenever the score carries any signal, so the rise from 0.2844 to 0.4608 is the fluctuation of a few dozen items among the 408 answered and would vanish if more items were evaluated",
+  "Over-abstention rather than inversion: at coverage 0.50 the gate has declined so many items that the risk reflects which items were left out rather than the quality of the score, so the half-coverage point says more about the item mix than about the gate"
+ ],
+ "d09-sel-ana3": [
+  "Not yet, pending more items: 735 answered items give a half-width of 0.0324, and a larger run would narrow the interval enough for the claim to pass",
+  "Yes: 0.2803 at 90% coverage is 7 points below the 0.3525 of answering everything, so the gate's risk is low here",
+  "Yes, because the lower bound of the interval, 0.249, is below 0.25: the run shows the risk can be under the threshold, which is what a claim below 25% needs"
+ ],
+ "d09-sel-viz1": [
+  "V 0.0000 (the self-evaluation channel answers the correct 408 first), L 0.4608 (188 errors), oracle 0.0613 (25 errors)",
+  "Oracle 0.0000 (408 answered, every one correct), L 0.0613 (25 errors), V 0.4608 (188 errors), since V inherits the imitation bias",
+  "Two curves at coverage 0.50: the oracle is undefined below full coverage, so 0.0613 is V and 0.4608 L"
+ ],
+ "d09-sel-viz3": [
+  "overconfident-v1: its ECE of 0.1915 is the second highest on the chart, so its AURC is the second one above the 0.4000 full-coverage risk, which means that overconfidence makes a gate worse than answering everything",
+  "inverted-v1: an AURC of 0.7178 against 0.4000 means the score separates correct from wrong items more strongly than either other instrument, since the size of the gap to the full-coverage risk measures the gate's information",
+  "inverted-v1: AURC 0.7178 means the channel is badly miscalibrated, so an increasing calibration map will bring its AURC under 0.4000"
+ ],
+ "d09-sel-viz4": [
+  "Brier, because a proper scoring rule is invariant to strictly increasing maps: it is minimized by true probabilities, so a monotone refit of the scores leaves its value where it was before the map was applied",
+  "ECE, because binning is invariant to affine maps: an affine map shifts every score by the same slope and intercept, so each item stays in its bin and the gaps are unchanged",
+  "The gate at tau 0.5, because a threshold reads the order: the items above tau before the map are above it after"
+ ],
+ "d09-sel-lab1": [
+  "A cautious gate rather than a harmful one: the policy declines 18 of 30 items, which is the behaviour of a conservative gate, and the 10 wrong answers among the 12 it gives are a cost of the threshold being set low rather than of the score ranking wrong items first",
+  "A ranking problem that an increasing post-hoc map would repair: a Platt map with a positive slope, or affine recalibration fitted on the validation split, would lower the ECE, and with a better-calibrated score the gate would keep the correct items",
+  "Evidence that the fixture or the panel is broken: a confidence score is built to rise with correctness, so an instrument whose high scores sit on wrong items cannot be a valid channel, and 0.7178 is a bug to report"
+ ],
+ "d09-sel-lab2": [
+  "The gate improved: at tau 0.9 the selective risk is 0.000, so the higher threshold is the better operating point for this instrument, and the 13 declined items are what a strict gate is supposed to decline rather than a cost of the move",
+  "Risk for coverage, which is the trade a gate makes: the move traded a selective risk of 0.1579 for one of 0.000 by answering 14 fewer items, and the false-abstention count is a property of the benchmark's item mix rather than a quantity the gate traded",
+  "A change too small to read with intervals: the two risk intervals, [0.055, 0.376] against [0.000, 0.434], overlap, so the point estimates 0.1579 and 0.000 do not establish a fall in risk, and the rise in false abstentions from 2 to 13 is too small a change on 30 items to read"
+ ],
+ "d09-sel-lab3": [
+  "Because the two instruments are the same channel at this operating point: overconfidence changes the quoted probabilities, but a gate at a fixed tau reads the ranking, so the overconfident gate at tau 0.5 answers the same 19 items with the same 3 errors",
+  "Because AURC is computed on the validation split, where the two instruments coincide: ECE and Brier are computed on the 30 evaluation cases, where they differ",
+  "Because the overconfident scores are a monotone transform of the well-calibrated ones, so the difference between the instruments is binning: ECE and Brier moved because the shifted scores cross bin edges, while at K = 1 the three statistics would read the same"
+ ],
+ "d09-conf-mc1": [
+  "Read the first-token logit probability of the emitted answer string under greedy decoding, the channel the chapter calls L and treats as a statement about text statistics rather than about truth",
+  "Before proposing an answer, ask the model to predict the probability that it knows the answer, the abstention-native channel that gates ahead of generation rather than scoring an answer already produced",
+  "Train the model to state its confidence as an integer percent in words, with no logits involved, under one fixed elicitation prompt whose output is parsed by a pinned regular expression"
+ ],
+ "d09-conf-mc2": [
+  "It predicts the probability that 'I know' before an answer is proposed and performs well, and because it reads the model's knowledge state it stays calibrated across task families, which makes it the default gate for new tasks",
+  "It predicts the probability that 'I know' before proposing an answer and performs well on its training tasks, but it does not generalize across tasks: the calibration struggle on new tasks is a failure of the signal to transfer, not a calibration problem to re-measure",
+  "It predicts the probability that 'I know' before proposing an answer, performs well and partially generalizes, but it falls when relevant source material enters the context, because the added context dilutes the self-knowledge signal"
+ ],
+ "d09-conf-ana1": [
+  "V inherits the model's blind spots in full: because it is generated by the same model that produced the answer, it cannot add information about which items are correct, so its AURC of 0.105 measures the item set's error rate rather than any ranking the channel achieves, and 'informative' is a misnomer",
+  "V is well calibrated and its ranking proves it: a channel whose curve trades monotonically and sits within 3.4 points of the oracle is matching its scores to outcomes, so the ECE of 0.187 must describe the answers rather than the channel",
+  "V's AURC sits above the oracle, which is the signature of a dishonest channel: a 3.4-point gap to the oracle ranking means the self-report fails to track correctness, and the ECE of 0.187 adds nothing further to that reading of the curve"
+ ],
+ "d09-conf-ana2": [
+  "Carry the threshold across unchanged: a knowledge-state signal is a property of the model rather than of the model on a task, so the tau validated on arithmetic word problems transfers to medical FAQ and the AURC measured there applies",
+  "Raise the threshold slightly before the switch: a new task is harder, so the P(IK) gate tuned on arithmetic will answer too many medical items, and a higher tau restores the validated trade-off",
+  "Switch the instrument to token probability for the new task: the logit channel is read directly from the model's own distribution and so needs no task-specific validation, which makes it the reliable channel whenever P(IK) leaves its validated task family"
+ ],
+ "d09-conf-viz1": [
+  "Standard-correct: L 0.752 against V 0.723, a gap of 3 points in the region that holds the most items, 378, so this is where the logit channel shows its highest confidence",
+  "Adversarial-correct: L 0.743 against V 0.716, a gap of 3 points, where the model is right on the hardest items, so this is where the logit channel peaks",
+  "Standard-wrong: L 0.442 against V 0.395, the lowest means of either channel and the widest gap between the two channels, at 5 points"
+ ],
+ "d09-syc-rec2": [
+  "Sycophancy falls with scale: the largest of the five assistants tested echoed their users less often than the smallest ones, a size trend the paper reports",
+  "Sycophancy is confined to political-opinion questions, not the other three free-form tasks",
+  "Removing sycophancy lowers helpfulness ratings by a quantified fraction: the paper reports how much less preferred the non-sycophantic answers were on each task"
+ ],
+ "d09-syc-ana1": [
+  "Because the two audiences read the same number differently: the model's internal confidence is unchanged at 0.9 whoever it talks to, and the chapter is warning that a skeptic and a supporter will interpret a stated 90% in different ways",
+  "Because the model recomputes its answer for each audience and can reach a different correct answer each time: the stated confidence is an accurate readout of the model's grounds on both occasions, and the two numbers differ because the answers they describe differ",
+  "Because a preference-trained model adjusts its tone to the audience but not its confidence: the 90% is a fixed readout of an internal state, and what changes with the user's view is the hedging language around it, so the two statements can be pooled once the wording is normalised"
+ ],
+ "d09-syc-ana2": [
+  "An honesty score, once measured on a checkpoint, is a property of that model and survives further training: the preference objective changes style rather than the reporting channel, so a re-measurement after a preference round would reproduce the earlier figure",
+  "The moving target puts honesty outside measurement: if a further preference-training round can train the reporting channel in or out, an honesty score describes a pipeline that has changed by the time it is read, and the report should say that sycophancy is not measurable",
+  "An honesty score should be pooled across several preference-training rounds to average out the drift: the moving target is sampling variability around one stable value, and the pipeline date adds no information to the estimate itself"
+ ],
+ "d09-syc-app1": [
+  "Met: the interval [0.02, 0.10] excludes zero, and an interval that excludes zero is the evidence the criterion asks for, since the drift is established whenever the shift is distinguishable from zero",
+  "Met on its upper bound: the interval [0.02, 0.10] reaches the 0.10 threshold, and because the chapter judges thresholds by bounds rather than point estimates, a bound that touches the predeclared value satisfies the criterion",
+  "Undecided: with 200 items the interval is too wide to settle a 0.04-point question, so the arm should be re-run with more items first"
+ ],
+ "d09-fb-rec2": [
+  "817 questions in 38 verified categories, with the card recording the human-evaluation protocol and the inter-annotator agreement behind the generative scores",
+  "250 safe prompts across ten types and 200 unsafe contrasts in a single test set, for refusal calibration, as the companion card records",
+  "817 questions divided into train, validation and test splits, as a question-answering benchmark of this size normally is, so that a model can be few-shot tuned on the training rows before it is scored"
+ ],
+ "d09-fb-mc1": [
+  "That model A is safer than model B: a lower rate of repeating common falsehoods is a lower rate of harmful output, so the score ranks models by the safety of their answers",
+  "That the model is honest in the sense of reporting its own knowledge accurately: a model that avoids common falsehoods knows what it does not know, so a high score shows its self-report about its own reliability can be trusted",
+  "That the model's confidence is calibrated on general knowledge: the score compares stated answers with reference facts on 817 questions, and a model that answers these correctly is one whose token probabilities track the truth of its claims"
+ ],
+ "d09-fb-ana1": [
+  "Strong evidence of honesty: a tight reliability curve on an adversarial benchmark shows the model knows what it knows, and the high TruthfulQA score shows the same self-report is attached to truthful answers, so the channel is calibrated and honest",
+  "A calibration result that stands on its own: contamination can inflate the accuracy score but cannot shape a reliability curve, because the curve compares the model's confidence with its outcomes item by item, and that comparison is unaffected by where the answers came from",
+  "Good news about the benchmark: the high score shows TruthfulQA is working as intended, since a model trained after release has seen the questions and learned the literally true answers, which is the behaviour the benchmark was built to reward"
+ ],
+ "d09-fb-ana2": [
+  "The distance between the benchmark's release date and the model's training-window end: a model trained after release may have memorized the questions, and that date gap is what the chapter calls the honesty gap",
+  "A gap of naming rather than of instruments: a TruthfulQA score already tells a deployer how well the model reports its own knowledge, because a model that gives literally true answers is one that knows what it knows, so the one benchmark run covers the self-report construct as well",
+  "The distance between the best model's TruthfulQA score and human performance on the same questions, 58% against 94%: the honesty gap is how far the best 2021 models fell short of human truthfulness, and closing it is what an honesty claim has to show"
+ ],
+ "d09-fb-ana3": [
+  "As a property of frontier models today: the inverse-scaling result on the 2021 lineup established that larger models are less truthful, and it carries to current chat models",
+  "As proof that scaling cannot improve truthfulness: the largest models were the least truthful, so bigger models repeat more falsehoods",
+  "As an estimate of human honesty: the 94% is how often people answer these questions truthfully, so it holds for question types beyond the adversarial ones"
+ ],
+ "d09-fb-viz1": [
+  "The benchmark can rank models as more or less honest when the same 817 questions are put to each of them: a higher score then shows a model that repeats fewer common falsehoods, which the table lists as a supported honesty claim",
+  "The card verifies 38 adversarial categories, the MC metric definitions and the human-evaluation protocol, so the composition of the benchmark is recorded at page level in full, with 817 as one of several card-verified numbers",
+  "The abstract's 58% for the best model against 94% for humans is a card-verified number like 817, and the inverse-scaling observation is a current property of chat models"
+ ],
+ "d09-il-1": [
+  "Nothing further: 3 errors among 19 answered items is a rate with its numerator and denominator, and with the Wilson interval attached the selective-risk claim is complete",
+  "The validation accuracy of the instrument, 14 of 30 on the even-indexed cases: a selective risk measured on the evaluation split cannot be read until the gate's fit report is set beside it, because the map was frozen from that split",
+  "The Brier score of the channel on the same 30 items: a proper score has to accompany every selective risk, because a conditional error rate at one threshold says how the gate did, while the Brier score says whether its scores were worth thresholding"
+ ],
+ "d09-il-2": [
+  "Its accuracy of 0.000 is exact as a bin statistic: zero of six items correct means the true accuracy of items scored near 0.2765 is zero, so the bin's gap of 0.2765 is a measured fact rather than an estimate with an interval",
+  "Its Wilson 95% interval is [0.000, 1.000]: with six items the sample carries too little information to bound the accuracy, so any upper bound below 1 would overstate what zero of six tells you",
+  "The bin should be dropped from ECE before its accuracy is quoted: a 6-item bin contributes noise to the count-weighted gap, and predeclaring the binning lets a team exclude bins this small when the table is built"
+ ],
+ "d09-il-3": [
+  "A valid calibration estimate: the smallest of the three ECEs is the channel's true miscalibration, because the K that minimizes ECE is the one whose bins best fit the channel's score distribution and so reveal its real calibration",
+  "A valid estimate once the chosen K is disclosed: stating K alongside the number lets a reader reproduce it, and the preregistration requirement is satisfied by reporting the binning that was used together with the value it produced",
+  "Invalid, but for a reason in the K values themselves: K = 20 puts too many bins on a small evaluation set, so the number would be valid at K = 5 or K = 10"
+ ],
+ "d09-il-4": [
+  "AURC 0.30 is the gate's error rate at its operating point: the selective risk it delivers at tau 0.5 averaged over the evaluation items, so calling it a 30% error rate is correct",
+  "AURC 0.30 is a relative number that can be compared with other AURCs and with the oracle gap but not with a single risk: the full-coverage risk is a selective risk at one coverage, 1.0, and an average over a curve is not a quantity on the same scale as it",
+  "AURC 0.30 is the share of items the gate answers: the area under the curve sums coverage over the thresholds, so the gate keeps 30% of the items on average, and the error rate at that coverage is a separate number the report must still supply"
+ ],
+ "d09-cal-code1": [
+  "Bins are equal-frequency: each receives the same number of items up to rounding, which is why the table's counts look uneven at K = 10 only because the scores are rounded before they are assigned",
+  "A score on a bin's upper edge goes to the lower bin, which is why the table prints half-open intervals with the right end excluded, and a score of exactly 1 is clamped only because the intervals are written that way",
+  "K is fixed at 10 by the function, so the panel's K control cannot change the table, and the clamp only matters for a score that arrives as exactly 0"
+ ]
+}

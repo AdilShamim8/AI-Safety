@@ -9,6 +9,12 @@ Unreleased until a tagged release exists.
 
 ### Session 19 — research integrity, evaluation and production (2027-01-01, opened)
 
+- **X12, every remaining bank (S19-U05).** Authored batches applied to the other 29
+  banks and the diagnostic: keys strictly longest over all forms 892 → 3 of 1,106
+  (0.3 per cent; 932 at the session's opening), tied for longest 23 → 22, the
+  authoring queue 877 → 3. AI-authored, human review none. The three left are
+  Day 27 items whose keys teach a one-number deployability gate the package no
+  longer computes (S19-C1, open).
 - **What the re-measurement shows (exploratory, v1 items).** On the 36 English
   factual items the v1 pipeline left 7 replies unparsed and the instrument
   made all of them (2 the parser's word boundary, 5 the first-newline cut); on

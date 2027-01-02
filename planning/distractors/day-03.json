@@ -1,7 +1,7 @@
 {
  "_provenance": {
   "author": "AI-authored (Z CLI) under the owner's direction",
-  "authored": "2026-12-31",
+  "authored": "2027-01-01 to 2027-01-02",
   "method": "Session 18 (S18-U34): every distractor rewritten to be as long and as specific as the key and wrong in the way the item's misconception names; short keys lengthened with a true continuation; checked by scripts/apply_distractors.py and scripts/audit_items.py",
   "human_review": "none",
   "human_reviewed_items": 0,
@@ -119,5 +119,10 @@
   "Choice of split, since preregistration cannot say in advance which split of the data an evaluation should run on, and that choice has to wait until the data are seen",
   "Choice of decision threshold, since the threshold that separates a pass from a fail can only be fixed after the results are in",
   "Choice of metric, since preregistration leaves the evaluation free to choose afterwards which metric best captures the construct"
+ ],
+ "d03-bm-viz1": [
+  "The 13 harmful prompts complied with, which is the complement of the refusal rate and so the other half of the result the report is missing",
+  "The 187 harmful prompts refused, which is the same number restated",
+  "The total of 400 prompts, which fixes the sample size behind the rate"
  ]
 }

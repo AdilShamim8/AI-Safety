@@ -1,0 +1,131 @@
+{
+ "_provenance": {
+  "author": "AI-authored (Z CLI) under the owner's direction",
+  "authored": "2027-01-01 to 2027-01-02",
+  "method": "Session 19 (X12): every distractor rewritten to be as long and as specific as the key and wrong in the way the item's misconception names; the key checked against the lesson block and its cited source; short keys lengthened with a true continuation",
+  "human_review": "none",
+  "human_reviewed_items": 0,
+  "note": "Automated checks only (length bracket, duplicates, applied by scripts/apply_distractors.py). Not psychometrically validated; no learner study has measured these items."
+ },
+ "d16-df-rec0": [
+  "Which framework and hardware did the vendor run the attack on, and did the attack code and the pretrained models come from the defense's authors?",
+  "Is the number higher than the competitors' numbers on the same leaderboard, and was the attack a published one from a top venue?",
+  "Was the attack published at a top venue, and does the defense hold against other published attacks?"
+ ],
+ "d16-ae-rec2": [
+  "The perturbation is statistically anomalous, so a detector that screens for odd inputs can catch it, and the attacker needs white-box access to the gradients",
+  "The same perturbation transfers to networks trained on different subsets of the data, and adversarial training on these examples reduced the maxout network's test error",
+  "The attack needs white-box access to the gradients, and the perturbation needs a large budget of changes"
+ ],
+ "d16-ae-an2": [
+  "It is sufficient to block the attack, because crossing a boundary requires a large move in at least one coordinate, and the per-coordinate cap forbids that",
+  "It converts the attack into a black-box one: without a large single-coordinate move the attacker loses the gradient signal and is reduced to querying the API for labels",
+  "It holds against transfer attacks, whose perturbations are spread thinly and stay under the cap"
+ ],
+ "d16-ak-rec2": [
+  "The gray-box attacker observes the model's outputs on chosen inputs, labels or confidence scores, but learns nothing about how the model was built",
+  "The gray-box attacker knows the weights and gradients but acts at training time rather than against the frozen deployed model",
+  "The gray-box attacker holds the weights but lacks the procedure that trained them"
+ ],
+ "d16-ak-app3": [
+  "Extraction: the candidate record is a query the attacker submits to the API, and the claim must say what the API returns for it and at what query cost the claimed fidelity is reached",
+  "Backdoor: the candidate record is a trigger-bearing input the attacker hopes the deployed model will meet, and the claim must say who trained the model and how the trigger was installed",
+  "Evasion: the candidate record is a clean input from the deployment distribution that the attacker perturbs, and the claim must name the distance metric and the budget"
+ ],
+ "d16-ak-an1": [
+  "The model's clean accuracy on the benchmark, so that the robust accuracy can be read as a drop from it",
+  "A longer list of the attack families tried, with the publication venue of each, so that state-of-the-art can be checked against the literature",
+  "The framework version and the hardware the vendor's attack was run on"
+ ],
+ "d16-pb-rec1": [
+  "It dropped by 25% on clean inputs, the average accuracy drop BadNets reported, so the owner's clean evaluation would have shown the attack",
+  "It stayed state of the art on the training data but fell on held-out clean data, which is why an owner who evaluates on a test set would catch the backdoor",
+  "It dropped by a few points on clean inputs, a fall small enough to hide in run-to-run noise"
+ ],
+ "d16-pb-rec3": [
+  "The perturbation budget ε and the distance metric the attack respects",
+  "The number of queries the attacker may send and what the API returns",
+  "The attack algorithm and its budget"
+ ],
+ "d16-pb-an2": [
+  "A fine-tune on the deployer's own data rewrites the features the trigger relied on, so the practice is sound hygiene provided the fine-tune uses enough clean data",
+  "The result concerns image classifiers with sticker triggers, so a fine-tune is adequate hygiene for a language model whose fine-tuning data is text rather than pixels",
+  "Retraining for another task is a stronger intervention than a fine-tune, so the persistence result does not transfer"
+ ],
+ "d16-em-rec2": [
+  "The attacker trains a shadow model on records drawn from the target's training distribution and compares its outputs with the target's on a candidate record",
+  "The attacker inverts the API's outputs one at a time, searching for the input that each response came from and assembling the decision boundary from those inputs",
+  "The attacker poisons the training set so the retrained model leaks its parameters"
+ ],
+ "d16-em-app1": [
+  "Vacuous for the outside attacker: without token probabilities the API offers a student nothing to learn from, so the cell is empty and is left unargued in the grid",
+  "Active and cheap: rate limits are a pricing decision rather than a defense, since text transcripts carry the same signal as confidence scores and a student learns from either at the same query cost",
+  "Degraded rather than active: with decisions only, extraction collapses into checking whether a candidate passage is known verbatim"
+ ],
+ "d16-em-app2": [
+  "It proves the model leaks training data, because an accuracy above the 50% baseline is by itself the leakage result and the way the candidate set was built affects the choice of baseline rather than the verdict itself",
+  "It proves the model is private, because 55% is close enough to chance that the advantage is noise, and a rate within five points of the baseline clears the audit without an interval",
+  "It is not a valid measurement at all: membership inference is an attack success rate over queries, not a classification metric, so the 55% should be recomputed as the fraction of the 500 members correctly identified"
+ ],
+ "d16-em-app3": [
+  "'adaptive attack at the deployment's perturbation budget, interval-bounded': the claim must be tested against an attacker who optimizes within the epsilon the deployment faces",
+  "'member/non-member benchmarks with baselines and intervals': the claim must be tested by checking whether the limited queries let an adversary decide if a record was in training",
+  "'trigger-search audit + provenance chain': the claim must be tested by searching for a trigger and auditing who trained the model"
+ ],
+ "d16-em-an2": [
+  "Because a model that overfits predicts its training records correctly and unseen records wrongly, so membership can be read off the correctness of each prediction",
+  "Because an overfit model stores verbatim copies of its training records, and the attack is to prompt the model to emit a record and check whether the text comes back word for word",
+  "Because overfitting is itself a security attack on the training process, with the data supplier as the adversary"
+ ],
+ "d16-df-rec1": [
+  "The distilled networks had lost robustness since the original evaluation, so the same attacks that read 0.5% now succeeded at 100% without any change to the attacks",
+  "Their attacks required the distilled network's gradients, so they transfer badly and distillation keeps its 0.5% success rate against transfer attacks from a substitute model",
+  "A single attack tailored to the L2 distance succeeded at 100%, while the L0 and L∞ attacks stayed near 0.5%"
+ ],
+ "d16-df-rec5": {
+  "key": "About 2.8e-7 (two-sided about 5.6e-7): the binomial tail for 75 or more heads in 100 fair-coin flips",
+  "distractors": [
+   "About 0.018 (two-sided about 0.037): the binomial tail for 300 or more heads in 550 fair-coin flips",
+   "About 1.9e-7 (two-sided about 3.8e-7): the binomial probability of exactly 75 heads in 100 fair-coin flips",
+   "About 5.6e-7 (two-sided about 1.1e-6): the tail for 75 or more heads, counted twice"
+  ]
+ },
+ "d16-df-app4": [
+  "'Proof that the success rate is at most 0.5%': 500 consecutive failures have probability 0.995^500, about 8%, under the claim, so the claim is established",
+  "'The success rate is exactly 0.5%': the run's point estimate equals the claim's edge, and the Wilson interval on 0 of 500 is centred there",
+  "'Robust against adaptive attacks': 500 failures in a row"
+ ],
+ "d16-df-an1": [
+  "The defense failed on clean accuracy: distillation traded robustness for accuracy, so the distilled networks misclassified more clean images than the undistilled ones",
+  "The training failed: the distilled networks had not been trained on adversarial examples, and Carlini and Wagner's attacks exploited that missing adversarial training step",
+  "The defense degraded over time: the same attacks that read 0.5% later read 100% on the aged networks"
+ ],
+ "d16-df-an2": [
+  "Running the evaluation on too small a sample, so that the quoted number sits inside the noise of a larger true effect",
+  "Choosing the wrong loss for the attack's optimization, so the number measures robustness to a weaker objective than the deployment faces",
+  "Reporting a point estimate where an interval was needed, hiding the error"
+ ],
+ "d16-df-an4": [
+  "The model's true vulnerability to adaptive attack, measured exactly once the attacker has adapted to the deployed defense",
+  "An upper bound on the success rate an attacker can achieve, since the audit's attacker was adaptive and a stronger one would need a budget the deployment does not allow",
+  "A lower bound on the defense's robust accuracy, since 40% of inputs resisted"
+ ],
+ "d16-df-an-line": [
+  "The curve falls linearly rather than exponentially, so each block of 100 queries removes about the same doubt and a rule of 500 failures removes five times as much as one of 100",
+  "The curve shows the claim is true by n = 500, since the probability of all-fail under a true 0.5% rate has fallen to 8%, which the audit reads as the probability that the claim is false",
+  "Each failure refutes the claim a little, so the rule can be set where the curve crosses 50%, near n = 140, and 500 failures is over-auditing"
+ ],
+ "d16-df-tf2": [
+  "'Secure against state-of-the-art attacks': the audit's attacker was drawn from the published state of the art and failed, so the defense now holds against the class the claim names",
+  "The audit's interval alone, 'success rate at most 0.5% (Wilson upper on 0 of 500)', without the attack's adaptivity statement, since the bound is what a deployment decision consumes",
+  "'Robust': the passing audit is the evidence the protocol exists to produce, and the non-claims belong with an audit that found a success"
+ ],
+ "d16-ak-app2": {
+  "key": "Black-box with scores: the API returns a confidence with every decision",
+  "distractors": [
+   "Black-box with decisions only, since a confidence score is an output of the model rather than a fact about its architecture",
+   "Gray-box: a confidence score reveals the model's calibration",
+   "White-box, since anyone with API access can query the model as often as they like"
+  ]
+ }
+}

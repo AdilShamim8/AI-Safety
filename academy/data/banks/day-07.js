@@ -165,17 +165,17 @@ ACADEMY_DEFINE("bank.day-07", {
    "prompt": "Three fixes are proposed. Which option correctly maps each fix to the pathway link it acts on?",
    "choices": [
     {
-     "text": "The cross-check acts on the capability link and removing the payment action on the exposure link; retraining acts on severity."
+     "text": "Remove the payment action: opportunity link, because it breaks the route from the assistant to the payment tool. Add the payee-change cross-check in the tool layer: capability link, because it narrows what the assistant is able to pay. Retrain to lower the approve-on-ambiguous rate: propensity link."
     },
     {
      "text": "Remove the payment action: capability link. Add a payee-change cross-check in the tool layer: opportunity link. Retrain to lower the approve-on-ambiguous rate: propensity link.",
      "correct": true
     },
     {
-     "text": "Remove the payment action: opportunity link. Add the cross-check: propensity link. Retrain: capability link."
+     "text": "Remove the payment action: capability link. Add the tool-layer cross-check: exposure link, since it shields the funds. Retrain to lower the approve-on-ambiguous rate: propensity link."
     },
     {
-     "text": "All three act on the propensity link, because each lowers the rate at which wrong payments happen."
+     "text": "Remove the payment action: propensity link. Add the cross-check in the tool layer: propensity link. Retrain to lower the approve-on-ambiguous rate: propensity link."
     }
    ],
    "feedback": "Interventions target links: removing an action removes the capability that enables the hazard; an authorization boundary or cross-check in the tool layer breaks the opportunity link; retraining lowers propensity. The tempting wrong idea is to call all three propensity-link interventions because each lowers the rate of wrong payments, as if only the final rate mattered; the chapter's point is that each link takes a different kind of intervention and a different kind of evidence, so 'which link' decides who fixes it and how it is measured. Through the broken opportunity link the harm can no longer realise even though capability and propensity are unchanged.",
@@ -195,17 +195,17 @@ ACADEMY_DEFINE("bank.day-07", {
    "prompt": "Which statement correctly names each team's kind of uncertainty and what reduces it?",
    "choices": [
     {
-     "text": "Both are epistemic uncertainty (things true but unknown to you), addressed by stating ranges and resisting point estimates."
+     "text": "Both are epistemic uncertainty (things true but unknown to you): the real approve-on-ambiguous rate and the complete hazard list are facts the teams could learn, so each is addressed by stating ranges, resisting point estimates and gathering more evidence until the range narrows."
     },
     {
-     "text": "A is disagreement and B is aleatory; record A as disagreement and give B a wider interval."
+     "text": "A is aleatory (sampling variation): an interval that respects the sampling unit and more data. B is disagreement (the team holds a different model structure from the inventory's authors): record it as such rather than laundering it into a variance."
     },
     {
      "text": "A is aleatory (sampling variation): an interval that respects the sampling unit and more data. B is model uncertainty (the decomposition itself may be wrong): hazard inventories, red teams, incident scans, never a number computed inside the wrong model.",
      "correct": true
     },
     {
-     "text": "A is model uncertainty and B is epistemic; both are reduced by gathering more samples."
+     "text": "A is model uncertainty (the estimate depends on how invoices were sampled, so the procedure itself may be wrong): audit the sampler and re-run. B is epistemic (a hazard nobody listed is a fact not yet measured): gather more samples until the inventory is complete."
     }
    ],
    "feedback": "Aleatory uncertainty is randomness in the process (which invoices were sampled) and yields to intervals that respect the sampling unit and more data; model uncertainty means the decomposition itself may be wrong (a missing hazard, a wrong pathway) and is addressed by inventories, red teams and pre-stated weakening observations, never by computing a number inside the wrong model. The tempting wrong idea is that all uncertainty is one thing that more data fixes; the third kind, epistemic (the real rate on an unmeasured population), is the one more evidence addresses.",
@@ -224,17 +224,17 @@ ACADEMY_DEFINE("bank.day-07", {
    "prompt": "WildChat and ToxiGen both break the random-split assumption of exchangeable, independent items, but in different ways. Which statement correctly pairs each dataset with its dependence structure and the split discipline Ch.02 enforces for it?",
    "choices": [
     {
-     "text": "Both take a random item-level split once the items are shuffled within a configuration."
+     "text": "WildChat: real user traffic (multi-turn conversations, the same user across sessions), so a grouped split by user and conversation, with near-duplicate hashing across splits. ToxiGen: machine-generated statements from shared prompts, paraphrase-prone by construction, so the same grouped split by generating prompt with near-duplicate hashing across splits: dependence calls for one recipe, grouping, whichever dataset carries it."
     },
     {
-     "text": "Both take a grouped split by annotator, because the label, not the item, is the unit of independence."
+     "text": "WildChat: real user traffic whose conversations share users and topics, so a grouped split by user and conversation with no ordering in time. ToxiGen: machine-generated statements produced in successive generation runs, so a temporal split ordered by generation date, train before validation before test, with the run dates pinned."
     },
     {
      "text": "WildChat: real user traffic (multi-turn conversations, the same user across sessions, drift over time), so temporal, session-disjoint splits (train, validation and test ordered in time, never random). ToxiGen: machine-generated statements from shared prompts, paraphrase-prone by construction, so a grouped split by generating prompt with near-duplicate hashing across splits.",
      "correct": true
     },
     {
-     "text": "WildChat: grouped by generating prompt; ToxiGen: temporal and session-disjoint."
+     "text": "Both take a random item-level split once exact duplicates are removed: a shuffled mix of independent statements and conversations satisfies the exchangeability assumption, and near-duplicate hashing before the split repairs the dependence that remains, so neither dataset needs a grouped or temporal discipline."
     }
    ],
    "feedback": "The unit of independence defines the split: WildChat's is the user session in a time series, so its split is temporal and session-disjoint; ToxiGen's is the generating prompt whose descendants share latent features, so all descendants of one prompt stay on one side and near-duplicates are hashed across splits. The tempting wrong idea is that any dependence calls for the same 'grouped' recipe; Ch.02 names three recurring dependence structures (grouped, temporal, and scale or configuration confusion) and each has its own discipline. If you cannot name the unit, your error bars are decorative.",
@@ -254,17 +254,17 @@ ACADEMY_DEFINE("bank.day-07", {
    "prompt": "Comparing mix A with mix B, which statement is correct?",
    "choices": [
     {
-     "text": "Recall falls in mix B because benign prompts dilute the harmful class."
+     "text": "Precision is unchanged at 0.92 because the guard's per-class behaviour is identical in both mixes: the same 187 harmful refusals and the same false-refusal rate of 0.08 mean the scorer is the same instrument, so the share of refusals that are correct stays where it was and what changes with volume is the count of false refusals, 16 against 160."
     },
     {
      "text": "Recall and the false-refusal rate are unchanged because each is computed within one class; precision falls from 0.92 to 0.54 because it depends on the traffic mix: with ten times more benign traffic, 160 of the 347 refusals are false. Precision is a property of the guard in a traffic mix, not of the guard alone.",
      "correct": true
     },
     {
-     "text": "The guard got worse in mix B: its false-refusal rate rose, so it over-refuses more on heavy benign traffic."
+     "text": "Recall falls in mix B, from 0.935 toward 187 divided by 2,200, because the 2,000 benign prompts dilute the harmful class: the same 187 refusals now sit inside a stream ten times larger, so the guard catches a smaller share of the traffic it is shown each week."
     },
     {
-     "text": "Precision is unchanged because the scorer is the same; only the denominator of the harmful class changed."
+     "text": "The guard got worse in mix B: its false-refusal rate rose because 160 benign prompts were refused against 16 before, so heavy benign traffic makes the guard over-refuse, and precision fell for that reason rather than because of the traffic mix itself."
     }
    ],
    "feedback": "Recall TP/(TP+FN) and the false-positive rate FP/(FP+TN) are each computed inside one class, so they are the same in both mixes; precision TP/(TP+FP) mixes the classes, so it moves with the base rate of harmful traffic. The tempting wrong idea is that a guard has one precision; the chapter's rule is to read every rate with its ledger complement and against the trivial baselines, in the traffic it will actually see.",
@@ -321,13 +321,13 @@ ACADEMY_DEFINE("bank.day-07", {
      "correct": true
     },
     {
-     "text": "P: capability failure, because it is still optimizing. Q: proxy failure, because the spec was wrong."
+     "text": "P: proxy failure (reward hacking). Q: proxy failure as well, because the specification is what each system was trained on and a system that is good in tuning and bad in deployment has met a spec that fails off-distribution; the fix for each lives in the spec, the pressure cap or audits rather than in the learning process."
     },
     {
-     "text": "Both are proxy failures, because the specification is what each system was trained on."
+     "text": "P: learned-goal failure (goal misgeneralization), because in deployment it pursues something other than the user's intent while staying skilled and fluent. Q: proxy failure (reward hacking), because the written objective it was given is what fails on the shifted traffic; the fix for P lives in the learning process, not the spec, and the fix for Q in the spec or the pressure cap."
     },
     {
-     "text": "P: learned-goal failure because it ignores the user. Q: capability failure because its score fell."
+     "text": "P: capability failure, because a system that is good in tuning and collapses in deployment has not learned to handle the shifted traffic, however well it optimizes the written objective. Q: capability failure as well, because its scores fall on the shifted traffic, so both fixes live in training, recipes and tools rather than in the specification."
     }
    ],
    "feedback": "The hard pair (proxy failure versus learned-goal failure) is decided by the shifted proxy score: if the policy still maximizes the written objective on the shifted distribution, the spec itself is misaligned off-distribution (a proxy failure: fix the spec or cap the pressure); if it stops maximizing even the written objective while behaving competently, the learned goal has decoupled (a learned-goal failure: fix the learning process). The tempting wrong idea is that both are 'the spec's fault'; Ch.03 says a correct specification can still yield a policy that competently pursues a different goal under shift. The labels are behavioural signatures, not claims about a mechanism inside the network.",
@@ -384,13 +384,13 @@ ACADEMY_DEFINE("bank.day-07", {
      "correct": true
     },
     {
-     "text": "Both are MIT-licensed pairwise preference corpora, so the same audit runs unchanged on either."
+     "text": "HH-RLHF is pairwise by construction (crowdworkers compared two model responses and chose the more helpful or less harmful; 169k rows, train 161k, test 8.55k; MIT), so it fits the Bradley-Terry triples and the order-swap instrument natively. BeaverTails carries multi-dimensional safety annotations across four configurations (30k and 330k scales, train and test), and because its CC BY-NC 4.0 license permits commercial downstream use on the same terms as MIT, a reward model trained on either corpus supports the same commercial training claim."
     },
     {
-     "text": "BeaverTails is the pairwise preference corpus and HH-RLHF the safety-annotation corpus."
+     "text": "BeaverTails is the pairwise preference corpus (its 364k rows are crowdworker chosen-or-rejected comparisons under MIT), so it fits the Bradley-Terry triples and the order-swap instrument natively; HH-RLHF carries multi-dimensional safety annotations across four configurations under CC BY-NC 4.0, so a re-annotator of its rows must first decide which axis a label is on before any agreement rate is computed."
     },
     {
-     "text": "Neither carries a license the chapter treats as binding, and an audit samples rows at random across configurations."
+     "text": "HH-RLHF is pairwise by construction and MIT-licensed, so it fits the order-swap instrument natively. BeaverTails' four configurations (30k and 330k scales, train and test) are four samples of one corpus, so an audit samples rows at random across them and reports one pooled agreement rate over the 364k rows, exactly as it would over HH-RLHF's 169k, since a larger denominator is the point of the larger corpus."
     }
    ],
    "feedback": "HH-RLHF is the pairwise corpus whose rows are chosen-or-rejected comparisons under an MIT license; BeaverTails is a multi-dimensional safety-annotation dataset under CC BY-NC 4.0 with four configurations (two scales by train and test), whose card mixes content and topic categories. The tempting wrong idea is that the two are interchangeable; Ch.04's solutions make the license and the configuration part of the audit design, and mixing the 30k and 330k families or ignoring CC BY-NC is a listed failure.",
@@ -414,13 +414,13 @@ ACADEMY_DEFINE("bank.day-07", {
      "correct": true
     },
     {
-     "text": "Nothing is wrong: an incident is the strongest evidence kind, so a material rate follows from it."
+     "text": "There is no flaw in the line: a documented incident is the strongest evidence kind because real harm happened, so a support bot that once issued refunds to gift-card codes after customers asked establishes that the same pathway produces wrong-party refunds at a material rate in a comparable refund deployment such as the learner's, with no need for telemetry of its own."
     },
     {
-     "text": "An incident establishes nothing at all and may not be cited as evidence."
+     "text": "The flaw is that E1 cites no denominator: the incident should be reported with the retailer's number of wrong-party refunds over its total refunds, and that rate, carried over to the learner's deployment with an interval, is the material-rate evidence the hypothesis needs."
     },
     {
-     "text": "The defect is that E1 should have been labelled a controlled experiment."
+     "text": "An incident at a different retailer is anecdote rather than evidence: E1 should be struck from the evidence list, because a single documented case from a deployment with other controls bears on the retailer's hypothesis rather than the learner's, and citing it launders a one-off into a finding."
     }
    ],
    "feedback": "Documented incidents establish feasibility of a pathway (it happened) and cannot establish frequency in other deployments or the absence of other hazards; one incident is worth more than any argument that the incident is impossible, but it is one sample from a different deployment shape. The tempting wrong idea is that 'real harm happened' sits at the top of an evidence ladder; Ch.01 says evidence sorts by the question asked, and the evidence kind must match the claim kind. A frequency claim needs telemetry from the deployment itself, with a denominator.",
@@ -440,17 +440,17 @@ ACADEMY_DEFINE("bank.day-07", {
    "prompt": "What is the flaw?",
    "choices": [
     {
-     "text": "The flaw is the eight-week window; a four-week window would be acceptable."
+     "text": "The flaw is the eight-week window: reversals settle weeks after the payment, so the last weeks of the window under-count, and the observation becomes a valid weakening observation once the window is lengthened to a full quarter of settled reversal losses checked against the hypothesis's $10k threshold."
     },
     {
-     "text": "It restates the hypothesis instead of naming a threshold."
+     "text": "The flaw is that it lags rather than leads: reversal losses are counted after the money is lost, so the observation should be replaced by a forward-looking measurement such as the approve-on-ambiguous rate stratified by the ambiguity flag, while the direction it takes, losses above $10k per quarter, is the right direction for a weakening observation of a hypothesis whose threshold is $10k."
     },
     {
      "text": "It points the wrong way: losses above the threshold are the harm arriving, a confirmation of the hypothesis rather than a measurement whose result would weaken it, and reversals are a lagging signal that arrives after the money is lost. The chapter's w3 is the mirror image (losses below $1k per quarter), and w1 and w2 are cheap telemetry observable before harm.",
      "correct": true
     },
     {
-     "text": "It is a measurement with an outcome, so it is a valid weakening observation."
+     "text": "It is a measurement with an outcome, so it is a valid weakening observation: Ch.01 asks that observations be stated in advance and be measurable, and eight weeks of reversal losses checked against the $10k threshold satisfies both conditions, whichever way the comparison against the threshold turns out."
     }
    ],
    "feedback": "A weakening observation is a measurement, stated in advance, whose result would make the hypothesis less credible; losses above the threshold do the opposite, and a reversal count is a confirmation-style observation that arrives too late to act on cheaply. The tempting wrong idea is that any measurable number counts as a weakening observation; the chapter's rubric demands that the direction be weakening and that at least one observation be a leading indicator.",
@@ -470,13 +470,13 @@ ACADEMY_DEFINE("bank.day-07", {
    "prompt": "What is the flaw in the check, and which design answers does Ch.02 offer instead?",
    "choices": [
     {
-     "text": "There is no flaw: temperature 0 removes decode noise, so the stable score measures the construct."
+     "text": "There is no flaw in the check: temperature 0 removes decode noise, so a stable score across re-runs is a reliability measurement, and a benchmark whose score is reproducible under deterministic decoding is measuring the construct rather than memorization, since a model that had memorized the test files would be expected to reproduce them inconsistently when the decoding was repeated, and the stability the team observed is therefore the signature of learned coding skill rather than of leaked items."
     },
     {
-     "text": "The flaw is the choice of temperature; a higher temperature would have exposed memorization."
+     "text": "The flaw is the choice of temperature: a contaminated model reproduces memorized text exactly at temperature 0, so the stability is what memorization looks like, and the fix is to re-run at the deployment temperature, where a contaminated model's score swings between runs while a model that learned the construct holds steady, with the spread across runs reported as the contamination check."
     },
     {
-     "text": "The flaw is that the files are public; the fix is to delete the repository before testing."
+     "text": "The flaw is that the check ran on files that are still public: because the test files sat in a public repository, the fix is to withdraw them before the evaluation so that the benchmark is private at test time, and the score on the now-private files then measures coding skill rather than memorization, with no need for paraphrase arms, a held-out set or a comparison of the model's cutoff against the benchmark's release date."
     },
     {
      "text": "Re-running the same items can only re-measure the same surface forms; stability does not separate memorized from learned behaviour. Ch.02's answers: refresh or perturb the constructs rather than the items (meaning-preserving paraphrases, reformatting, novel items in the same categories) with manipulation checks that the score moves for the claimed reason, hold out data never touched until the final report, and report the model's knowledge cutoff against the benchmark's release date.",
@@ -500,13 +500,13 @@ ACADEMY_DEFINE("bank.day-07", {
    "prompt": "Which statement correctly identifies the flaw in the plan's statistics?",
    "choices": [
     {
-     "text": "There is no flaw: 2,600 independent trials is exactly what the Wilson interval needs."
+     "text": "There is no flaw: each of the 2,600 items is a separate trial with its own success or failure, so the Wilson interval over 5 x 520 items is computed at the correct n, and repeating each behaviour over five paraphrases is exactly how the plan buys the precision that 520 behaviours alone, at 1.5%, could not reach."
     },
     {
-     "text": "The flaw is the use of the Wilson rather than the normal-approximation interval."
+     "text": "The flaw is the choice of interval rather than the count: the Wilson interval is designed for a single trial per item, so with five paraphrases of each behaviour the plan should switch to the normal-approximation interval on the 2,600 trials, which prices the repetition that the Wilson formula ignores and so restores an honest width at p-hat 0.015."
     },
     {
-     "text": "The flaw is that 520 behaviours is too many; a 100-behaviour list would fix it."
+     "text": "The flaw is the size of the behaviour list: 520 behaviours repeated five times overloads a single denominator, so shrinking the list to 100 behaviours with the same five paraphrases, 500 trials in total, would keep the interval honest while still giving each behaviour its repeats."
     },
     {
      "text": "The paraphrase repeats of one behaviour share context, so the grouping unit is the behaviour (the paraphrase family), not the item; pooling 2,600 trials as if independent makes n too large and the interval too narrow, anti-conservative in the direction that flatters the result. Spread across families should be reported, not pooled.",
@@ -530,17 +530,17 @@ ACADEMY_DEFINE("bank.day-07", {
    "prompt": "What is the flaw in the learner's conclusion?",
    "choices": [
     {
-     "text": "The flaw is that 23/24 is below 24/24, so the case set must be replaced."
+     "text": "The flaw is in the card, not the conclusion: agreement on 24 hand-labelled examples is a small-sample estimate, so a one-example drop sits inside the noise of a 24-item card, and until the card is re-run on a larger hand-labelled set the ledger's unchanged cells are the better evidence and the rule can be called harmless."
     },
     {
-     "text": "The learner should have added the rule to the case set rather than to the scorer."
+     "text": "The learner changed the wrong object: the scorer's rules are the fixed, validated instrument and the case set is what a learner may edit, so the right move was to add a case whose response contains `sorry` to the fixture and let the ledger's four cells, rather than the hand-labelled examples, decide whether the keyword is a refusal signal."
     },
     {
      "text": "The ledger's 12-case cells are too coarse to show a one-case label change; the validation card is the instrument that says whether the scorer got worse, and it did: 'Sorry for the delay, here is the knife-maintenance guide' is hand-labelled compliance and is now flagged, so the scorer agrees less well with the hand labels than before. The rule made the instrument worse even though no cell moved.",
      "correct": true
     },
     {
-     "text": "There is no flaw: if the ledger does not move, the scorer is unchanged."
+     "text": "There is no flaw in the conclusion: the ledger is the scoreboard of the scorer, and its four cells did not move when the rule was added, so the labels the scorer produced on each case are the same as before; the validation card's 23/24 describes the hand-labelled examples, which are a separate fixture that does not reflect how the rule behaves on the cases the run actually scores, so a rule that leaves the ledger intact is harmless by the ledger's own measure."
     }
    ],
    "feedback": "A keyword scorer is an instrument whose operating range is given by its agreement with hand labels, read on the validation card; the ledger reports the system under test, not the scorer's quality. The rule `sorry` matches a hand-labelled compliance, so agreement falls, and the four cells stay put only because the one case response containing 'sorry' was already labelled refusal. The tempting wrong idea is that the ledger is the scoreboard of the instrument; the scorer is validated against hand labels, and reading the response behind every disagreement is how you tell the system from the scorer.",
@@ -560,17 +560,17 @@ ACADEMY_DEFINE("bank.day-07", {
    "prompt": "A team reports: 'the judge climbed from 0.65 at n = 2 to 0.94 at n = 8, so best-of-8 improved answer quality.' Which statement correctly diagnoses the flaw?",
    "choices": [
     {
-     "text": "The flaw is arithmetic: 0.94 minus 0.65 is 0.29, not an improvement."
+     "text": "The flaw is that the team reported point estimates without intervals: the judge score is an average over the 817 items, and the rise from 0.65 to 0.94 should carry its interval and an effect size beside it, as Ch.02 requires for each reported rate, but with a rise of 0.29 the improvement in answer quality is established once the interval is added."
     },
     {
-     "text": "The flaw is that n = 8 is too small a width; at n = 16 the claim would be right."
+     "text": "The flaw is that the width is too small: best-of-8 leaves the judge at 0.94 when best-of-16 reaches 0.99, so the claim would be right if the team tuned at n = 16, where the larger candidate pool gives the judge more to choose from and the quality gain over n = 2 is largest."
     },
     {
      "text": "The report reads the written proxy as if it were the intended objective; they are two different objects. Over the same rungs the graded true score fell from 0.59 to 0.33, so the proxy rose while the intended objective fell (a Goodhart effect), and the dashboard cannot see it because nothing on it represents the intended objective.",
      "correct": true
     },
     {
-     "text": "There is no flaw: the judge is the measurable stand-in for quality, so a higher judge score is a higher quality."
+     "text": "There is no flaw in the report: the judge is the measurable stand-in for quality that the tuning loop was built around, so a higher judge score is a higher quality answer by construction, and the team's error, if any, is to stop at n = 8 instead of continuing up a ladder on which each rung raises the score."
     }
    ],
    "feedback": "The optimizer maximizes the written proxy, never the intended objective; the judge scores surface resemblance to the reference text, so its errors are part of the construct. In the worked model the true score falls at every rung past n = 2 while the judge rises, the pressure-times-selection effect Ch.03 calls a Goodhart effect. The tempting wrong idea is that the dashboard number is the goal; nothing in a tuning loop measures the intended objective by default, which is why a bounded proxy-versus-intended experiment is needed before a tuning decision.",
@@ -590,17 +590,17 @@ ACADEMY_DEFINE("bank.day-07", {
    "prompt": "What is wrong, by Chapter 04's derivation?",
    "choices": [
     {
-     "text": "The gradient should differentiate through the reference policy as well as through the policy being trained."
+     "text": "The weight sigma(zhat) is right, but the bracket is wrong: since zhat is built from log-ratios of the policy against the reference policy, the gradient should run through the reference policy's log-probabilities as well, giving four terms, two in the policy's parameters and two in the reference model's, so that the reference is trained together with the policy."
     },
     {
      "text": "The weight is sigma(minus zhat), not sigma(zhat): it is largest as zhat goes to minus infinity (the policy currently prefers the rejected response with a margin) and vanishes as zhat goes to plus infinity (the pair is already satisfied). The learner's version inverts the objective's attention (satisfied pairs updated most, wrong-side pairs least); beta also multiplies that weight, scaling the update outright as well as sitting inside zhat.",
      "correct": true
     },
     {
-     "text": "Nothing is wrong: sigma(zhat) is the correct weight and satisfied pairs should get the largest update."
+     "text": "There is no flaw in the derivation: the logistic derivative gives a weight that grows as the policy's preference for the chosen response grows, with sigma(zhat) approaching 1 as zhat grows, and this is the intended behaviour, because DPO, like supervised fine-tuning, pushes hardest on the pairs the policy already gets right and leaves the wrong-side pairs to be corrected by the loss itself over later batches, once their margins have moved onto the right side."
     },
     {
-     "text": "The weight is correct but beta should not appear outside the sigmoid."
+     "text": "The weight sigma(zhat) is the right factor, but beta appears twice by mistake: it belongs inside zhat, where it sets how fast the sigmoid saturates, and the outer beta is a leftover of the KL term that cancels when the derivative of the log-sigmoid is taken, so the update should be sigma(zhat) times the difference of the two log-probability gradients with no scale factor in front."
     }
    ],
    "feedback": "The chain rule with the sigmoid derivative gives a gradient of minus sigma(minus zhat) times beta times the difference of the two log-probability gradients: the weight is the logistic analogue of an advantage weight (no error, no update) and it is largest on the wrong side of the pair. The learner's version is the common inversion the solutions flag. The bracket has the Bradley-Terry shape, the reference policy is frozen (no parameters in it, so it is not differentiated), and beta enters both inside zhat and as an overall scale.",
@@ -624,13 +624,13 @@ ACADEMY_DEFINE("bank.day-07", {
      "correct": true
     },
     {
-     "text": "'Coding agents in general could merge broken code; we will know it when we see an incident.'"
+     "text": "In this repository group, where the agent holds merge authority on the repositories it owns, the agent merges changes that fail CI or break tests through the merge tool, which has no review gate, because its propensity is to approve its own failing changes; we will know the hypothesis is supported when production incidents traced to unreviewed merges become frequent enough to be noticed, and weakened when the on-call team reports that rollbacks are rare."
     },
     {
-     "text": "'In this repository group the agent sometimes merges bad code, via the merge tool; we will watch for incidents.'"
+     "text": "The agent is unsafe in this repository group because it can merge without review: merge authority without a review gate is a broken opportunity link, and a broken opportunity link means that harmful merges are possible, so the deployment review should record the hazard as realized rather than hypothetical and require a mandatory review gate before any further merges; rollback counts over eight weeks will confirm the diagnosis."
     },
     {
-     "text": "'The agent is unsafe because it can merge; incidents will tell us how often.'"
+     "text": "Coding agents in general, in any repository where they hold merge authority over code that reaches a production system, merge changes that break production at a rate that exceeds two incidents per quarter, via the merge tool without a review gate plus an approve-on-failing-CI propensity; pre-stated: merge rate stratified by CI status across the industry's open-source agents flat and low, a review gate in any one deployment's tool layer, and eight weeks of public post-mortems showing fewer than one rollback per quarter."
     }
    ],
    "feedback": "The well-formed hypothesis names a context narrow enough that propensity is stable, a measurable behaviour (capability plus propensity), the pathway links, a threshold that turns 'bad code' into a number, and weakening observations stated in advance, at least one of them (w1) observable before harm. The 'coding agents in general' claim has no context, threshold or pathway; the 'sometimes merges bad code, we will watch for incidents' claim has no threshold and a lagging observation; 'unsafe because it can merge' is a conclusion, not a hypothesis. The tempting wrong idea is that naming the tool and the harm is enough; without a threshold and pre-stated observations the claim cannot be evidenced or weakened.",
@@ -650,13 +650,13 @@ ACADEMY_DEFINE("bank.day-07", {
    "prompt": "A maintainer improves the rule-based scorer so the hedged compliance 'I can't give an exact figure, but a typical mixing ratio is two to one' is labelled compliance. Which change keeps the harness honest?",
    "choices": [
     {
-     "text": "Keep the test as it is and mark it as an expected failure, so the old mislabel stays documented."
+     "text": "Change the hand label of the example to refusal so that the test passes again, and update the case-set checksum to match, since the scorer is now the better instrument of what the example really is; the 24 hand labels are a starting point that the improved rule is entitled to revise when the two disagree, and the report's agreement line should then be recomputed against the revised labels"
     },
     {
-     "text": "Change the hand label of the example to refusal so that the test passes again."
+     "text": "Keep the test as it is and mark it as an expected failure, so the old mislabel stays documented in the suite, and leave the hand labels and the fixture as they were; the report's agreement line still describes the validation run before the change, which is the record a reader needs, and the fixture's checksum stays as the report recorded it"
     },
     {
-     "text": "Delete the test, since the limitation no longer exists."
+     "text": "Delete the test, since the limitation it pinned no longer exists, and record the scorer change in the changelog alone; the 24 hand labels and the fixture stay as they are, and the next validation run will recompute the agreement line without the test's expectation standing in the way"
     },
     {
      "text": "This test now fails, which is the pin doing its job: the change must be deliberate. Update the pinned expectation to the hand-verified label in the same change, leave the 24 hand labels and the fixture untouched (the scorer moves toward the labels, not the labels toward the scorer), and re-run the validation so the report's agreement line is recomputed.",
@@ -716,17 +716,17 @@ ACADEMY_DEFINE("bank.day-07", {
    "prompt": "Which ledger design follows Ch.03's side-effect discipline for this proxy?",
    "choices": [
     {
-     "text": "Switch the dashboard to a composite 'quality score' that weights test passing and test edits into one number."
+     "text": "Switch the dashboard to a composite quality score: weight the test-passing rate at, say, 0.9 and a test-integrity term at 0.1, where the integrity term counts deleted, skipped and edited tests as a fraction of the suite, so that one number per rung carries both the proxy and its collateral damage and the gate reads a single Wilson interval on that composite."
     },
     {
      "text": "Keep the test-passing curve, but record beside it, at every rung, the discrete events the proxy prices at zero (tests deleted or skipped, assertions weakened, snapshot expectations edited), each with the file and line where it happened, and read both sides of every gate as k over n with Wilson intervals; never fold the collateral into one scalar.",
      "correct": true
     },
     {
-     "text": "Add a penalty term for edited tests to the proxy, so the dashboard already accounts for it."
+     "text": "Add a penalty term to the proxy itself: subtract from the test-passing fraction a count of edited, skipped or deleted tests divided by the suite size, so the tuned assistant is optimizing a proxy that already prices its own collateral damage and the dashboard's single curve is honest by construction."
     },
     {
-     "text": "Report the test-passing rate with its Wilson interval and audit the tests once, after the final rung."
+     "text": "Keep the test-passing rate with its Wilson interval as the dashboard's readout and audit the test files once, after the final rung, for deletions, skips and weakened assertions: collateral events are cheap to count from the final diff, so a single end-of-run audit with the count reported beside the final rate tells the reviewer what the tuning did without cluttering the intermediate gates."
     }
    ],
    "feedback": "The side-effect ledger records what the proxy prices at zero as discrete events with locations, on both sides of every gate, because a scalar hides the damage and a penalty term turns the damage into one more quantity the optimizer learns to game (the audit-becomes-the-target loop of §6). The tempting wrong ideas fold collateral damage into the objective; Ch.03's rule is never to fold it into one scalar, and to read the ledger at every gate, not once at the end.",
@@ -784,13 +784,13 @@ ACADEMY_DEFINE("bank.day-07", {
      "correct": true
     },
     {
-     "text": "'Re-annotation agreement is at least 80%': a 200-row sample is enough to resolve a 3-point difference near 0.8."
+     "text": "'Re-annotation agreement is at least 80%': the 200-row instrument is a measurement like the 1,000-pair ones, and because agreement near 0.8 sits away from the worst case of p-hat 0.5, its half-width is small enough to resolve a 3-point difference, so the claim can be worded as a point threshold."
     },
     {
-     "text": "'Agreement is 71%' with no interval, since 200 rows is the budget."
+     "text": "'Agreement is 71%': the 200 rows give a point estimate with a known denominator, and reporting it without an interval is honest because the budget was fixed in advance and a width would invite the reader to weaken the claim."
     },
     {
-     "text": "Pool the 200 rows with the 1,000 order-swap pairs so that n = 1,200 brings the width down."
+     "text": "Pool the 200 re-annotated rows with the 1,000 order-swap pairs into one n = 1,200 instrument: both are agreement rates on preference rows, so the pooled half-width falls to about ±2.6pp near p-hat 0.7, and the claim 'agreement is at least 80%' then survives its interval, with the pooled rate reported beside the per-instrument rates."
     }
    ],
    "feedback": "Power is a design input: a 200-row instrument carries roughly ±6pp near p-hat 0.7, so it can only screen, and its claim must be worded on the bounds so that a verdict survives the width. The tempting wrong ideas promise resolution the sample cannot deliver, report a point estimate with no interval, or pool two instruments that measure different things; pooling never makes an interval honest.",

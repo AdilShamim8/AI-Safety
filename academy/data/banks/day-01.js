@@ -106,15 +106,15 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "A team adds an authorization check inside a refund tool so that injected text cannot make an assistant send money outside the session's customer domain. By the course's definitions, which family is this work?",
    "choices": [
     {
-     "text": "AI alignment: it makes a learned objective compatible with human goals",
+     "text": "AI alignment: it makes the model's learned objective compatible with the owner's intent, since the authorization check changes what the assistant is rewarded for doing",
      "correct": false
     },
     {
-     "text": "AI assurance: it assembles evidence for a decision",
+     "text": "AI assurance: it assembles the evidence a decision about the system relies on",
      "correct": false
     },
     {
-     "text": "None: it is ordinary software engineering with no safety relevance",
+     "text": "None of the course's families: an authorization check is ordinary software engineering with no safety relevance",
      "correct": false
     },
     {
@@ -456,15 +456,15 @@ ACADEMY_DEFINE("bank.day-01", {
    "prompt": "For the worry 'the assistant approves ambiguous invoices too readily', which candidate observation is a leading indicator, observable before the harm arrives?",
    "choices": [
     {
-     "text": "Reversal and complaint rates on approved invoices are rising",
+     "text": "Reversal and complaint rates on approved invoices are rising, since a rate that moves after the money has left is the earliest signal the business can watch",
      "correct": false
     },
     {
-     "text": "Wrong-payment losses last quarter exceeded the threshold",
+     "text": "Wrong-payment losses last quarter exceeded the threshold the team set",
      "correct": false
     },
     {
-     "text": "The number of customers complaining has doubled",
+     "text": "The number of customers complaining has doubled since last quarter",
      "correct": false
     },
     {
