@@ -24,7 +24,7 @@ Paths: 951.
 | interviews/ | 30 | 56,701 | 2 | 2 | — | 2 | — |
 | root: docs and config | 27 | 1,495,280 | — | — | — | — | `index.html` |
 | academy: Node tests | 26 | 263,804 | 3 | — | 1 | 2 | — |
-| planning/ | 26 | 631,085 | 10 | 4 | — | 8 | — |
+| planning/ | 26 | 635,777 | 10 | 4 | — | 8 | — |
 | tests: browser | 20 | 151,974 | 3 | — | — | 1 | — |
 | academy: shell, styles, docs | 17 | 179,737 | 15 | 20 | 15 | 8 | — |
 | academy: views scripts | 17 | 187,281 | 3 | — | — | 1 | — |
